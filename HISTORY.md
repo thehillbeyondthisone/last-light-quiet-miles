@@ -15,7 +15,8 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - `src/z31/asyncPipelines.js`: while presenting, new render pipelines link via `KHR_parallel_shader_compile`, polled each frame; r185 already skips objects whose pipeline isn't ready. `?asyncxr=0` restores the old behaviour.
 - Emulated (IWER) result: worst in-page CPU frame 10.4 s -> ~1.2 s (JS node building); all variants ready ~6.3 s after Enter VR, objects appear progressively. Remaining emulated frame gaps come from IWER's own synchronous `getParameter` calls, not present in a native session. Evidence: `evidence/entry-hitch-{baseline,async-xr,async-xr-split}.json`, probe `tests/entry-hitch.mjs`.
 - Vite: three.js in its own `three` chunk, JSON emitted as `JSON.parse`; cockpit chunk 1.71 MB -> 0.79 MB; no large-chunk warning.
-- Found (pre-existing, also in 2026-10-07 captures): rain is mostly visible in the right eye only in stereo.
+- Fixed (pre-existing since the city adaptation): rain rendered in the right eye only. Upstream `RAIN_LAYER = 2` collides with three's XR eye layers (1 = left-only, 2 = right-only); moved to layer 4. Evidence: `emulated-stereo-final-rain-both-eyes.png` vs `-fidelity-optimized.png`.
+- Timing note: desktop p95 in these runs varied 50-100 ms while the user's other GPU apps (LichtFeld Studio, RealityScan, Blender…) held the RTX 4060 at ~96%; medians and stereo p95 (18-20 ms) unchanged. Not a clean benchmark.
 - Still not headset-verified.
 
 ## 2026-10-15 — Housekeeping

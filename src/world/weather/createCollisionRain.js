@@ -22,7 +22,9 @@ import {
 } from "three/tsl";
 import { performanceProfile } from "../../platform/performanceProfile.js";
 
-export const RAIN_LAYER = 2;
+// Layers 1 and 2 are reserved by three's XRManager for left-/right-eye-only content;
+// rain on layer 2 rendered in the right eye only. Smoke uses 3.
+export const RAIN_LAYER = 4;
 
 const SPLASH_TEXTURE_PATH = "/textures/water-splash.webp";
 const MAX_COUNT = 5000;
