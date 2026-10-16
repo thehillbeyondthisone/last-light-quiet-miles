@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T04:30:36.714Z",
+  "testedAt": "2026-10-16T16:04:34.069Z",
   "checks": [
     "local guide loads final cockpit and authored PBR textures",
     "vinyl base toggle produces a changed rendered image",
@@ -33,7 +33,7 @@
     {
       "view": "vinyl",
       "id": "roughness",
-      "before": "763c9850fc7e3cf210a99420d4523d44e0124a4ee019459226d60a5e60a50bb8",
+      "before": "a168e80660e7f2ad0a0748ce7dd85c469c1f0aa18835cdaf2184a7b8e926cd02",
       "off": "6239ae542e887a22fa4f97d31f4aaedf13eb4898b081c07991a3607bba40b45d"
     },
     {
@@ -46,30 +46,30 @@
       "view": "wheel",
       "id": "metalness",
       "before": "ab90074e086ca47c7dd2bfbcbc2f752472e345fb0e9da0574ba99e91ec8eaf2b",
-      "off": "86150bbc97262b2119ee905bfc20c5cd7255a15a3bccd5dfcb1c728d5050eea0"
+      "off": "50eba455ddf69af61abd8adedec9b333af0858d8a301970eb5a0792d43660b0d"
     },
     {
       "view": "seat",
       "id": "normal",
-      "before": "9c5eb60dad3f5d9e092986506035e90ee5379cd375789e708afb86a4ffe40114",
-      "off": "924ff02bd35a6a3dd49add7ad6b645ca1b506448925a67656b7083bf755d1094"
+      "before": "1eb09d892ff6bbff6503a588634b1ed55c837b81ddac01d0e882064b75d135bc",
+      "off": "1a767fa1ac8f9974f7722b321ce618c3b5ef06c5eaf5556b11ce612d7e8eff31"
     },
     {
       "view": "seat",
       "id": "ao",
-      "before": "ed691bac45900903f7b2520fa75cc005240b5b3b143084c50363b75262dca6eb",
-      "off": "e51e142de26a7742752086acf1a88ab728ee3c8d29aed31f23da09caf32fb5f3"
+      "before": "1eb09d892ff6bbff6503a588634b1ed55c837b81ddac01d0e882064b75d135bc",
+      "off": "b323282c13bc3c8753b77b88abe163fa4d1a0d5df144dee8e83ce401907a1847"
     },
     {
       "view": "plastic",
       "id": "roughness",
-      "before": "01a3d6f1df738b2357737accb6ad6fe41c471904915ef599c3992e01cfa03a99",
+      "before": "5b344e322d841931741d553dc8f6c28c7b382b49c783ffc72db5809f307d6fae",
       "off": "80f060cbaaa1e17d36090255fef759413808d89c8095b035b8148a219011b02f"
     },
     {
       "view": "glass",
       "id": "glass",
-      "before": "58da8218c81953d1627ec1ab0398c42effa29ea22776a63dfbb5f626e1039f5e",
+      "before": "769e111f3678a6acd9241e19dcc95d24748e58327e35dbe45c0597b9c09eaf6e",
       "off": "3d48d446b449342558ac060987e34e29ebd103cf91c903a223f6563bc56f2dfe"
     }
   ],
@@ -191,7 +191,7 @@
         ]
       }
     ],
-    "calls": 29,
+    "calls": 27,
     "noDisplacement": true
   },
   "errors": [],

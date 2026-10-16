@@ -2,13 +2,21 @@
 
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
-## Current state (as of 2026-10-15)
-- Active revision: **cabin-shell-1** (cockpit), with drivable alley. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
+## Current state (as of 2026-10-16)
+- Active revision: **seats-authored-1** (cockpit), with drivable alley. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
 - Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
 - Git: local branch **`z31`** on top of upstream `8cc2059` (ektogamat/threejs-conference). Nothing pushed. `git` is not on PATH here; GitHub Desktop's bundled git works (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
 - Sparse checkout (non-cone) includes root files plus `.cursor/ docs/ src/ authoring/ evidence/ tests/ guide-build/ public/notices/`. The rest of upstream `public/` (audio, video, models, fonts) is deliberately excluded; those assets are served from `local-reference-assets/`.
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
+
+## 2026-10-16 — Blender-authored seats (revision seats-authored-1)
+- The code-built seat boxes are replaced by six Blender-authored meshes from `authoring/author_driver_geometry.py` (same pipeline as the dash), exported into `driverGeometry.json` in seat-local coordinates and placed twice at runtime (driver x -0.36, passenger x 0.50): rolled cushion shell with bolster rolls rising from the front edge, puffed 2x2 stitched cushion panels, wrap-around backrest bolsters with a horizontal seam pinch, upper/lower backrest panels with a lumbar swell, a large rounded headrest and two bright stalks.
+- Panels are open sheets tucked into the shells, so neighbouring panels meet in a sewn crease; they carry authored UVs mapping one `quiltMat` cell per panel (seam AO/stitches along the panel edges). Shells stay `leather`.
+- 3,678 tris per seat (7,356 both); scene triangles slightly down, draw calls down 1-2. The eight dash/wheel/stack meshes are byte-identical in the JSON.
+- The 50th crest stays a code plane; its position comes from a ray cast onto the authored upper panel (`anchors.seatCrest` in the JSON). Seat heights and the seated eye point (-0.36, 1.15, 0.36) are unchanged.
+- Verified: `npm run build`, `npm test` (8), `tests/interior-controls.mjs`, `tests/browser.mjs` (29 checks, eye midpoint unchanged), guide rebuilt + `tests/material-guide.mjs` (15). Captures `evidence/cabin-seats-after-*.png` vs `cabin-after-*.png` (local only).
+- Still approximate: proportions are visually estimated; no headrest rear oval panel or seat rails/recliner hardware.
 
 ## 2026-10-15 — Cabin shell, seats and doors (revision cabin-shell-1)
 - Reference: RM Sotheby's photos of the same 1984 Anniversary car (`evidence/interior-research/rm-anniversary-19.webp`, `-supplement.webp`), already in the provenance record.
@@ -68,7 +76,7 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 
 ## Open items
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
-- Pillars/roof/seats/doors improved but code-built and visually estimated; seat contours are still boxy next to the photos (a Blender pass like the dash would help). Factory lettering and control proportions still approximate.
+- Pillars/roof/doors improved but code-built and visually estimated; seats are now Blender-authored but still visually estimated. Factory lettering and control proportions still approximate.
 - Driving: whole alley with kinematic steering and map collision; no body physics or traffic. Steering feel/yaw cap needs a headset check.
 - Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).

@@ -10,7 +10,7 @@ export function createCockpit(scene,targets){
   const car=new THREE.Group();car.name='1984 Z31 Anniversary automatic - reference refined';scene.add(car);
   const random=seeded(1984),staticParts=new Map();
   const {vinyl,leather,plastic,graphite,silver,gold,black,carpet,buttonCap,quiltMat,gaugeGlass}=createCockpitMaterials();
-  const authoredMaterials={vinyl,leather,plastic,graphite,black};
+  const authoredMaterials={vinyl,leather,plastic,graphite,black,quiltMat,silver};
   function authored(name,parent=car){
     const data=driverGeometry.meshes[name],g=new THREE.BufferGeometry();
     for(const [attribute,size] of [['position',3],['normal',3],['uv',2]])g.setAttribute(attribute,new THREE.Float32BufferAttribute(data[attribute],size));
@@ -231,25 +231,18 @@ export function createCockpit(scene,targets){
   box(.250,.068,.265,.188,.490,.410,leather,car,.016);
   beam([.355,.495,.268],[.355,.531,.018],.017,black,car);
   box(.044,.030,.105,.355,.532,.079,leather,car,.013);
-  // Seats (RM Sotheby's Anniversary cabin photos): puffed 2x2 cushion panels, 2x3 backrest
-  // insert, rolled wrap-around bolsters, large separate headrest, gold 50th crest.
+  // Seats (RM Sotheby's Anniversary cabin photos), Blender-authored in seat-local coordinates:
+  // rolled cushion with puffed 2x2 stitched panels, wrap-around backrest bolsters with a
+  // horizontal seam, large separate headrest on two stalks, gold 50th crest.
   const crest=canvasTexture(256,256,(c)=>{c.clearRect(0,0,256,256);c.strokeStyle='#9d8455';c.lineWidth=3;c.beginPath();c.arc(128,128,69,0,Math.PI*2);c.stroke();c.fillStyle='#a28a5b';c.font='18px Arial';c.textAlign='center';c.fillText('NISSAN',128,108);c.font='bold 39px Arial';c.fillText('50',128,145);c.font='12px Arial';c.fillText('ANNIVERSARY',128,168);}).texture;
   const crestMaterial=new THREE.MeshBasicMaterial({map:crest,transparent:true,toneMapped:false,alphaTest:.1});
 
+  const {position:crestAt,normal:crestNormal}=driverGeometry.anchors.seatCrest;
   for(const x of [-.36,.50]){
-    box(.431,.120,.535,x,.337,.435,leather,car,.050);
-    box(.290,.010,.430,x,.398,.415,quiltMat,car,.004);
-    for(let i of [-1,1])for(let k of [-1,1])box(.136,.032,.200,x+i*.071,.410,.415+k*.103,leather,car,.015);
-    for(let side of [-1,1])box(.085,.135,.520,x+side*.191,.410,.436,leather,car,.040);
-    const back=new THREE.Group();back.position.set(x,.454,.700);back.rotation.x=.12;car.add(back);
-    polygon([[-.185,-.017],[.185,-.017],[.207,.249],[.181,.412],[.129,.456],[-.129,.456],[-.181,.412],[-.207,.249]],.107,0,0,-.060,leather,back,.017);
-    box(.281,.312,.012,0,.152,-.084,quiltMat,back,.006,false);
-    for(let i of [-1,1])for(let row=0;row<3;row++)box(.134,.096,.026,i*.069,.050+row*.102,-.093,leather,back,.012,false);
-    for(let side of [-1,1])box(.080,.430,.128,side*.180,.222,-.040,leather,back,.036,false);
-    box(.290,.198,.122,0,.540,.020,leather,back,.058,false);
-    for(let side of [-1,1])beam([side*.070,.430,.009],[side*.070,.452,.009],.004,silver,back);
-    const badge=new THREE.Mesh(new THREE.PlaneGeometry(.062,.064),crestMaterial);badge.position.set(0,.365,-.103);badge.rotation.y=Math.PI;back.add(badge);
-    beam([x-.166,.408,.178],[x+.166,.408,.178],.0015,graphite,car);
+    const seat=new THREE.Group();seat.position.x=x;seat.name='Anniversary leather seat';car.add(seat);
+    for(const name of ['seat_cushion_shell','seat_cushion_panels','seat_back_shell','seat_back_panels','seat_headrest','seat_headrest_stalks'])authored(name,seat);
+    // Crest sits just proud of the authored upper backrest panel, tilted with the backrest.
+    const badge=new THREE.Mesh(new THREE.PlaneGeometry(.062,.064),crestMaterial);badge.position.fromArray(crestAt).addScaledVector(new THREE.Vector3(...crestNormal),.003);badge.rotation.set(.12,Math.PI,0);seat.add(badge);
     box(.024,.028,.043,x+.230,.438,.503,graphite,car,.005);
     box(.016,.014,.025,x+.230,.454,.503,new THREE.MeshStandardMaterial({color:0x812726,roughness:.6}),car,.002);
   }
@@ -337,7 +330,7 @@ export function createCockpit(scene,targets){
     }
   }
   instruments.draw({ignition:false,lights:1,hazards:false,parked:true,speed:0,rpm:0,trip:0,dimmer:1},0);
-  return{update,setQuality:value=>low=value,car,wheel,instruments,diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'cabin-shell-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3,0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
+  return{update,setQuality:value=>low=value,car,wheel,instruments,diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'seats-authored-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }
 
 
