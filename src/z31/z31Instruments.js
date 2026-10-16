@@ -26,13 +26,18 @@ export function createZ31Instruments(){
   }
   function draw(s,time){
     // Upload only when pixels change. Keep the original full-resolution face.
-    const visible=[s.ignition,s.parked,s.lights===2,s.cruise,Math.round(Math.abs(s.speed)),Math.round(s.rpm/100),Math.ceil(Math.min(60,s.rpm/7000*60)),(s.trip/1000).toFixed(1),s.hazards&&Math.sin(time*8)>0].join('|');
+    // Gauge levels (0..1 of the 16-segment bars): fuel tank, coolant warm-up, oil pressure, volts.
+    const fuel=s.fuel/72,temp=s.ignition?.18+.44*s.coolant:0,oil=s.oil,volt=Math.max(0,Math.min(1,(s.volts-8)/8));
+    const bars=[fuel,temp,oil,volt].map(v=>Math.round(v*16));
+    const miles=s.odometer/1609.344,tripMiles=(s.tripMode==='B'?s.tripB:s.trip)/1609.344,range=Math.round(s.fuel*.2642*s.avgMpg);
+    const belt=s.ignition&&!s.beltL,door=s.doorL||s.doorR,bulbCheck=s.ignition&&s.driveTime<2;
+    const visible=[s.ignition,s.parked,s.lights===2,s.cruise,Math.round(Math.abs(s.speed)),Math.round(s.rpm/100),Math.ceil(Math.min(60,s.rpm/7000*60)),tripMiles.toFixed(1),s.tripMode,Math.floor(miles),range,bars,belt,door,bulbCheck,s.gear,s.hazards&&Math.sin(time*8)>0].join('|');
     if(visible===lastVisible)return false;lastVisible=visible;
     const green=s.ignition?'#22ce78':'#113f2b',dim='#12372b';
     c.fillStyle='#080b0c';c.fillRect(0,0,1536,640);
     c.strokeStyle='#29312f';c.lineWidth=1;for(let x=45;x<1500;x+=38){c.beginPath();c.moveTo(x,128);c.lineTo(x,561);c.stroke();}for(let y=135;y<567;y+=38){c.beginPath();c.moveTo(25,y);c.lineTo(1505,y);c.stroke();}
     c.fillStyle='#111518';c.fillRect(0,0,1536,112);c.fillRect(0,570,1536,70);line(80,570,1450,570,'#59615d',3);
-    const warnings=[{x:445,t:'SENSOR',on:!s.ignition},{x:523,t:'BRAKE',on:s.parked},{x:601,icon:'door',on:false},{x:838,t:'▥',on:false},{x:916,t:'HEAD',on:s.lights===2},{x:994,t:'REAR',on:s.lights===2}];
+    const warnings=[{x:445,t:'SENSOR',on:!s.ignition},{x:523,t:'BRAKE',on:s.parked},{x:601,icon:'door',on:door},{x:838,t:'BELT',on:belt||bulbCheck},{x:916,t:'HEAD',on:s.lights===2},{x:994,t:'REAR',on:s.lights===2}];
     for(const a of warnings){c.fillStyle=a.on?(a.x<700?'#b53e32':'#c4712c'):'#251e19';c.fillRect(a.x,60,65,31);if(a.icon)icon(a.icon,a.x+32,76,a.on?'#181816':'#46332c');else text(a.t,a.x+5,82,a.t==='SENSOR'?13:16,a.on?'#171b15':'#46332c');}
     arrow(310,171,false,s.hazards&&Math.sin(time*8)>0);arrow(1075,171,true,s.hazards&&Math.sin(time*8)>0);
     c.strokeStyle='#a0a79f';c.lineWidth=2;c.strokeRect(445,134,377,119);
@@ -40,9 +45,9 @@ export function createZ31Instruments(){
     for(let i=0;i<5;i++){c.fillStyle=green;c.fillRect(490+i*68,237,4,5);}text('SPEED',329,245,28,'#b4bcb7',true);
     text('CRUISE CONT.',914,231,18,'#c0c8bd',true);c.strokeStyle=s.cruise?green:'#a6b0a8';c.lineWidth=3;c.beginPath();c.arc(1066,225,13,0,Math.PI*2);c.stroke();
     line(285,274,1078,274,'#a4ada5');
-    text('FUEL',139,284,24,'#a9b1aa',true);icon('fuel',260,273);c.fillStyle=s.ignition?'#553325':'#251e1b';c.fillRect(249,233,13,13);
+    text('FUEL',139,284,24,'#a9b1aa',true);icon('fuel',260,273);c.fillStyle=s.ignition&&(fuel<.12||bulbCheck)?'#d0522e':'#251e1b';c.fillRect(249,233,13,13);
     const gx=169,gy=338,gh=180;c.strokeStyle=green;c.lineWidth=2;c.strokeRect(gx-9,gy-12,84,gh+20);
-    for(let i=0;i<16;i++){c.fillStyle=i<12&&s.ignition?green:dim;c.fillRect(gx,gy+gh-13-i*11,38,8);}line(gx+46,gy-5,gx+46,gy+gh+3,green,2);text('F',gx+55,gy+12,24,green);text('½',gx+55,gy+96,20,green);text('E',gx+55,gy+gh,24,green);
+    for(let i=0;i<16;i++){c.fillStyle=i<bars[0]&&s.ignition?green:dim;c.fillRect(gx,gy+gh-13-i*11,38,8);}line(gx+46,gy-5,gx+46,gy+gh+3,green,2);text('F',gx+55,gy+12,24,green);text('½',gx+55,gy+96,20,green);text('E',gx+55,gy+gh,24,green);
     line(80,548,276,548);text('GAL.',88,569,18);text('UNLEADED FUEL ONLY',88,586,11);
     c.fillStyle='#060a0b';c.fillRect(452,309,96,55);segment(c,String(Math.round(s.rpm/100)),488,315,43,green);text('x100r/min',558,354,22);
     const envelope=x=>{const u=(x-444)/596,t=Math.min(u/.82,1);return 503-(29+137*(3*t*t-2*t*t*t))+Math.max(0,u-.82)**2*1200;};
@@ -52,14 +57,19 @@ export function createZ31Instruments(){
     text('TACH',315,546,26,'#b7c1b6',true);
     [['0.5',448],['1',542],['2',670],['3',802],['4',882],['5',939],['6',988],['7',1030]].forEach(([v,x])=>text(v,x,581,27,Number(v)>=6?'#d14c32':'#b5c0b6',true));text('x1000r/min',1058,578,19,'#b6beb4');
     for(const [i,kind] of ['temp','oil','volt'].entries()){
-      const x=1160+i*91;icon(kind,x+22,273);c.fillStyle='#3c2928';c.fillRect(x+17,232,12,12);line(x-16,303,x+70,303);
+      // Warning squares: overheating, low oil pressure, charging fault (and the start-up bulb check).
+      const warn=s.ignition&&(bulbCheck||[s.coolant>.97&&s.rpm>5000,s.oil<.15,s.volts<12.6][i]);
+      const x=1160+i*91;icon(kind,x+22,273);c.fillStyle=warn?'#d0522e':'#3c2928';c.fillRect(x+17,232,12,12);line(x-16,303,x+70,303);
       c.strokeStyle=green;c.lineWidth=2;c.strokeRect(x-11,332,79,190);line(x+31,337,x+31,515,green,2);
-      const amount=s.ignition?[.62,.53,.82][i]:0;for(let n=0;n<16;n++){c.fillStyle=n/16<amount?green:dim;c.fillRect(x-3,505-n*10,29,7);}
+      const amount=s.ignition?bars[i+1]:0;for(let n=0;n<16;n++){c.fillStyle=n<amount?green:dim;c.fillRect(x-3,505-n*10,29,7);}
       const values=[['270','','120'],['90','45','0'],['16','10','']][i];values.forEach((v,n)=>text(v,x+37,350+n*77,18,green));
       text(['°F','lb/in²','V'][i],x+2,577,22);
     }
-    c.fillStyle='#101417';c.fillRect(57,596,252,34);c.strokeStyle='#5d6a63';c.strokeRect(70,601,229,26);text('0 2 3 2 3 9',82,621,17,'#858f84');text('MILE',249,621,11,'#889285');
-    c.fillStyle='#04090a';c.fillRect(1120,583,350,49);segment(c,(s.trip/1000).toFixed(1).replace('.',''),1240,587,21,green);text('A',1135,603,13,green);text('B',1329,603,13,green);segment(c,'0',1431,587,21,green);line(1122,611,1475,611);text('MPH',1173,635,12,green);segment(c,'300',1261,616,20,green);text('MILE',1350,635,12,green);
+    c.fillStyle='#101417';c.fillRect(57,596,252,34);c.strokeStyle='#5d6a63';c.strokeRect(70,601,229,26);text(String(Math.floor(miles)).padStart(6,'0').split('').join(' '),82,621,17,'#858f84');text('MILE',249,621,11,'#889285');
+    // Trip A/B (miles, tenths) and estimated range to empty from trip-average economy.
+    const tripText=(Math.floor(tripMiles*10)/10).toFixed(1).replace('.','');
+    c.fillStyle='#04090a';c.fillRect(1120,583,350,49);segment(c,tripText,1240,587,21,green);text('A',1135,603,13,s.tripMode==='A'?green:dim);text('B',1329,603,13,s.tripMode==='B'?green:dim);text('TRIP',1352,603,13,green);line(1122,611,1475,611);text('RANGE',1150,635,12,green);segment(c,String(range),1261,616,20,green);text('MILE',1350,635,12,green);
+    text(s.gear,1415,606,22,s.ignition?'#e8e2c8':dim,true);
     display.texture.needsUpdate=true;return true;
   }
   return{...display,draw};

@@ -5,6 +5,7 @@ import {canvasTexture,beam,seeded,glowTexture,glow} from './visuals.js';
 import {createZ31Instruments} from './z31Instruments.js';
 import {createCockpitMaterials,applyMetricUV} from './cockpitMaterials.js';
 import driverGeometry from './authored/driverGeometry.json';
+import {WHEEL_LOCK,GEARS,reception,createState} from './state.js';
 
 export function createCockpit(scene,targets){
   const car=new THREE.Group();car.name='1984 Z31 Anniversary automatic - reference refined';scene.add(car);
@@ -55,11 +56,21 @@ export function createCockpit(scene,targets){
     const hit=box(Math.max(w,minW),Math.max(h,minH),.013,0,0,.003,hitMaterial,unit,0,false);hit.userData.action=id;targets.push(hit);
     if(text)plate(text,0,0,.0055,w*.91,h*.67,'#bdc0b7',null,unit);return unit;
   }
-  function knob(x,y,z,r=.014,mat=graphite,parent=car,action=null){
+  function hitBox(id,w,h,d,x,y,z,parent=car){const hit=box(w,h,d,x,y,z,hitMaterial,parent,0,false);hit.userData.action=id;targets.push(hit);return hit;}
+  // Knob with an optional single action, or [down,up] actions on its left/right halves, and an
+  // indicator line that rotates with its value (see `dials`).
+  const dials=[];
+  function knob(x,y,z,r=.014,mat=graphite,parent=car,action=null,value=null){
     const m=new THREE.Mesh(applyMetricUV(new THREE.CylinderGeometry(r,r,.016,24)),mat);m.rotation.x=Math.PI/2;m.position.set(x,y,z);parent.add(m);
-    if(action){const hit=box(r*2+.012,r*2+.012,.022,x,y,z,hitMaterial,parent,0,false);hit.userData.action=action;targets.push(hit);}
-    for(let i=0;i<12;i++){const a=i*Math.PI/6;box(.0010,.003,.008,x+Math.sin(a)*r,y+Math.cos(a)*r,z-.002,graphite,parent,0,false);}return m;
+    // Half targets are shallow plates on the knob face, so angled rays from the seat do not
+    // clip the neighbouring half first.
+    if(Array.isArray(action)){const w=Math.max(r+.006,.011);hitBox(action[0],w,r*2+.012,.004,x-w/2,y,z+.009,parent);hitBox(action[1],w,r*2+.012,.004,x+w/2,y,z+.009,parent);}
+    else if(action)hitBox(action,r*2+.012,r*2+.012,.022,x,y,z,parent);
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;box(.0010,.003,.008,x+Math.sin(a)*r,y+Math.cos(a)*r,z-.002,graphite,parent,0,false);}
+    if(value){const pivot=new THREE.Group();pivot.position.set(x,y,z+.0085);pivot.userData.dynamic=true;parent.add(pivot);const mark=new THREE.Mesh(new THREE.PlaneGeometry(Math.max(.0012,r*.14),r*.8),indicatorMaterial);mark.position.y=r*.5;pivot.add(mark);dials.push({pivot,value});}
+    return m;
   }
+  const indicatorMaterial=new THREE.MeshBasicMaterial({color:0xe8e4d4,toneMapped:false});
   // Broad, low passenger shelf and closed carpeted firewall/footwells.
   authored('continuous_padded_dash');
   box(1.47,.54,.075,0,.357,-.886,carpet,car,.012);
@@ -83,12 +94,16 @@ export function createCockpit(scene,targets){
   // Bottom sill is charcoal, with a narrow muted metal edge and trip knobs.
   box(.749,.020,.036,-.36,.800,-.606,graphite,car,.005);
   box(.745,.002,.007,-.36,.808,-.586,silver);
-  knob(-.068,.821,-.602,.006,black);knob(-.041,.821,-.602,.006,black);
+  // Trip knobs: left switches trip A/B, right resets the shown trip.
+  knob(-.068,.821,-.602,.006,black,car,'tripMode');knob(-.041,.821,-.602,.006,black,car,'trip');
+  // Vent louvres are one instanced mesh; each vent opens/closes by rotating its slats.
+  const slats=[];function slat(vent,w,h,d,x,y,z){slats.push({vent,w,h,d,x,y,z});}
   // Left slatted vent and the compact factory switch pod.
   box(.088,.193,.060,-.777,.926,-.605,plastic,car,.008);
   box(.068,.083,.014,-.777,.979,-.566,black,car,.003);
-  for(let n=0;n<6;n++)box(.062,.003,.010,-.777,.944+n*.013,-.552,graphite);
+  for(let n=0;n<6;n++)slat('ventL',.062,.003,.010,-.777,.944+n*.013,-.552);
   for(let n=0;n<3;n++)box(.002,.077,.009,-.801+n*.024,.979,-.550,graphite);
+  hitBox('ventL',.070,.085,.02,-.777,.979,-.55);
   const pod=new THREE.Group();pod.position.set(-.747,.836,-.554);car.add(pod);
   box(.060,.167,.038,0,0,-.013,plastic,pod,.006,false);
   control('lights','◐',0,.061,.010,.043,.026,pod);
@@ -98,6 +113,8 @@ export function createCockpit(scene,targets){
   // Reference two-spoke wheel: broad tapered wings and recessed central horn pad.
   const wheel=new THREE.Group();wheel.position.set(-.36,.774,-.190);wheel.rotation.x=-.22;wheel.name='Z31 two-spoke audio cruise wheel';car.add(wheel);
   authored('wheel_oval_grip',wheel);authored('wheel_swept_hub',wheel);authored('wheel_padded_horn',wheel);
+  // Rim grab zone for desktop drag-steering (not a switch, so not in `targets`).
+  const wheelGrip=new THREE.Mesh(new THREE.TorusGeometry(.19,.03,6,40),hitMaterial);wheelGrip.name='Wheel rim grab zone';wheelGrip.userData.wheelGrip=true;wheel.add(wheelGrip);
   const seam=new THREE.Mesh(new THREE.TorusGeometry(.1915,.00065,4,112),graphite);seam.position.z=-.0105;wheel.add(seam);
   for(const side of [-1,1]){
     const rail=box(.028,.156,.004,side*.126,-.008,.047,black,wheel,.003,false);rail.rotation.z=side*.16;
@@ -106,14 +123,14 @@ export function createCockpit(scene,targets){
 
   // Three factory switch assemblies on each wing. Volume rocker has two hits.
   control('tape','',-.126,.030,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
-  box(.024,.016,.008,-.138,-.024,.050,buttonCap,wheel,.0015,false);
-  control('volDown','',-.155,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.023,minH:.028});
-  control('volUp','',-.137,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.023,minH:.028});
+  control('seek','',-.138,-.024,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
+  control('volDown','',-.155,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.018,minH:.028});
+  control('volUp','',-.137,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.018,minH:.028});
   plate('SW PLAY',-.126,.047,.058,.033,.008,'#bfc3ba',null,wheel);
   plate('FM/AM SCAN',-.136,-.005,.058,.039,.007,'#bfc3ba',null,wheel);plate('VOLUME',-.148,-.059,.058,.033,.007,'#bfc3ba',null,wheel);
   control('cruise','',.126,.030,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
-  control('park','',.138,-.024,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
-  box(.024,.016,.008,.148,-.077,.050,buttonCap,wheel,.0015,false);
+  control('cruiseCancel','',.138,-.024,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
+  control('cruiseSet','',.148,-.077,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
   plate('RESUME',.126,.048,.058,.034,.008,'#bfc3ba',null,wheel);plate('CANCEL',.138,-.005,.058,.034,.008,'#bfc3ba',null,wheel);plate('SET',.148,-.058,.058,.027,.008,'#bfc3ba',null,wheel);
   box(.030,.034,.002,0,-.024,.088,silver,wheel,.001,false);
   box(.026,.030,.002,0,-.024,.090,new THREE.MeshStandardMaterial({color:0x362016,roughness:.29,metalness:.3}),wheel,.001,false);
@@ -131,7 +148,11 @@ export function createCockpit(scene,targets){
   // Preserve filtered static faces; a moving needle avoids canvas/mipmap work on steering.
   const pointerShape=new THREE.Shape();pointerShape.moveTo(-.00062,0);pointerShape.lineTo(.00062,0);pointerShape.lineTo(.00062,.023);pointerShape.lineTo(-.00062,.023);pointerShape.closePath();
   const accelerationPointer=new THREE.Mesh(new THREE.ShapeGeometry(pointerShape),new THREE.MeshBasicMaterial({color:0x244535,toneMapped:false}));
-  accelerationPointer.name='Anniversary representational acceleration needle';accelerationPointer.position.set(.134,.96262,-.646);car.add(accelerationPointer);
+  accelerationPointer.name='Anniversary lateral acceleration needle';accelerationPointer.position.set(.134,.96262,-.646);car.add(accelerationPointer);
+  // Compass: needle points to the car's heading on the fixed N/E/S/W card.
+  const compassShape=new THREE.Shape();compassShape.moveTo(-.0016,0);compassShape.lineTo(.0016,0);compassShape.lineTo(0,.031);compassShape.closePath();
+  const compassPointer=new THREE.Mesh(new THREE.ShapeGeometry(compassShape),new THREE.MeshBasicMaterial({color:0x5a2a22,toneMapped:false}));
+  compassPointer.name='Anniversary compass heading needle';compassPointer.position.set(.255,.962,-.646);car.add(compassPointer);
   const roundMaterial=new THREE.MeshBasicMaterial({map:roundGauges.texture,toneMapped:false});
   function drawRoundGauges(s){
     const c=roundGauges.ctx;c.fillStyle='#050b08';c.fillRect(0,0,1024,512);
@@ -143,7 +164,7 @@ export function createCockpit(scene,targets){
         for(let i=0;i<=20;i++){const a=Math.PI+i*Math.PI/20,r=i%5?196:187;c.beginPath();c.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);c.lineTo(cx+Math.cos(a)*209,cy+Math.sin(a)*209);c.stroke();}
         c.fillText('0',cx,cy-158);c.fillText('0.5',cx-164,cy+16);c.fillText('0.5',cx+164,cy+16);
 
-        c.font='18px Arial';c.fillText('ACCELERATION',cx,cy+15);c.strokeRect(cx-73,cy+94,146,57);c.font='36px monospace';c.fillText(s.ignition?'40':'',cx-22,cy+126);c.font='22px Arial';c.fillText('MPG',cx+42,cy+126);
+        c.font='18px Arial';c.fillText('ACCELERATION',cx,cy+15);c.strokeRect(cx-73,cy+94,146,57);c.font='36px monospace';c.fillText(s.ignition?(s.mpg>=1?String(Math.round(s.mpg)):'--'):'',cx-22,cy+126);c.font='22px Arial';c.fillText('MPG',cx+42,cy+126);
       }else{
         for(let i=0;i<32;i++){const a=i*Math.PI/16,r=i%4?184:128;c.lineWidth=i%4?2:4;c.beginPath();c.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);c.lineTo(cx+Math.cos(a)*205,cy+Math.sin(a)*205);c.stroke();if(i%4===0){c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*115,cy+Math.sin(a)*115);c.stroke();}}
         c.font='32px Arial';[['N',0,-170],['E',170,0],['S',0,170],['W',-170,0]].forEach(([t,x,y])=>c.fillText(t,cx+x,cy+y));c.fillText('N',cx,cy);
@@ -159,50 +180,74 @@ export function createCockpit(scene,targets){
     const glassCover=new THREE.Mesh(new THREE.CircleGeometry(.041,64),gaugeGlass);glassCover.position.set(x,.962,-.638);car.add(glassCover);roundCovers.push(glassCover);
   }
 
-  for(const x of [.044,.352]){box(.049,.127,.013,x,.960,-.614,black,car,.003);for(let n=0;n<8;n++)box(.044,.003,.008,x,.906+n*.015,-.604,graphite);box(.011,.005,.008,x,.949,-.598,plastic,car,.001);}
+  for(const x of [.044,.352]){box(.049,.127,.013,x,.960,-.614,black,car,.003);for(let n=0;n<8;n++)slat('ventC',.044,.003,.008,x,.906+n*.015,-.604);box(.011,.005,.008,x,.949,-.598,plastic,car,.001);hitBox('ventC',.050,.120,.02,x,.960,-.600);}
   // Narrow sloped center stack: HVAC above, period radio and cassette below.
   const stack=new THREE.Group();stack.position.set(.202,.738,-.571);stack.rotation.x=-.24;car.add(stack);
   authored('stack_molded_surround',stack);
   box(.268,.310,.013,0,0,-.007,black,stack,.004,false);
   // Factory HVAC face: two mode keys, four fan switches, SET/AMB windows and clock.
   box(.256,.143,.011,0,.077,.009,graphite,stack,.004,false);
-  control('fan','AUTO',-.105,.115,.028,.036,.023,stack,{face:buttonCap,minW:.040,minH:.030});
-  box(.038,.023,.007,-.063,.115,.024,buttonCap,stack,.002,false);plate('DEMIST',-.063,.119,.029,.034,.007,'#303a37',null,stack);plate('DEF',-.063,.111,.029,.030,.007,'#303a37',null,stack);
-  for(let n=0;n<4;n++){const x=-.115+n*.023;plate(['OFF','LO','HI','REC'][n],x,.080,.029,.019,.007,'#b9bfb6',null,stack);if(n!==1)box(.012,.018,.008,x,.059,.023,buttonCap,stack,.0015,false);}
-  control('fan','',-.092,.059,.026,.012,.018,stack,{face:buttonCap,minW:.028,minH:.028});
-  const climate=canvasTexture(512,384,(c,w,h)=>{
-    c.fillStyle='#193126';c.fillRect(0,0,w,h);c.strokeStyle='#b3b8ac';c.lineWidth=3;c.strokeRect(8,8,w-16,h-16);c.strokeRect(70,20,183,154);c.strokeRect(70,191,183,172);c.strokeRect(268,20,224,343);
-    for(let i=0;i<18;i++){c.fillStyle=i<8?'#b96858':'#5fabb0';c.fillRect(26,31+i*17,23,10);}c.fillStyle='#b8c2ae';c.font='22px Arial';c.textAlign='center';c.fillText('H',38,24);c.fillText('C',38,378);c.fillText('SET',160,159);c.fillText('AMB',160,349);c.font='67px monospace';c.fillStyle='#71ad77';c.fillText('75',160,116);c.fillText('81',160,298);c.font='18px Arial';c.fillStyle='#365943';c.fillText('AIR FLOW',380,220);
-  });
-  const climateFace=new THREE.Mesh(new THREE.PlaneGeometry(.098,.073),new THREE.MeshBasicMaterial({map:climate.texture,toneMapped:false}));climateFace.position.set(.010,.099,.023);climateFace.userData.factoryPrint=true;stack.add(climateFace);
+  control('climateAuto','AUTO',-.105,.115,.028,.036,.023,stack,{face:buttonCap,minW:.040,minH:.030});
+  control('defrost','',-.063,.115,.024,.038,.023,stack,{face:buttonCap,minW:.038,minH:.030});plate('DEMIST',-.063,.119,.029,.034,.007,'#303a37',null,stack);plate('DEF',-.063,.111,.029,.030,.007,'#303a37',null,stack);
+  for(let n=0;n<4;n++){const x=-.115+n*.023;plate(['OFF','LO','HI','REC'][n],x,.080,.029,.019,.007,'#b9bfb6',null,stack);control(['fanOff','fanLo','fanHi','recirc'][n],'',x,.059,.026,.012,.018,stack,{face:buttonCap,minW:.021,minH:.028});}
+  // Live climate readout: temperature bar, SET point, outside (AMB) air, fan and mode.
+  const climate=canvasTexture(512,384);
+  function drawClimate(s){
+    const c=climate.ctx,w=512,h=384,on=s.ignition;c.fillStyle='#193126';c.fillRect(0,0,w,h);c.strokeStyle='#b3b8ac';c.lineWidth=3;c.strokeRect(8,8,w-16,h-16);c.strokeRect(70,20,183,154);c.strokeRect(70,191,183,172);c.strokeRect(268,20,224,343);
+    const hot=Math.round((s.setTemp-65)/20*18);for(let i=0;i<18;i++){const lit=on&&17-i<hot;c.fillStyle=i<8?(lit?'#e0705a':'#4a3530'):(lit?'#6fd0d6':'#2b4446');c.fillRect(26,31+i*17,23,10);}
+    c.fillStyle='#b8c2ae';c.font='22px Arial';c.textAlign='center';c.fillText('H',38,24);c.fillText('C',38,378);c.fillText('SET',160,159);c.fillText('AMB',160,349);
+    c.font='67px monospace';c.fillStyle=on?'#71ad77':'#2c4a33';c.fillText(on?String(s.setTemp):'',160,116);c.fillText(on?String(Math.round(s.ambient)):'',160,298);
+    c.font='18px Arial';c.fillStyle=on?'#8fd09a':'#365943';c.fillText('AIR FLOW',380,220);
+    if(on){for(let i=0;i<3;i++){c.fillStyle=i<s.fan?'#8fd09a':'#2b4a35';c.fillRect(312+i*40,250-i*14,30,30+i*14);}
+      c.font='24px Arial';c.fillText(s.climateAuto?'AUTO':'MANUAL',380,70);c.fillText(s.defrost?'DEF':s.recirc?'REC':'FRESH',380,120);c.fillText(`IN ${Math.round(s.cabinTemp)}°`,380,170);
+      c.font='18px Arial';c.fillText(['FAN OFF','FAN LO','FAN MID','FAN HI'][s.fan],380,330);}
+    climate.texture.needsUpdate=true;
+  }
+  const climateFace=new THREE.Mesh(new THREE.PlaneGeometry(.098,.073),new THREE.MeshBasicMaterial({map:climate.texture,toneMapped:false}));climateFace.position.set(.010,.099,.023);stack.add(climateFace);
   box(.008,.074,.007,-.047,.099,.023,black,stack,.001,false);plate('SET',-.047,.110,.028,.019,.006,'#b3b7ae',null,stack);plate('TEMP',-.047,.097,.028,.022,.006,'#b3b7ae',null,stack);
-  for(const y of [.136,.064])box(.009,.011,.006,-.047,y,.028,buttonCap,stack,.001,false);
-  const clock=canvasTexture(256,96,(c,w,h)=>{c.fillStyle='#a79e75';c.fillRect(0,0,w,h);c.fillStyle='#202923';c.font='62px monospace';c.textAlign='center';c.fillText('12:00',w/2,72);});
+  control('tempUp','',-.047,.136,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.018});control('tempDown','',-.047,.064,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.018});
+  // Clock: real local time (12/24 h), or elapsed driving time after SELECT.
+  const clock=canvasTexture(256,96);
+  function drawClock(text){const c=clock.ctx;c.fillStyle='#a79e75';c.fillRect(0,0,256,96);c.fillStyle='#202923';c.font=`${text.length>5?50:62}px monospace`;c.textAlign='center';c.fillText(text,128,72);clock.texture.needsUpdate=true;}
   box(.061,.032,.007,.092,.116,.018,black,stack,.003,false);
-  const clockFace=new THREE.Mesh(new THREE.PlaneGeometry(.054,.023),new THREE.MeshBasicMaterial({map:clock.texture,toneMapped:false}));clockFace.position.set(.092,.116,.023);clockFace.userData.factoryPrint=true;stack.add(clockFace);
-  plate('SELECT',.075,.085,.027,.028,.007,'#b3b7ae',null,stack);plate('RESET',.112,.085,.027,.025,.007,'#b3b7ae',null,stack);box(.014,.010,.006,.074,.071,.024,buttonCap,stack,.001,false);box(.007,.010,.006,.114,.071,.024,buttonCap,stack,.001,false);
+  const clockFace=new THREE.Mesh(new THREE.PlaneGeometry(.054,.023),new THREE.MeshBasicMaterial({map:clock.texture,toneMapped:false}));clockFace.position.set(.092,.116,.023);stack.add(clockFace);
+  plate('SELECT',.075,.085,.027,.028,.007,'#b3b7ae',null,stack);plate('RESET',.112,.085,.027,.025,.007,'#b3b7ae',null,stack);
+  control('clockMode','',.074,.071,.022,.014,.010,stack,{face:buttonCap,minW:.024,minH:.018});control('clockReset','',.114,.071,.022,.007,.010,stack,{face:buttonCap,minW:.020,minH:.018});
   plate('MANUAL DEF',.036,.145,.026,.077,.006,'#a5aba2',null,stack);
   // Factory stereo assembly: transport keys at the top, tape slot to the left,
   // a central metal volume knob, tuner to the right, and tone controls below.
   box(.256,.145,.012,0,-.086,.011,graphite,stack,.004,false);box(.248,.137,.006,0,-.086,.020,black,stack,.002,false);
-  for(let n=0;n<5;n++){const x=-.110+n*.028;box(.025,.020,.007,x,-.040,.026,buttonCap,stack,.0015,false);plate(String(n+1),x,-.037,.031,.020,.006,'#303b37',null,stack);plate(['FF','REW','APS','STOP/EJ','PRO'][n],x,-.045,.031,.023,.0045,'#303b37',null,stack);}
+  // Transport keys: FF/REW wind 15 s, APS returns to the start of the program, STOP/EJ stops
+  // then ejects (swaps cassettes), PRO toggles repeat.
+  for(let n=0;n<5;n++){const x=-.110+n*.028;control(['tapeFF','tapeRew','tapeAps','tapeStop','repeat'][n],'',x,-.040,.026,.025,.020,stack,{face:buttonCap,minW:.026,minH:.022});plate(String(n+1),x,-.037,.031,.020,.006,'#303b37',null,stack);plate(['FF','REW','APS','STOP/EJ','PRO'][n],x,-.045,.031,.023,.0045,'#303b37',null,stack);}
   const tapeDisplay=canvasTexture(512,128),tapePlane=new THREE.Mesh(new THREE.PlaneGeometry(.087,.021),new THREE.MeshBasicMaterial({map:tapeDisplay.texture,toneMapped:false}));tapePlane.position.set(.067,-.046,.028);tapePlane.name='Period green tuner readout';stack.add(tapePlane);
-  box(.087,.023,.009,-.070,-.084,.025,black,stack,.002,false);plate('AUTO REVERSE',-.070,-.084,.031,.078,.006,'#929c8c',null,stack);
-  control('tape','',-.013,-.084,.028,.012,.024,stack,{face:buttonCap,minW:.028,minH:.032});plate('PLAY',-.013,-.064,.035,.024,.006,'#b9bfb6',null,stack);
-  knob(.022,-.084,.035,.015,silver,stack,'volUp');plate('SW · VOL',.026,-.062,.035,.052,.007,'#b9bfb6',null,stack);
-  box(.052,.009,.006,.073,-.085,.028,buttonCap,stack,.001,false);plate('MANUAL',.073,-.071,.032,.052,.007,'#b9bfb6',null,stack);plate('SCAN',.073,-.102,.031,.041,.006,'#b9bfb6',null,stack);
-  control('volDown','−',.048,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.030,minH:.024});control('volUp','+',.075,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.030,minH:.024});
-  box(.016,.044,.007,.113,-.091,.026,graphite,stack,.002,false);for(const y of [-.078,-.104])box(.010,.016,.006,.113,y,.032,buttonCap,stack,.001,false);
-  for(let n=0;n<5;n++){const x=-.113+n*.021;box(.013,.016,.006,x,-.137,.025,buttonCap,stack,.001,false);plate(['FM/AM','DX','DOLBY','METAL','DEFEAT'][n],x,-.124,.031,.021,.0045,'#aeb5aa',null,stack);}
-  for(let n=0;n<4;n++){const x=.025+n*.025;knob(x,-.139,.031,.0045,silver,stack);plate(['BASS','TREB','BAL','FAD'][n],x,-.125,.031,.023,.005,'#aeb5aa',null,stack);}
+  // Cassette door: pressing it ejects and loads the other cassette.
+  box(.087,.023,.009,-.070,-.084,.025,black,stack,.002,false);plate('AUTO REVERSE',-.070,-.084,.031,.078,.006,'#929c8c',null,stack);hitBox('swapTape',.072,.024,.016,-.074,-.084,.030,stack);
+  control('tape','',-.013,-.084,.028,.012,.024,stack,{face:buttonCap,minW:.024,minH:.032});plate('PLAY',-.013,-.064,.035,.024,.006,'#b9bfb6',null,stack);
+  knob(.022,-.084,.035,.015,silver,stack,['volDown','volUp'],s=>s.volume*2-1);plate('SW · VOL',.026,-.062,.035,.052,.007,'#b9bfb6',null,stack);
+  control('seek','',.073,-.085,.028,.052,.009,stack,{face:buttonCap,minW:.040,minH:.018});plate('MANUAL',.073,-.071,.032,.052,.007,'#b9bfb6',null,stack);plate('SCAN',.073,-.102,.031,.041,.006,'#b9bfb6',null,stack);
+  control('volDown','−',.048,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.024,minH:.018});control('volUp','+',.075,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.024,minH:.018});
+  box(.016,.044,.007,.113,-.091,.026,graphite,stack,.002,false);control('tuneUp','',.113,-.078,.032,.010,.016,stack,{face:buttonCap,minW:.016,minH:.022});control('tuneDown','',.113,-.104,.032,.010,.016,stack,{face:buttonCap,minW:.016,minH:.022});
+  for(let n=0;n<5;n++){const x=-.113+n*.021;control(['band','dx','dolby','metal','defeat'][n],'',x,-.137,.025,.013,.016,stack,{face:buttonCap,minW:.019,minH:.020});plate(['FM/AM','DX','DOLBY','METAL','DEFEAT'][n],x,-.124,.031,.021,.0045,'#aeb5aa',null,stack);}
+  const tone=[['bassDown','bassUp',s=>s.bass/5],['trebleDown','trebleUp',s=>s.treble/5],['balL','balR',s=>s.balance/5],['fadeF','fadeR',s=>s.fader/5]];
+  for(let n=0;n<4;n++){const x=.025+n*.025;knob(x,-.139,.031,.0045,silver,stack,tone[n].slice(0,2),tone[n][2]);plate(['BASS','TREB','BAL','FAD'][n],x,-.125,.031,.023,.005,'#aeb5aa',null,stack);}
   box(.236,.0015,.003,0,-.153,.026,silver,stack);plate('OUTPUT 80 WATTS',.070,-.153,.030,.079,.005,'#afb7ad',null,stack);
 
   const spools=[]; // Factory tape slot is closed; no exposed cassette reels.
   // Glove-box seam, latch and passenger rectangular vent.
+  // Tilt-out glove bin hinged at its lower edge; the spare cassette inside swaps tapes.
   box(.389,.209,.015,.551,.761,-.665,black,car,.008);
-  box(.374,.194,.016,.551,.763,-.654,vinyl,car,.006);
-  box(.061,.012,.017,.552,.841,-.640,graphite,car,.003);
-  box(.067,.125,.018,.704,.951,-.611,black,car,.003);for(let n=0;n<8;n++)box(.059,.003,.011,.704,.899+n*.014,-.595,graphite);
+  const glovebox=new THREE.Group();glovebox.position.set(.551,.666,-.646);glovebox.name='Glove bin';car.add(glovebox);
+  box(.374,.194,.016,0,.097,-.008,vinyl,glovebox,.006);
+  box(.061,.012,.017,.001,.175,.006,graphite,glovebox,.003);
+  const binLining=new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.9});
+  box(.35,.008,.13,0,.012,-.08,binLining,glovebox);box(.35,.10,.008,0,.06,-.145,binLining,glovebox);for(const x of [-.172,.172])box(.006,.12,.13,x,.07,-.08,binLining,glovebox);
+  const cassette=new THREE.Group();cassette.position.set(-.06,.03,-.055);cassette.rotation.x=-1.25;glovebox.add(cassette);
+  box(.102,.064,.012,0,0,0,new THREE.MeshStandardMaterial({color:0x2f3a40,roughness:.35,transparent:false}),cassette,.002);
+  const cassetteLabel=canvasTexture(256,128);const cassetteFace=new THREE.Mesh(new THREE.PlaneGeometry(.088,.038),new THREE.MeshBasicMaterial({map:cassetteLabel.texture,toneMapped:false}));cassetteFace.position.set(0,.006,.0065);cassette.add(cassetteFace);
+  function drawCassette(name){const c=cassetteLabel.ctx;c.fillStyle='#d9d1b8';c.fillRect(0,0,256,128);c.fillStyle='#b8452f';c.fillRect(0,0,256,18);c.fillStyle='#2a2622';c.font='22px Arial';c.textAlign='center';c.fillText(name,128,64,236);c.font='14px Arial';c.fillText('SIDE A',128,100);cassetteLabel.texture.needsUpdate=true;}
+  hitBox('swapTape',.11,.075,.03,0,0,.004,cassette);hitBox('glovebox',.10,.03,.03,.001,.175,.012,glovebox);
+  box(.067,.125,.018,.704,.951,-.611,black,car,.003);for(let n=0;n<8;n++)slat('ventR',.059,.003,.011,.704,.899+n*.014,-.595);hitBox('ventR',.068,.125,.02,.704,.951,-.594);
   // Narrow automatic tunnel and lever; dark trim replaces decorative gold strips.
   authored('curved_console_tunnel');
   box(.262,.014,.840,.188,.476,.071,graphite,car,.010);
@@ -213,17 +258,22 @@ export function createCockpit(scene,targets){
   box(.153,.005,.207,.183,.524,-.141,silver,car,.002);
   box(.142,.008,.195,.183,.530,-.141,black,car,.003);
   box(.016,.012,.139,.166,.538,-.139,graphite);
-  const shifter=new THREE.Group();shifter.position.set(.168,.541,-.155);shifter.rotation.x=-.12;car.add(shifter);
+  // Selector: each legend position is a target; the lever travels along the gate to the gear.
+  const gearZ=i=>-.2097+i*.0269;
+  const shifter=new THREE.Group();shifter.position.set(.168,.541,gearZ(0)+.012);shifter.rotation.x=-.12;car.add(shifter);
   beam([0,0,0],[0,.11,0],.007,silver,shifter);box(.070,.035,.038,0,.122,0,leather,shifter,.012,false);
   box(.013,.019,.027,-.037,.120,0,silver,shifter,.003,false);
-  const gearTexture=canvasTexture(128,768,(c,w,h)=>{c.fillStyle='#101214';c.fillRect(0,0,w,h);c.font='58px Arial';c.textAlign='center';c.textBaseline='middle';['P','R','N','D','2','1'].forEach((t,i)=>{c.fillStyle=i===0?'#bd4b42':'#b4b8ad';c.fillText(t,64,64+i*126);});});
+  const gearTexture=canvasTexture(128,768);
+  function drawGear(active){const c=gearTexture.ctx;c.fillStyle='#101214';c.fillRect(0,0,128,768);c.font='58px Arial';c.textAlign='center';c.textBaseline='middle';GEARS.forEach((t,i)=>{if(t===active){c.fillStyle='#2b3a33';c.fillRect(8,64+i*126-52,112,104);}c.fillStyle=t===active?'#f2e7c4':i===0?'#bd4b42':'#7d817a';c.fillText(t,64,64+i*126);});gearTexture.texture.needsUpdate=true;}
+  drawGear('P');
   const gear=new THREE.Mesh(new THREE.PlaneGeometry(.027,.164),new THREE.MeshBasicMaterial({map:gearTexture.texture,toneMapped:false}));gear.position.set(.229,.540,-.142);gear.rotation.x=-Math.PI/2;car.add(gear);
-  const pHit=box(.053,.020,.165,.225,.541,-.140,hitMaterial,car,0,false);pHit.userData.action='park';targets.push(pHit);
-  // Bodysonic and ancillary controls stay on the tunnel, as in the photograph.
+  // Hits lie flat like the legend (face up), so a ray from above picks one position.
+  GEARS.forEach((g,i)=>{hitBox(g==='P'?'park':'gear'+g,.053,.0262,.020,.225,.541,gearZ(i)).rotation.x=-Math.PI/2;});
+  // Bodysonic: left knob switches the seat transducer on/off, right knob sets its intensity.
   const consolePlate=new THREE.Group();consolePlate.position.set(.188,.509,.186);consolePlate.rotation.x=-Math.PI/2;car.add(consolePlate);
   box(.214,.191,.010,0,0,-.004,graphite,consolePlate,.006,false);
-  knob(-.064,.035,.015,.020,silver,consolePlate);plate('BODYSONIC',-.064,-.002,.017,.071,.010,'#acada7',null,consolePlate);
-  knob(.060,.035,.015,.020,silver,consolePlate);plate('INTENSITY',.060,-.002,.017,.061,.010,'#acada7',null,consolePlate);
+  knob(-.064,.035,.015,.020,silver,consolePlate,'bodysonic',s=>s.bodysonic?.6:-.6);plate('BODYSONIC',-.064,-.002,.017,.071,.010,'#acada7',null,consolePlate);
+  knob(.060,.035,.015,.020,silver,consolePlate,['bodyDown','bodyUp'],s=>s.bodyLevel*2-1);plate('INTENSITY',.060,-.002,.017,.061,.010,'#acada7',null,consolePlate);
   const auxPlane=roundCovers[1];
 
   control('recenter','SELECT',.044,-.018,.011,.050,.017,consolePlate);
@@ -238,99 +288,173 @@ export function createCockpit(scene,targets){
   const crestMaterial=new THREE.MeshBasicMaterial({map:crest,transparent:true,toneMapped:false,alphaTest:.1});
 
   const {position:crestAt,normal:crestNormal}=driverGeometry.anchors.seatCrest;
+  const belts=[],strapMaterial=new THREE.MeshStandardMaterial({color:0x26282a,roughness:.75});
   for(const x of [-.36,.50]){
     const seat=new THREE.Group();seat.position.x=x;seat.name='Anniversary leather seat';car.add(seat);
     for(const name of ['seat_cushion_shell','seat_cushion_panels','seat_back_shell','seat_back_panels','seat_headrest','seat_headrest_stalks'])authored(name,seat);
     // Crest sits just proud of the authored upper backrest panel, tilted with the backrest.
     const badge=new THREE.Mesh(new THREE.PlaneGeometry(.062,.064),crestMaterial);badge.position.fromArray(crestAt).addScaledVector(new THREE.Vector3(...crestNormal),.003);badge.rotation.set(.12,Math.PI,0);seat.add(badge);
+    // Inboard buckle (red release button) toggles the belt: buckled lap/shoulder strap, or
+    // the stowed strap hanging on the B-pillar.
+    const id=x<0?'beltL':'beltR',out=x<0?-1:1;
     box(.024,.028,.043,x+.230,.438,.503,graphite,car,.005);
     box(.016,.014,.025,x+.230,.454,.503,new THREE.MeshStandardMaterial({color:0x812726,roughness:.6}),car,.002);
+    hitBox(id,.04,.05,.06,x+.230,.445,.503);
+    const buckled=new THREE.Group(),stowed=new THREE.Group();buckled.userData.dynamic=stowed.userData.dynamic=true;car.add(buckled,stowed);
+    beam([x+out*.30,1.12,.66],[x+.15,.74,.42],.004,strapMaterial,buckled);beam([x+.15,.74,.42],[x+.22,.46,.50],.004,strapMaterial,buckled);beam([x+out*.26,.47,.45],[x+.22,.46,.50],.004,strapMaterial,buckled);
+    beam([x+out*.31,1.14,.66],[x+out*.33,.55,.62],.004,strapMaterial,stowed);
+    belts.push({id,buckled,stowed});
   }
-  // Pleated door insert, armrest and narrow chrome pull surround.
+  // Doors hinge at the front of the opening. Pull handle opens/closes (parked or slow, and
+  // unlocked); lock knob locks both. Driver door carries both window switches.
+  const doors={},glassPanes={},courtesyLights=[],lockKnobs=[];
+  const courtesyMaterial=new THREE.MeshStandardMaterial({color:0x962421,roughness:.48,emissive:0xff2a18,emissiveIntensity:0});
   for(let side of [-1,1]){
-    box(.044,.474,1.35,side*.760,.606,.103,vinyl,car,.017);
-    box(.026,.187,.757,side*.731,.617,.128,graphite,car,.013);
-    for(let n=0;n<22;n++)box(.007,.164,.012,side*.714,.617,-.231+n*.033,leather,car,.003);
-    box(.075,.070,.601,side*.715,.520,.182,leather,car,.016);
-    box(.045,.013,.761,side*.742,.826,.091,graphite,car,.004);
-    box(.047,.073,.122,side*.729,.754,-.235,black,car,.003);
-    box(.029,.013,.089,side*.702,.758,-.235,silver,car,.003);
-    beam([side*.704,.517,.400],[side*.704,.696,-.055],.018,graphite,car);
-    box(.022,.117,.821,side*.730,.351,.143,black,car,.008);
-    box(.012,.007,.173,side*.713,.505,.129,silver);
-    if(side===-1){const windowControl=control('window','',side*.697,.565,.083,.036,.063);windowControl.rotation.x=-Math.PI/2;}
-    const courtesy=new THREE.Mesh(new THREE.BoxGeometry(.018,.034,.072),new THREE.MeshStandardMaterial({color:0x962421,roughness:.48}));courtesy.position.set(side*.706,.419,.327);add(courtesy);
+    const hx=side*.782,hz=-.57,door=new THREE.Group();door.position.set(hx,0,hz);door.name=side<0?'Driver door':'Passenger door';car.add(door);doors[side<0?'doorL':'doorR']=door;
+    const dbox=(w,h,d,x,y,z,mat,round)=>box(w,h,d,x-hx,y,z-hz,mat,door,round);
+    dbox(.044,.474,1.35,side*.760,.606,.103,vinyl,.017);
+    dbox(.026,.187,.757,side*.731,.617,.128,graphite,.013);
+    for(let n=0;n<22;n++)dbox(.007,.164,.012,side*.714,.617,-.231+n*.033,leather,.003);
+    dbox(.075,.070,.601,side*.715,.520,.182,leather,.016);
+    dbox(.045,.013,.761,side*.742,.826,.091,graphite,.004);
+    dbox(.047,.073,.122,side*.729,.754,-.235,black,.003);
+    dbox(.029,.013,.089,side*.702,.758,-.235,silver,.003);
+    hitBox(side<0?'doorL':'doorR',.05,.06,.11,side*.705-hx,.756,-.235-hz,door);
+    beam([side*.704-hx,.517,.400-hz],[side*.704-hx,.696,-.055-hz],.018,graphite,door);
+    dbox(.022,.117,.821,side*.730,.351,.143,black,.008);
+    dbox(.012,.007,.173,side*.713,.505,.129,silver,0);
+    if(side===-1){
+      control('windowDriver','',side*.697-hx,.565,.033-hz,.036,.040,door,{minH:.045}).rotation.x=-Math.PI/2;
+      control('window','',side*.697-hx,.565,.083-hz,.036,.040,door,{minH:.045}).rotation.x=-Math.PI/2;
+    }
+    const courtesy=new THREE.Mesh(new THREE.BoxGeometry(.018,.034,.072),courtesyMaterial);courtesy.position.set(side*.706-hx,.419,.327-hz);door.add(courtesy);courtesyLights.push(courtesy);
     // Padded top roll under the glass and a chrome lock knob at the rear of the sill.
-    box(.062,.036,1.30,side*.742,.851,.098,vinyl,car,.016);
-    const lock=new THREE.Mesh(new THREE.CylinderGeometry(.0065,.0075,.034,12),silver);lock.position.set(side*.726,.884,.585);add(lock);
+    dbox(.062,.036,1.30,side*.742,.851,.098,vinyl,.016);
+    const lock=new THREE.Mesh(new THREE.CylinderGeometry(.0065,.0075,.034,12),silver);lock.position.set(side*.726-hx,.884,.585-hz);lock.userData.dynamic=true;door.add(lock);lockKnobs.push(lock);
+    hitBox('locked',.03,.05,.03,side*.726-hx,.89,.585-hz,door);
   }
   // Existing windshield, wipers and glass behavior retained.
   // Cabin shell (replaces the earlier round tubes): broad molded A-pillar trims angled toward
   // the driver, padded header, trimmed roof rails, a 26 cm T-bar between smoked T-top glass
   // panels, folded sun visors and side glass shaped to the door opening.
+  const visors={};
   for(const side of [-1,1]){
     trim([side*.748,.93,-.975],[side*.700,1.565,-.600],.092,.048,vinyl,[-side*.55,-.45,.75],.016);
     trim([side*.703,1.592,-.565],[side*.716,1.626,.800],.088,.046,vinyl,[-side*.45,-.9,0],.016);
-    // Sun visor folded up against the header on a hinge rod, with a clip at the inner end.
-    slab(.345,.024,.152,side*.355,1.548,-.497,-.10,0,0,vinyl,.011);
+    // Sun visor on its hinge rod: folded up against the header, or swung down.
+    const visor=new THREE.Group();visor.position.set(side*.355,1.558,-.572);visor.name='Sun visor';car.add(visor);visors[side<0?'visorL':'visorR']=visor;
+    slab(.345,.024,.152,0,-.010,.075,-.10,0,0,vinyl,.011,visor);hitBox(side<0?'visorL':'visorR',.30,.04,.14,0,-.014,.075,visor);
     beam([side*.545,1.568,-.565],[side*.53,1.555,-.565],.0045,graphite,car);
     box(.020,.016,.026,side*.172,1.570,-.555,graphite,car,.004);
   }
   trim([-.705,1.585,-.600],[.705,1.585,-.600],.110,.054,vinyl,[0,-.65,.76],.018);
   trim([0,1.606,-.548],[0,1.636,.812],.262,.040,vinyl,[0,-1,0],.016);
   box(1.48,.055,.134,0,1.63,.852,leather,car,.018);
+  // Removable T-top panels. Each panel's invisible rain footprint (colour/depth off, seen only by
+  // the top-down rain height pass) goes with it, so rain falls into the cabin with a panel out.
   const smoked=new THREE.MeshBasicMaterial({color:0x05070b,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
-  for(const side of [-1,1]){const t=new THREE.Mesh(new THREE.PlaneGeometry(.53,1.33),smoked);t.rotation.x=-Math.PI/2;t.position.set(side*.40,1.648,.118);add(t);}
-  // Invisible roof footprint: only the top-down rain height pass sees it (colour/depth off).
-  const rainRoof=new THREE.Mesh(new THREE.BoxGeometry(1.46,.02,1.42),new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}));rainRoof.position.set(0,1.66,.12);rainRoof.name='Roof rain footprint';car.add(rainRoof);
+  const rainFootprint=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}),tTops={};
+  for(const side of [-1,1]){
+    const id=side<0?'ttopL':'ttopR',t=new THREE.Mesh(new THREE.PlaneGeometry(.53,1.33),smoked);t.rotation.x=-Math.PI/2;t.position.set(side*.40,1.648,.118);car.add(t);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(.60,.02,1.42),rainFootprint);roof.position.set(side*.43,1.66,.12);roof.name='T-top rain footprint';car.add(roof);
+    hitBox(id,.45,.9,.03,side*.40,1.640,.0).rotation.x=Math.PI/2;tTops[id]={glass:t,roof};// faces down into the cabin
+  }
+  const rainRoof=new THREE.Mesh(new THREE.BoxGeometry(.26,.02,1.42),rainFootprint);rainRoof.position.set(0,1.66,.12);rainRoof.name='Roof rain footprint (T-bar)';car.add(rainRoof);
   const sideGlassShape=shape([[-.925,.862],[-.615,1.535],[.785,1.585],[.785,.862]]);
   box(1.366,.099,.962,0,.855,-1.45,paint,car,.018);box(.033,.03,.85,0,.913,-1.4,paint);
   beam([0,1.563,-.577],[0,1.483,-.65],.012,graphite,car);box(.255,.078,.024,0,1.479,-.645,black,car,.01);
-  const mirror=canvasTexture(384,128,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#071b31');g.addColorStop(.52,'#39374f');g.addColorStop(1,'#080f16');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#0c1625';for(let i=0;i<12;i++)c.fillRect(i*34,random()*60,25,85);c.fillStyle='#ecb88f';c.fillRect(191,77,4,3);c.fillRect(209,77,4,3);});
-  const mirrorFace=new THREE.Mesh(new THREE.PlaneGeometry(.232,.058),new THREE.MeshBasicMaterial({map:mirror.texture}));mirrorFace.position.set(0,1.48,-.629);car.add(mirrorFace);
+  // Rear-view mirror shows a live rear camera (see rearView.js); the tab flips it to night dim.
+  const mirrorMaterial=new THREE.MeshBasicMaterial({color:0x111111});
+  const mirrorFace=new THREE.Mesh(new THREE.PlaneGeometry(.232,.058),mirrorMaterial);mirrorFace.position.set(0,1.48,-.629);mirrorFace.name='Rear-view mirror glass';car.add(mirrorFace);
+  box(.03,.008,.012,0,1.437,-.640,graphite,car,.002);hitBox('mirrorDim',.06,.022,.03,0,1.437,-.636);
   const glass=new THREE.Group();glass.position.set(0,1.28,-.895);glass.rotation.x=.47;car.add(glass);glass.add(new THREE.Mesh(new THREE.PlaneGeometry(1.43,.61),new THREE.MeshBasicMaterial({color:0x81a9bb,transparent:true,opacity:.019,side:THREE.DoubleSide,depthWrite:false})));
   const beadMat=new THREE.MeshBasicMaterial({color:0x9bbfca,transparent:true,opacity:.20,depthWrite:false});const beads=new THREE.InstancedMesh(new THREE.SphereGeometry(1,5,4),beadMat,130);
   const beadData=Array.from({length:130},()=>({x:(random()-.5)*1.37,y:(random()-.5)*.58,r:.0012+random()*.0018,speed:.008+random()*.014}));glass.add(beads);beads.frustumCulled=false;
   const dummy=new THREE.Object3D(),wipers=[];for(const x of [-.335,.365]){const arm=new THREE.Group();arm.position.set(x,-.277,.012);glass.add(arm);beam([0,0,0],[.01,.25,.013],.0045,black,arm);beam([.01,.20,.016],[.01,.462,.016],.007,graphite,arm);wipers.push(arm);}
-  // Side glass follows the door opening (shape x = car z, y = height); the passenger pane drops
-  // into the door with the window switch, the driver pane stays closed.
+  // Interior condensation on the windshield; HVAC airflow, defrost and open glass clear it.
+  const fogTexture=canvasTexture(256,128,(c,w,h)=>{const img=c.createImageData(w,h);for(let i=0;i<w*h;i++){const x=i%w,y=Math.floor(i/w),n=.55+.45*Math.sin(x*.11+Math.sin(y*.07)*3)*Math.sin(y*.13+x*.02)+(random()-.5)*.3;const edge=Math.min(1,Math.min(x,w-x,y,h-y)/18);img.data[i*4]=img.data[i*4+1]=img.data[i*4+2]=255;img.data[i*4+3]=Math.max(0,Math.min(255,(.55+.45*n)*edge*255));}c.putImageData(img,0,0);});
+  const fogMaterial=new THREE.MeshBasicMaterial({color:0x9aa7ad,alphaMap:fogTexture.texture,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+  const fogPlane=new THREE.Mesh(new THREE.PlaneGeometry(1.40,.59),fogMaterial);fogPlane.position.z=.006;fogPlane.name='Windshield condensation';glass.add(fogPlane);
+  // Side glass follows the door opening (shape x = car z, y = height) and rides in the door;
+  // each pane drops into its door with its window switch.
   const sideGlassMaterial=new THREE.MeshBasicMaterial({color:0x93b9c7,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false});
   const sideGlassGeometry=new THREE.ShapeGeometry(sideGlassShape).rotateY(-Math.PI/2);
-  const passengerGlass=new THREE.Mesh(sideGlassGeometry,sideGlassMaterial);passengerGlass.position.set(.742,0,0);car.add(passengerGlass);
-  const driverGlass=new THREE.Mesh(sideGlassGeometry.clone(),sideGlassMaterial);driverGlass.position.set(-.742,0,0);add(driverGlass);
+  for(const [side,id] of [[1,'window'],[-1,'windowDriver']]){const door=doors[side<0?'doorL':'doorR'],pane=new THREE.Mesh(side<0?sideGlassGeometry.clone():sideGlassGeometry,sideGlassMaterial);pane.position.set(side*.742-door.position.x,0,-door.position.z);door.add(pane);glassPanes[id]=pane;}
   const mapLight=new THREE.PointLight(0xffd19b,0,1.8,2);mapLight.position.set(.21,1.51,.015);scene.add(mapLight);
   glow(glowTexture(),0xf0b576,.08,car,[-.08,.770,-.38]).material.opacity=.10;
+  // All vent louvres in one draw call; `placeSlats` repositions them as vents open/close.
+  const slatMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),graphite,slats.length);slatMesh.name='Vent louvres';car.add(slatMesh);
+  const slatAngle=slats.map(()=>0);
+  function placeSlats(){slats.forEach((v,i)=>{dummy.position.set(v.x,v.y,v.z);dummy.rotation.set(slatAngle[i],0,0);dummy.scale.set(v.w,v.h,v.d);dummy.updateMatrix();slatMesh.setMatrixAt(i,dummy.matrix);});slatMesh.instanceMatrix.needsUpdate=true;}
+  placeSlats();
   // Static pieces, including all print/button/vent meshes, are merged by material
   // within each static or moving root. Interactive hits and displays stay separate.
   for(const [material,geometries] of staticParts){car.add(new THREE.Mesh(mergeGeometries(geometries,false),material));geometries.forEach(g=>g.dispose());}
-  const movingRoots=[wheel,key,accelerationPointer,glass,...wipers,passengerGlass,dashScreen,tapePlane,auxPlane,mapLight];
+  // Moving parts merge only within themselves; `userData.dynamic` parts stay separate meshes.
+  const visorRoots=Object.values(visors),doorRoots=Object.values(doors);
+  const movingRoots=[wheel,key,accelerationPointer,compassPointer,glass,...wipers,dashScreen,tapePlane,auxPlane,mapLight,shifter,glovebox,...doorRoots,...visorRoots];
+  const frozenUnder=(mesh,root)=>{for(let n=mesh;n&&n!==root;n=n.parent)if(n.userData.dynamic||movingRoots.includes(n))return true;return false;};
   car.updateMatrixWorld(true);
-  for(const root of [wheel,car]){
+  for(const root of [wheel,car,shifter,glovebox,...doorRoots,...visorRoots]){
     const groups=new Map(),remove=[],inverse=root.matrixWorld.clone().invert();
     root.traverse(mesh=>{
-      if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.action||mesh.material===hitMaterial||mesh.material.transparent&&!mesh.userData.factoryPrint)return;
-      if(root===car&&movingRoots.some(part=>{let n=mesh;while(n){if(n===part)return true;n=n.parent;}return false;}))return;
+      if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.action||mesh.userData.wheelGrip||mesh.material===hitMaterial||mesh.material.transparent&&!mesh.userData.factoryPrint)return;
+      if(frozenUnder(mesh,root))return;
       if(root===car&&mesh.parent===car&&!mesh.userData.factoryPrint)return;
       const g=(mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone()).applyMatrix4(inverse.clone().multiply(mesh.matrixWorld));if(!groups.has(mesh.material))groups.set(mesh.material,[]);groups.get(mesh.material).push(g);remove.push(mesh);
     });
     for(const [material,parts] of groups){root.add(new THREE.Mesh(mergeGeometries(parts,false),material));parts.forEach(g=>g.dispose());}remove.forEach(m=>{m.removeFromParent();m.geometry.dispose();});
   }
   atlas.texture.needsUpdate=true;
-  let displayTimer=1,low=false,wiperPhase=0,lastTape=null,lastAux=null;
+  const cassetteHit=targets.find(t=>t.userData.action==='swapTape'&&t.parent===cassette);cassetteHit.userData.requires={glovebox:true};
+  lockKnobs.forEach(k=>k.userData.y=k.position.y);
+  {const uv=mirrorFace.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));}// a mirror reverses left/right
+  const defaults=createState(),glowMaterials=[dashMaterial,tapePlane.material,climateFace.material,clockFace.material];
+  let displayTimer=1,auxTimer=1,low=false,wiperPhase=0,lastTape='',lastAux='',lastClimate='',lastClock='',lastGear='',lastCassette='',lastAuxIgnition=null,mirrorTexture=null;
+  const ease=(object,key,target,rate,dt)=>{object[key]+=(target-object[key])*Math.min(1,dt*rate);};
+  const two=n=>String(n).padStart(2,'0');
   function update(s,dt,time){
-    accelerationPointer.rotation.z=-Math.max(-1,Math.min(1,s.steer))*.70;wheel.rotation.z=-s.steer*.5;key.rotation.z=s.ignition?-.65:0;mapLight.intensity=s.mapLight?1.5:0;
-    passengerGlass.position.y+=((s.window?-.70:0)-passengerGlass.position.y)*Math.min(1,dt*2.5);
+    if(s.setTemp===undefined)s={...defaults,...s};// partial states (materials guide)
+    accelerationPointer.rotation.z=Math.max(-1,Math.min(1,s.lateralG/.5))*Math.PI/2;
+    compassPointer.rotation.z=s.heading-Math.PI/2;// heading 0 = east along the alley
+    wheel.rotation.z=-s.steer*WHEEL_LOCK;key.rotation.z=s.ignition?-.65:0;
+    const doorOpen=s.doorL||s.doorR;mapLight.intensity=s.mapLight||doorOpen?1.5:0;
+    ease(glassPanes.window.position,'y',s.window?-.70:0,2.5,dt);ease(glassPanes.windowDriver.position,'y',s.windowDriver?-.70:0,2.5,dt);
+    ease(doors.doorL.rotation,'y',s.doorL?-1.05:0,3,dt);ease(doors.doorR.rotation,'y',s.doorR?1.05:0,3,dt);
+    courtesyMaterial.emissiveIntensity=doorOpen?2.5:0;
+    lockKnobs.forEach(k=>ease(k.position,'y',k.userData.y-(s.locked?.014:0),12,dt));
+    ease(glovebox.rotation,'x',s.glovebox?.85:0,5,dt);cassetteHit.layers.set(s.glovebox?0:31);
+    ease(visors.visorL.rotation,'x',s.visorL?1.4:0,5,dt);ease(visors.visorR.rotation,'x',s.visorR?1.4:0,5,dt);
+    for(const [id,t] of Object.entries(tTops)){t.glass.visible=t.roof.visible=s[id]!==false;}
+    for(const b of belts){b.buckled.visible=!!s[b.id];b.stowed.visible=!s[b.id];}
+    ease(shifter.position,'z',gearZ(Math.max(0,GEARS.indexOf(s.gear)))+.012,10,dt);
+    let moved=false;slats.forEach((v,i)=>{const target=s[v.vent]===false?1.35:0;if(Math.abs(target-slatAngle[i])>.001){ease(slatAngle,i,target,8,dt);moved=true;}});if(moved)placeSlats();
+    for(const d of dials){const v=d.value(s);d.pivot.rotation.z=-(Number.isFinite(v)?Math.max(-1,Math.min(1,v)):0)*2.4;}
+    fogMaterial.opacity=Math.min(.82,s.fog*.9);
+    if(mirrorTexture)mirrorMaterial.color.setScalar(s.mirrorDim?.3:1);
     wiperPhase+=dt*(s.wipers===2?3.4:1.9);for(const arm of wipers){const target=s.wipers?.62+Math.sin(wiperPhase)*.92:1.48;arm.rotation.z+=(target-arm.rotation.z)*Math.min(1,dt*14);}
     beads.visible=s.rain&&!low;beadMat.opacity=s.wipers?.085:.20;if(beads.visible){beadData.forEach((b,i)=>{b.y-=dt*b.speed;if(b.y<-.29)b.y=.29;dummy.position.set(b.x,b.y,.002);dummy.scale.set(b.r,b.r*(1.8+b.speed*90),b.r*.35);dummy.rotation.set(0,0,0);dummy.updateMatrix();beads.setMatrixAt(i,dummy.matrix);});beads.instanceMatrix.needsUpdate=true;}
-    displayTimer+=dt;if(displayTimer>.10){displayTimer=0;instruments.draw(s,time);dashMaterial.color.setScalar(s.dimmer);
-      if(lastTape!==s.tape){lastTape=s.tape;const c=tapeDisplay.ctx;c.fillStyle='#07120d';c.fillRect(0,0,512,128);c.fillStyle=s.tape?'#39ce79':'#28533b';c.font='26px Arial';c.fillText(s.tape?'TAPE   ▶   SIDE A':'TAPE   II   SIDE A',17,45);c.font='20px Arial';c.fillText('LOCAL TAPE',17,99);tapeDisplay.texture.needsUpdate=true;}
-      if(s.ignition!==lastAux){lastAux=s.ignition;drawRoundGauges(s);accelerationPointer.material.color.set(s.ignition?0x71d49b:0x244535);}
-
-
+    displayTimer+=dt;auxTimer+=dt;if(displayTimer>.10){displayTimer=0;instruments.draw(s,time);glowMaterials.forEach(m=>m.color.setScalar(s.dimmer));
+      const radio=s.source==='radio',rx=radio?reception(s):null,mm=Math.floor((s.tapeTime||0)/60),ss=Math.floor((s.tapeTime||0)%60);
+      const tapeKey=radio?[s.band,s[s.band],rx.station?.name,Math.round(rx.strength*5),s.dx]:[s.tape,s.tapeName,mm,ss,s.dolby,s.metal,s.repeat,s.defeat];
+      if(tapeKey.join('|')!==lastTape){lastTape=tapeKey.join('|');const c=tapeDisplay.ctx;c.fillStyle='#07120d';c.fillRect(0,0,512,128);c.textAlign='left';
+        if(radio){c.fillStyle='#39ce79';c.font='30px Arial';c.fillText(`${s.band}  ${s.band==='FM'?s.FM.toFixed(1):s.AM}`,17,45);c.font='20px Arial';c.fillText(rx.station&&rx.strength>.3?rx.station.name:'— — —',17,99);for(let i=0;i<5;i++){c.fillStyle=i<Math.round(rx.strength*5)?'#39ce79':'#1c3a2a';c.fillRect(380+i*22,70-i*9,16,20+i*9);}if(s.dx){c.fillStyle='#39ce79';c.fillText('DX',330,45);}}
+        else{c.fillStyle=s.tape?'#39ce79':'#28533b';c.font='26px Arial';c.fillText(`TAPE  ${s.tape?'▶':'II'}  SIDE A  ${two(mm)}:${two(ss)}`,17,45);c.font='20px Arial';c.fillText((s.tapeName||'LOCAL TAPE').toUpperCase().slice(0,22),17,99);c.font='15px Arial';c.fillText([s.dolby&&'DOLBY B',s.metal&&'METAL',s.repeat&&'REP',s.defeat&&'DEFEAT'].filter(Boolean).join('  '),330,99);}
+        tapeDisplay.texture.needsUpdate=true;}
+      const climateKey=[s.ignition,s.setTemp,Math.round(s.ambient),Math.round(s.cabinTemp),s.fan,s.climateAuto,s.defrost,s.recirc].join('|');if(climateKey!==lastClimate){lastClimate=climateKey;drawClimate(s);}
+      const now=new Date(),h=now.getHours(),t=s.driveTime||0;
+      const clockText=s.clockMode===1?(t>=3600?`${Math.floor(t/3600)}h${two(Math.floor(t/60)%60)}`:`${two(Math.floor(t/60))}:${two(Math.floor(t%60))}`):`${s.clock24?two(h):h%12||12}:${two(now.getMinutes())}`;
+      if(clockText+s.clockMode!==lastClock){lastClock=clockText+s.clockMode;drawClock(clockText);}
+      if(s.gear!==lastGear){lastGear=s.gear;drawGear(s.gear);}
+      const spare=s.tapeNames?.[1-s.tapeIndex]||'Spare tape';if(spare!==lastCassette){lastCassette=spare;drawCassette(spare);}
+      // Dial faces repaint on ignition change, and at most twice a second for the MPG readout.
+      const auxKey=[s.ignition,Math.round(s.mpg)].join('|');if(auxKey!==lastAux&&(auxTimer>.5||s.ignition!==lastAuxIgnition)){auxTimer=0;lastAux=auxKey;lastAuxIgnition=s.ignition;drawRoundGauges(s);accelerationPointer.material.color.set(s.ignition?0x71d49b:0x244535);compassPointer.material.color.set(s.ignition?0xd0573f:0x5a2a22);}
     }
   }
-  instruments.draw({ignition:false,lights:1,hazards:false,parked:true,speed:0,rpm:0,trip:0,dimmer:1},0);
-  return{update,setQuality:value=>low=value,car,wheel,instruments,diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'seats-authored-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
+  instruments.draw(defaults,0);drawClimate(defaults);drawClock('12:00');drawCassette('Spare tape');
+  return{update,setQuality:value=>low=value,car,wheel,wheelGrip,instruments,mirrorFace,
+    setMirrorTexture(texture){mirrorTexture=texture;mirrorMaterial.map=texture;mirrorMaterial.color.set(0xffffff);mirrorMaterial.needsUpdate=true;},
+    diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }
 
 

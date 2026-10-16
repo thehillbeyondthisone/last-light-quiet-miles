@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T16:04:34.069Z",
+  "testedAt": "2026-10-16T19:39:19.685Z",
   "checks": [
     "local guide loads final cockpit and authored PBR textures",
     "vinyl base toggle produces a changed rendered image",
@@ -21,56 +21,56 @@
     {
       "view": "vinyl",
       "id": "base",
-      "before": "a168e80660e7f2ad0a0748ce7dd85c469c1f0aa18835cdaf2184a7b8e926cd02",
-      "off": "493a4fcf3a7a3f35d976e3da843d04264659e9c57d6a9bcb7fae45bca2063103"
+      "before": "92899b51fef8cf9cb4daf2c3b8dc3db07dfcdc983ff51c792c84fd0d3bdd5f8a",
+      "off": "ff3b7265499fa138e2a9ea8e0bf060b80bb70930a4c8b3cc5e3dea70d50605d0"
     },
     {
       "view": "vinyl",
       "id": "normal",
-      "before": "a168e80660e7f2ad0a0748ce7dd85c469c1f0aa18835cdaf2184a7b8e926cd02",
-      "off": "91db0c6f7eca47272baf659bf00e22735f9779fa406a22a1bc14c4e78f59fba8"
+      "before": "ad33857097bc8a255436a593398d38d3bb2c5ffd266caab30e204fa8ec598f6e",
+      "off": "049e2e68772756732135649d8c65282b7c8be861d364acacd4e0c214008be752"
     },
     {
       "view": "vinyl",
       "id": "roughness",
-      "before": "a168e80660e7f2ad0a0748ce7dd85c469c1f0aa18835cdaf2184a7b8e926cd02",
-      "off": "6239ae542e887a22fa4f97d31f4aaedf13eb4898b081c07991a3607bba40b45d"
+      "before": "92899b51fef8cf9cb4daf2c3b8dc3db07dfcdc983ff51c792c84fd0d3bdd5f8a",
+      "off": "0cd0d9e172a86466e7813898a7aff5ea62a26c03d812e64512806d815acbe833"
     },
     {
       "view": "wheel",
       "id": "normal",
-      "before": "ab90074e086ca47c7dd2bfbcbc2f752472e345fb0e9da0574ba99e91ec8eaf2b",
-      "off": "2c32f29575a9ca5f9a7b7b7133fb4f789f2b8bdf6042cfb9a05eff02b8b58caa"
+      "before": "f0b081ec5c9bb7c21c1078d315863da369975ca559de81106f9260bf30a0d693",
+      "off": "e4eb17a39f66615dedf5e44dee59df2c46a1c44859fce26b250a459d6c3a29b0"
     },
     {
       "view": "wheel",
       "id": "metalness",
-      "before": "ab90074e086ca47c7dd2bfbcbc2f752472e345fb0e9da0574ba99e91ec8eaf2b",
-      "off": "50eba455ddf69af61abd8adedec9b333af0858d8a301970eb5a0792d43660b0d"
+      "before": "e34fa567e8214bcb9a7658988f76e07e35d7a882127339103b915016bdba83ca",
+      "off": "b4a2051f4a78961f10f41317efb5c5c345aeadea90e59d1ec1a026163583abd5"
     },
     {
       "view": "seat",
       "id": "normal",
-      "before": "1eb09d892ff6bbff6503a588634b1ed55c837b81ddac01d0e882064b75d135bc",
-      "off": "1a767fa1ac8f9974f7722b321ce618c3b5ef06c5eaf5556b11ce612d7e8eff31"
+      "before": "d841576f8367f901035ca4043d06c8c353e6df881b8cc8f37fbd07203d9599f1",
+      "off": "cd2643b62a858f137b75dc47ffd6e9aa1f5f51ad3dafa65f933fae6fa9a3c954"
     },
     {
       "view": "seat",
       "id": "ao",
-      "before": "1eb09d892ff6bbff6503a588634b1ed55c837b81ddac01d0e882064b75d135bc",
-      "off": "b323282c13bc3c8753b77b88abe163fa4d1a0d5df144dee8e83ce401907a1847"
+      "before": "d841576f8367f901035ca4043d06c8c353e6df881b8cc8f37fbd07203d9599f1",
+      "off": "b38d03d55586a3edbda7fa32a39c630e1d20d384c1f7b39b036bad46385a592f"
     },
     {
       "view": "plastic",
       "id": "roughness",
-      "before": "5b344e322d841931741d553dc8f6c28c7b382b49c783ffc72db5809f307d6fae",
-      "off": "80f060cbaaa1e17d36090255fef759413808d89c8095b035b8148a219011b02f"
+      "before": "b80a30ff8c6f9448f8b79e953685897065f8541f60e282a1369ac2b123f31166",
+      "off": "ad9f917284e57befa9338f10d48489a82721d7c6abdaacb9465d5ff3ba4043f3"
     },
     {
       "view": "glass",
       "id": "glass",
-      "before": "769e111f3678a6acd9241e19dcc95d24748e58327e35dbe45c0597b9c09eaf6e",
-      "off": "3d48d446b449342558ac060987e34e29ebd103cf91c903a223f6563bc56f2dfe"
+      "before": "b7fd4f54502f424aee96ca7b71755e1e4edb198fd02da5bbaa055563c0f2f24b",
+      "off": "6bb718dd73c149073172b9d5368bfb8c959f4ad3f58b3c267beda2aa7dabfa4f"
     }
   ],
   "requests": [
@@ -191,7 +191,7 @@
         ]
       }
     ],
-    "calls": 27,
+    "calls": 36,
     "noDisplacement": true
   },
   "errors": [],

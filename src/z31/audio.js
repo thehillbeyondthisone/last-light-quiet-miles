@@ -1,23 +1,83 @@
-// Original synthesized demo, engine and rain. No external audio or uploads.
+// Head unit, cabin and engine sound. All synthesized locally except the user's cassette file.
+// Signal path: tape/radio -> tone (bass, treble, METAL) -> balance -> fader -> volume -> master.
+import {reception,STATIONS} from './state.js';
+const SYNTH_TAPE='Night Demo (synth)';
 export function createTapeAudio(notify,{initialTape=null}={}){
-  let ctx,master,tapeGain,engineGain,rainGain,engine,pad,loaded=null,objectURL=null,playError=false,decodeError=false,pendingMedia=null;
+  let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,engineGain,engine,rainGain,fanGain,analyser,freq,tapeOut;
+  let loaded=null,loadedSource=null,objectURL=null,playError=false,decodeError=false,pendingMedia=null,lastEvents=0,volumeLevel=0;
+  const stations=new Map(),synthTape={buffer:null,source:null,offset:0,startedAt:0};
   const fileInput=document.querySelector('#audio-file'),name=document.querySelector('#tape-name');
+  let tapeName=initialTape?.name||SYNTH_TAPE;
   if(initialTape){loaded=new Audio(initialTape.url);loaded.loop=true;name.textContent=initialTape.name;const media=loaded;media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('Local cassette unavailable — load a supported file');});}
-  async function ensure(){if(!ctx){
+  else name.textContent=SYNTH_TAPE;
+  const noiseBuffer=(seconds,amp=.15)=>{const b=ctx.createBuffer(1,ctx.sampleRate*seconds,ctx.sampleRate),a=b.getChannelData(0);let seed=31;for(let i=0;i<a.length;i++){seed=(seed*1664525+1013904223)>>>0;a[i]=(seed/4294967296*2-1)*amp;}return b;};
+  const loop=(buffer,dest)=>{const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;src.connect(dest);src.start();return src;};
+  const filter=(type,frequency,gain=0,Q=.7)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=frequency;f.gain.value=gain;f.Q.value=Q;return f;};
+  // Built synchronously inside the first user gesture so the context starts running.
+  function build(){
     ctx=new AudioContext();master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination);
-    tapeGain=ctx.createGain();tapeGain.gain.value=0;tapeGain.connect(master);
-    engineGain=ctx.createGain();engineGain.gain.value=0;engineGain.connect(master);engine=ctx.createOscillator();engine.type='sawtooth';const ef=ctx.createBiquadFilter();ef.type='lowpass';ef.frequency.value=140;engine.connect(ef);ef.connect(engineGain);engine.start();
-    rainGain=ctx.createGain();rainGain.gain.value=0;rainGain.connect(master);const noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const a=noise.getChannelData(0);let seed=31;for(let i=0;i<a.length;i++){seed=(seed*1664525+1013904223)>>>0;a[i]=(seed/4294967296*2-1)*.15;}const r=ctx.createBufferSource();r.buffer=noise;r.loop=true;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;r.connect(f);f.connect(rainGain);r.start();
-    // Four quiet chords and a simple original arpeggio, generated locally.
-    const seconds=16,buffer=ctx.createBuffer(2,ctx.sampleRate*seconds,ctx.sampleRate),chords=[[130.81,155.56,196],[103.83,130.81,155.56],[116.54,146.83,174.61],[98,123.47,146.83]];
-    for(let channel=0;channel<2;channel++){const data=buffer.getChannelData(channel);for(let i=0;i<data.length;i++){const t=i/ctx.sampleRate,ci=Math.floor(t/4),ch=chords[ci],phase=t%4,env=Math.min(1,phase/.6,(4-phase)/.8);let v=0;for(const hz of ch)v+=Math.sin(t*hz*Math.PI*2+channel*.12)*.035*env+Math.sin(t*hz*2.001*Math.PI*2)*.005*env;const pluck=t%.5,note=ch[Math.floor(t*2)%3]*2;v+=Math.sin(note*t*2*Math.PI)*Math.exp(-pluck*9)*.034;data[i]=v;}}
-    pad=ctx.createBufferSource();pad.buffer=buffer;pad.loop=true;pad.connect(tapeGain);pad.start();
-  }if(ctx.state==='suspended')await ctx.resume();}
-  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];if(!file)return;if(file.size>150*1024*1024){notify('Choose an audio file under 150 MB');return;}if(loaded){loaded.pause();loaded.src='';}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);loaded=new Audio(objectURL);loaded.loop=true;playError=false;decodeError=false;pendingMedia=null;name.textContent=file.name;const media=loaded;media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('This browser could not decode the tape');});notify('Local tape loaded — press Play');});
+    music=ctx.createGain();bass=filter('lowshelf',120);treble=filter('highshelf',3500);metal=filter('highshelf',8000);balance=ctx.createStereoPanner();
+    volumeGain=ctx.createGain();volumeGain.gain.value=0;front=ctx.createGain();rear=ctx.createGain();
+    // Rear speakers sit behind the seats: duller and slightly later than the dash speakers.
+    const rearTone=filter('lowpass',2400),rearDelay=ctx.createDelay(.05);rearDelay.delayTime.value=.006;
+    music.connect(bass);bass.connect(treble);treble.connect(metal);metal.connect(balance);balance.connect(front);balance.connect(rear);
+    front.connect(volumeGain);rear.connect(rearTone);rearTone.connect(rearDelay);rearDelay.connect(volumeGain);volumeGain.connect(master);
+    analyser=ctx.createAnalyser();analyser.fftSize=256;freq=new Uint8Array(analyser.frequencyBinCount);metal.connect(analyser);
+    tapeOut=ctx.createGain();tapeOut.connect(music);
+    hissGain=ctx.createGain();hissGain.gain.value=0;const hiss=filter('highpass',4200);loop(noiseBuffer(2,.5),hiss);hiss.connect(hissGain);hissGain.connect(music);
+    radioBus=ctx.createGain();radioTone=filter('lowpass',15000);radioBus.connect(radioTone);radioTone.connect(music);radioBus.gain.value=0;
+    staticGain=ctx.createGain();staticGain.gain.value=0;loop(noiseBuffer(2,.4),staticGain);staticGain.connect(radioBus);
+    engineGain=ctx.createGain();engineGain.gain.value=0;engineGain.connect(master);engine=ctx.createOscillator();engine.type='sawtooth';const ef=filter('lowpass',140);engine.connect(ef);ef.connect(engineGain);engine.start();
+    rainGain=ctx.createGain();rainGain.gain.value=0;rainGain.connect(master);const rf=filter('lowpass',1800);loop(noiseBuffer(2),rf);rf.connect(rainGain);
+    fanGain=ctx.createGain();fanGain.gain.value=0;fanGain.connect(master);const ff=filter('bandpass',700,0,.6);loop(noiseBuffer(3,.6),ff);ff.connect(fanGain);
+    if(loaded)attach(loaded);
+  }
+  async function ensure(){if(!ctx)build();if(ctx.state==='suspended')await ctx.resume();}
+  function attach(media){
+    loadedSource?.disconnect();loadedSource=null;
+    try{loadedSource=ctx.createMediaElementSource(media);loadedSource.connect(tapeOut);}catch(error){console.warn('tape routing',error);}
+  }
+  // ---- procedural program material -------------------------------------------------------
+  function render(seconds,fn){const b=ctx.createBuffer(2,ctx.sampleRate*seconds,ctx.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1),sr=ctx.sampleRate;for(let i=0;i<L.length;i++){const [l,r]=fn(i/sr,i);L[i]=l;R[i]=r;}return b;}
+  const sin=x=>Math.sin(x*Math.PI*2);
+  const programs={
+    pad:()=>{const chords=[[130.81,155.56,196,233.08],[103.83,130.81,155.56,196],[116.54,146.83,174.61,220],[98,123.47,146.83,174.61]];return render(16,(t)=>{const ch=chords[Math.floor(t/4)%4],p=t%4,env=Math.min(1,p/.6,(4-p)/.8);let v=0;for(const hz of ch)v+=sin(t*hz)*.03*env;const step=t%.5,walk=ch[Math.floor(t*2)%4]/2;v+=sin(walk*t)*Math.exp(-step*5)*.08;return[v,v*.96];});},
+    synth:()=>render(8,(t)=>{const beat=t%.5,bar=Math.floor(t/2)%4,root=[55,55,49,41.2][bar];const kick=sin(45*t+Math.exp(-beat*30)*8)*Math.exp(-beat*9)*.25;const bassline=Math.sign(sin(root*t*(Math.floor(t*4)%2?2:1)))*Math.exp(-(t%.25)*8)*.05;const lead=sin(root*8*t+sin(t*5)*.3)*.03*(1-Math.exp(-(t%2)*3));return[kick+bassline+lead,kick+bassline+lead*.7];}),
+    arp:()=>{const notes=[440,523.25,659.25,783.99,659.25,523.25];return render(8,(t)=>{const n=notes[Math.floor(t*8)%6]*(Math.floor(t/4)%2?.89:1),e=Math.exp(-(t%.125)*18);const v=(sin(n*t)+.4*sin(n*2*t))*e*.05;return[v,v];});},
+    voice:()=>{let p1=0,b1=0,b2=0,c1=0,c2=0;const sr=ctx.sampleRate;return render(8,(t,i)=>{
+      // Glottal buzz through two moving formant resonators, gated into syllables and phrases.
+      const syl=Math.floor(t*4.3),phrase=(t%2.6)<2.1,gate=phrase?Math.pow(Math.sin(Math.PI*((t*4.3)%1)),.6):0,pitch=118+18*Math.sin(t*1.7)+((syl*37)%11);
+      p1+=pitch/sr;const src=(p1%1)-.5;const vowels=[[730,1090],[270,2290],[530,1840],[570,840],[440,1020]],[f1,f2]=vowels[(syl*7)%5];
+      const res=(x,f,s)=>{const r=.97,w=2*Math.PI*f/sr,a1=2*r*Math.cos(w),a2=-r*r;const y=x+a1*s[0]+a2*s[1];s[1]=s[0];s[0]=y;return y;};
+      const s1=[b1,b2],s2=[c1,c2];const v=(res(src,f1,s1)*.02+res(src,f2,s2)*.012)*gate;b1=s1[0];b2=s1[1];c1=s2[0];c2=s2[1];return[v,v];});},
+  };
+  function station(st){if(!stations.has(st)){const gain=ctx.createGain();gain.gain.value=0;gain.connect(radioBus);loop(programs[st.kind](),gain);stations.set(st,gain);}return stations.get(st);}
+  // ---- cassette transport ------------------------------------------------------------------
+  function synthPlaying(){return !!synthTape.source;}
+  function synthPosition(){return synthPlaying()?(synthTape.offset+ctx.currentTime-synthTape.startedAt)%synthTape.buffer.duration:synthTape.offset;}
+  function synthPlay(){if(synthPlaying())return;synthTape.buffer??=programs.pad();const src=ctx.createBufferSource();src.buffer=synthTape.buffer;src.loop=true;src.connect(tapeOut);src.start(0,synthTape.offset%synthTape.buffer.duration);synthTape.source=src;synthTape.startedAt=ctx.currentTime;}
+  function synthPause(){if(!synthPlaying())return;synthTape.offset=synthPosition();synthTape.source.stop();synthTape.source.disconnect();synthTape.source=null;}
+  function synthSeek(t){const playing=synthPlaying();synthPause();synthTape.offset=Math.max(0,t);if(playing)synthPlay();}
+  const useFile=s=>s.tapeIndex===0&&!!loaded;
+  function transport(s){
+    if(s.tapeEvents===lastEvents)return;lastEvents=s.tapeEvents;const e=s.tapeEvent;
+    if(e==='tapeEject'){loaded?.pause();synthPause();notify(`Cassette: ${currentName(s)}`);return;}
+    const file=useFile(s),now=file?loaded.currentTime:ctx?synthPosition():0,dur=file?loaded.duration:synthTape.buffer?.duration||16;
+    const target=e==='tapeFF'?now+15:e==='tapeRew'?now-15:0;
+    const clamped=Math.max(0,Number.isFinite(dur)?Math.min(dur-.25,target):target);
+    if(file)loaded.currentTime=clamped;else if(ctx)synthSeek(clamped);
+  }
+  function currentName(s){return s.tapeIndex===0?tapeName:SYNTH_TAPE;}
+  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];if(!file)return;if(file.size>150*1024*1024){notify('Choose an audio file under 150 MB');return;}if(loaded){loaded.pause();loaded.src='';}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);loaded=new Audio(objectURL);loaded.loop=true;playError=false;decodeError=false;pendingMedia=null;tapeName=file.name;name.textContent=file.name;const media=loaded;if(ctx)attach(media);media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('This browser could not decode the tape');});notify('Local tape loaded — press Play');});
   function updateMedia(s){
-    if(!loaded)return;
-    loaded.volume=s.muted?0:s.volume*.6;
-    if(!s.tape){if(!loaded.paused||pendingMedia===loaded)loaded.pause();return;}
+    const tapeOn=s.source==='tape'&&s.tape;
+    if(ctx&&(!tapeOn||useFile(s)))synthPause();
+    if(!loaded)return tapeOn&&ctx&&synthPlay();
+    loaded.loop=s.repeat;
+    // Through WebAudio the element plays at unity; the head unit applies volume and tone.
+    loaded.volume=loadedSource?1:s.muted?0:s.volume*.6;
+    if(!tapeOn||!useFile(s)){if(!loaded.paused||pendingMedia===loaded)loaded.pause();if(tapeOn&&ctx)synthPlay();return;}
+    if(loaded.ended&&!s.repeat){s.tape=false;loaded.currentTime=0;return;}
     if(!loaded.paused||playError||pendingMedia===loaded)return;
     const media=loaded;pendingMedia=media;
     // One request at a time; a later Play gesture can retry a blocked request.
@@ -29,14 +89,41 @@ export function createTapeAudio(notify,{initialTape=null}={}){
   }
   function start(s){
     if(!decodeError)playError=false;
+    if(!ctx)build();// inside the click/select gesture
     // Start HTML audio inside the click/select gesture, before awaiting resume.
     updateMedia(s);
     return ensure().then(()=>update(s));
   }
-  function update(s){if(!ctx)return;const now=ctx.currentTime;master.gain.setTargetAtTime(s.muted?0:.6,now,.035);tapeGain.gain.setTargetAtTime(s.tape&&!loaded?s.volume*.7:0,now,.06);engineGain.gain.setTargetAtTime(s.ignition?.038:0,now,.1);engine.frequency.setTargetAtTime(29+s.rpm/48,now,.1);rainGain.gain.setTargetAtTime(s.rain&&s.ignition?.26:0,now,.1);
+  let chimeAt=0,lastHazard=false,lastIgnition=false,ignitionAt=-10;
+  function update(s){volumeLevel=s.muted?0:s.volume*.6;if(!ctx)return;const now=ctx.currentTime,set=(param,value,tc=.06)=>param.setTargetAtTime(value,now,tc);
+    transport(s);
+    set(master.gain,s.muted?0:.6,.035);set(volumeGain.gain,s.volume*1.2);
+    const flat=s.defeat;set(bass.gain,flat?0:s.bass*2.4);set(treble.gain,flat?0:s.treble*2.4);set(metal.gain,s.source==='tape'&&s.metal?3:0);
+    set(balance.pan,s.balance/5);set(front.gain,Math.min(1,1-s.fader/5));set(rear.gain,Math.min(1,1+s.fader/5)*.8);
+    const tapeOn=s.source==='tape'&&s.tape;set(tapeOut.gain,tapeOn?1:0);set(hissGain.gain,tapeOn?(s.dolby?.002:.012):0);
+    const radio=s.source==='radio',rx=radio?reception(s):{station:null,strength:0};
+    set(radioBus.gain,radio?1:0);set(radioTone.frequency,s.band==='AM'?3200:15000,.02);
+    for(const st of STATIONS.FM.concat(STATIONS.AM)){if(st===rx.station)station(st);if(stations.has(st))set(stations.get(st).gain,radio&&st===rx.station?Math.pow(rx.strength,1.5):0,.03);}
+    set(staticGain.gain,radio?.09*(1-rx.strength)**2+.004:0,.03);
+    set(engineGain.gain,s.ignition?.038:0,.1);set(engine.frequency,29+s.rpm/48,.1);
+    const open=(s.window?1:0)+(s.windowDriver?1:0)+(s.doorL?1.5:0)+(s.doorR?1.5:0)+(s.ttopL===false?1.4:0)+(s.ttopR===false?1.4:0);
+    set(rainGain.gain,s.rain?.08+.07*open+(s.ignition?.05:0):0,.15);
+    set(fanGain.gain,s.ignition?(s.fan/3)*.05*(.3+.7*((s.ventL+s.ventC+s.ventR)/3||0))+(s.defrost?.02:0):0,.2);
+    // Chimes: door open with the key on, and the seat-belt reminder for six seconds after start.
+    if(s.ignition&&!lastIgnition)ignitionAt=now;lastIgnition=s.ignition;
+    if(s.ignition&&now>chimeAt&&((s.doorL||s.doorR)||(!s.beltL&&now-ignitionAt<6))){chimeAt=now+1;tone(880,.18,.02,'sine');tone(660,.25,.016,'sine',.14);}
+    // Hazard flasher relay ticks with the dash arrows.
+    const flash=s.hazards&&Math.sin(performance.now()/1000*8)>0;if(flash!==lastHazard&&s.hazards)tone(flash?1800:1300,.012,.03,'square');lastHazard=flash;
     updateMedia(s);
+    s.tapeTime=useFile(s)?loaded?.currentTime||0:synthPosition();s.tapeName=currentName(s);
   }
-  function beep(){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=610;g.gain.setValueAtTime(.025,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.035);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+.04);}
-  function horn(){ensure().then(()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=220;g.gain.setValueAtTime(.02,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+.36);}).catch(()=>{});}
-  return{ensure,start,update,beep,horn,diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:loaded?.volume??null,error:playError,decodeError,pending:pendingMedia!==null})};
+  function tone(hz,duration,level,type='sine',delay=0,pan=0){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner(),t=ctx.currentTime+delay;o.type=type;o.frequency.value=hz;p.pan.value=pan;g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.0005,t+duration);o.connect(g);g.connect(p);p.connect(master);o.start(t);o.stop(t+duration+.02);}
+  function beep(){tone(610,.035,.025);}
+  function horn(){ensure().then(()=>{tone(220,.35,.02,'square');tone(277,.35,.014,'square');}).catch(()=>{});}
+  // Other cars: pan from their bearing, quieter with distance.
+  function otherHorn(pan,distance){if(!ctx)return;const level=.03/Math.max(1,distance/8);tone(330,.45,level,'square',0,pan);tone(415,.45,level*.7,'square',0,pan);}
+  // Low-frequency energy of the music bus (0..1), for the Bodysonic seat transducer.
+  function lowEnergy(){if(!ctx||!analyser)return 0;analyser.getByteFrequencyData(freq);let sum=0;for(let i=1;i<5;i++)sum+=freq[i];return sum/(4*255);}
+  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,tapeNames:()=>[tapeName,SYNTH_TAPE],
+    diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null})};
 }

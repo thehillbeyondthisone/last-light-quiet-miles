@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T16:03:45.518Z",
+  "testedAt": "2026-10-16T19:30:37.810Z",
   "browser": "Installed Chrome 154, headless, hardware ANGLE/D3D11; XR via IWER simulation with test-only framebuffer adapter",
   "checks": [
     "page, scene and named UI load without error overlay",
@@ -42,7 +42,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 1,
+      "heightUpdates": 2,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -86,7 +86,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 800
+        "buildMs": 981
       },
       "videoBillboards": true,
       "low": false
@@ -104,6 +104,7 @@
       "frames": 0,
       "views": 0,
       "controllers": 0,
+      "handsOnWheel": 0,
       "rawPosition": null,
       "rigPosition": [
         0,
@@ -124,13 +125,13 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 186,
-    "triangles": 677829,
+    "calls": 294,
+    "triangles": 1059346,
     "fps": 0,
     "frameMs": {
-      "median": 4100.000000000002,
-      "p95": 9766.300000000001,
-      "sampleCount": 4,
+      "median": 83.40000000000146,
+      "p95": 16032.899999999998,
+      "sampleCount": 6,
       "windowFrames": 240
     },
     "seat": [
@@ -145,10 +146,55 @@
       "mediaPaused": true,
       "mediaTime": 0,
       "mediaDuration": 237.816,
-      "volume": 1,
+      "volume": 0.27,
+      "routedThroughHeadUnit": false,
+      "radioStations": 0,
+      "synthTapePlaying": false,
       "error": false,
       "decodeError": false,
       "pending": false
+    },
+    "traffic": {
+      "cars": [
+        {
+          "z": -176.8,
+          "x": 31.1,
+          "dir": -1,
+          "speed": 20.3,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -87.5,
+          "x": 14.9,
+          "dir": 1,
+          "speed": 23.3,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -43.4,
+          "x": 4.4,
+          "dir": -1,
+          "speed": 26.3,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 3,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": true
     },
     "loopMeters": 80,
     "state": {
@@ -169,15 +215,75 @@
       "fan": 0,
       "mapLight": false,
       "window": false,
+      "windowDriver": false,
       "muted": false,
       "trip": 0,
+      "tripB": 0,
+      "tripMode": "A",
+      "odometer": 37399545.216,
       "dimmer": 1,
       "hornAt": -10,
       "parked": true,
+      "gear": "P",
       "x": 0,
       "z": 0,
       "heading": 0,
-      "bumped": false
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.998800789764914,
+      "fog": 0.15254570218326852,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0,
+      "fuel": 53.28,
+      "tripFuel": 0,
+      "mpg": 0,
+      "avgMpg": 22,
+      "oil": 0,
+      "volts": 12.25,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 0,
+      "tapeNames": [
+        "NSANE (REDUX)",
+        "Night Demo (synth)"
+      ]
     }
   },
   "desktop": {
@@ -190,7 +296,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 113,
+      "heightUpdates": 121,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -234,7 +340,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 800
+        "buildMs": 981
       },
       "videoBillboards": true,
       "low": false
@@ -252,6 +358,7 @@
       "frames": 0,
       "views": 0,
       "controllers": 0,
+      "handsOnWheel": 0,
       "rawPosition": null,
       "rigPosition": [
         0,
@@ -272,12 +379,12 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 169,
-    "triangles": 661110,
-    "fps": 59,
+    "calls": 414,
+    "triangles": 1283266,
+    "fps": 57,
     "frameMs": {
-      "median": 16.69999999999709,
-      "p95": 16.799999999999272,
+      "median": 16.700000000000728,
+      "p95": 16.80000000000291,
       "sampleCount": 153,
       "windowFrames": 240
     },
@@ -291,25 +398,70 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.038437,
+      "mediaTime": 0.105178,
       "mediaDuration": 2,
       "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
       "error": false,
       "decodeError": false,
       "pending": false
+    },
+    "traffic": {
+      "cars": [
+        {
+          "z": -217.8,
+          "x": 36.2,
+          "dir": -1,
+          "speed": 22,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -43.5,
+          "x": 1,
+          "dir": 1,
+          "speed": 10.1,
+          "flashing": false,
+          "hazards": true
+        },
+        {
+          "z": -91.9,
+          "x": 18.9,
+          "dir": -1,
+          "speed": 27.4,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 1
+    },
+    "rearView": {
+      "renders": 122,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": true
     },
     "loopMeters": 80,
     "state": {
       "ignition": true,
       "lights": 1,
       "wipers": 0,
-      "cruise": true,
-      "speed": 47.25216704749872,
+      "cruise": false,
+      "speed": 0,
       "targetSpeed": 55,
-      "steer": 3.216836055466791e-8,
-      "lane": 0.005275240372718899,
-      "travel": 34.23732707736545,
-      "rpm": 2622.8345148524504,
+      "steer": 2.0097580032761124e-8,
+      "lane": 0.005805653284258639,
+      "travel": 39.22331455421626,
+      "rpm": 780,
       "hazards": true,
       "rain": true,
       "tape": false,
@@ -317,15 +469,78 @@
       "fan": 1,
       "mapLight": false,
       "window": true,
+      "windowDriver": false,
       "muted": false,
-      "trip": 34.23732707736545,
+      "trip": 39.22331455421626,
+      "tripB": 39.22331455421626,
+      "tripMode": "A",
+      "odometer": 37399584.43931455,
       "dimmer": 1,
       "hornAt": -10,
       "parked": false,
-      "x": 1.232339368531937,
-      "z": -34.201964265056695,
-      "heading": -0.05774481360513956,
-      "bumped": false
+      "gear": "D",
+      "x": 1.2351014435673993,
+      "z": -39.183909858359314,
+      "heading": -0.06422132844475203,
+      "bumped": true,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 60.45166338197193,
+      "fog": 0.19588612799822708,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.09258473414970779,
+      "fuel": 53.274728816976705,
+      "tripFuel": 0.005271183023252172,
+      "mpg": 17.46122175231981,
+      "avgMpg": 22,
+      "oil": 0.23333333333333334,
+      "volts": 13.42,
+      "lateralG": 0.000002125537372363668,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 6.116100000000012,
+      "tapeNames": [
+        "local-audio-test.wav",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 0.105178,
+      "tapeName": "local-audio-test.wav",
+      "contacts": 2
     }
   },
   "low": {
@@ -338,7 +553,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 62,
+      "heightUpdates": 69,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": false,
@@ -382,7 +597,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 800
+        "buildMs": 981
       },
       "videoBillboards": true,
       "low": true
@@ -400,6 +615,7 @@
       "frames": 0,
       "views": 0,
       "controllers": 0,
+      "handsOnWheel": 0,
       "rawPosition": null,
       "rigPosition": [
         0,
@@ -420,12 +636,12 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 171,
-    "triangles": 670917,
-    "fps": 10,
+    "calls": 221,
+    "triangles": 667230,
+    "fps": 9,
     "frameMs": {
       "median": 16.700000000000728,
-      "p95": 100,
+      "p95": 116.60000000000218,
       "sampleCount": 5,
       "windowFrames": 240
     },
@@ -439,12 +655,57 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.038437,
+      "mediaTime": 0.105178,
       "mediaDuration": 2,
       "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
       "error": false,
       "decodeError": false,
       "pending": false
+    },
+    "traffic": {
+      "cars": [
+        {
+          "z": -201.5,
+          "x": 37.4,
+          "dir": -1,
+          "speed": 21.9,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -60.6,
+          "x": 7.6,
+          "dir": 1,
+          "speed": 23.9,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -72.4,
+          "x": 13.9,
+          "dir": -1,
+          "speed": 24.1,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 71,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": false
     },
     "loopMeters": 80,
     "state": {
@@ -454,9 +715,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.19138226589626928,
-      "lane": 0.0049397055099351895,
-      "travel": 13.106167382584845,
+      "steer": 0.17808996669442212,
+      "lane": 0.005550154336979335,
+      "travel": 20.24765913069474,
       "rpm": 780,
       "hazards": true,
       "rain": true,
@@ -465,15 +726,77 @@
       "fan": 1,
       "mapLight": true,
       "window": true,
+      "windowDriver": false,
       "muted": false,
-      "trip": 13.106167382584845,
+      "trip": 20.24765913069474,
+      "tripB": 20.24765913069474,
+      "tripMode": "A",
+      "odometer": 37399565.46365912,
       "dimmer": 1,
       "hornAt": -10,
       "parked": true,
-      "x": 0.014993810284657117,
-      "z": -13.105900090107374,
-      "heading": -0.05425785091691516,
-      "bumped": false
+      "gear": "P",
+      "x": 0.018969229772414224,
+      "z": -20.247265686050774,
+      "heading": -0.06157127072193365,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 60.21143550485266,
+      "fog": 0.1843200567442744,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.05275686201745179,
+      "fuel": 53.27678426489204,
+      "tripFuel": 0.003215735107927717,
+      "mpg": 6.028661469761104,
+      "avgMpg": 22,
+      "oil": 0.23333333333333334,
+      "volts": 13.62,
+      "lateralG": 0.016013107650522614,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 3.4498999999999955,
+      "tapeNames": [
+        "local-audio-test.wav",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 0.105178,
+      "tapeName": "local-audio-test.wav"
     }
   },
   "xr": {
@@ -486,15 +809,15 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 35,
+      "heightUpdates": 36,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
       "reflectionInXR": true,
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
-        12,
-        12
+        11,
+        11
       ],
       "publicAssetsUsed": {
         "models": 2,
@@ -530,7 +853,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 631
+        "buildMs": 824
       },
       "videoBillboards": true,
       "low": false
@@ -545,9 +868,10 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 95,
+      "frames": 90,
       "views": 2,
       "controllers": 2,
+      "handsOnWheel": 0,
       "rawPosition": {
         "x": 0.25,
         "y": 0.07999992370605469,
@@ -568,17 +892,17 @@
       "supported": true,
       "enabled": true,
       "pending": 0,
-      "linked": 34,
-      "completed": 34,
-      "lastCompletedAt": 9615.800000011921
+      "linked": 39,
+      "completed": 39,
+      "lastCompletedAt": 13241.5
     },
-    "calls": 364,
-    "triangles": 1355916,
-    "fps": 11,
+    "calls": 674,
+    "triangles": 1981755,
+    "fps": 9,
     "frameMs": {
-      "median": 16.700000017881393,
-      "p95": 69.39999997615814,
-      "sampleCount": 94,
+      "median": 20.799999982118607,
+      "p95": 36.400000005960464,
+      "sampleCount": 89,
       "windowFrames": 240
     },
     "seat": [
@@ -594,9 +918,54 @@
       "mediaTime": 0,
       "mediaDuration": 237.816,
       "volume": 0.33,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
       "error": false,
       "decodeError": false,
       "pending": false
+    },
+    "traffic": {
+      "cars": [
+        {
+          "z": -190.2,
+          "x": 35.2,
+          "dir": -1,
+          "speed": 21.7,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -72.4,
+          "x": 10.5,
+          "dir": 1,
+          "speed": 21.3,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -60.5,
+          "x": 11.1,
+          "dir": -1,
+          "speed": 27.1,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 21,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 6,
+      "active": true
     },
     "loopMeters": 80,
     "state": {
@@ -606,9 +975,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.008112542961383555,
-      "lane": 0.0022651858989077324,
-      "travel": 0.4691706499415778,
+      "steer": 0.0012580696872626096,
+      "lane": 0.001073729270837377,
+      "travel": 0.2762893013936164,
       "rpm": 780,
       "hazards": false,
       "rain": true,
@@ -617,15 +986,77 @@
       "fan": 0,
       "mapLight": false,
       "window": false,
+      "windowDriver": false,
       "muted": false,
-      "trip": 0.4691706499415778,
+      "trip": 0.2762893013936164,
+      "tripB": 0.2762893013936164,
+      "tripMode": "A",
+      "odometer": 37399545.492289305,
       "dimmer": 1,
       "hornAt": -10,
       "parked": true,
-      "x": 0.0060758618387504034,
-      "z": -0.4691153042089657,
-      "heading": -0.026301820131978453,
-      "bumped": false
+      "gear": "P",
+      "x": 0.001905699862259788,
+      "z": -0.2762803609531784,
+      "heading": -0.012994220673988302,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.98518630006534,
+      "fog": 0.1809837376795209,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.018944159476792267,
+      "fuel": 53.27899217046895,
+      "tripFuel": 0.0010078295310711773,
+      "mpg": 0.19354166575121384,
+      "avgMpg": 22,
+      "oil": 0.23333333333333334,
+      "volts": 13.5,
+      "lateralG": 0.00013836869709930557,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 1.4191999999880784,
+      "tapeNames": [
+        "NSANE (REDUX)",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 0,
+      "tapeName": "NSANE (REDUX)"
     }
   },
   "seated": {

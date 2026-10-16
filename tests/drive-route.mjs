@@ -1,9 +1,10 @@
 // Drives the original alley end to end with a simple look-ahead autopilot (input override, the
 // same throttle/steer channel the thumbsticks use) and records progress, contacts and captures.
+// Traffic is off: the autopilot reads only the drive map (traffic is covered by interactivity.mjs).
 import {chromium} from 'playwright-core';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const url=process.env.NIGHT_DRIVE_URL||'http://127.0.0.1:5196/',seconds=Number(process.env.DRIVE_SECONDS||45);
+const url=process.env.NIGHT_DRIVE_URL||'http://127.0.0.1:5196/?traffic=0',seconds=Number(process.env.DRIVE_SECONDS||45);
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader','--unsafely-disable-devtools-self-xss-warnings']});
 const result={checks:[],samples:[],captures:[],errors:[]};
 try{

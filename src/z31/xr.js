@@ -1,10 +1,19 @@
 import * as THREE from 'three/webgpu';
 import {canvasTexture} from './visuals.js';
+import {WHEEL_LOCK} from './state.js';
+const X_AXIS=new THREE.Vector3(1,0,0);
+// Hand position in the steering wheel's own plane (before its steering rotation): x right, y up,
+// z out of the rim plane. Shared by VR grip steering and its tests.
+export function wheelPlanePoint(wheel,world,out=new THREE.Vector3()){
+  wheel.parent.updateWorldMatrix(true,false);out.copy(world);wheel.parent.worldToLocal(out);out.sub(wheel.position).applyAxisAngle(X_AXIS,-wheel.rotation.x);return out;
+}
+// Unwrapped angle change between two hand angles.
+export const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 export function recenterTransform(position, yaw, seat) {
   const rotation=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-yaw);
   return { rotation, position:seat.clone().sub(new THREE.Vector3(position.x,position.y,position.z).applyQuaternion(rotation)) };
 }
-export function createXR({renderer,camera,rig,seat,targets,activate,notify,park}) {
+export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,wheel=null,getSteer=()=>0}) {
   renderer.xr.enabled=true;
   renderer.xr.setReferenceSpaceType('local');
   renderer.xr.setFramebufferScaleFactor(1);
@@ -22,9 +31,22 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park}
     c.addEventListener('connected',e=>{c.userData.source=e.data;line.visible=true;grip.visible=true;});
     c.addEventListener('disconnected',()=>{c.userData.source=null;line.visible=false;grip.visible=false;cursor.visible=false;tip.visible=false;});
     c.addEventListener('selectstart',()=>{
+      if(c.userData.grab)return;// that hand's trigger is the pedal while it holds the wheel
       const hit=pick(c);if(hit){activate(hit.object.userData.action);const a=c.userData.source?.gamepad?.hapticActuators?.[0];a?.pulse(.3,25)?.catch?.(()=>{});}
     });
+    // Grip (squeeze) near the rim takes hold of the wheel; turning the hand turns the wheel.
+    c.addEventListener('squeezestart',()=>{
+      if(!wheel)return;grip.getWorldPosition(origin);const p=wheelPlanePoint(wheel,origin,handLocal);
+      if(Math.hypot(Math.hypot(p.x,p.y)-RIM,p.z)>GRAB_REACH)return;
+      c.userData.grab={angle:Math.atan2(p.y,p.x),steer:getSteer()};grabBase();
+      c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse?.(.4,30)?.catch?.(()=>{});
+    });
+    c.addEventListener('squeezeend',()=>{c.userData.grab=null;grabBase();});
+    c.userData.grip=grip;
   }
+  const RIM=.19,GRAB_REACH=.11,handLocal=new THREE.Vector3();
+  // When the number of hands on the wheel changes, every hand restarts from the current angle.
+  function grabBase(){const steer=getSteer();for(const c of controllers){const g=c.userData.grab;if(!g)continue;c.userData.grip.getWorldPosition(origin);const p=wheelPlanePoint(wheel,origin,handLocal);g.angle=Math.atan2(p.y,p.x);g.steer=steer;}}
   function sceneAdd(object){rig.parent.add(object);}
   function pick(c){
     c.getWorldPosition(origin);c.getWorldQuaternion(q);direction.set(0,0,-1).applyQuaternion(q);raycaster.set(origin,direction);raycaster.far=2.5;
@@ -52,16 +74,28 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park}
       const t=recenterTransform(pose.transform.position,yaw,seat);rig.position.copy(t.position);rig.quaternion.copy(t.rotation);rig.updateMatrixWorld(true);pending=false;
     }}
     if(!visible)return lastInput;
-    for(const c of controllers){if(!c.userData.source)continue;pick(c);const gp=c.userData.source.gamepad;if(!gp)continue;
+    // Both thumbsticks drive; per axis the stick pushed furthest wins, so a resting or drifting
+    // stick cannot cancel the other one.
+    let grabTurn=0,grabs=0,grabSteer=0;
+    for(const c of controllers){if(!c.userData.source)continue;const g=c.userData.grab,gp=c.userData.source.gamepad;
+      if(g){c.userData.line.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;
+        c.userData.grip.getWorldPosition(origin);const p=wheelPlanePoint(wheel,origin,handLocal);grabTurn+=angleDelta(g.angle,Math.atan2(p.y,p.x));grabSteer=g.steer;grabs++;
+        // Right trigger accelerates, left trigger brakes (and reverses from a stop).
+        const pedal=gp?.buttons[0]?.value||0;if(pedal>.05)lastInput.throttle=(c.userData.source.handedness==='left'?-1:1)*pedal;
+      }else{c.userData.line.visible=true;pick(c);}
+      if(!gp)continue;
       const axes=gp.axes.length>=4?gp.axes.slice(2,4):gp.axes;
-      if(Math.abs(axes[1]||0)>.15)lastInput.throttle=-(axes[1]||0);
-      if(Math.abs(axes[0]||0)>.15)lastInput.steer=axes[0];
+      if(Math.abs(axes[1]||0)>.15&&Math.abs(axes[1])>Math.abs(lastInput.throttle))lastInput.throttle=-(axes[1]||0);
+      if(Math.abs(axes[0]||0)>.15&&Math.abs(axes[0])>Math.abs(lastInput.steer))lastInput.steer=axes[0];
       if(gp.buttons[4]?.pressed&&!c.userData.buttons[4])recenter();
       if(gp.buttons[5]?.pressed&&!c.userData.buttons[5])park();
       c.userData.buttons=gp.buttons.map(b=>b.pressed);
     }
+    // Turning the hands clockwise (negative angle) steers right; the drawn wheel follows exactly.
+    if(grabs){lastInput.steer=Math.max(-1,Math.min(1,grabSteer-grabTurn/grabs/WHEEL_LOCK));lastInput.directSteer=true;}
+    lastInput.hands=grabs;
     return lastInput;
   }
   function pulse(intensity,ms){for(const c of controllers)c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse?.(intensity,ms)?.catch?.(()=>{});}
-  return {update,recenter,check,pulse,diagnostics:()=>({presenting:renderer.xr.isPresenting,frames,views,controllers:controllers.filter(c=>c.userData.source).length,rawPosition:rawPose?{x:rawPose.position.x,y:rawPose.position.y,z:rawPose.position.z}:null,rigPosition:rig.position.toArray(),worldScale:rig.scale.toArray()})};
+  return {update,recenter,check,pulse,diagnostics:()=>({presenting:renderer.xr.isPresenting,frames,views,controllers:controllers.filter(c=>c.userData.source).length,handsOnWheel:controllers.filter(c=>c.userData.grab).length,rawPosition:rawPose?{x:rawPose.position.x,y:rawPose.position.y,z:rawPose.position.z}:null,rigPosition:rig.position.toArray(),worldScale:rig.scale.toArray()})};
 }

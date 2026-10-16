@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-07T20:33:14.163Z",
+  "testedAt": "2026-10-16T19:31:41.178Z",
   "chosenFile": "nsane-redux [usesuno.com].mp3",
   "matchBasis": "Filename only; not authenticated against Suno link",
   "checks": [
@@ -14,9 +14,12 @@
     "source": "local file",
     "title": "NSANE (REDUX)",
     "mediaPaused": false,
-    "mediaTime": 0.560602,
+    "mediaTime": 0.24,
     "mediaDuration": 237.816,
     "volume": 0.27,
+    "routedThroughHeadUnit": true,
+    "radioStations": 0,
+    "synthTapePlaying": false,
     "error": false,
     "decodeError": false,
     "pending": false
@@ -26,9 +29,12 @@
     "source": "local file",
     "title": "NSANE (REDUX)",
     "mediaPaused": false,
-    "mediaTime": 17.773967,
+    "mediaTime": 9.270761,
     "mediaDuration": 237.816,
     "volume": 0.33,
+    "routedThroughHeadUnit": true,
+    "radioStations": 0,
+    "synthTapePlaying": false,
     "error": false,
     "decodeError": false,
     "pending": false

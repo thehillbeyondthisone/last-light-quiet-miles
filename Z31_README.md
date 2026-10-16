@@ -8,7 +8,7 @@ Local project: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31` 
 
 Open **http://127.0.0.1:5196/** on Toast in Chrome, or double-click **Play Z31 Upstream.cmd**. With Steam Link connected and SteamVR ready, sit facing forward and click **Enter VR**. A/X recenters; B/Y parks; trigger rays operate the cockpit; thumbsticks control throttle and steering. Entry starts parked. One unit is one meter. The earlier procedural prototype remains at **http://127.0.0.1:5195/**.
 
-Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **W** for wipers, **C** for cruise and **Space** to park. Use **Reduced effects** if needed. `?post=0` bypasses the cinematic pipeline; `?scene=procedural` selects the earlier procedural street. `?pipeline=1` is the minimal stereo diagnostic. `?xrtest=1` installs the explicitly gated IWER emulator and framebuffer adapter and must not be used for a native headset session.
+Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **V** for wipers, **C** for cruise and **Space** to park; **W/S** or the arrows drive, **A/D** steer, or left-drag the wheel rim. In VR, squeeze grip on the rim to steer with your hands. Every switch, knob, vent, door, visor, T-top and display in the cabin works; see the 16 October entry in HISTORY.md. Use **Reduced effects** if needed. `?post=0` bypasses the cinematic pipeline; `?scene=procedural` selects the earlier procedural street. `?pipeline=1` is the minimal stereo diagnostic. `?xrtest=1` installs the explicitly gated IWER emulator and framebuffer adapter and must not be used for a native headset session.
 
 ## Actual upstream scene and effects
 

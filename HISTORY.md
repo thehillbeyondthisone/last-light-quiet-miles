@@ -3,12 +3,25 @@
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
 ## Current state (as of 2026-10-16)
-- Active revision: **seats-authored-1** (cockpit), with drivable alley. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
+- Active revision: **interactive-1** (cockpit), with drivable alley and traffic. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
 - Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
 - Git: local branch **`z31`** on top of upstream `8cc2059` (ektogamat/threejs-conference). Nothing pushed. `git` is not on PATH here; GitHub Desktop's bundled git works (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
 - Sparse checkout (non-cone) includes root files plus `.cursor/ docs/ src/ authoring/ evidence/ tests/ guide-build/ public/notices/`. The rest of upstream `public/` (audio, video, models, fonts) is deliberately excluded; those assets are served from `local-reference-assets/`.
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
+
+## 2026-10-16 — Everything interactive (revision interactive-1)
+- Goal: no visual-only controls. 82 physical targets (was 21), every one verified by mouse and VR trigger in `tests/interior-controls.mjs` (which now also checks each click lands on its own target, not a neighbour).
+- Drive: automatic selector P/R/N/D/2/1 (click the legend; lever moves; R refused while rolling forward, 2/1 hold 60/30 km/h; pedals auto-select D/R from P or a stop). Wheel RESUME/CANCEL/SET are real cruise controls (CANCEL no longer parks). W drives; wipers moved to V. Thumbsticks: per axis the stick pushed furthest wins.
+- Steering by hand: VR grip on the rim holds the wheel (one or two hands), hand rotation = wheel rotation (`WHEEL_LOCK` 2 rad = full steer); while holding, right trigger accelerates, left brakes/reverses. Desktop: left-drag the rim. Released wheel self-centres.
+- Climate: AUTO, DEMIST, OFF/LO/HI, REC, SET TEMP ±, three openable vents (instanced louvres). Live display (set point, outside/inside temperature, fan, mode). Windshield condensation builds in rain (worse on recirculation/fan off) and clears with airflow, demist, open glass; AUTO demists by itself. Clock shows real time (12/24 h) or drive time.
+- Head unit (`audio.js` rewritten): tape routed through WebAudio — FF/REW/APS/STOP-EJ/PRO(repeat), cassette door and glove-box cassette swap between the user tape and a synth tape; FM/AM radio with six procedural stations, MANUAL/SCAN seek, tune ±, DX (weak 106.5/1340 only with DX), static off-station; BASS/TREB/BAL/FAD knobs (left/right half), DOLBY (tape hiss), METAL EQ, DEFEAT. Bodysonic + intensity: music low end drives controller haptics (desktop: faint seat buzz). Fan and rain sound follow the climate/open glass; door and belt chimes; hazard relay tick.
+- Instruments: fuel use, coolant warm-up, oil pressure, charging volts, odometer, trip A/B (knobs), range, door/belt/low-fuel lamps with start-up bulb check, gear letter. Aux dials: real lateral g, instantaneous MPG, compass needle on heading.
+- Body: doors open/close (handles; locked doors and >8 km/h refuse), lock knobs, both windows, belts, visors, glove bin, removable T-tops (their rain footprint goes too, so rain falls into the cabin), mirror day/night tab.
+- Rear-view mirror is live (`rearView.js`: 256x64 render every 3rd frame, 6th in XR, off in Reduced effects).
+- World: `traffic.js` — three procedural cars follow a lane derived from the drive map, keep right, queue (including behind you), honk when blocked then squeeze past, flash back at high beams, answer the horn, and are solid to the drive model. `?traffic=0` disables; `tests/drive-route.mjs` uses it (its autopilot reads the map only).
+- Tests: `npm test` 14 (new selector, cruise, condensation, gauges, radio, door tests), new `tests/interactivity.mjs` (39 checks incl. desktop and VR wheel steering), `interior-controls`, `browser`, `audio`, `music`, `atmosphere`, `drive-map`, `drive-route`, guide rebuilt + `material-guide` all pass.
+- Still not verified: physical Quest 3 (grip reach and feel, haptics strength, audibility of the new audio), traffic performance on a headset.
 
 ## 2026-10-16 — Blender-authored seats (revision seats-authored-1)
 - The code-built seat boxes are replaced by six Blender-authored meshes from `authoring/author_driver_geometry.py` (same pipeline as the dash), exported into `driverGeometry.json` in seat-local coordinates and placed twice at runtime (driver x -0.36, passenger x 0.50): rolled cushion shell with bolster rolls rising from the front edge, puffed 2x2 stitched cushion panels, wrap-around backrest bolsters with a horizontal seam pinch, upper/lower backrest panels with a lumbar swell, a large rounded headrest and two bright stalks.
@@ -77,6 +90,6 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 ## Open items
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
 - Pillars/roof/doors improved but code-built and visually estimated; seats are now Blender-authored but still visually estimated. Factory lettering and control proportions still approximate.
-- Driving: whole alley with kinematic steering and map collision; no body physics or traffic. Steering feel/yaw cap needs a headset check.
+- Driving: whole alley with kinematic steering, map collision and simple traffic; no body physics or pedestrians. Steering feel/yaw cap and hand-on-wheel steering need a headset check.
 - Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).
