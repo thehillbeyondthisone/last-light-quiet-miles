@@ -1,6 +1,6 @@
 # Z31 driver-view fidelity pass
 
-Canonical project: C:\Users\fillt\source\repos\threejs-conference-z31
+Canonical project: C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31 (moved from C:\Users\fillt\source\repos\threejs-conference-z31; see HISTORY.md)
 
 Launch Play Z31 Upstream.cmd, or run node launch.mjs from this folder. The loopback game is http://127.0.0.1:5196/. Explore Z31 Materials.cmd opens the local materials guide. Z31 Materials Guide.html is the self-contained offline copy; it uses the same cockpit geometry/material code.
 

@@ -2,10 +2,18 @@
 
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
-## Current state (as of 2026-10-11)
+## Current state (as of 2026-10-15)
 - Active revision: **driver-fidelity-1**. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
-- Git: still on detached upstream HEAD `8cc2059` (ektogamat/threejs-conference). **All Z31 work is uncommitted.** Rollback points are folder copies in `checkpoints/`.
+- Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
+- Git: local branch **`z31`** on top of upstream `8cc2059` (ektogamat/threejs-conference). Nothing pushed. `git` is not on PATH here; GitHub Desktop's bundled git works (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
+- Sparse checkout (non-cone) includes root files plus `.cursor/ docs/ src/ authoring/ evidence/ tests/ guide-build/ public/notices/`. The rest of upstream `public/` (audio, video, models, fonts) is deliberately excluded; those assets are served from `local-reference-assets/`.
+- Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
+
+## 2026-10-15 — Housekeeping
+- Project now lives under OneDrive at the path above; docs updated.
+- Verified at the new location: `npm run build` (large-chunk warning), 6 state tests and `tests/browser.mjs` pass with no console errors or failed requests.
+- All Z31 work committed to local branch `z31` (`34fb13c`); sparse-checkout widened so tests/evidence/authoring are tracked.
 
 ## 2026-10-11
 - Added this HISTORY.md (no code changes).
@@ -34,7 +42,6 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 
 ## Open items
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
-- Commit work to a local branch.
 - Seats/doors/pillars, factory lettering, control proportions still approximate.
 - Route is a finite 40 m mirrored alley loop; no steering-following road, physics or collision.
 - Large-bundle build warning; first-load shader hitches on XR entry.

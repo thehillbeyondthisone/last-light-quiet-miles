@@ -4,7 +4,7 @@ Relocated on 7 October 2026 to C:\Users\fillt\source\repos\threejs-conference-z3
 
 # Z31 in the original Threejs-Punk city
 
-Local project: `C:\Users\fillt\source\repos\threejs-conference-z31`.
+Local project: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31` (previously `C:\Users\fillt\source\repos\threejs-conference-z31`). Work is committed on the local `z31` branch.
 
 Open **http://127.0.0.1:5196/** on Toast in Chrome, or double-click **Play Z31 Upstream.cmd**. With Steam Link connected and SteamVR ready, sit facing forward and click **Enter VR**. A/X recenters; B/Y parks; trigger rays operate the cockpit; thumbsticks control throttle and steering. Entry starts parked. One unit is one meter. The earlier procedural prototype remains at **http://127.0.0.1:5195/**.
 
