@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T04:17:53.249Z",
+  "testedAt": "2026-10-16T04:25:33.067Z",
   "checks": [
     "750 actual GPU particle positions are finite and change over time",
     "height RT contains elevated building surfaces",
@@ -7,7 +7,7 @@
   ],
   "sampled": 750,
   "penetrating": 0,
-  "minClearance": 0.19920825958251953,
+  "minClearance": 0.44495201110839844,
   "pixelType": "Uint16Array",
   "heightMaximum": 38.6875,
   "diagnostics": {
@@ -64,7 +64,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 799
+        "buildMs": 709
       },
       "videoBillboards": true,
       "low": false
@@ -102,12 +102,12 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 435,
-    "triangles": 1891562,
+    "calls": 432,
+    "triangles": 1910002,
     "fps": 4,
     "frameMs": {
       "median": 16.700000000000728,
-      "p95": 66.70000000000073,
+      "p95": 66.79999999999927,
       "sampleCount": 74,
       "windowFrames": 240
     },

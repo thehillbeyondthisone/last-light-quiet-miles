@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T04:16:33.773Z",
+  "testedAt": "2026-10-16T04:24:01.482Z",
   "checks": [
     "mouse physical target 0 lights",
     "mouse physical target 1 hazards",
@@ -48,14 +48,14 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 132,
+      "heightUpdates": 134,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
       "reflectionInXR": true,
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
-        49,
+        50,
         49
       ],
       "publicAssetsUsed": {
@@ -92,7 +92,7 @@
             "z": 44.9
           }
         ],
-        "buildMs": 723
+        "buildMs": 742
       },
       "videoBillboards": true,
       "low": false
@@ -107,7 +107,7 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 393,
+      "frames": 397,
       "views": 2,
       "controllers": 2,
       "rawPosition": {
@@ -132,14 +132,14 @@
       "pending": 0,
       "linked": 34,
       "completed": 34,
-      "lastCompletedAt": 9780.09999999404
+      "lastCompletedAt": 9757.300000011921
     },
-    "calls": 362,
-    "triangles": 1344136,
+    "calls": 366,
+    "triangles": 1363264,
     "fps": 56,
     "frameMs": {
-      "median": 16.69999998807907,
-      "p95": 18.5,
+      "median": 16.600000023841858,
+      "p95": 18.19999998807907,
       "sampleCount": 240,
       "windowFrames": 240
     },
@@ -153,7 +153,7 @@
       "source": "local file",
       "title": "NSANE (REDUX)",
       "mediaPaused": false,
-      "mediaTime": 4.275125,
+      "mediaTime": 4.306134,
       "mediaDuration": 237.816,
       "volume": 0.33,
       "error": false,
@@ -170,7 +170,7 @@
       "targetSpeed": 55,
       "steer": 0,
       "lane": 0,
-      "travel": 0.745935302572729,
+      "travel": 0.794081013189147,
       "rpm": 0,
       "hazards": true,
       "rain": true,
@@ -180,12 +180,12 @@
       "mapLight": true,
       "window": true,
       "muted": false,
-      "trip": 0.745935302572729,
+      "trip": 0.794081013189147,
       "dimmer": 0.4,
-      "hornAt": 5.005800000017879,
+      "hornAt": 5.07730000001788,
       "parked": true,
       "x": 0,
-      "z": -0.745935302572729,
+      "z": -0.794081013189147,
       "heading": 0,
       "bumped": false
     }

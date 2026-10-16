@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-07T20:33:35.393Z",
+  "testedAt": "2026-10-16T04:24:18.837Z",
   "checks": [
     "unchanged parked instruments do not repaint/upload",
     "speed visible change refreshes instruments",

@@ -3,12 +3,21 @@
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
 ## Current state (as of 2026-10-15)
-- Active revision: **driver-fidelity-1**. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
+- Active revision: **cabin-shell-1** (cockpit), with drivable alley. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
 - Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
 - Git: local branch **`z31`** on top of upstream `8cc2059` (ektogamat/threejs-conference). Nothing pushed. `git` is not on PATH here; GitHub Desktop's bundled git works (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
 - Sparse checkout (non-cone) includes root files plus `.cursor/ docs/ src/ authoring/ evidence/ tests/ guide-build/ public/notices/`. The rest of upstream `public/` (audio, video, models, fonts) is deliberately excluded; those assets are served from `local-reference-assets/`.
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
+
+## 2026-10-15 — Cabin shell, seats and doors (revision cabin-shell-1)
+- Reference: RM Sotheby's photos of the same 1984 Anniversary car (`evidence/interior-research/rm-anniversary-19.webp`, `-supplement.webp`), already in the provenance record.
+- The round "roll-cage" tubes are replaced by broad molded A-pillar trims angled toward the driver, a padded header, trimmed roof rails, a 26 cm T-bar, smoked T-top glass and two folded sun visors with hinge rods and clips. Side glass now follows the door opening on both sides (the passenger pane still drops with the window switch).
+- Seats: diamond quilt replaced by puffed 2x2 cushion panels and a 2x3 backrest insert, rounder bolsters, larger separate headrest. Doors: padded top roll and chrome lock knob.
+- An invisible roof footprint (colour/depth writes off) is seen only by the rain height pass, so rain stops on the roof instead of falling into the cabin (height map reads 1.65-1.67 m over the cabin).
+- Geometry is code-built (RoundedBox strips), not Blender-authored; proportions are visually estimated from photos.
+- Portable `Z31 Materials Guide.html` rebuilt from the new cockpit code; guide tests pass.
+- Captures: `evidence/cabin-{before,after}-*.png` (local only), script `tests/cabin-views.mjs`.
 
 ## 2026-10-15 — Drivable alley (steering, collision)
 - Replaced the 40 m ping-pong preview (the city slid backwards for half of every cycle) with a route pose `x, z, heading` in `state.js`: kinematic bicycle model (2.32 m wheelbase, speed-sensitive steering, yaw rate capped at 0.6 rad/s for seated VR), reverse to 12 km/h from a stop, slide-along/stop on contact with a haptic pulse. The city frame takes the inverse car transform; cockpit/XR rig stay at the origin; moon + casters ride the frame so the cached shadow map stays valid.
@@ -59,7 +68,7 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 
 ## Open items
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
-- Seats/doors/pillars, factory lettering, control proportions still approximate.
+- Pillars/roof/seats/doors improved but code-built and visually estimated; seat contours are still boxy next to the photos (a Blender pass like the dash would help). Factory lettering and control proportions still approximate.
 - Driving: whole alley with kinematic steering and map collision; no body physics or traffic. Steering feel/yaw cap needs a headset check.
 - Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).

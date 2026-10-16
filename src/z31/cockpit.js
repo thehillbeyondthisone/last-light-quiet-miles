@@ -40,6 +40,14 @@ export function createCockpit(scene,targets){
     const g=new THREE.ExtrudeGeometry(shape(points),{depth,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:4});
     const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);return add(m,parent);
   }
+  // Rounded trim strip from a to b; its broad face turns toward `inward` (a cabin-facing hint).
+  function trim(a,b,width,depth,mat,inward,round=.012){
+    const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),along=B.clone().sub(A),length=along.length();along.normalize();
+    const n=new THREE.Vector3(...inward);n.addScaledVector(along,-n.dot(along)).normalize();const across=new THREE.Vector3().crossVectors(along,n);
+    const m=new THREE.Mesh(new RoundedBoxGeometry(width,length,depth,2,Math.min(round,width/2,depth/2)),mat);
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,along,n));m.position.copy(A).add(B).multiplyScalar(.5);return add(m);
+  }
+  function slab(w,h,d,x,y,z,rx,ry,rz,mat,round=.01,parent=car){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,Math.min(round,w/2,h/2,d/2)),mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);return add(m,parent);}
   function control(id,text,x,y,z,w=.052,h=.023,parent=car,{face=graphite,minW=.045,minH=.032}={}){
     const unit=new THREE.Group();unit.position.set(x,y,z);parent.add(unit);
     box(w+.005,h+.005,.010,0,0,-.004,black,unit,.002,false);
@@ -223,20 +231,23 @@ export function createCockpit(scene,targets){
   box(.250,.068,.265,.188,.490,.410,leather,car,.016);
   beam([.355,.495,.268],[.355,.531,.018],.017,black,car);
   box(.044,.030,.105,.355,.532,.079,leather,car,.013);
-  // Seats: large diamond stitching and continuous curved bolsters, black leather.
+  // Seats (RM Sotheby's Anniversary cabin photos): puffed 2x2 cushion panels, 2x3 backrest
+  // insert, rolled wrap-around bolsters, large separate headrest, gold 50th crest.
   const crest=canvasTexture(256,256,(c)=>{c.clearRect(0,0,256,256);c.strokeStyle='#9d8455';c.lineWidth=3;c.beginPath();c.arc(128,128,69,0,Math.PI*2);c.stroke();c.fillStyle='#a28a5b';c.font='18px Arial';c.textAlign='center';c.fillText('NISSAN',128,108);c.font='bold 39px Arial';c.fillText('50',128,145);c.font='12px Arial';c.fillText('ANNIVERSARY',128,168);}).texture;
   const crestMaterial=new THREE.MeshBasicMaterial({map:crest,transparent:true,toneMapped:false,alphaTest:.1});
 
   for(const x of [-.36,.50]){
-    box(.431,.120,.535,x,.337,.435,leather,car,.040);
-    box(.283,.014,.417,x,.404,.415,quiltMat,car,.006);
-    for(let side of [-1,1])box(.079,.120,.520,x+side*.191,.402,.436,leather,car,.034);
+    box(.431,.120,.535,x,.337,.435,leather,car,.050);
+    box(.290,.010,.430,x,.398,.415,quiltMat,car,.004);
+    for(let i of [-1,1])for(let k of [-1,1])box(.136,.032,.200,x+i*.071,.410,.415+k*.103,leather,car,.015);
+    for(let side of [-1,1])box(.085,.135,.520,x+side*.191,.410,.436,leather,car,.040);
     const back=new THREE.Group();back.position.set(x,.454,.700);back.rotation.x=.12;car.add(back);
     polygon([[-.185,-.017],[.185,-.017],[.207,.249],[.181,.412],[.129,.456],[-.129,.456],[-.181,.412],[-.207,.249]],.107,0,0,-.060,leather,back,.017);
-    box(.281,.312,.018,0,.152,-.088,quiltMat,back,.010,false);
-    for(let side of [-1,1])box(.072,.425,.116,side*.177,.222,-.033,leather,back,.027,false);
-    box(.270,.169,.138,0,.512,.023,leather,back,.053,false);
-    for(let side of [-1,1])beam([side*.070,.430,.009],[side*.070,.470,.009],.004,silver,back);
+    box(.281,.312,.012,0,.152,-.084,quiltMat,back,.006,false);
+    for(let i of [-1,1])for(let row=0;row<3;row++)box(.134,.096,.026,i*.069,.050+row*.102,-.093,leather,back,.012,false);
+    for(let side of [-1,1])box(.080,.430,.128,side*.180,.222,-.040,leather,back,.036,false);
+    box(.290,.198,.122,0,.540,.020,leather,back,.058,false);
+    for(let side of [-1,1])beam([side*.070,.430,.009],[side*.070,.452,.009],.004,silver,back);
     const badge=new THREE.Mesh(new THREE.PlaneGeometry(.062,.064),crestMaterial);badge.position.set(0,.365,-.103);badge.rotation.y=Math.PI;back.add(badge);
     beam([x-.166,.408,.178],[x+.166,.408,.178],.0015,graphite,car);
     box(.024,.028,.043,x+.230,.438,.503,graphite,car,.005);
@@ -256,11 +267,30 @@ export function createCockpit(scene,targets){
     box(.012,.007,.173,side*.713,.505,.129,silver);
     if(side===-1){const windowControl=control('window','',side*.697,.565,.083,.036,.063);windowControl.rotation.x=-Math.PI/2;}
     const courtesy=new THREE.Mesh(new THREE.BoxGeometry(.018,.034,.072),new THREE.MeshStandardMaterial({color:0x962421,roughness:.48}));courtesy.position.set(side*.706,.419,.327);add(courtesy);
+    // Padded top roll under the glass and a chrome lock knob at the rear of the sill.
+    box(.062,.036,1.30,side*.742,.851,.098,vinyl,car,.016);
+    const lock=new THREE.Mesh(new THREE.CylinderGeometry(.0065,.0075,.034,12),silver);lock.position.set(side*.726,.884,.585);add(lock);
   }
   // Existing windshield, wipers and glass behavior retained.
-  beam([-.753,.91,-.953],[-.699,1.575,-.579],.028,leather,car);beam([.753,.91,-.953],[.699,1.575,-.579],.028,leather,car);
-  beam([-.699,1.575,-.579],[.699,1.575,-.579],.033,leather,car);beam([-.70,1.575,-.58],[-.71,1.617,.80],.030,leather,car);
-  beam([.70,1.575,-.58],[.71,1.617,.80],.030,leather,car);beam([0,1.584,-.58],[0,1.615,.82],.041,leather,car);box(1.48,.055,.134,0,1.63,.852,leather,car,.018);
+  // Cabin shell (replaces the earlier round tubes): broad molded A-pillar trims angled toward
+  // the driver, padded header, trimmed roof rails, a 26 cm T-bar between smoked T-top glass
+  // panels, folded sun visors and side glass shaped to the door opening.
+  for(const side of [-1,1]){
+    trim([side*.748,.93,-.975],[side*.700,1.565,-.600],.092,.048,vinyl,[-side*.55,-.45,.75],.016);
+    trim([side*.703,1.592,-.565],[side*.716,1.626,.800],.088,.046,vinyl,[-side*.45,-.9,0],.016);
+    // Sun visor folded up against the header on a hinge rod, with a clip at the inner end.
+    slab(.345,.024,.152,side*.355,1.548,-.497,-.10,0,0,vinyl,.011);
+    beam([side*.545,1.568,-.565],[side*.53,1.555,-.565],.0045,graphite,car);
+    box(.020,.016,.026,side*.172,1.570,-.555,graphite,car,.004);
+  }
+  trim([-.705,1.585,-.600],[.705,1.585,-.600],.110,.054,vinyl,[0,-.65,.76],.018);
+  trim([0,1.606,-.548],[0,1.636,.812],.262,.040,vinyl,[0,-1,0],.016);
+  box(1.48,.055,.134,0,1.63,.852,leather,car,.018);
+  const smoked=new THREE.MeshBasicMaterial({color:0x05070b,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
+  for(const side of [-1,1]){const t=new THREE.Mesh(new THREE.PlaneGeometry(.53,1.33),smoked);t.rotation.x=-Math.PI/2;t.position.set(side*.40,1.648,.118);add(t);}
+  // Invisible roof footprint: only the top-down rain height pass sees it (colour/depth off).
+  const rainRoof=new THREE.Mesh(new THREE.BoxGeometry(1.46,.02,1.42),new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}));rainRoof.position.set(0,1.66,.12);rainRoof.name='Roof rain footprint';car.add(rainRoof);
+  const sideGlassShape=shape([[-.925,.862],[-.615,1.535],[.785,1.585],[.785,.862]]);
   box(1.366,.099,.962,0,.855,-1.45,paint,car,.018);box(.033,.03,.85,0,.913,-1.4,paint);
   beam([0,1.563,-.577],[0,1.483,-.65],.012,graphite,car);box(.255,.078,.024,0,1.479,-.645,black,car,.01);
   const mirror=canvasTexture(384,128,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#071b31');g.addColorStop(.52,'#39374f');g.addColorStop(1,'#080f16');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#0c1625';for(let i=0;i<12;i++)c.fillRect(i*34,random()*60,25,85);c.fillStyle='#ecb88f';c.fillRect(191,77,4,3);c.fillRect(209,77,4,3);});
@@ -269,7 +299,12 @@ export function createCockpit(scene,targets){
   const beadMat=new THREE.MeshBasicMaterial({color:0x9bbfca,transparent:true,opacity:.20,depthWrite:false});const beads=new THREE.InstancedMesh(new THREE.SphereGeometry(1,5,4),beadMat,130);
   const beadData=Array.from({length:130},()=>({x:(random()-.5)*1.37,y:(random()-.5)*.58,r:.0012+random()*.0018,speed:.008+random()*.014}));glass.add(beads);beads.frustumCulled=false;
   const dummy=new THREE.Object3D(),wipers=[];for(const x of [-.335,.365]){const arm=new THREE.Group();arm.position.set(x,-.277,.012);glass.add(arm);beam([0,0,0],[.01,.25,.013],.0045,black,arm);beam([.01,.20,.016],[.01,.462,.016],.007,graphite,arm);wipers.push(arm);}
-  const passengerGlass=new THREE.Mesh(new THREE.PlaneGeometry(1.13,.49),new THREE.MeshBasicMaterial({color:0x93b9c7,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false}));passengerGlass.rotation.y=Math.PI/2;passengerGlass.position.set(.742,1.115,.109);car.add(passengerGlass);
+  // Side glass follows the door opening (shape x = car z, y = height); the passenger pane drops
+  // into the door with the window switch, the driver pane stays closed.
+  const sideGlassMaterial=new THREE.MeshBasicMaterial({color:0x93b9c7,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false});
+  const sideGlassGeometry=new THREE.ShapeGeometry(sideGlassShape).rotateY(-Math.PI/2);
+  const passengerGlass=new THREE.Mesh(sideGlassGeometry,sideGlassMaterial);passengerGlass.position.set(.742,0,0);car.add(passengerGlass);
+  const driverGlass=new THREE.Mesh(sideGlassGeometry.clone(),sideGlassMaterial);driverGlass.position.set(-.742,0,0);add(driverGlass);
   const mapLight=new THREE.PointLight(0xffd19b,0,1.8,2);mapLight.position.set(.21,1.51,.015);scene.add(mapLight);
   glow(glowTexture(),0xf0b576,.08,car,[-.08,.770,-.38]).material.opacity=.10;
   // Static pieces, including all print/button/vent meshes, are merged by material
@@ -291,7 +326,7 @@ export function createCockpit(scene,targets){
   let displayTimer=1,low=false,wiperPhase=0,lastTape=null,lastAux=null;
   function update(s,dt,time){
     accelerationPointer.rotation.z=-Math.max(-1,Math.min(1,s.steer))*.70;wheel.rotation.z=-s.steer*.5;key.rotation.z=s.ignition?-.65:0;mapLight.intensity=s.mapLight?1.5:0;
-    passengerGlass.position.y+=((s.window?.864:1.115)-passengerGlass.position.y)*Math.min(1,dt*2.5);
+    passengerGlass.position.y+=((s.window?-.70:0)-passengerGlass.position.y)*Math.min(1,dt*2.5);
     wiperPhase+=dt*(s.wipers===2?3.4:1.9);for(const arm of wipers){const target=s.wipers?.62+Math.sin(wiperPhase)*.92:1.48;arm.rotation.z+=(target-arm.rotation.z)*Math.min(1,dt*14);}
     beads.visible=s.rain&&!low;beadMat.opacity=s.wipers?.085:.20;if(beads.visible){beadData.forEach((b,i)=>{b.y-=dt*b.speed;if(b.y<-.29)b.y=.29;dummy.position.set(b.x,b.y,.002);dummy.scale.set(b.r,b.r*(1.8+b.speed*90),b.r*.35);dummy.rotation.set(0,0,0);dummy.updateMatrix();beads.setMatrixAt(i,dummy.matrix);});beads.instanceMatrix.needsUpdate=true;}
     displayTimer+=dt;if(displayTimer>.10){displayTimer=0;instruments.draw(s,time);dashMaterial.color.setScalar(s.dimmer);
@@ -302,7 +337,7 @@ export function createCockpit(scene,targets){
     }
   }
   instruments.draw({ignition:false,lights:1,hazards:false,parked:true,speed:0,rpm:0,trip:0,dimmer:1},0);
-  return{update,setQuality:value=>low=value,car,wheel,instruments,diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'driver-fidelity-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3,0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
+  return{update,setQuality:value=>low=value,car,wheel,instruments,diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'cabin-shell-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3,0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }
 
 
