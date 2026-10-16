@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T03:49:09.846Z",
+  "testedAt": "2026-10-16T04:15:53.611Z",
   "browser": "Installed Chrome 154, headless, hardware ANGLE/D3D11; XR via IWER simulation with test-only framebuffer adapter",
   "checks": [
     "page, scene and named UI load without error overlay",
@@ -42,7 +42,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 2,
+      "heightUpdates": 1,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -68,7 +68,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 789
+      },
       "videoBillboards": true,
       "low": false
     },
@@ -105,13 +124,13 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 435,
-    "triangles": 1891562,
+    "calls": 186,
+    "triangles": 671993,
     "fps": 0,
     "frameMs": {
-      "median": 183.3000000000011,
-      "p95": 10816.3,
-      "sampleCount": 5,
+      "median": 4116.5,
+      "p95": 9716.4,
+      "sampleCount": 4,
       "windowFrames": 240
     },
     "seat": [
@@ -154,7 +173,11 @@
       "trip": 0,
       "dimmer": 1,
       "hornAt": -10,
-      "parked": true
+      "parked": true,
+      "x": 0,
+      "z": 0,
+      "heading": 0,
+      "bumped": false
     }
   },
   "desktop": {
@@ -167,7 +190,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 115,
+      "heightUpdates": 112,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -193,7 +216,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 789
+      },
       "videoBillboards": true,
       "low": false
     },
@@ -230,13 +272,13 @@
       "completed": 0,
       "lastCompletedAt": 0
     },
-    "calls": 167,
-    "triangles": 613089,
-    "fps": 58,
+    "calls": 326,
+    "triangles": 1307471,
+    "fps": 59,
     "frameMs": {
-      "median": 16.700000000000728,
+      "median": 16.69999999999709,
       "p95": 16.799999999999272,
-      "sampleCount": 153,
+      "sampleCount": 152,
       "windowFrames": 240
     },
     "seat": [
@@ -249,7 +291,7 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.034021,
+      "mediaTime": 0.039233,
       "mediaDuration": 2,
       "volume": 0.27,
       "error": false,
@@ -262,12 +304,12 @@
       "lights": 1,
       "wipers": 0,
       "cruise": true,
-      "speed": 47.456447799293635,
+      "speed": 47.354989710958726,
       "targetSpeed": 55,
-      "steer": 2.991617821335333e-8,
-      "lane": 0.005376804743584519,
-      "travel": 35.847945465799626,
-      "rpm": 2630.8014641724517,
+      "steer": 3.657070866183447e-8,
+      "lane": 0.0054153884063141595,
+      "travel": 33.89732185999032,
+      "rpm": 2626.8445987273903,
       "hazards": true,
       "rain": true,
       "tape": false,
@@ -276,10 +318,14 @@
       "mapLight": false,
       "window": true,
       "muted": false,
-      "trip": 35.847945465799626,
+      "trip": 33.89732185999032,
       "dimmer": 1,
       "hornAt": -10,
-      "parked": false
+      "parked": false,
+      "x": 1.2769535290947285,
+      "z": -33.85972508221283,
+      "heading": -0.05926869312351139,
+      "bumped": false
     }
   },
   "low": {
@@ -292,7 +338,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 64,
+      "heightUpdates": 61,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": false,
@@ -318,7 +364,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 789
+      },
       "videoBillboards": true,
       "low": true
     },
@@ -357,11 +422,11 @@
     },
     "calls": 171,
     "triangles": 665081,
-    "fps": 9,
+    "fps": 10,
     "frameMs": {
-      "median": 16.799999999999272,
-      "p95": 100,
-      "sampleCount": 6,
+      "median": 16.700000000000728,
+      "p95": 66.59999999999854,
+      "sampleCount": 8,
       "windowFrames": 240
     },
     "seat": [
@@ -374,7 +439,7 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.034021,
+      "mediaTime": 0.039233,
       "mediaDuration": 2,
       "volume": 0.27,
       "error": false,
@@ -389,9 +454,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.1968592198987957,
-      "lane": 0.004995522820751702,
-      "travel": 14.276964938663747,
+      "steer": 0.19682933869430946,
+      "lane": 0.00499372073083344,
+      "travel": 12.546480986082493,
       "rpm": 780,
       "hazards": true,
       "rain": true,
@@ -401,10 +466,14 @@
       "mapLight": true,
       "window": true,
       "muted": false,
-      "trip": 14.276964938663747,
+      "trip": 12.546480986082493,
       "dimmer": 1,
       "hornAt": -10,
-      "parked": true
+      "parked": true,
+      "x": 0.015011421820521502,
+      "z": -12.546212503604613,
+      "heading": -0.05488647055975366,
+      "bumped": false
     }
   },
   "xr": {
@@ -417,7 +486,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 36,
+      "heightUpdates": 35,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
@@ -425,7 +494,7 @@
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
         12,
-        12
+        11
       ],
       "publicAssetsUsed": {
         "models": 2,
@@ -443,7 +512,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 715
+      },
       "videoBillboards": true,
       "low": false
     },
@@ -457,7 +545,7 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 97,
+      "frames": 94,
       "views": 2,
       "controllers": 2,
       "rawPosition": {
@@ -482,15 +570,15 @@
       "pending": 0,
       "linked": 34,
       "completed": 34,
-      "lastCompletedAt": 9915.90000000596
+      "lastCompletedAt": 10910.09999999404
     },
-    "calls": 360,
-    "triangles": 1341300,
+    "calls": 362,
+    "triangles": 1344300,
     "fps": 9,
     "frameMs": {
-      "median": 17.5,
-      "p95": 114.5,
-      "sampleCount": 96,
+      "median": 16.69999998807907,
+      "p95": 100.30000001192093,
+      "sampleCount": 93,
       "windowFrames": 240
     },
     "seat": [
@@ -518,9 +606,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.0018647677914672297,
-      "lane": 0.0015510301259722267,
-      "travel": 0.3665485499963482,
+      "steer": 0.008944031581786192,
+      "lane": 0.002053496298848872,
+      "travel": 0.42857112220871224,
       "rpm": 780,
       "hazards": false,
       "rain": true,
@@ -530,10 +618,14 @@
       "mapLight": false,
       "window": false,
       "muted": false,
-      "trip": 0.3665485499963482,
+      "trip": 0.42857112220871224,
       "dimmer": 1,
       "hornAt": -10,
-      "parked": true
+      "parked": true,
+      "x": 0.005001654166324146,
+      "z": -0.42852988811664755,
+      "heading": -0.023958336565100373,
+      "bumped": false
     }
   },
   "seated": {

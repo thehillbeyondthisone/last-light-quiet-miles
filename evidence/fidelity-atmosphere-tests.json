@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-07T20:33:58.724Z",
+  "testedAt": "2026-10-16T04:17:53.249Z",
   "checks": [
     "750 actual GPU particle positions are finite and change over time",
     "height RT contains elevated building surfaces",
@@ -7,7 +7,7 @@
   ],
   "sampled": 750,
   "penetrating": 0,
-  "minClearance": 0.5391330718994141,
+  "minClearance": 0.19920825958251953,
   "pixelType": "Uint16Array",
   "heightMaximum": 38.6875,
   "diagnostics": {
@@ -20,7 +20,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 28,
+      "heightUpdates": 25,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -46,7 +46,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 799
+      },
       "videoBillboards": true,
       "low": false
     },
@@ -75,13 +94,21 @@
         1
       ]
     },
-    "calls": 433,
-    "triangles": 1891558,
-    "fps": 3,
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 435,
+    "triangles": 1891562,
+    "fps": 4,
     "frameMs": {
       "median": 16.700000000000728,
-      "p95": 83.29999999999927,
-      "sampleCount": 83,
+      "p95": 66.70000000000073,
+      "sampleCount": 74,
       "windowFrames": 240
     },
     "seat": [
@@ -124,7 +151,11 @@
       "trip": 0,
       "dimmer": 1,
       "hornAt": -10,
-      "parked": true
+      "parked": true,
+      "x": 0,
+      "z": 0,
+      "heading": 0,
+      "bumped": false
     }
   },
   "errors": [],

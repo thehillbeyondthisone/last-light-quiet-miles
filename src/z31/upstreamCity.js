@@ -3,6 +3,7 @@ import {getGltfLoader} from '../world/loaders/createGltfLoaders.js';
 import {applyBillboardMaterials} from '../world/billboards/applyBillboardMaterials.js';
 import {loadEnvironmentMap,applyEnvironmentMap} from '../world/envMap.js';
 import {createScene} from '../world/scene.js';
+import {createDriveMap} from './driveMap.js';
 
 // Original city/billboard GLBs, meter scale 1. Only a rigid transform places the
 // author's starting alley at the seated cockpit. No replacement building model.
@@ -28,9 +29,15 @@ export async function createUpstreamCity({scene,renderer,camera}) {
   frame.add(moon,moon.target,fill,fill.target);renderer.shadowMap.enabled=true;
   scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=.35;});
   scene.background=new THREE.Color(0x080610);scene.fog=new THREE.Fog(0x161323,30,145);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x2b2932,roughness:.28}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=.025;ground.name='Original wet-ground footprint';scene.add(ground);
-  ground.receiveShadow=true;
+  // The city GLB has no street surface; this plane is the road. It covers the whole city
+  // footprint (the alley runs past 200 m) and rides in the city frame so pavement moves with
+  // the world. UVs scale with size to keep the original 400 m tiling density.
+  const cityBox=new THREE.Box3().setFromObject(city),cityCenter=cityBox.getCenter(new THREE.Vector3());
+  const groundSize=Math.ceil(Math.max(cityBox.max.x-cityBox.min.x,cityBox.max.z-cityBox.min.z))+20,groundGeometry=new THREE.PlaneGeometry(groundSize,groundSize);
+  groundGeometry.attributes.uv.array.forEach((v,i,a)=>a[i]=v*groundSize/400);
+  const ground=new THREE.Mesh(groundGeometry,new THREE.MeshStandardMaterial({color:0x2b2932,roughness:.28}));
+  ground.rotation.x=-Math.PI/2;ground.position.set(cityCenter.x,.025,cityCenter.z);ground.name='Original wet-ground footprint';scene.add(ground);
+  ground.receiveShadow=true;frame.attach(ground);
   const textures=new THREE.TextureLoader();
   const maps={albedo:textures.load('/textures/wet-puddles-albedo.jpg'),roughness:textures.load('/textures/wet-puddles-roughness.jpg'),normal:textures.load('/textures/wet-puddles-normal.jpg')};
   const sky={mesh:null};
@@ -39,14 +46,17 @@ export async function createUpstreamCity({scene,renderer,camera}) {
   for(const x of [-.47,.47]) {const light=new THREE.SpotLight(0xd7ddc6,38,70,.30,.65,1.4);light.position.set(x,.75,-1.72);light.target.position.set(x,.05,-24);scene.add(light,light.target);lights.push(light);}
   let low=false,meshCount=0,triangleCount=0;
   city.traverse(o=>{if(o.isMesh){meshCount++;triangleCount+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.castShadow=true;o.receiveShadow=true;}});
-  // Keep motion modest inside the real finite alley; extension can come later.
-  const basePosition=frame.position.clone(),forward=new THREE.Vector3(0,0,1);
+  const t0=performance.now(),driveMap=await createDriveMap({renderer,scene,root:frame,center:new THREE.Vector3(cityCenter.x,0,cityCenter.z),size:groundSize,resolution:1024,debug:new URLSearchParams(location.search).has('debug')}),driveMapMs=performance.now()-t0;
+  // The cockpit and XR rig stay at the origin; the city frame takes the inverse of the car's
+  // route pose (s.x, s.z, s.heading). Lights and shadow casters share the frame, so the
+  // cached shadow map stays valid while the city turns and moves.
+  frame.updateMatrix();const base=frame.matrix.clone(),carInverse=new THREE.Matrix4(),turn=new THREE.Matrix4();
   function update(s,dt){
-    const progress=(s.travel%80),offset=progress<40?progress:80-progress;
-    frame.position.copy(basePosition).addScaledVector(forward,offset);frame.position.x-=s.lane;
+    carInverse.makeTranslation(-s.x,0,-s.z).premultiply(turn.makeRotationY(-s.heading));
+    frame.matrix.multiplyMatrices(carInverse,base).decompose(frame.position,frame.quaternion,frame.scale);
     frame.updateMatrixWorld(true);moon.shadow.updateMatrices(moon);billboardSystem.billboard?.update(camera);
     lights.forEach(l=>l.intensity=s.lights===2?55:s.lights===1?38:0);
   }
-  return {update,mesh:ground,maps,sky,originalRain,isUpstreamCity:true,city,frame,billboards,billboardSystem,loopLength:80,
-    setQuality(value){low=value;},diagnostics:()=>({actualCity:true,originalScale:1,cityMeshCount:meshCount,cityTriangles:triangleCount,publicAssetsLocalEvaluation:true,route:'40m alley preview, mirrored return; no driving collision',videoBillboards:true,low})};
+  return {update,mesh:ground,maps,sky,originalRain,isUpstreamCity:true,city,frame,billboards,billboardSystem,loopLength:80,driveMap,driveMapMs,cityBox,
+    setQuality(value){low=value;},diagnostics:()=>({actualCity:true,originalScale:1,cityMeshCount:meshCount,cityTriangles:triangleCount,publicAssetsLocalEvaluation:true,route:'full alley, kinematic steering, drive-map collision',driveMap:{cell:driveMap.cell,drivableCells:driveMap.reachable,corridorEnds:driveMap.corridorEnds,buildMs:Math.round(driveMapMs)},videoBillboards:true,low})};
 }

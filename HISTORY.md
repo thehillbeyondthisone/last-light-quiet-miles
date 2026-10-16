@@ -10,6 +10,14 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
 
+## 2026-10-15 — Drivable alley (steering, collision)
+- Replaced the 40 m ping-pong preview (the city slid backwards for half of every cycle) with a route pose `x, z, heading` in `state.js`: kinematic bicycle model (2.32 m wheelbase, speed-sensitive steering, yaw rate capped at 0.6 rad/s for seated VR), reverse to 12 km/h from a stop, slide-along/stop on contact with a haptic pulse. The city frame takes the inverse car transform; cockpit/XR rig stay at the origin; moon + casters ride the frame so the cached shadow map stays valid.
+- `src/z31/driveMap.js`: one-time (~0.7 s) top-down passes in the collision-height style, no BVH dependency: clipped down + 4 oblique views for low obstacles and walls, an up view for low kiosk shells, roof heights (>18 m with area, so cables don't count) to find the street corridor, then a sealed flood fill. Result: the whole alley (~340 m, z +45 to -295) under the walkway and around the bend; stalls carved out.
+- Ground plane now covers the full city footprint (alley ran past the old 400 m plane) and moves with the city; UVs scaled to keep tiling density.
+- Instruments/HUD show speed magnitude and REVERSE.
+- Tests: `tests/state.test.mjs` (+2 kinematics/collision), `tests/drive-map.mjs` (map image `evidence/drive-map.png`), `tests/drive-route.mjs` (look-ahead autopilot drives ~256 m to z ≈ -220 with no errors). Debug hooks: `?debug` exposes `THREE` and map layers; `__nightDrive.inputOverride`.
+- Known: obstacle detection is geometric, so a few thin props may be missed or slightly over-blocked; no vehicle body physics (pitch/roll), no other traffic.
+
 ## 2026-10-15 — XR-entry shader stall + bundle split
 - Cause: the first stereo frame links ~34 ArrayCamera shader variants (per-eye camera uniform arrays) synchronously; ANGLE/D3D11 blocked that one frame ~10.4 s on every entry, warm cache or not.
 - `src/z31/asyncPipelines.js`: while presenting, new render pipelines link via `KHR_parallel_shader_compile`, polled each frame; r185 already skips objects whose pipeline isn't ready. `?asyncxr=0` restores the old behaviour.
@@ -52,6 +60,6 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 ## Open items
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
 - Seats/doors/pillars, factory lettering, control proportions still approximate.
-- Route is a finite 40 m mirrored alley loop; no steering-following road, physics or collision.
+- Driving: whole alley with kinematic steering and map collision; no body physics or traffic. Steering feel/yaw cap needs a headset check.
 - Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).

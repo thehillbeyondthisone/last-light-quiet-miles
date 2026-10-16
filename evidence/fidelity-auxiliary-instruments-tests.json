@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-07T21:02:26.862Z",
+  "testedAt": "2026-10-16T04:16:46.917Z",
   "checks": [
     "full-resolution auxiliary dial artwork retains mipmapped filtering",
     "steering visibly moves the needle without repainting or uploading dial faces",

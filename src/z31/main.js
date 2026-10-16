@@ -16,6 +16,7 @@ import {FEATURES} from '../world/features.js';
 import './style.css';
 const params=new URLSearchParams(location.search);
 const minimal=params.get('pipeline')==='1';
+if(params.has('debug'))window.THREE=THREE;// test scripts (e.g. tests/drive-map.mjs) build cameras/targets
 let presentEmulator=null;
 if(params.get('xrtest')==='1'){
   const {XRDevice,metaQuest3}=await import('iwer');const device=new XRDevice(metaQuest3,{stereoEnabled:true});device.installRuntime({forceInstall:true});window.__xrDevice=device;
@@ -54,7 +55,7 @@ if(!minimal&&road.isUpstreamCity&&params.get('post')!=='0'){
   const updateCamera=renderer.xr.updateCamera.bind(renderer.xr);
   renderer.xr.updateCamera=source=>updateCamera(source===renderer.xr.getCamera()?camera:source);
 }
-let toastTimer,lastTime=0,elapsed=0,statsTime=0,frameTimes=[],fps=0,lookDrag=null;
+let toastTimer,lastTime=0,elapsed=0,lastBumpAt=-1,statsTime=0,frameTimes=[],fps=0,lookDrag=null;
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2600);}
 const audio=createTapeAudio(notify,{initialTape:{url:'/local-tape.mp3',name:'NSANE (REDUX)'}});
 function activate(id){
@@ -65,7 +66,7 @@ function activate(id){
 const xr=createXR({renderer,camera,rig,seat,targets,activate,notify,park:()=>activate('park')});
 function resetFrameStats(){lastTime=0;frameTimes=[];statsTime=0;}renderer.xr.addEventListener('sessionstart',resetFrameStats);renderer.xr.addEventListener('sessionend',resetFrameStats);
 renderer.xr.addEventListener('sessionstart',()=>asyncCompile.setEnabled(params.get('asyncxr')!=='0'));renderer.xr.addEventListener('sessionend',()=>asyncCompile.setEnabled(false));
-function syncUI(){document.querySelectorAll('[data-action]').forEach(b=>{const id=b.dataset.action;b.classList.toggle('active',!!state[id]&&id!=='volDown'&&id!=='volUp');b.setAttribute('aria-pressed',String(b.classList.contains('active')));});document.querySelector('#drive-state').textContent=state.speed>.5?(state.cruise?'CRUISE':'DRIVING'):'PARKED';document.querySelector('#speed').textContent=Math.round(state.speed);document.querySelector('#route').textContent=`EAST PORT / ${(state.travel/1000).toFixed(2)} km`;document.querySelector('#mute').textContent=state.muted?'Unmute':'Mute';document.body.classList.toggle('driving',state.speed>1);}
+function syncUI(){document.querySelectorAll('[data-action]').forEach(b=>{const id=b.dataset.action;b.classList.toggle('active',!!state[id]&&id!=='volDown'&&id!=='volUp');b.setAttribute('aria-pressed',String(b.classList.contains('active')));});document.querySelector('#drive-state').textContent=state.speed<-.5?'REVERSE':state.speed>.5?(state.cruise?'CRUISE':'DRIVING'):'PARKED';document.querySelector('#speed').textContent=Math.round(Math.abs(state.speed));document.querySelector('#route').textContent=`EAST PORT / ${(state.travel/1000).toFixed(2)} km`;document.querySelector('#mute').textContent=state.muted?'Unmute':'Mute';document.body.classList.toggle('driving',Math.abs(state.speed)>1);}
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.action)));
 document.querySelector('#drive').addEventListener('click',()=>{if(!state.ignition)activate('ignition');if(!state.cruise)activate('cruise');});
 document.querySelector('#recenter').addEventListener('click',()=>xr.recenter());
@@ -89,8 +90,9 @@ renderer.setAnimationLoop((time,frame)=>{
   const frameTime=Number.isFinite(time)?time:performance.now();
   const rawDelta=lastTime?Math.max(0,frameTime-lastTime):0,dt=Math.min(rawDelta/1000,.05);lastTime=frameTime;elapsed+=dt;
   const xrInput=xr.update(frame);if(renderer.xr.isPresenting)renderer.xr.updateCamera(camera);
-  const input={throttle:xrInput.throttle||((keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')||keys.has('KeyS')?1:0)),steer:xrInput.steer||((keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0))};
-  tick(state,dt,input);road.update(state,dt,elapsed);cockpit.update(state,dt,elapsed);audio?.update?.(state);atmosphere?.update(state,dt);
+  const input=window.__nightDrive?.inputOverride?.()||{throttle:xrInput.throttle||((keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')||keys.has('KeyS')?1:0)),steer:xrInput.steer||((keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0))};
+  tick(state,dt,input,road.driveMap||null);road.update(state,dt,elapsed);
+  if(state.bumped&&elapsed-lastBumpAt>.5){lastBumpAt=elapsed;xr.pulse(.7,70);}cockpit.update(state,dt,elapsed);audio?.update?.(state);atmosphere?.update(state,dt);
   if(pipeline){if(renderer.xr.isPresenting)renderer.xr.updateCamera(camera);pipeline.syncCameras(camera);pipeline.post.render();}else renderer.render(scene,camera);
   if(renderer.xr.isPresenting)presentEmulator?.();
   if(rawDelta>0){frameTimes.push(rawDelta);if(frameTimes.length>240)frameTimes.shift();}statsTime+=dt;if(statsTime>.4){fps=Math.round(1000/(frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length));document.querySelector('#perf').textContent=`${fps} fps · ${renderer.info.render.drawCalls} calls`;statsTime=0;syncUI();}

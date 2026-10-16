@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T03:49:52.757Z",
+  "testedAt": "2026-10-16T04:16:33.773Z",
   "checks": [
     "mouse physical target 0 lights",
     "mouse physical target 1 hazards",
@@ -48,15 +48,15 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 145,
+      "heightUpdates": 132,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
       "reflectionInXR": true,
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
-        54,
-        53
+        49,
+        49
       ],
       "publicAssetsUsed": {
         "models": 2,
@@ -74,7 +74,26 @@
       "cityMeshCount": 78,
       "cityTriangles": 587824,
       "publicAssetsLocalEvaluation": true,
-      "route": "40m alley preview, mirrored return; no driving collision",
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 723
+      },
       "videoBillboards": true,
       "low": false
     },
@@ -88,7 +107,7 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 431,
+      "frames": 393,
       "views": 2,
       "controllers": 2,
       "rawPosition": {
@@ -113,14 +132,14 @@
       "pending": 0,
       "linked": 34,
       "completed": 34,
-      "lastCompletedAt": 9679.799999982119
+      "lastCompletedAt": 9780.09999999404
     },
-    "calls": 360,
-    "triangles": 1341136,
-    "fps": 51,
+    "calls": 362,
+    "triangles": 1344136,
+    "fps": 56,
     "frameMs": {
-      "median": 16.799999982118607,
-      "p95": 23.400000005960464,
+      "median": 16.69999998807907,
+      "p95": 18.5,
       "sampleCount": 240,
       "windowFrames": 240
     },
@@ -134,7 +153,7 @@
       "source": "local file",
       "title": "NSANE (REDUX)",
       "mediaPaused": false,
-      "mediaTime": 5.042025,
+      "mediaTime": 4.275125,
       "mediaDuration": 237.816,
       "volume": 0.33,
       "error": false,
@@ -151,7 +170,7 @@
       "targetSpeed": 55,
       "steer": 0,
       "lane": 0,
-      "travel": 0.7812996833420627,
+      "travel": 0.745935302572729,
       "rpm": 0,
       "hazards": true,
       "rain": true,
@@ -161,10 +180,14 @@
       "mapLight": true,
       "window": true,
       "muted": false,
-      "trip": 0.7812996833420627,
+      "trip": 0.745935302572729,
       "dimmer": 0.4,
-      "hornAt": 5.609199999994036,
-      "parked": true
+      "hornAt": 5.005800000017879,
+      "parked": true,
+      "x": 0,
+      "z": -0.745935302572729,
+      "heading": 0,
+      "bumped": false
     }
   },
   "errors": [],

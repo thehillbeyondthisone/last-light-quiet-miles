@@ -62,5 +62,6 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park}
     }
     return lastInput;
   }
-  return {update,recenter,check,diagnostics:()=>({presenting:renderer.xr.isPresenting,frames,views,controllers:controllers.filter(c=>c.userData.source).length,rawPosition:rawPose?{x:rawPose.position.x,y:rawPose.position.y,z:rawPose.position.z}:null,rigPosition:rig.position.toArray(),worldScale:rig.scale.toArray()})};
+  function pulse(intensity,ms){for(const c of controllers)c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse?.(intensity,ms)?.catch?.(()=>{});}
+  return {update,recenter,check,pulse,diagnostics:()=>({presenting:renderer.xr.isPresenting,frames,views,controllers:controllers.filter(c=>c.userData.source).length,rawPosition:rawPose?{x:rawPose.position.x,y:rawPose.position.y,z:rawPose.position.z}:null,rigPosition:rig.position.toArray(),worldScale:rig.scale.toArray()})};
 }

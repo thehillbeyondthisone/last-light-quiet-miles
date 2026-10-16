@@ -38,7 +38,7 @@ Run `npm run build`, `npm test`, `npm run test:browser`, `npm run test:audio`, `
 
 The build and six state tests pass; browser regression covers 29 controls, media and stereo checks. Final visual checks read both reflection targets from the GPU and record warnings/errors plus warmed timing. Timing at desktop 1920x1080 and IWER stereo 1280x720 is not a 72/90 Hz native Quest performance claim. First shader compilation can pause entry.
 
-The original scene is a finite alley. The current preview moves scenery over 40 meters and mirrors its return over an 80-meter cycle. Extended driving routes, steering-following navigation, vehicle physics and driving collision are deferred. The cockpit is an original, approximate Z31-inspired model, with a decorative rearview display; detailed body, footwell and trim refinement remains. The 1984 anniversary trim is provisional. No Z32 model is used.
+The original scene is a finite alley. Since 15 October 2026 the whole alley (about 340 m, under the walkway and around the bend) is drivable with kinematic steering, reverse, and collision against a drivable-area map built once at startup (`src/z31/driveMap.js`); see HISTORY.md. Vehicle body physics and traffic are not implemented. The cockpit is an original, approximate Z31-inspired model, with a decorative rearview display; detailed body, footwell and trim refinement remains. The 1984 anniversary trim is provisional. No Z32 model is used.
 
 ## Asset provenance
 
