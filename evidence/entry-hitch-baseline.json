@@ -1,0 +1,73 @@
+{
+ "url": "http://127.0.0.1:5196/",
+ "suffix": "baseline",
+ "recordedAt": "2026-10-16T03:38:18.660Z",
+ "note": "Headless Chrome, IWER emulated Quest 3 stereo at 1280x720. Not a native headset measurement.",
+ "results": [
+  {
+   "run": 0,
+   "readyMs": 12635,
+   "desktopFirst4s": {
+    "count": 2,
+    "maxInterval": 167.4,
+    "over50": 1,
+    "over100": 1,
+    "sumOver50": 167,
+    "topCpu": [
+     4453.1,
+     151.8
+    ]
+   },
+   "xrEntryFirst180": {
+    "count": 180,
+    "maxInterval": 10362.1,
+    "over50": 3,
+    "over100": 2,
+    "sumOver50": 10596,
+    "topCpu": [
+     10354,
+     75.9,
+     8.3,
+     8,
+     8
+    ]
+   },
+   "entryWallMs": 13612,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "readyMs": 2316,
+   "desktopFirst4s": {
+    "count": 191,
+    "maxInterval": 762.1,
+    "over50": 2,
+    "over100": 1,
+    "sumOver50": 836,
+    "topCpu": [
+     752.2,
+     16,
+     9.2,
+     9.1,
+     8.9
+    ]
+   },
+   "xrEntryFirst180": {
+    "count": 181,
+    "maxInterval": 10544,
+    "over50": 1,
+    "over100": 1,
+    "sumOver50": 10544,
+    "topCpu": [
+     10504.2,
+     47.3,
+     11.8,
+     10,
+     7.1
+    ]
+   },
+   "entryWallMs": 13627,
+   "errors": []
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-16T03:33:51.689Z",
+  "testedAt": "2026-10-16T03:49:09.846Z",
   "browser": "Installed Chrome 154, headless, hardware ANGLE/D3D11; XR via IWER simulation with test-only framebuffer adapter",
   "checks": [
     "page, scene and named UI load without error overlay",
@@ -42,7 +42,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 1,
+      "heightUpdates": 2,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -97,13 +97,21 @@
         1
       ]
     },
-    "calls": 186,
-    "triangles": 671993,
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 435,
+    "triangles": 1891562,
     "fps": 0,
     "frameMs": {
-      "median": 4649.799999999999,
-      "p95": 13366.3,
-      "sampleCount": 4,
+      "median": 183.3000000000011,
+      "p95": 10816.3,
+      "sampleCount": 5,
       "windowFrames": 240
     },
     "seat": [
@@ -214,11 +222,19 @@
         1
       ]
     },
-    "calls": 324,
-    "triangles": 1265286,
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 167,
+    "triangles": 613089,
     "fps": 58,
     "frameMs": {
-      "median": 16.69999999999709,
+      "median": 16.700000000000728,
       "p95": 16.799999999999272,
       "sampleCount": 153,
       "windowFrames": 240
@@ -233,7 +249,7 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.043363,
+      "mediaTime": 0.034021,
       "mediaDuration": 2,
       "volume": 0.27,
       "error": false,
@@ -246,12 +262,12 @@
       "lights": 1,
       "wipers": 0,
       "cruise": true,
-      "speed": 47.45644779929361,
+      "speed": 47.456447799293635,
       "targetSpeed": 55,
-      "steer": 2.9083859909489864e-8,
-      "lane": 0.0050960693096894,
-      "travel": 36.01941127748026,
-      "rpm": 2630.8014641724512,
+      "steer": 2.991617821335333e-8,
+      "lane": 0.005376804743584519,
+      "travel": 35.847945465799626,
+      "rpm": 2630.8014641724517,
       "hazards": true,
       "rain": true,
       "tape": false,
@@ -260,7 +276,7 @@
       "mapLight": false,
       "window": true,
       "muted": false,
-      "trip": 36.01941127748026,
+      "trip": 35.847945465799626,
       "dimmer": 1,
       "hornAt": -10,
       "parked": false
@@ -331,13 +347,21 @@
         1
       ]
     },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
     "calls": 171,
     "triangles": 665081,
-    "fps": 8,
+    "fps": 9,
     "frameMs": {
-      "median": 16.700000000000728,
-      "p95": 116.59999999999854,
-      "sampleCount": 5,
+      "median": 16.799999999999272,
+      "p95": 100,
+      "sampleCount": 6,
       "windowFrames": 240
     },
     "seat": [
@@ -350,7 +374,7 @@
       "source": "local file",
       "title": "local-audio-test.wav",
       "mediaPaused": true,
-      "mediaTime": 0.043363,
+      "mediaTime": 0.034021,
       "mediaDuration": 2,
       "volume": 0.27,
       "error": false,
@@ -365,9 +389,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.2115524207573543,
-      "lane": 0.004725484992215028,
-      "travel": 14.44670186362179,
+      "steer": 0.1968592198987957,
+      "lane": 0.004995522820751702,
+      "travel": 14.276964938663747,
       "rpm": 780,
       "hazards": true,
       "rain": true,
@@ -377,7 +401,7 @@
       "mapLight": true,
       "window": true,
       "muted": false,
-      "trip": 14.44670186362179,
+      "trip": 14.276964938663747,
       "dimmer": 1,
       "hornAt": -10,
       "parked": true
@@ -393,7 +417,7 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 35,
+      "heightUpdates": 36,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
@@ -401,7 +425,7 @@
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
         12,
-        11
+        12
       ],
       "publicAssetsUsed": {
         "models": 2,
@@ -433,7 +457,7 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 92,
+      "frames": 97,
       "views": 2,
       "controllers": 2,
       "rawPosition": {
@@ -452,13 +476,21 @@
         1
       ]
     },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 34,
+      "completed": 34,
+      "lastCompletedAt": 9915.90000000596
+    },
     "calls": 360,
     "triangles": 1341300,
-    "fps": 5,
+    "fps": 9,
     "frameMs": {
       "median": 17.5,
-      "p95": 67.40000000596046,
-      "sampleCount": 91,
+      "p95": 114.5,
+      "sampleCount": 96,
       "windowFrames": 240
     },
     "seat": [
@@ -486,9 +518,9 @@
       "cruise": false,
       "speed": 0,
       "targetSpeed": 55,
-      "steer": 0.002439969403794635,
-      "lane": 0.0016463639057653682,
-      "travel": 0.3843858763565536,
+      "steer": 0.0018647677914672297,
+      "lane": 0.0015510301259722267,
+      "travel": 0.3665485499963482,
       "rpm": 780,
       "hazards": false,
       "rain": true,
@@ -498,7 +530,7 @@
       "mapLight": false,
       "window": false,
       "muted": false,
-      "trip": 0.3843858763565536,
+      "trip": 0.3665485499963482,
       "dimmer": 1,
       "hornAt": -10,
       "parked": true

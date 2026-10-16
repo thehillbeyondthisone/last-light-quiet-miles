@@ -1,2 +1,5 @@
 import {defineConfig} from 'vite';
-export default defineConfig({build:{target:['chrome120','edge120'],rollupOptions:{input:{game:'index.html',materials:'materials.html'}}},server:{host:'127.0.0.1',port:5196,strictPort:true}});
+// three/webgpu is ~1 MB minified on its own, so it gets a separate long-lived vendor chunk and
+// the warning limit sits just above it. JSON (the authored cockpit meshes) is emitted as
+// JSON.parse(...) which parses faster than an equivalent object literal.
+export default defineConfig({json:{stringify:true},build:{target:['chrome120','edge120'],chunkSizeWarningLimit:1200,rollupOptions:{input:{game:'index.html',materials:'materials.html'},output:{manualChunks(id){if(id.includes('node_modules/three/'))return'three';}}}},server:{host:'127.0.0.1',port:5196,strictPort:true}});

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-07T20:32:34.632Z",
+  "testedAt": "2026-10-16T03:49:52.757Z",
   "checks": [
     "mouse physical target 0 lights",
     "mouse physical target 1 hazards",
@@ -48,15 +48,15 @@
       "dropCount": 750,
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 136,
+      "heightUpdates": 145,
       "reflectionResolutionScale": 0.35,
       "reflectionFrameSkip": 4,
       "reflectionActive": true,
       "reflectionInXR": true,
       "reflectionMode": "per-eye world-projected planar",
       "reflectionUpdates": [
-        50,
-        50
+        54,
+        53
       ],
       "publicAssetsUsed": {
         "models": 2,
@@ -88,7 +88,7 @@
     "webGPU": true,
     "xr": {
       "presenting": true,
-      "frames": 401,
+      "frames": 431,
       "views": 2,
       "controllers": 2,
       "rawPosition": {
@@ -107,12 +107,20 @@
         1
       ]
     },
-    "calls": 521,
-    "triangles": 1950976,
-    "fps": 55,
+    "asyncCompile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 34,
+      "completed": 34,
+      "lastCompletedAt": 9679.799999982119
+    },
+    "calls": 360,
+    "triangles": 1341136,
+    "fps": 51,
     "frameMs": {
-      "median": 16.700000002980232,
-      "p95": 19.5,
+      "median": 16.799999982118607,
+      "p95": 23.400000005960464,
       "sampleCount": 240,
       "windowFrames": 240
     },
@@ -126,7 +134,7 @@
       "source": "local file",
       "title": "NSANE (REDUX)",
       "mediaPaused": false,
-      "mediaTime": 4.38377,
+      "mediaTime": 5.042025,
       "mediaDuration": 237.816,
       "volume": 0.33,
       "error": false,
@@ -143,7 +151,7 @@
       "targetSpeed": 55,
       "steer": 0,
       "lane": 0,
-      "travel": 0.7963830010760105,
+      "travel": 0.7812996833420627,
       "rpm": 0,
       "hazards": true,
       "rain": true,
@@ -153,9 +161,9 @@
       "mapLight": true,
       "window": true,
       "muted": false,
-      "trip": 0.7963830010760105,
+      "trip": 0.7812996833420627,
       "dimmer": 0.4,
-      "hornAt": 5.0548999999970246,
+      "hornAt": 5.609199999994036,
       "parked": true
     }
   },

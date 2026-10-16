@@ -1,0 +1,92 @@
+{
+ "url": "http://127.0.0.1:5196/",
+ "suffix": "async-xr-split",
+ "recordedAt": "2026-10-16T03:50:36.382Z",
+ "note": "Headless Chrome, IWER emulated Quest 3 stereo at 1280x720. Not a native headset measurement.",
+ "results": [
+  {
+   "run": 0,
+   "readyMs": 12711,
+   "desktopFirst4s": {
+    "count": 1,
+    "maxInterval": null,
+    "over50": 0,
+    "over100": 0,
+    "sumOver50": 0,
+    "topCpu": [
+     4472.3
+    ]
+   },
+   "xrEntryFirst180": {
+    "count": 180,
+    "maxInterval": 3175.1,
+    "over50": 4,
+    "over100": 4,
+    "sumOver50": 6225,
+    "topCpu": [
+     1090.7,
+     46.8,
+     16.3,
+     15.9,
+     9.2
+    ]
+   },
+   "entryWallMs": 9247,
+   "compile": {
+    "supported": true,
+    "enabled": true,
+    "pending": 0,
+    "linked": 34,
+    "completed": 34,
+    "lastCompletedAt": 23637.40000000596,
+    "firstXrFrameAfterClickMs": 195,
+    "allCompiledAfterClickMs": 6281
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "readyMs": 2327,
+   "desktopFirst4s": {
+    "count": 187,
+    "maxInterval": 736.8,
+    "over50": 3,
+    "over100": 2,
+    "sumOver50": 932,
+    "topCpu": [
+     728.4,
+     138,
+     9.2,
+     9.1,
+     8.9
+    ]
+   },
+   "xrEntryFirst180": {
+    "count": 180,
+    "maxInterval": 3469.9,
+    "over50": 3,
+    "over100": 3,
+    "sumOver50": 6209,
+    "topCpu": [
+     1261.5,
+     18.7,
+     16.1,
+     8.3,
+     8.2
+    ]
+   },
+   "entryWallMs": 9220,
+   "compile": {
+    "supported": true,
+    "enabled": true,
+    "pending": 0,
+    "linked": 34,
+    "completed": 34,
+    "lastCompletedAt": 12621.09999999404,
+    "firstXrFrameAfterClickMs": 63,
+    "allCompiledAfterClickMs": 6273
+   },
+   "errors": []
+  }
+ ]
+}

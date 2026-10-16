@@ -10,6 +10,14 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
 
+## 2026-10-15 — XR-entry shader stall + bundle split
+- Cause: the first stereo frame links ~34 ArrayCamera shader variants (per-eye camera uniform arrays) synchronously; ANGLE/D3D11 blocked that one frame ~10.4 s on every entry, warm cache or not.
+- `src/z31/asyncPipelines.js`: while presenting, new render pipelines link via `KHR_parallel_shader_compile`, polled each frame; r185 already skips objects whose pipeline isn't ready. `?asyncxr=0` restores the old behaviour.
+- Emulated (IWER) result: worst in-page CPU frame 10.4 s -> ~1.2 s (JS node building); all variants ready ~6.3 s after Enter VR, objects appear progressively. Remaining emulated frame gaps come from IWER's own synchronous `getParameter` calls, not present in a native session. Evidence: `evidence/entry-hitch-{baseline,async-xr,async-xr-split}.json`, probe `tests/entry-hitch.mjs`.
+- Vite: three.js in its own `three` chunk, JSON emitted as `JSON.parse`; cockpit chunk 1.71 MB -> 0.79 MB; no large-chunk warning.
+- Found (pre-existing, also in 2026-10-07 captures): rain is mostly visible in the right eye only in stereo.
+- Still not headset-verified.
+
 ## 2026-10-15 — Housekeeping
 - Project now lives under OneDrive at the path above; docs updated.
 - Verified at the new location: `npm run build` (large-chunk warning), 6 state tests and `tests/browser.mjs` pass with no console errors or failed requests.
@@ -44,5 +52,5 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Physical Quest 3 session (fit, readability, controller feel, frame rate, audio).
 - Seats/doors/pillars, factory lettering, control proportions still approximate.
 - Route is a finite 40 m mirrored alley loop; no steering-following road, physics or collision.
-- Large-bundle build warning; first-load shader hitches on XR entry.
+- Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).
