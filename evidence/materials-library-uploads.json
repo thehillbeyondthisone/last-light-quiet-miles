@@ -1,0 +1,191 @@
+{
+  "createdAt": "2026-10-06T18:09:50.291Z",
+  "guide": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Z31 Materials Guide.html",
+    "file_id": "file_000000003c0c81f6a16d138d390bb8e1",
+    "library_file_id": "libfile_98b7339a82a88191845ab58c0e722395",
+    "file_name": "Z31 Materials Guide.html",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+    "mime_type": "text/html",
+    "library_artifact_type": "other",
+    "file_size_bytes": 869026,
+    "external_connectors_accessed": false
+  },
+  "screenshots": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/materials-final-driver.png",
+      "file_id": "file_0000000060ac81f58d8f6505af5e025b",
+      "library_file_id": "libfile_9291d74566a08191a41827d0a166ed8d",
+      "file_name": "materials-final-driver.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1572573
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/materials-final-reference-angle.png",
+      "file_id": "file_00000000273c822f9cf95423bc0b171a",
+      "library_file_id": "libfile_feeb65db9e108191989a406464918ec2",
+      "file_name": "materials-final-reference-angle.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1767941
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/materials-final-cluster.png",
+      "file_id": "file_000000000df481f6b7fd869be2c6045a",
+      "library_file_id": "libfile_bec1ec564d1081919ba9d29e2f11d017",
+      "file_name": "materials-final-cluster.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1098050
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/materials-final-console.png",
+      "file_id": "file_00000000967082309d79cf7de8ac7430",
+      "library_file_id": "libfile_9c7a470bc1a48191abee0943bd943d23",
+      "file_name": "materials-final-console.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1248920
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/material-guide-final.png",
+      "file_id": "file_000000000a0c81f5944b715ff214ecd7",
+      "library_file_id": "libfile_8072aa6797388191a32be98feec8ca55",
+      "file_name": "material-guide-final.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 490435
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/material-guide-wheel.png",
+      "file_id": "file_000000007e58820c82d6fe8d1eb81407",
+      "library_file_id": "libfile_c0fd122aaa208191ab19008cf85a371a",
+      "file_name": "material-guide-wheel.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 846535
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/material-guide-seat.png",
+      "file_id": "file_000000001fcc81f5b073f2d87559fbf3",
+      "library_file_id": "libfile_a3b8eb6b90e88191ad5c4721c2db95ad",
+      "file_name": "material-guide-seat.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 928845
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/emulated-stereo-final-materials.png",
+      "file_id": "file_0000000023e881f5b7d435bd24a63c20",
+      "library_file_id": "libfile_7571a44311808191abbd773c6a2aebbb",
+      "file_name": "emulated-stereo-final-materials.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 777841
+    }
+  ],
+  "notes": [
+    "All creates confirmed succeeded; returned version metadata and Library IDs persisted through native NTFS streams on the original local files.",
+    "The portable HTML is self-contained and was tested directly from file:// without asset/network requests.",
+    "Guide screenshots use inspection lighting; materials-final-driver is the normal seated night view; reference/cluster/console captures use neutral inspection lighting; stereo image is IWER emulation."
+  ]
+}

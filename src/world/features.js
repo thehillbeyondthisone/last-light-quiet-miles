@@ -15,19 +15,19 @@
  * 11. core          → scene + city + orbit/walk + render loop
  */
 export const FEATURES = {
-  city: true,
-  car: true,
+  city: false,
+  car: false,
   rain: true,
-  smoke: true,
-  planes: true,
-  sky: true,
+  smoke: false,
+  planes: false,
+  sky: false,
   ground: true,
-  intro: true,
-  chromeUi: true,
-  walkUi: true,
-  audio: true,
+  intro: false,
+  chromeUi: false,
+  walkUi: false,
+  audio: false,
   // Available in production too; setupInspector hides advanced panels outside DEV.
-  inspector: true,
+  inspector: false,
 };
 
 export const STRIP_ORDER = [

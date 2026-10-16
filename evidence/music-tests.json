@@ -1,0 +1,41 @@
+{
+  "testedAt": "2026-10-06T17:59:12.564Z",
+  "chosenFile": "nsane-redux [usesuno.com].mp3",
+  "matchBasis": "Filename only; not authenticated against Suno link",
+  "checks": [
+    "user MP3 is preloaded without file picker, decodes and advances its media clock",
+    "actual MP3 playback survives emulated stereo entry at 1280x720",
+    "controller PLAY target pauses and resumes the actual MP3",
+    "controller volume changes apply to actual MP3",
+    "session exit retains music and finite simulation/audio state"
+  ],
+  "playing": {
+    "context": "running",
+    "source": "local file",
+    "title": "NSANE (REDUX)",
+    "mediaPaused": false,
+    "mediaTime": 0.481886,
+    "mediaDuration": 237.816,
+    "volume": 0.27,
+    "error": false,
+    "decodeError": false,
+    "pending": false
+  },
+  "final": {
+    "context": "running",
+    "source": "local file",
+    "title": "NSANE (REDUX)",
+    "mediaPaused": false,
+    "mediaTime": 18.082061,
+    "mediaDuration": 237.816,
+    "volume": 0.33,
+    "error": false,
+    "decodeError": false,
+    "pending": false
+  },
+  "errors": [],
+  "limitations": [
+    "IWER stereo/controller tests use a simulation-only framebuffer adapter.",
+    "Physical headset audibility and Steam Link routing still await the user listening."
+  ]
+}

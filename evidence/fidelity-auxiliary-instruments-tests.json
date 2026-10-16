@@ -1,0 +1,35 @@
+{
+  "testedAt": "2026-10-07T21:02:26.862Z",
+  "checks": [
+    "full-resolution auxiliary dial artwork retains mipmapped filtering",
+    "steering visibly moves the needle without repainting or uploading dial faces",
+    "ignition changes dial lighting once and unchanged lighting skips uploads"
+  ],
+  "result": {
+    "dimensions": [
+      1024,
+      512
+    ],
+    "mipmaps": true,
+    "faceVersion": 3,
+    "steeringVersion": 3,
+    "offVersion": 4,
+    "stableOffVersion": 4,
+    "rotations": [
+      0.48999999999999994,
+      0,
+      -0.48999999999999994
+    ],
+    "litColor": [
+      0.16513219449147767,
+      0.6583748172725346,
+      0.3277780980458375
+    ],
+    "offColor": [
+      0.01764195448412081,
+      0.059511238155621766,
+      0.035601314869097636
+    ]
+  },
+  "errors": []
+}

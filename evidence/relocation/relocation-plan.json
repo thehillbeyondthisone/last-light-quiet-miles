@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-10-07T01:59:37.0182725Z",
+  "oldPath": "C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\threejs-conference-z31",
+  "newPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31",
+  "reposEvidence": "C:\\Users\\fillt\\source\\repos exists, contains openc2e; destination project absent",
+  "serverPidStopped": 25900,
+  "serverCommand": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\threejs-conference-z31\\serve.mjs",
+  "externalRuntimeDependencies": [],
+  "copiedResearchReferences": [
+    "z31-interior-reference.webp",
+    "z31-digital-dash-reference.jpg"
+  ],
+  "oldPrototypeRetained": "C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\night-drive",
+  "downloadsMusicRetained": "C:\\Users\\fillt\\Downloads\\SLOPGOTT\\nsane-redux [usesuno.com].mp3",
+  "head": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+  "libraryStreams": 56
+}

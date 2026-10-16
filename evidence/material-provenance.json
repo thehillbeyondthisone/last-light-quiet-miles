@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-10-06T17:59:32.391Z",
+  "source": "src/z31/cockpitMaterials.js",
+  "license": "Original locally authored procedural code/artwork under retained project MIT notice; Three.js MIT notice retained.",
+  "externalTextureAssetsAdded": 0,
+  "photoPixelsUsed": 0,
+  "references": [
+    {
+      "local": "evidence/interior-research/prior-reference/z31-interior-reference.webp",
+      "source": "RM Sothebys 1984 Nissan 300ZX Turbo 50th Anniversary interior; visual research only",
+      "observed": "fine dark dash vinyl, softer leather with seams, molded black controls and narrow bright trim",
+      "originalResearchLocation": "../night-drive/references/z31-interior-reference.webp"
+    },
+    {
+      "local": "evidence/interior-research/prior-reference/z31-digital-dash-reference.jpg",
+      "source": "Top Gear Z31 digital instrument photograph; visual research only",
+      "observed": "textured matte hood, dark recess, reflecting clear gauge cover over legible green artwork",
+      "originalResearchLocation": "../night-drive/references/z31-digital-dash-reference.jpg"
+    }
+  ],
+  "implemented": {
+    "vinyl": {
+      "tileMeters": 0.092,
+      "nominalReliefMeters": 4.5E-05
+    },
+    "leather": {
+      "tileMeters": 0.064,
+      "nominalReliefMeters": 6.5E-05
+    },
+    "plastic": {
+      "tileMeters": 0.058,
+      "nominalReliefMeters": 1.8E-05
+    },
+    "seatInsert": {
+      "maps": [
+        "pigment",
+        "normal",
+        "roughness",
+        "authored seam AO"
+      ],
+      "nominalNormalReliefMeters": 0.0014,
+      "aoIntensity": 0.65
+    },
+    "metal": "metalness 1 only on narrow bright trim and muted Z badge; pale button caps metalness 0",
+    "gaugeGlass": {
+      "technique": "single faint transparent reflecting PBR cover, no transmission/refraction pass",
+      "opacity": 0.052,
+      "roughness": 0.12
+    },
+    "textureSize": 512,
+    "uniqueProceduralDataTextures": 13,
+    "approximatePbrGpuMiBWithMipmaps": 17.333,
+    "noDisplacement": true,
+    "noNewScreenSpaceAOPass": true
+  },
+  "limitations": [
+    "Nominal visual grain scale is not factory measured. Dominant local-plane metric UVs are approximate at curved transitions.",
+    "Seat form, wrinkles, engraving and embroidery are still simplified; macro seams are shading rather than displaced geometry.",
+    "Gauge glass approximates reflection/transparency without true refraction.",
+    "City/maps/video evaluation-only rights and local-only audio restrictions remain unchanged."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "checkedAt": "2026-10-07T20:37:10.272Z",
+  "checks": [
+    "All indexed geometry has finite positions, normals and UVs",
+    "Indices are valid and normals are unit length",
+    "Authored mesh coordinates are in meters"
+  ],
+  "meshes": [
+    {
+      "name": "continuous_padded_dash",
+      "material": "vinyl",
+      "parent": "car",
+      "triangles": 6308,
+      "vertices": 3576,
+      "bounds": [
+        [
+          -0.758,
+          0.758
+        ],
+        [
+          0.537707,
+          1.054764
+        ],
+        [
+          -1.059593,
+          -0.620928
+        ]
+      ]
+    },
+    {
+      "name": "rolled_cluster_cowl",
+      "material": "vinyl",
+      "parent": "car",
+      "triangles": 1280,
+      "vertices": 640,
+      "bounds": [
+        [
+          -0.822504,
+          0.101
+        ],
+        [
+          0.78733,
+          1.124798
+        ],
+        [
+          -0.858,
+          -0.594
+        ]
+      ]
+    },
+    {
+      "name": "wheel_swept_hub",
+      "material": "plastic",
+      "parent": "wheel",
+      "triangles": 764,
+      "vertices": 384,
+      "bounds": [
+        [
+          -0.171481,
+          0.171481
+        ],
+        [
+          -0.119383,
+          0.098125
+        ],
+        [
+          -0.004,
+          0.045
+        ]
+      ]
+    },
+    {
+      "name": "wheel_padded_horn",
+      "material": "leather",
+      "parent": "wheel",
+      "triangles": 1788,
+      "vertices": 896,
+      "bounds": [
+        [
+          -0.094619,
+          0.094619
+        ],
+        [
+          -0.121712,
+          0.092337
+        ],
+        [
+          0.038,
+          0.085996
+        ]
+      ]
+    },
+    {
+      "name": "wheel_oval_grip",
+      "material": "leather",
+      "parent": "wheel",
+      "triangles": 3584,
+      "vertices": 1792,
+      "bounds": [
+        [
+          -0.207283,
+          0.207283
+        ],
+        [
+          -0.203317,
+          0.203317
+        ],
+        [
+          -0.015997,
+          0.015997
+        ]
+      ]
+    },
+    {
+      "name": "stack_molded_surround",
+      "material": "plastic",
+      "parent": "stack",
+      "triangles": 384,
+      "vertices": 192,
+      "bounds": [
+        [
+          -0.151,
+          0.151
+        ],
+        [
+          -0.1705,
+          0.1705
+        ],
+        [
+          -0.037,
+          0.026
+        ]
+      ]
+    },
+    {
+      "name": "curved_console_tunnel",
+      "material": "plastic",
+      "parent": "car",
+      "triangles": 668,
+      "vertices": 336,
+      "bounds": [
+        [
+          0.030625,
+          0.345375
+        ],
+        [
+          0.199,
+          0.483
+        ],
+        [
+          -0.405,
+          0.51
+        ]
+      ]
+    },
+    {
+      "name": "console_waterfall",
+      "material": "plastic",
+      "parent": "car",
+      "triangles": 416,
+      "vertices": 210,
+      "bounds": [
+        [
+          0.028574,
+          0.347426
+        ],
+        [
+          0.408143,
+          0.580082
+        ],
+        [
+          -0.558,
+          -0.334
+        ]
+      ]
+    }
+  ],
+  "triangles": 15192,
+  "limitations": [
+    "These checks validate geometry integrity; they do not prove factory dimensional accuracy or visual realism."
+  ]
+}

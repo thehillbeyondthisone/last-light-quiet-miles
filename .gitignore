@@ -136,3 +136,14 @@ dist
 .pnp.*
 .vercel
 .env*
+
+# User-provided music stays local and outside builds/history.
+local-audio/
+local-reference-assets/
+checkpoints/
+evidence/interior-research/
+
+# Large binary evidence stays on disk only (JSON/MD evidence is committed).
+evidence/**/*.png
+evidence/**/*.hdr
+*.blend1

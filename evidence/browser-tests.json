@@ -1,0 +1,538 @@
+{
+  "testedAt": "2026-10-07T20:00:21.100Z",
+  "browser": "Installed Chrome 154, headless, hardware ANGLE/D3D11; XR via IWER simulation with test-only framebuffer adapter",
+  "checks": [
+    "page, scene and named UI load without error overlay",
+    "hardware WebGL2 context uses Toast RTX 4060",
+    "pinned original city, billboard meshes, pavement maps, GPU rain, ripples and bloom/grade pipeline are active",
+    "cruise ignition interlock through UI",
+    "start drive powers ignition and accelerates",
+    "lights UI switch changes state",
+    "wipers UI switch changes state",
+    "hazards UI switch changes state",
+    "fan UI switch changes state",
+    "mapLight UI switch changes state",
+    "window UI switch changes state",
+    "rain UI switch changes state",
+    "cassette volume controls",
+    "configured local MP3 tape play/pause",
+    "local WAV import and actual media play/pause (audibility untested)",
+    "audio mute/unmute",
+    "keyboard park stops travel",
+    "keyboard throttle and steering",
+    "mouse raycasting activates physical light switch",
+    "desktop recenter",
+    "reduced-effects profile",
+    "1280x720 cassette controls and VR entry work without overlay interception",
+    "emulated Quest 3 entry, two stereo views, two controllers, meter scale",
+    "XR uses geometry collision rain and separate world-projected planar reflections for both eyes; emulator adapter is explicit",
+    "right controller trigger ray activates ignition",
+    "XR thumbstick throttle and steer",
+    "B controller button parks",
+    "A controller button recenters translated and yawed head to seat",
+    "session end parks and restores desktop projection"
+  ],
+  "initial": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 1,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 209,
+    "triangles": 773993,
+    "fps": 0,
+    "frameMs": {
+      "median": 5116.500000000002,
+      "p95": 13033.1,
+      "sampleCount": 4,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "not started",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 1,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": false,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 0,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "muted": false,
+      "trip": 0,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "desktop": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 119,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 189,
+    "triangles": 711851,
+    "fps": 58,
+    "frameMs": {
+      "median": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "sampleCount": 152,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "local-audio-test.wav",
+      "mediaPaused": true,
+      "mediaTime": 0.042356,
+      "mediaDuration": 2,
+      "volume": 0.27,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": true,
+      "speed": 47.35437808567094,
+      "targetSpeed": 55,
+      "steer": 3.6554321388001425e-8,
+      "lane": 0.005416770455689884,
+      "travel": 37.601409405740945,
+      "rpm": 2626.8207453411665,
+      "hazards": true,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45000000000000007,
+      "fan": 1,
+      "mapLight": false,
+      "window": true,
+      "muted": false,
+      "trip": 37.601409405740945,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": false
+    }
+  },
+  "low": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 68,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": false,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": true
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 193,
+    "triangles": 762217,
+    "fps": 9,
+    "frameMs": {
+      "median": 16.700000000000728,
+      "p95": 100,
+      "sampleCount": 6,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "local-audio-test.wav",
+      "mediaPaused": true,
+      "mediaTime": 0.042356,
+      "mediaDuration": 2,
+      "volume": 0.27,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 0,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0.21760660175572288,
+      "lane": 0.0049955584608506656,
+      "travel": 16.25189777995257,
+      "rpm": 780,
+      "hazards": true,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45000000000000007,
+      "fan": 1,
+      "mapLight": true,
+      "window": true,
+      "muted": false,
+      "trip": 16.25189777995257,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "xr": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 34,
+      "reflectionResolutionScale": 0.35,
+      "reflectionFrameSkip": 4,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        11,
+        11
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": true
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": true,
+      "frames": 91,
+      "views": 2,
+      "controllers": 2,
+      "rawPosition": {
+        "x": 0.25,
+        "y": 0.07999992370605469,
+        "z": 0.1899999976158142
+      },
+      "rigPosition": [
+        -0.42880919035833925,
+        1.0700000762939452,
+        0.05362556500869853
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 406,
+    "triangles": 1545300,
+    "fps": 6,
+    "frameMs": {
+      "median": 16.599999994039536,
+      "p95": 87.59999999403954,
+      "sampleCount": 90,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 0.33,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0.009820800245066742,
+      "lane": 0.0018469027268780895,
+      "travel": 0.3924216388754753,
+      "rpm": 780,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.55,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "muted": false,
+      "trip": 0.3924216388754753,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "seated": {
+    "midpoint": [
+      -0.36,
+      1.15,
+      0.36000000000000004
+    ],
+    "eyes": [
+      [
+        -0.3915000011348466,
+        1.15,
+        0.36000000728687365
+      ],
+      [
+        -0.3284999988651533,
+        1.15,
+        0.35999999271312644
+      ]
+    ],
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "yaw": -0.6999999915905392
+  },
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "User confirmed physical music/smoothness on the earlier procedural 5196 version; this original-city revision has not had physical headset validation.",
+    "Desktop/headless timing is not headset performance."
+  ]
+}

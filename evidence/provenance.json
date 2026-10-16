@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/ektogamat/threejs-conference.git",
+  "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+  "checkout": "shallow sparse source/docs; public assets excluded",
+  "workingDirectory": "C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\threejs-conference-z31",
+  "newUrl": "http://127.0.0.1:5196/",
+  "originalUrl": "http://127.0.0.1:5195/",
+  "localMusic": "local-audio/nsane-redux.mp3",
+  "musicInGitOrDist": false,
+  "nativeHeadsetValidated": false,
+  "previousPrototypePhysicalEntry": "User confirmed via Steam Link",
+  "nativeBackend": "WebGPURenderer with explicit WebGL2 backend",
+  "simulatedXR": "IWER plus explicit test-only framebuffer adapter",
+  "pushesOrPublishing": false,
+  "newInstalls": false
+}

@@ -1,6 +1,9 @@
 import * as THREE from "three/webgpu";
 import {
   Fn,
+  cameraIndex,
+  float,
+  mix,
   normalMap,
   positionWorld,
   rangeFogFactor,
@@ -50,19 +53,22 @@ export function createGround(scene, {
   rippleSpeed = 3,
   rippleStrength = 0.08,
   rippleNormalStrength = 0.015,
+  textures = {},
+  projectiveReflection = false,
+  stereoReflection = null,
 } = {}) {
   const textureLoader = new THREE.TextureLoader();
 
-  const albedoMap = textureLoader.load(ALBEDO_PATH);
+  const albedoMap = textures.albedo ?? textureLoader.load(ALBEDO_PATH);
   albedoMap.wrapS = THREE.RepeatWrapping;
   albedoMap.wrapT = THREE.RepeatWrapping;
   albedoMap.colorSpace = THREE.SRGBColorSpace;
 
-  const roughnessMap = textureLoader.load(ROUGHNESS_PATH);
+  const roughnessMap = textures.roughness ?? textureLoader.load(ROUGHNESS_PATH);
   roughnessMap.wrapS = THREE.RepeatWrapping;
   roughnessMap.wrapT = THREE.RepeatWrapping;
 
-  const normalMapTex = textureLoader.load(NORMAL_PATH);
+  const normalMapTex = textures.normal ?? textureLoader.load(NORMAL_PATH);
   normalMapTex.wrapS = THREE.RepeatWrapping;
   normalMapTex.wrapT = THREE.RepeatWrapping;
 
@@ -90,6 +96,8 @@ export function createGround(scene, {
   const uRippleSpeed = uniform(rippleSpeed);
   const uRippleStrength = uniform(rippleStrength);
   const uRippleNormalStrength = uniform(rippleNormalStrength);
+  const uReflectionProjection = uniform(new THREE.Matrix4());
+  const uStereoReflection = uniform(0);
 
   const getRipples = createRainRipples({ uTime, uRippleSpeed });
 
@@ -112,18 +120,24 @@ export function createGround(scene, {
 
   // Warp reflection UV by normal map and rain ripples.
   const normalOffset = normalSample.xy.mul(2).sub(1).mul(uNormalWarp);
-  const reflectionUV = screenUV
-    .flipX()
+  const reflectedClip = uReflectionProjection.mul(vec4(positionWorld, 1));
+  const projectedUV = reflectedClip.xy.div(reflectedClip.w).mul(0.5).add(0.5);
+  const reflectionUV = (projectiveReflection ? projectedUV : screenUV.flipX())
     .add(normalOffset)
     .add(rippleReflectionOffset);
-  const reflectionTex = texture(renderTarget.texture, reflectionUV);
+  let reflectionTex = texture(renderTarget.texture, reflectionUV);
+  if (stereoReflection) {
+    const rightClip = stereoReflection.projection.mul(vec4(positionWorld, 1));
+    const rightUV = rightClip.xy.div(rightClip.w).mul(0.5).add(0.5).add(normalOffset).add(rippleReflectionOffset);
+    reflectionTex = mix(reflectionTex, texture(stereoReflection.texture, rightUV), float(cameraIndex).min(1).mul(uStereoReflection));
+  }
 
   const material = new THREE.MeshStandardNodeMaterial();
   material.transparent = true;
   material.depthWrite = true;
   material.metalness = 0;
   material.roughnessNode = roughness.mul(uRoughnessScale);
-  material.normalNode = normalMap(perturbedNormalSample);
+  material.normalNode = normalMap(perturbedNormalSample.xyz);
   material.colorNode = Fn(() => {
     const opacity = rangeFogFactor(uFogNear, uFogFar).oneMinus();
     return vec4(albedo.rgb, opacity);
@@ -167,15 +181,16 @@ export function createGround(scene, {
 
   let reflectionFrameCounter = 0;
 
-  function syncReflectionSize(renderer) {
+  function syncReflectionSize(renderer, camera = null, resolutionScale = performanceProfile.groundResolutionScale) {
     renderer.getDrawingBufferSize(_size);
+    if (camera?.viewport && renderer.xr.isPresenting) _size.set(camera.viewport.z, camera.viewport.w);
     const width = Math.max(
       1,
-      Math.round(_size.width * performanceProfile.groundResolutionScale),
+      Math.round(_size.width * resolutionScale),
     );
     const height = Math.max(
       1,
-      Math.round(_size.height * performanceProfile.groundResolutionScale),
+      Math.round(_size.height * resolutionScale),
     );
     if (renderTarget.width !== width || renderTarget.height !== height) {
       renderTarget.setSize(width, height);
@@ -187,18 +202,20 @@ export function createGround(scene, {
     uReflectionEnabled.needsUpdate = true;
   }
 
-  function updateReflection(renderer, camera) {
+  function updateReflection(renderer, camera, {allowXR = false, force = false, resolutionScale = performanceProfile.groundResolutionScale} = {}) {
+    // A single screen-UV reflection target is not a valid per-eye XR reflection.
+    if (renderer.xr?.isPresenting && !allowXR) return;
     if (uReflectionEnabled.value < 0.5) {
       return;
     }
 
     const frameSkip = Math.max(1, performanceProfile.groundReflectionFrameSkip);
     reflectionFrameCounter += 1;
-    if (reflectionFrameCounter % frameSkip !== 0) {
+    if (!force && reflectionFrameCounter % frameSkip !== 0) {
       return;
     }
 
-    syncReflectionSize(renderer);
+    syncReflectionSize(renderer, camera, resolutionScale);
 
     _reflectorWorldPos.setFromMatrixPosition(mesh.matrixWorld);
     _camWorldPos.setFromMatrixPosition(camera.matrixWorld);
@@ -256,6 +273,8 @@ export function createGround(scene, {
         ? _clipPlane.z
         : _clipPlane.z + 1;
     projectionMatrix.elements[14] = _clipPlane.w;
+    uReflectionProjection.value.multiplyMatrices(projectionMatrix, mirrorCamera.matrixWorldInverse);
+    uReflectionProjection.needsUpdate = true;
 
     const wasVisible = mesh.visible;
     mesh.visible = false;
@@ -302,6 +321,8 @@ export function createGround(scene, {
       rippleSpeed: uRippleSpeed,
       rippleStrength: uRippleStrength,
       rippleNormalStrength: uRippleNormalStrength,
+      reflectionProjection: uReflectionProjection,
+      stereoReflection: uStereoReflection,
     },
     update,
     setRippleAmount,

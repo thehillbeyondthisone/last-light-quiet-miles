@@ -62,6 +62,7 @@ export async function createCollisionRain({
   camera = null,
   count = DEFAULT_COUNT,
   rainArea = DEFAULT_RAIN_AREA,
+  splashTexture = null,
 } = {}) {
   const activeCount = Math.min(Math.max(500, count), MAX_COUNT);
   const rainHalfW = rainArea.width / 2;
@@ -94,6 +95,7 @@ export async function createCollisionRain({
   const uSplashOpacity = uniform(params.splashOpacity);
   const uSplashSpeed = uniform(params.splashSpeed);
   const uFallSpeed = uniform(params.fallSpeed);
+  const uFrameStep = uniform(1);
   const uFallSpeedVariance = uniform(DEFAULT_FALL_SPEED_VARIANCE);
   const uSplashSize = uniform(params.splashSize);
   const uSplashStartScale = uniform(params.splashStartScale);
@@ -140,7 +142,7 @@ export async function createCollisionRain({
     const position = positionBuffer.element(instanceIndex);
     const velocity = velocityBuffer.element(instanceIndex);
 
-    position.addAssign(velocity);
+    position.addAssign(velocity.mul(uFrameStep));
 
     const centerPos = uCameraPos.add(uCameraDir.mul(uCameraForwardOffset));
 
@@ -174,6 +176,10 @@ export async function createCollisionRain({
         .mul(uRainAreaHeight)
         .sub(uRainHalfH)
         .add(centerPos.z);
+      // The original alley's 20–35 m respawn range can be below these taller
+      // procedural roofs. Sample the new column and respawn above its surface.
+      const respawnFloor = texture(collisionHeight.renderTarget.texture, collisionHeight.getUV(position)).y;
+      position.y.assign(position.y.max(respawnFloor.add(1)));
       velocity.y = hash(seed.add(99.9))
         .mul(uFallSpeedVariance)
         .sub(uFallSpeedVariance.mul(0.5))
@@ -254,7 +260,7 @@ export async function createCollisionRain({
   renderer.compute(computeInit);
   renderer.compute(computeParticles);
 
-  const splashSheet = await loadTexture(SPLASH_TEXTURE_PATH);
+  const splashSheet = splashTexture ?? await loadTexture(SPLASH_TEXTURE_PATH);
   splashSheet.colorSpace = THREE.SRGBColorSpace;
 
   const rainUV = uv();
@@ -370,6 +376,8 @@ export async function createCollisionRain({
     syncVisibility();
 
     syncCameraUniforms(camera);
+    // Preserve the upstream 60 Hz speed when the XR runtime uses another rate.
+    uFrameStep.value = Math.min(3, Math.max(0, _delta * 60));
 
     renderer.compute(computeParticles);
     renderer.compute(computeSplash);
@@ -463,6 +471,7 @@ export async function createCollisionRain({
   syncVisibility();
 
   return {
+    positionAttribute: positionBuffer.value,
     group,
     rainParticles,
     splashParticles,

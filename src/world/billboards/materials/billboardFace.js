@@ -135,7 +135,10 @@ export function applyBillboardFace(entries) {
 
     for (let i = 0; i < faces.length; i++) {
       const face = faces[i];
-      const distance = horizontalDistance(camera.position, face.worldPosition);
+      // The seated integration moves the original city as a rigid group. Resolve
+      // real face centers rather than assuming the loaded world never moves.
+      face.worldPosition.copy(computeFaceWorldPosition(face.mesh));
+      const distance = horizontalDistance(camera.getWorldPosition(new THREE.Vector3()), face.worldPosition);
 
       if (!face.playing && distance < PLAY_DISTANCE) {
         setFacePlaying(face, true);

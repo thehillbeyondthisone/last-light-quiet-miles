@@ -1,0 +1,282 @@
+[
+  {
+    "relativePath": "Z31 Materials Guide.html",
+    "stream": "user.library-file-id",
+    "value": "libfile_98b7339a82a88191845ab58c0e722395"
+  },
+  {
+    "relativePath": "Z31 Materials Guide.html",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\emulated-stereo-final.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_2909711f60a081919b1e7a7c2c9e8b6d"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\emulated-stereo-final.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-after.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_940a5d9b0a1c8191be268ceef7ce3c9f"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-after.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-before.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_83aedd93ad048191b1fbb9eca1692a7e"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-before.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-city-first.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_a755d24f4cf48191a8d3a9d6dad3fd9e"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-interior-refinement\\evidence\\visual-city-first.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-cluster.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_208e39d249308191874d05c16c758e6b"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-cluster.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-console.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_1d5d1a407b10819185ef4d4f1057413f"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-console.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-driver.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_369f6985dfec81918c66f1905aca435f"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-driver.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-reference-angle.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_ed1bfb0060688191a39702fca27097f9"
+  },
+  {
+    "relativePath": "checkpoints\\working-before-materials-pass\\evidence\\interior-final-reference-angle.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final-interior.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_8237489542cc81918bf4a8f5daaf9e4d"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final-interior.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final-materials.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_7571a44311808191abbd773c6a2aebbb"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final-materials.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_2909711f60a081919b1e7a7c2c9e8b6d"
+  },
+  {
+    "relativePath": "evidence\\emulated-stereo-final.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-after-driver.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_bd66229c231081918648e9e213cc0859"
+  },
+  {
+    "relativePath": "evidence\\interior-after-driver.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-before-reference-angle.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_03cd9e423eb08191aa1d6f2a3b1030d3"
+  },
+  {
+    "relativePath": "evidence\\interior-before-reference-angle.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-final-cluster.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_208e39d249308191874d05c16c758e6b"
+  },
+  {
+    "relativePath": "evidence\\interior-final-cluster.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-final-console.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_1d5d1a407b10819185ef4d4f1057413f"
+  },
+  {
+    "relativePath": "evidence\\interior-final-console.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-final-driver.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_369f6985dfec81918c66f1905aca435f"
+  },
+  {
+    "relativePath": "evidence\\interior-final-driver.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\interior-final-reference-angle.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_ed1bfb0060688191a39702fca27097f9"
+  },
+  {
+    "relativePath": "evidence\\interior-final-reference-angle.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\material-guide-final.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_8072aa6797388191a32be98feec8ca55"
+  },
+  {
+    "relativePath": "evidence\\material-guide-final.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\material-guide-seat.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_a3b8eb6b90e88191ad5c4721c2db95ad"
+  },
+  {
+    "relativePath": "evidence\\material-guide-seat.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\material-guide-wheel.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_c0fd122aaa208191ab19008cf85a371a"
+  },
+  {
+    "relativePath": "evidence\\material-guide-wheel.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\materials-final-cluster.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_bec1ec564d1081919ba9d29e2f11d017"
+  },
+  {
+    "relativePath": "evidence\\materials-final-cluster.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\materials-final-console.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_9c7a470bc1a48191abee0943bd943d23"
+  },
+  {
+    "relativePath": "evidence\\materials-final-console.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\materials-final-driver.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_9291d74566a08191a41827d0a166ed8d"
+  },
+  {
+    "relativePath": "evidence\\materials-final-driver.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\materials-final-reference-angle.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_feeb65db9e108191989a406464918ec2"
+  },
+  {
+    "relativePath": "evidence\\materials-final-reference-angle.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\visual-after.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_940a5d9b0a1c8191be268ceef7ce3c9f"
+  },
+  {
+    "relativePath": "evidence\\visual-after.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\visual-before.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_83aedd93ad048191b1fbb9eca1692a7e"
+  },
+  {
+    "relativePath": "evidence\\visual-before.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  },
+  {
+    "relativePath": "evidence\\visual-city-first.png",
+    "stream": "user.library-file-id",
+    "value": "libfile_a755d24f4cf48191a8d3a9d6dad3fd9e"
+  },
+  {
+    "relativePath": "evidence\\visual-city-first.png",
+    "stream": "user.library-file-version",
+    "value": "0"
+  }
+]

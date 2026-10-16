@@ -1,0 +1,123 @@
+{
+  "phase": "minimal pipeline",
+  "initial": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": true,
+      "frames": 13,
+      "views": 2,
+      "controllers": 2,
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 11,
+    "triangles": 361,
+    "fps": 0,
+    "frameMs": {
+      "median": 16.69999999999999,
+      "p95": 106.5
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "not started",
+      "source": "original synth",
+      "mediaPaused": null,
+      "volume": null,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 384,
+    "state": {
+      "ignition": false,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 0,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "muted": false,
+      "trip": 0,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "recentered": {
+    "eye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "eyes": [
+      [
+        -0.39149999678134917,
+        1.15,
+        0.36
+      ],
+      [
+        -0.3285000032186508,
+        1.15,
+        0.36
+      ]
+    ],
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "xr": {
+      "presenting": true,
+      "frames": 26,
+      "views": 2,
+      "controllers": 2,
+      "rawPosition": {
+        "x": 0.20000000298023224,
+        "y": 0.10000002384185791,
+        "z": 0.10000000149011612
+      },
+      "rigPosition": [
+        -0.5600000029802322,
+        1.049999976158142,
+        0.25999999850988387
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "errors": []
+}

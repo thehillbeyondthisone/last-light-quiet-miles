@@ -1,0 +1,135 @@
+{
+  "testedAt": "2026-10-07T20:33:58.724Z",
+  "checks": [
+    "750 actual GPU particle positions are finite and change over time",
+    "height RT contains elevated building surfaces",
+    "GPU positions remain above their sampled collision height"
+  ],
+  "sampled": 750,
+  "penetrating": 0,
+  "minClearance": 0.5391330718994141,
+  "pixelType": "Uint16Array",
+  "heightMaximum": 38.6875,
+  "diagnostics": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 28,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 433,
+    "triangles": 1891558,
+    "fps": 3,
+    "frameMs": {
+      "median": 16.700000000000728,
+      "p95": 83.29999999999927,
+      "sampleCount": 83,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "not started",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 1,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": false,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 0,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "muted": false,
+      "trip": 0,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "Sparse top-down height field is approximate, especially at roof edges.",
+    "Readback validates the simulated renderer; it does not measure physical headset performance."
+  ]
+}

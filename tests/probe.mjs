@@ -1,0 +1,5 @@
+import {chromium} from 'playwright-core';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader','--unsafely-disable-devtools-self-xss-warnings']});
+const page=await browser.newPage({viewport:{width:1280,height:720}}),messages=[];
+page.on('pageerror',e=>{if(messages.length<5)messages.push(e.stack);});page.on('console',m=>{if(messages.length<5&&(m.type()==='error'||m.type()==='warning'))messages.push(m.text());});
+try{await page.goto(process.env.PROBE_URL||'http://127.0.0.1:5196/?xrtest=1&pipeline=1');await page.waitForFunction(()=>window.__nightDrive?.ready);await page.getByRole('button',{name:'Enter VR',exact:true}).click();await page.waitForFunction(()=>window.__nightDrive.xr.diagnostics().frames>30);console.log(JSON.stringify({messages,status:await page.locator('#xr-status').textContent(),diagnostics:await page.evaluate(()=>window.__nightDrive.diagnostics())},null,2));await page.screenshot({path:'evidence/probe.png'});}finally{await browser.close();}

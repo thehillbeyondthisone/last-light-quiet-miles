@@ -1,0 +1,58 @@
+{
+  "revision": "driver-fidelity-1",
+  "trim": "US-delivered 1984 Z31 Turbo 50th Anniversary automatic; provisional visual choice, not user-confirmed trim",
+  "photographsActuallyViewed": [
+    {
+      "local": "evidence/interior-research/rm-anniversary-19.webp",
+      "url": "https://cdn.rmsothebys.com/4/f/a/4/e/e/4fa4eee03cf17880f95d1fb981b01c0ed2979e7c.webp",
+      "observations": "Continuous padded dash, cluster cowl, two-spoke wheel, narrow center stack and automatic console."
+    },
+    {
+      "local": "evidence/interior-research/rm-anniversary-20.webp",
+      "url": "https://cdn.rmsothebys.com/5/1/f/f/b/8/51ffb8e7423e782a45899ebb86bb6c9d6f7547ab.webp",
+      "observations": "Deep gauge recess, broad rounded hood and charcoal bottom sill."
+    },
+    {
+      "local": "evidence/interior-research/prior-reference/z31-interior-reference.webp",
+      "observations": "Higher-resolution copy of the same photographed cabin, used to inspect wheel and switch placements."
+    },
+    {
+      "local": "evidence/interior-research/prior-reference/z31-digital-dash-reference.jpg",
+      "observations": "Original close photograph of the cluster. Factory-style layout retained; lettering is an approximation."
+    },
+    {
+      "local": "evidence/interior-research/ebay-1984-ae-center-stack.webp",
+      "url": "https://i.ebayimg.com/images/g/psIAAeSwRo9pOJl3/s-l1200.webp",
+      "observations": "Same 1984 Anniversary black trim: circular acceleration/MPG and compass instruments, rectangular vents, SET/AMB climate display, clock and period cassette controls."
+    },
+    {
+      "local": "evidence/interior-research/mecum-1984-ae-wheel-controls.jpg",
+      "url": "https://images.mecum.com/image/upload/c_fill%2Cf_auto%2Cg_center%2Cq_auto%2Cw_1920/v1697815536/auctions/FL24/1102914/324890.jpg",
+      "observations": "1984 Anniversary wheel: tall softly padded horn face, three switch modules on each wing, split volume rocker. Manual example used only for shared wheel geometry; automatic master trim retained."
+    },
+    {
+      "local": "evidence/interior-research/1984-control-assembly-detail.jpg",
+      "url": "https://www.diamondmotorworks.com/imagetag/4353/65/l/Used-1984-Nissan-300ZX-1670968392.jpg",
+      "observations": "1984 control-assembly close-up used to resolve bezel, knobs, transport and display layout. Tan/wood trim was not adopted; Anniversary black master retained."
+    }
+  ],
+  "sourcePages": [
+    "https://rmsothebys.com/auctions/es19/lots/r0077-1984-nissan-300zx-turbo-50th-anniversary/",
+    "https://usa.nissannews.com/en-US/releases/1984-nissan-300zx-turbo-50th-anniversary-edition",
+    "https://xenonzcar.com/z31/FSM/1984/EL.pdf",
+    "https://www.ebay.com/motors/blog/vehicles/1984-nissan-300zxs-turbo-still-spools-strong",
+    "https://www.mecum.com/lots/1102914/1984-datsun-300zx-turbo-50th-anniversary/",
+    "https://www.diamondmotorworks.com/1984-nissan-300zx-c-4353/"
+  ],
+  "authoring": "Installed Blender 5.2.1 LTS; original parametric geometry and editable .blend. No downloaded model or generated concept image.",
+  "runtimeUse": "No reference photo pixels are used in geometry textures or the portable guide. Existing original procedural PBR maps retained; pale plastic toned down from photo observation.",
+  "measurementLimit": "Scale is in meters and seated/XR scale retained. Dash contour, recess depth, wheel/hub profile and control spacing are visually estimated, not scanned or factory-measured.",
+  "rights": "Reference photos retained privately for research only; not included in dist or uploaded. Their copyright is not covered by the source-code MIT license. Existing upstream asset notices and restrictions remain applicable.",
+  "implementationLimits": [
+    "Original authored artwork; no photographic texture copies.",
+    "Auxiliary compass/acceleration/MPG are visual approximations; no real fuel economy or inertial-force simulation.",
+    "HVAC displays show fixed representative SET/AMB temperatures and a fixed clock, while existing fan action is functional.",
+    "Cruise Cancel continues the prototype parking action; precise factory electronics are not simulated.",
+    "Control surface chemistry/coatings and dimensions are interpreted from photographs, not measured or verified material specifications."
+  ]
+}

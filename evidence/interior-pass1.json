@@ -1,0 +1,179 @@
+{
+  "capturedAt": "2026-10-06T16:49:19.549Z",
+  "captures": [
+    {
+      "file": "interior-pass1-driver.png",
+      "lighting": "unchanged native app night lighting",
+      "camera": "default seated camera"
+    },
+    {
+      "name": "reference-angle",
+      "position": [
+        -1.12,
+        1.32,
+        0.1
+      ],
+      "target": [
+        0.18,
+        0.6,
+        -0.15
+      ],
+      "fov": 72,
+      "file": "interior-pass1-reference-angle.png",
+      "lighting": "capture-only neutral inspection light; post bypassed"
+    },
+    {
+      "name": "cluster",
+      "position": [
+        -0.36,
+        1.115,
+        -0.18
+      ],
+      "target": [
+        -0.36,
+        0.962,
+        -0.6
+      ],
+      "fov": 67,
+      "file": "interior-pass1-cluster.png",
+      "lighting": "capture-only neutral inspection light; post bypassed"
+    },
+    {
+      "name": "console",
+      "position": [
+        -0.24,
+        1.2,
+        0.2
+      ],
+      "target": [
+        0.205,
+        0.71,
+        -0.54
+      ],
+      "fov": 48,
+      "file": "interior-pass1-console.png",
+      "lighting": "capture-only neutral inspection light; post bypassed"
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 1,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": false,
+      "upstreamBloom": false,
+      "grade": null
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 141,
+    "triangles": 627208,
+    "fps": 45,
+    "frameMs": {
+      "median": 16.69999999999891,
+      "p95": 33.399999999999636
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 780,
+      "hazards": false,
+      "rain": false,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "muted": false,
+      "trip": 0,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true
+    }
+  },
+  "limitations": [
+    "Neutral reference-angle lighting is capture-only, not the night scene default.",
+    "Camera positions are visual approximations of the reference photograph, not recovered camera calibration.",
+    "Browser screenshots; no physical headset testing."
+  ]
+}

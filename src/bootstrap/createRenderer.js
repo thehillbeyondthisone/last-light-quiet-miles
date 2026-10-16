@@ -29,11 +29,12 @@ async function getWebGPULimits() {
   return {};
 }
 
-export async function createRenderer() {
-  const requiredLimits = await getWebGPULimits();
+export async function createRenderer({ forceWebGL = false, antialias = false } = {}) {
+  const requiredLimits = forceWebGL ? {} : await getWebGPULimits();
 
   const renderer = new THREE.WebGPURenderer({
-    antialias: false,
+    antialias,
+    forceWebGL,
     alpha: false,
     powerPreference: "high-performance",
     stencil: false,

@@ -117,18 +117,25 @@ export function createCollisionHeight({
     const prevTarget = renderer.getRenderTarget();
     const prevMRT = renderer.getMRT?.() ?? null;
     const prevOverride = scene.overrideMaterial;
+    const prevXREnabled = renderer.xr.enabled;
+    const prevFog = scene.fog;
+    const prevBackground = scene.background;
 
-    scene.overrideMaterial = collision.material;
-    renderer.setMRT?.(null);
-    renderer.setRenderTarget(collision.renderTarget);
-    renderer.render(scene, collision.camera);
-
-    renderer.setMRT?.(prevMRT);
-    renderer.setRenderTarget(prevTarget);
-    scene.overrideMaterial = prevOverride;
-
-    for (const { object, visible } of visibilityStates) {
-      object.visible = visible;
+    try {
+      // The height map is a world-space offscreen pass, independent of XR eyes.
+      renderer.xr.enabled = false;
+      scene.fog = null;scene.background = null;
+      scene.overrideMaterial = collision.material;
+      renderer.setMRT?.(null);
+      renderer.setRenderTarget(collision.renderTarget);
+      renderer.render(scene, collision.camera);
+    } finally {
+      renderer.setMRT?.(prevMRT);
+      renderer.setRenderTarget(prevTarget);
+      scene.overrideMaterial = prevOverride;
+      scene.fog = prevFog;scene.background = prevBackground;
+      renderer.xr.enabled = prevXREnabled;
+      for (const { object, visible } of visibilityStates) object.visible = visible;
     }
   }
 

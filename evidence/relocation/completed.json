@@ -1,0 +1,24 @@
+{
+  "completedAt": "2026-10-07T02:06:33.6402419Z",
+  "oldPath": "C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\threejs-conference-z31",
+  "newPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31",
+  "all2871OriginalFileHashesAndTimestampsVerified": true,
+  "all56LibraryMetadataStreamsVerified": true,
+  "gitHead": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+  "newServerPid": 3608,
+  "serverCommand": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\serve.mjs",
+  "gameUrl": "http://127.0.0.1:5196/",
+  "guideUrl": "http://127.0.0.1:5196/materials.html",
+  "smokeChecksPassed": 6,
+  "browserErrors": 0,
+  "failedAssetRequests": 0,
+  "originalDownloadsMusicUntouched": true,
+  "oldPrototypeRetained": true,
+  "explorerLaunchRequested": true,
+  "explorerWindow": {
+    "path": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31",
+    "hwnd": 123865838,
+    "visible": true
+  },
+  "noHeavyBenchmarksRun": true
+}

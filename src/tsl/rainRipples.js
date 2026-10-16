@@ -8,7 +8,6 @@ import {
   int,
   length,
   max,
-  normalize,
   sin,
   smoothstep,
   sqrt,
@@ -57,13 +56,13 @@ export function createRainRipples({ uTime, uRippleSpeed = uniform(3) }) {
             const d2 = d.add(h);
             const p1 = sin(float(31).mul(d1))
               .mul(smoothstep(float(-0.6), float(-0.3), d1))
-              .mul(smoothstep(float(0), float(-0.3), d1));
+              .mul(smoothstep(float(-0.3), float(0), d1).oneMinus());
             const p2 = sin(float(31).mul(d2))
               .mul(smoothstep(float(-0.6), float(-0.3), d2))
-              .mul(smoothstep(float(0), float(-0.3), d2));
+              .mul(smoothstep(float(-0.3), float(0), d2).oneMinus());
             const fade = float(1).sub(t).mul(float(1).sub(t));
             const derivative = p2.sub(p1).div(h.mul(2)).mul(fade);
-            circles.addAssign(normalize(v).mul(derivative).mul(0.5));
+            circles.addAssign(v.div(max(length(v), float(0.0001))).mul(derivative).mul(0.5));
           },
         );
       },

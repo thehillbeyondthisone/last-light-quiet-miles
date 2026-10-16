@@ -1,0 +1,104 @@
+{
+  "verifiedAt": "2026-10-07T21:06:11.9919648Z",
+  "count": 14,
+  "records": [
+    {
+      "name": "fidelity-before-driver.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-before-driver.png",
+      "version": 0,
+      "libraryId": "libfile_34a04da94df08191a4856412ccac371b",
+      "fileId": "file_000000002d2481fb86e6d17bafc2cfbc"
+    },
+    {
+      "name": "fidelity-optimized-after-driver.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-after-driver.png",
+      "version": 1,
+      "libraryId": "libfile_bd388cd7467081919bbd0595452cdd94",
+      "fileId": "file_000000003b9481f58dd3598222ca1feb"
+    },
+    {
+      "name": "fidelity-before-driver-neutral.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-before-driver-neutral.png",
+      "version": 0,
+      "libraryId": "libfile_d097374c703481919d9c65397bf72b55",
+      "fileId": "file_00000000662c82099a0e3045ef92a275"
+    },
+    {
+      "name": "fidelity-optimized-after-driver-neutral.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-after-driver-neutral.png",
+      "version": 1,
+      "libraryId": "libfile_acb329b2590881918700608ecb441de7",
+      "fileId": "file_00000000a23481f6bd932f827eccd30e"
+    },
+    {
+      "name": "fidelity-before-reference-angle.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-before-reference-angle.png",
+      "version": 0,
+      "libraryId": "libfile_bc820ca0d4b081919c854fa1dc2e4da6",
+      "fileId": "file_000000001c6081f6a416eaad058e4848"
+    },
+    {
+      "name": "fidelity-optimized-after-reference-angle.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-after-reference-angle.png",
+      "version": 1,
+      "libraryId": "libfile_8b5d28be257c8191825e4a0826772a60",
+      "fileId": "file_00000000f558820c83357f5a97e5459b"
+    },
+    {
+      "name": "fidelity-before-console.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-before-console.png",
+      "version": 0,
+      "libraryId": "libfile_5e3ef8e87534819186011cf4d31b13a8",
+      "fileId": "file_00000000d51881fbba19ed4c7cdd08e5"
+    },
+    {
+      "name": "fidelity-optimized-after-console.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-after-console.png",
+      "version": 1,
+      "libraryId": "libfile_67de97cad5b88191ba9c6d777880a82d",
+      "fileId": "file_00000000af2481f6ba05754ab6088b6b"
+    },
+    {
+      "name": "fidelity-before-cluster.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-before-cluster.png",
+      "version": 0,
+      "libraryId": "libfile_2ca2c0c804308191aeebfabd100db1bf",
+      "fileId": "file_000000001a1c81f698ea5bd47afc69f5"
+    },
+    {
+      "name": "fidelity-optimized-after-cluster.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-after-cluster.png",
+      "version": 1,
+      "libraryId": "libfile_8444fa8d10bc8191a3d57c4f435bf82e",
+      "fileId": "file_00000000c0b481f89e36b69cc393f44c"
+    },
+    {
+      "name": "fidelity-optimized-guide-final.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-guide-final.png",
+      "version": 1,
+      "libraryId": "libfile_9061b637fd388191b038074e186d4e04",
+      "fileId": "file_00000000cadc81f7b11f0f9b943de9d3"
+    },
+    {
+      "name": "fidelity-optimized-guide-wheel.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-optimized-guide-wheel.png",
+      "version": 1,
+      "libraryId": "libfile_85f2c6ae11cc8191806449d4f3b7bd5c",
+      "fileId": "file_00000000191c81f785ac5c66f92014ac"
+    },
+    {
+      "name": "emulated-stereo-final-fidelity-optimized.png",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\emulated-stereo-final-fidelity-optimized.png",
+      "version": 1,
+      "libraryId": "libfile_af0729a798c88191a055ebfcbf5703aa",
+      "fileId": "file_000000000a9881fd9559b9d0e970f1c8"
+    },
+    {
+      "name": "Z31 Materials Guide.html",
+      "localPath": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\Z31 Materials Guide.html",
+      "version": 2,
+      "libraryId": "libfile_98b7339a82a88191845ab58c0e722395",
+      "fileId": "file_000000005cf081f7833e11cb1e025403"
+    }
+  ]
+}

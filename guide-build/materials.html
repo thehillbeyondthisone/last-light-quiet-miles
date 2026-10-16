@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Z31 Materials Lab</title><link rel="icon" href="data:,">  <script type="module" crossorigin src="./assets/materials-D2DXOdE8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/materials-1P4sN76o.css">
+</head>
+<body>
+<main>
+ <section class="viewer"><div id="view"></div><div class="viewer-top"><span class="pill">LIVE GAME MATERIALS</span><span id="view-name">Dashboard vinyl</span></div><div class="viewer-bottom"><span>Drag to look · scroll to move closer</span><button id="reset-view">Reset view</button></div><div id="loading" role="status">Preparing the cockpit…</div></section>
+ <aside class="panel">
+  <a class="back" href="http://127.0.0.1:5196/">← Back to the night drive</a><p class="eyebrow">MIDNIGHT / MATERIALS LAB</p><h1>Same shape.<br>Different surface.</h1><p class="intro">See how light makes our Z31 feel like vinyl, leather, plastic and glass.</p>
+  <div class="tabs" role="group" aria-label="Choose a game example"><button data-view="vinyl" class="selected">Dash vinyl</button><button data-view="wheel">Wheel leather</button><button data-view="seat">Seat seams</button><button data-view="plastic">Controls</button><button data-view="glass">Gauge glass</button></div>
+  <p id="example-note" class="example-note"></p>
+  <label class="light-label" for="light-angle">Move the light <output id="light-value">35°</output></label><input id="light-angle" type="range" min="0" max="360" value="35" step="1"><label class="auto-light"><input id="sweep" type="checkbox"> Slowly sweep the light</label>
+  <div class="effects">
+   <label class="effect"><input id="base" type="checkbox" checked><span><b>Base color</b><small>The surface tint and tiny pigment variation.</small></span></label>
+   <label class="effect"><input id="normal" type="checkbox" checked><span><b>Normal detail</b><small>Light catches grain and seams. The outline stays the same.</small></span></label>
+   <label class="effect"><input id="roughness" type="checkbox" checked><span><b>Roughness</b><small>Changes how tight or soft a reflection looks.</small></span></label>
+   <label class="effect"><input id="metalness" type="checkbox" checked><span><b>Metalness</b><small>The metal trim, knobs and badge use this.</small></span></label>
+   <label class="effect"><input id="ao" type="checkbox" checked><span><b>Contact shading / AO</b><small>A subtle darker recess along the sewn seat seams.</small></span></label>
+   <label class="effect"><input id="glass" type="checkbox" checked><span><b>Gauge cover</b><small>A faint reflecting layer; the display stays readable.</small></span></label>
+  </div>
+  <div class="compare"><button id="plain">Compare: plain surface</button><button id="restore">Restore game materials</button></div>
+  <details><summary>Normal maps, bump maps, displacement?</summary><p>A <b>normal map</b> stores tiny surface directions. A <b>bump map</b> stores height and uses it to alter lighting. Both leave the mesh and its outline unchanged.</p><p><b>Displacement</b> moves real vertices. It can change the outline and costs more geometry. This game uses normal maps for these materials; it uses <b>no displacement</b>.</p><p>Rounded lips, wheel thickness, seat bolsters and door pleats are real geometry. Sewn creases use normal detail and a small authored AO map.</p></details>
+  <p class="fine">The actual cockpit model and its final material code, under inspection lighting. Procedural artwork; approximate 1984 Anniversary materials. Glass is a light reflection overlay, without refraction. This view is not the game’s night lighting.</p>
+  <div id="status" class="status" role="status">Loading…</div>
+ </aside>
+</main>
+</body></html>

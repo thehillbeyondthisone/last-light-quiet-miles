@@ -1,0 +1,175 @@
+{
+  "testedAt": "2026-10-07T20:32:34.632Z",
+  "checks": [
+    "mouse physical target 0 lights",
+    "mouse physical target 1 hazards",
+    "mouse physical target 2 wipers",
+    "mouse physical target 3 dimmer",
+    "mouse physical target 4 tape",
+    "mouse physical target 5 volDown",
+    "mouse physical target 6 volUp",
+    "mouse physical target 7 cruise",
+    "mouse physical target 8 park",
+    "mouse physical target 9 horn",
+    "mouse physical target 10 ignition",
+    "mouse physical target 11 fan",
+    "mouse physical target 12 fan",
+    "mouse physical target 13 tape",
+    "mouse physical target 14 volUp",
+    "mouse physical target 15 volDown",
+    "mouse physical target 16 volUp",
+    "mouse physical target 17 park",
+    "mouse physical target 18 recenter",
+    "mouse physical target 19 mapLight",
+    "mouse physical target 20 window",
+    "XR physical target lights",
+    "XR physical target hazards",
+    "XR physical target wipers",
+    "XR physical target dimmer",
+    "XR physical target tape",
+    "XR physical target volDown",
+    "XR physical target volUp",
+    "XR physical target cruise",
+    "XR physical target park",
+    "XR physical target horn",
+    "XR physical target ignition",
+    "XR physical target fan",
+    "XR physical target mapLight",
+    "XR physical target window",
+    "two stereo views and controllers retain meter scale"
+  ],
+  "stereo": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 136,
+      "reflectionResolutionScale": 0.35,
+      "reflectionFrameSkip": 4,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        50,
+        50
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": true
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": true,
+      "frames": 401,
+      "views": 2,
+      "controllers": 2,
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "calls": 521,
+    "triangles": 1950976,
+    "fps": 55,
+    "frameMs": {
+      "median": 16.700000002980232,
+      "p95": 19.5,
+      "sampleCount": 240,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": false,
+      "mediaTime": 4.38377,
+      "mediaDuration": 237.816,
+      "volume": 0.33,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": false,
+      "lights": 2,
+      "wipers": 1,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0.7963830010760105,
+      "rpm": 0,
+      "hazards": true,
+      "rain": true,
+      "tape": true,
+      "volume": 0.55,
+      "fan": 1,
+      "mapLight": true,
+      "window": true,
+      "muted": false,
+      "trip": 0.7963830010760105,
+      "dimmer": 0.4,
+      "hornAt": 5.0548999999970246,
+      "parked": true
+    }
+  },
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:5196/local-tape.mp3",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "limitations": [
+    "IWER emulation, not physical headset/controller reach testing.",
+    "Control activation verified independently of visual fidelity."
+  ]
+}

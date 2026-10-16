@@ -1,0 +1,93 @@
+[
+  {
+    "asset": "models/cyberpunk_compressed.glb",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/models/cyberpunk_compressed.glb",
+    "bytes": 4747816,
+    "sha256": "F28AA552177BDC758AD2863E5C0B2642A41226774239C35A6D9617144FB53BA4",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "models/billboards.glb",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/models/billboards.glb",
+    "bytes": 7968,
+    "sha256": "9A8A53EB1445B8935E2918584E83D4E2F6A22B619D7E7EBCFAAADE6184A0598C",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "textures/wet-puddles-albedo.jpg",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/textures/wet-puddles-albedo.jpg",
+    "bytes": 995495,
+    "sha256": "02B5D56BBF392B8EB17128A24C824BAC427DF1FB223DA8D4992519444DB6BFF0",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "textures/wet-puddles-normal.jpg",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/textures/wet-puddles-normal.jpg",
+    "bytes": 1124507,
+    "sha256": "37BA6E3CB14567E3B892BE65E36477D8626B2C8B02207C936D2535E792504591",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "textures/wet-puddles-roughness.jpg",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/textures/wet-puddles-roughness.jpg",
+    "bytes": 1303850,
+    "sha256": "736EB52BF60596EE1B42AE5830E0B761AE82295DDA5C8138880E2B42AD8CD5BD",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "preview.jpg",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/preview.jpg",
+    "bytes": 871369,
+    "sha256": "0E829BC3D92D4C0A376E27A7792E21D05875E186FC7BF401AEA01A9F074327CE",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "hdri/sunflowers_puresky_1k.hdr",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/hdri/sunflowers_puresky_1k.hdr",
+    "bytes": 1482923,
+    "sha256": "39A18BE788FDA30E1B1929D4EBD78B5DA14433A6E2271EFF1928A35E481C5111",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item.mp4",
+    "bytes": 619083,
+    "sha256": "66B324DFE94515D16A18EA370D88F4722685B02CCA32DE78B99B4E89DABFC9BE",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item-2.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item-2.mp4",
+    "bytes": 619318,
+    "sha256": "552F1F96E93E8692BE1208342919EDC0C7F2A190379F41C6F6C1E60DD1CBBABA",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item-3.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item-3.mp4",
+    "bytes": 649017,
+    "sha256": "B0F729F506E3E7F69774726F7ABA7EF3B7742997A6AF6D4BE21A9DE9467E1256",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item-4.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item-4.mp4",
+    "bytes": 666077,
+    "sha256": "C20C6E6F0709FDE6678CEA89EE76BCD3824D11A24772D7789FD16E9B7CB4AA3D",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item-5.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item-5.mp4",
+    "bytes": 680921,
+    "sha256": "DA7FCEB955EED1DE2EFF1416AFB0BF17BF3D8883EAD47566E11D71497EC7F206",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  },
+  {
+    "asset": "video/imagine-art-feed-item-6.mp4",
+    "source": "https://raw.githubusercontent.com/ektogamat/threejs-conference/8cc20593b2270e2ce832e7b7b44356705daddec4/public/video/imagine-art-feed-item-6.mp4",
+    "bytes": 580687,
+    "sha256": "8115833C7F74B7DB8A1438F9156AB0D645E2AB38182293B22A14137CEFEAFD45",
+    "status": "Local evaluation only; individual provenance being checked. Not included in dist or uploaded."
+  }
+]

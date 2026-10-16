@@ -1,0 +1,81 @@
+{
+  "testedAt": "2026-10-07T20:33:35.393Z",
+  "checks": [
+    "unchanged parked instruments do not repaint/upload",
+    "speed visible change refreshes instruments",
+    "rpm visible change refreshes instruments",
+    "trip visible change refreshes instruments",
+    "lights visible change refreshes instruments",
+    "cruise visible change refreshes instruments",
+    "parked visible change refreshes instruments",
+    "ignition visible change refreshes instruments",
+    "hazard indicator still blinks",
+    "full-resolution instruments use CPU-backed canvas"
+  ],
+  "result": {
+    "first": 4,
+    "stable": 4,
+    "changed": [
+      {
+        "id": "speed",
+        "uploaded": true
+      },
+      {
+        "id": "rpm",
+        "uploaded": true
+      },
+      {
+        "id": "trip",
+        "uploaded": true
+      },
+      {
+        "id": "lights",
+        "uploaded": true
+      },
+      {
+        "id": "cruise",
+        "uploaded": true
+      },
+      {
+        "id": "parked",
+        "uploaded": true
+      },
+      {
+        "id": "ignition",
+        "uploaded": true
+      }
+    ],
+    "blinkUpdated": true,
+    "pixelCount": 3932160,
+    "dimensions": [
+      1536,
+      640
+    ],
+    "contextAttributes": {
+      "alpha": true,
+      "colorSpace": "srgb",
+      "colorType": "unorm8",
+      "desynchronized": false,
+      "toneMapping": {
+        "mode": "standard"
+      },
+      "willReadFrequently": true
+    },
+    "materials": {
+      "referenceTrim": "1984 Z31 Turbo 50th Anniversary automatic",
+      "revision": "driver-fidelity-1",
+      "authoring": "Blender 5.2.1 original curved meshes",
+      "authoredMeshTriangles": 15192,
+      "materials": "authored normal, pigment, roughness and seat-seam AO; no displacement",
+      "factoryMeasured": false,
+      "labelAtlasCount": 54,
+      "controlTargets": 21,
+      "clusterSizeMeters": [
+        0.74,
+        0.271
+      ],
+      "wheelDiameterMeters": 0.41
+    }
+  },
+  "errors": []
+}

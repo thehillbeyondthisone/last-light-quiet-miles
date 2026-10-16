@@ -1,0 +1,20 @@
+{
+  "testedAt": "2026-10-06T02:19:48.909Z",
+  "browser": "Installed Chrome; isolated headless session; VR via IWER simulation",
+  "checks": [
+    "media play is called within the desktop user gesture; simulated policy block is distinguishable from decode failure",
+    "blocked playback retries successfully through pause/play without reimporting the file",
+    "actual imported WAV media clock advances",
+    "pause stops actual media",
+    "file replacement stops the previous tape and plays the new tape",
+    "volume and mute apply to imported media",
+    "rapid pause/resume does not latch an AbortError",
+    "emulated VR entry retains local tape playback and hides the desktop file picker",
+    "emulated controller trigger pauses and resumes the imported tape through the physical PLAY target"
+  ],
+  "errors": [],
+  "limitations": [
+    "A simulated NotAllowedError verifies recovery; this is not a native headset audio test.",
+    "WAV playback, media clock and simulated VR cassette triggers verified; physical speaker and Steam Link audibility unverified."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-10-07T21:07:00.5555463Z",
+  "build": "passed; Vite large-chunk warning retained",
+  "stateTests": 6,
+  "browserAndRenderChecks": 104.0,
+  "records": [
+    {
+      "record": "fidelity-browser-tests.json",
+      "checks": 29,
+      "errors": 0,
+      "failedRequests": []
+    },
+    {
+      "record": "fidelity-interior-controls-tests.json",
+      "checks": 36,
+      "errors": 0,
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:5196/local-tape.mp3",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          }
+        }
+      ]
+    },
+    {
+      "record": "fidelity-music-tests.json",
+      "checks": 5,
+      "errors": 0,
+      "failedRequests": null
+    },
+    {
+      "record": "fidelity-optimized-display-materials-tests.json",
+      "checks": 10,
+      "errors": 0,
+      "failedRequests": null
+    },
+    {
+      "record": "fidelity-atmosphere-tests.json",
+      "checks": 3,
+      "errors": 0,
+      "failedRequests": null
+    },
+    {
+      "record": "fidelity-optimized-guide-tests.json",
+      "checks": 15,
+      "errors": 0,
+      "failedRequests": null
+    },
+    {
+      "record": "visual-final-tests-fidelity-optimized.json",
+      "checks": 3,
+      "errors": 0,
+      "failedRequests": null
+    },
+    {
+      "record": "fidelity-auxiliary-instruments-tests.json",
+      "checks": 3,
+      "errors": 0,
+      "failedRequests": null
+    }
+  ],
+  "initialFailure": "fidelity-control-initial-failure.json",
+  "offlineGuide": "direct file open, toggles work, no external requests",
+  "screenshots": 13,
+  "guideVersion": 2,
+  "headsetTested": false,
+  "performanceRecord": "performance-interior-driver-fidelity-driving.json",
+  "parkedPerformanceRecord": "performance-interior-driver-fidelity-optimized.json",
+  "benchmarkInterpretation": "Earlier drive=true records were parked by XR entry; raw flags retained, interpretation corrected in fidelity-benchmark-interpretation.txt.",
+  "performanceCompleted": true,
+  "performanceSummary": "fidelity-performance-summary.json"
+}

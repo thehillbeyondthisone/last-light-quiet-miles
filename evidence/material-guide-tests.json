@@ -1,0 +1,214 @@
+{
+  "testedAt": "2026-10-06T17:56:23.794Z",
+  "checks": [
+    "local guide loads final cockpit and authored PBR textures",
+    "vinyl base toggle produces a changed rendered image",
+    "vinyl normal toggle produces a changed rendered image",
+    "vinyl roughness toggle produces a changed rendered image",
+    "wheel normal toggle produces a changed rendered image",
+    "wheel metalness toggle produces a changed rendered image",
+    "seat normal toggle produces a changed rendered image",
+    "seat ao toggle produces a changed rendered image",
+    "plastic roughness toggle produces a changed rendered image",
+    "glass glass toggle produces a changed rendered image",
+    "movable light visibly changes highlights",
+    "automatic light sweep advances",
+    "plain comparison and restore work",
+    "390px responsive layout has no horizontal overflow",
+    "portable HTML works directly from disk, toggles work and it makes no asset/network requests"
+  ],
+  "comparisons": [
+    {
+      "view": "vinyl",
+      "id": "base",
+      "before": "488cc67368712c4dcaca129b4ef7caaeb4d04303be04f3c1c149385451fa1432",
+      "off": "3e104e6463d947da49637980b257a20059f28679d9b5c66188d7f77b62a33a1a"
+    },
+    {
+      "view": "vinyl",
+      "id": "normal",
+      "before": "488cc67368712c4dcaca129b4ef7caaeb4d04303be04f3c1c149385451fa1432",
+      "off": "a72d0d5b129ba9e883c511b8c87069c0ede6d2c19c3942ce47988ca94f0a6d42"
+    },
+    {
+      "view": "vinyl",
+      "id": "roughness",
+      "before": "488cc67368712c4dcaca129b4ef7caaeb4d04303be04f3c1c149385451fa1432",
+      "off": "2d15dadcc80b7d171fe5b3ae61ad141a523c60a48bc81632a24bbbd357c392be"
+    },
+    {
+      "view": "wheel",
+      "id": "normal",
+      "before": "cae7ae98ff8e13c3ab74021de130fb37730692946703101dddf1836c725a1702",
+      "off": "ea499ec833efbc24f59df1ca533004cf3b4480bb078cc78639ef67adb6c9a04c"
+    },
+    {
+      "view": "wheel",
+      "id": "metalness",
+      "before": "cae7ae98ff8e13c3ab74021de130fb37730692946703101dddf1836c725a1702",
+      "off": "45bbad2971f22f8a01bd301a95b06b278906eebb947657ab32b5065b597bf125"
+    },
+    {
+      "view": "seat",
+      "id": "normal",
+      "before": "70ae731dae3d8558277e63dc410e43dd2d2ada173b60c65d70060b6e90c487c4",
+      "off": "6ad74503d05c9ddec8c2b17459c6610d1d4de5c2ffe943607ce7217089678d39"
+    },
+    {
+      "view": "seat",
+      "id": "ao",
+      "before": "70ae731dae3d8558277e63dc410e43dd2d2ada173b60c65d70060b6e90c487c4",
+      "off": "b380ea6e6621e97e8fc34842923b77dd9b9c98ce3484978a202f3979e86657b2"
+    },
+    {
+      "view": "plastic",
+      "id": "roughness",
+      "before": "94a3dc24f0542d7c7777084242dd95ac13591643b4aeae4cb52d1c64964350be",
+      "off": "0d34c47d4c44a8f011ae535f0f63c3f430f2ce6382d392eb6a0896dacec93572"
+    },
+    {
+      "view": "glass",
+      "id": "glass",
+      "before": "fd1aee3bbeeb71c1d56f4fc21d87d51e7b0f9bde02091b8268004c167872f02a",
+      "off": "2c072660ca82d822622116b603d41bc5acb8fcde898782dca4f9711869dd1708"
+    }
+  ],
+  "requests": [
+    "file:///C:/Users/fillt/Documents/Codex/2026-10-05/task/threejs-conference-z31/Z31%20Materials%20Guide.html"
+  ],
+  "diagnostics": {
+    "view": "seat",
+    "angle": 35,
+    "materials": [
+      {
+        "name": "Gauge cover / lightly reflecting clear glass",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Recesses / dark matte plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Control faces / satin black plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Wheel and seat / soft leather grain",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Narrow trim / bright metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Printed pale control caps / plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Z badge / muted gold metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Dash / molded fine-grain vinyl",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Footwell / short dark carpet",
+        "normal": true,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Controls / molded ABS plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Seat insert / stitched leather and seam contact AO",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": true,
+        "normalScale": [
+          1,
+          1
+        ]
+      }
+    ],
+    "calls": 25,
+    "noDisplacement": true
+  },
+  "errors": [],
+  "limitations": [
+    "Inspection lighting, not the night scene or physical headset.",
+    "Source guide uses project files; portable bundled copy is self-contained.",
+    "Glass approximates reflection and transparency without refraction."
+  ]
+}

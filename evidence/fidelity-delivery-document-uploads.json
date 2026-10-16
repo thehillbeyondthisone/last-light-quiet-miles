@@ -1,0 +1,44 @@
+[
+  {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/FIDELITY_HANDOFF.md",
+    "file_id": "file_00000000c08881f8b6d36d7a25b4f155",
+    "library_file_id": "libfile_5aa552068e9c8191afc8ff6b801a271e",
+    "file_name": "FIDELITY_HANDOFF.md",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+    "mime_type": "text/markdown",
+    "library_artifact_type": "other",
+    "file_size_bytes": 9977,
+    "local_source_path": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\FIDELITY_HANDOFF.md"
+  },
+  {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/fidelity-library-uploads.json",
+    "file_id": "file_00000000a2e48230b1008afb5189ea01",
+    "library_file_id": "libfile_be52de9b5bd48191964c9179796d3671",
+    "file_name": "fidelity-library-uploads.json",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+    "mime_type": "application/json",
+    "library_artifact_type": "other",
+    "file_size_bytes": 11227,
+    "local_source_path": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31\\evidence\\fidelity-library-uploads.json"
+  }
+]

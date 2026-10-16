@@ -1,0 +1,326 @@
+{
+  "verifiedAt": "2026-10-07T02:04:38.057Z",
+  "projectRoot": "C:\\Users\\fillt\\source\\repos\\threejs-conference-z31",
+  "checks": [
+    "relocated local MP3 route supports byte ranges",
+    "game opens with original city, cockpit, post pipeline and local assets",
+    "actual copied MP3 decodes and its playback clock advances",
+    "live guide opens and a material toggle works at the new location",
+    "portable guide opens directly from the new file path with no network requests",
+    "no browser errors or failed asset requests"
+  ],
+  "loadedAssets": [
+    "/hdri/sunflowers_puresky_1k.hdr",
+    "/libs/basis/basis_transcoder.js",
+    "/libs/basis/basis_transcoder.wasm",
+    "/libs/draco/draco_decoder.wasm",
+    "/libs/draco/draco_wasm_wrapper.js",
+    "/models/billboards.glb",
+    "/models/cyberpunk_compressed.glb",
+    "/textures/wet-puddles-albedo.jpg",
+    "/textures/wet-puddles-normal.jpg",
+    "/textures/wet-puddles-roughness.jpg",
+    "/video/imagine-art-feed-item-2.mp4",
+    "/video/imagine-art-feed-item-3.mp4",
+    "/video/imagine-art-feed-item-4.mp4",
+    "/video/imagine-art-feed-item-5.mp4",
+    "/video/imagine-art-feed-item-6.mp4",
+    "/video/imagine-art-feed-item.mp4"
+  ],
+  "game": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "40m alley preview, mirrored return; no driving collision",
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": false,
+      "mediaTime": 0.201753,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "error": false,
+      "decodeError": false,
+      "pending": false
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "guide": {
+    "view": "wheel",
+    "angle": 35,
+    "materials": [
+      {
+        "name": "Gauge cover / lightly reflecting clear glass",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Recesses / dark matte plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Control faces / satin black plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Wheel and seat / soft leather grain",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Narrow trim / bright metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Printed pale control caps / plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Z badge / muted gold metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Dash / molded fine-grain vinyl",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Footwell / short dark carpet",
+        "normal": true,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Controls / molded ABS plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Seat insert / stitched leather and seam contact AO",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": true,
+        "normalScale": [
+          1,
+          1
+        ]
+      }
+    ],
+    "calls": 63,
+    "noDisplacement": true
+  },
+  "offline": {
+    "view": "seat",
+    "angle": 35,
+    "materials": [
+      {
+        "name": "Gauge cover / lightly reflecting clear glass",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Recesses / dark matte plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Control faces / satin black plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Wheel and seat / soft leather grain",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Narrow trim / bright metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Printed pale control caps / plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Z badge / muted gold metal",
+        "normal": false,
+        "roughnessMap": false,
+        "metalness": 1,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Dash / molded fine-grain vinyl",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Footwell / short dark carpet",
+        "normal": true,
+        "roughnessMap": false,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Controls / molded ABS plastic",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": false,
+        "normalScale": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Seat insert / stitched leather and seam contact AO",
+        "normal": true,
+        "roughnessMap": true,
+        "metalness": 0,
+        "ao": true,
+        "normalScale": [
+          1,
+          1
+        ]
+      }
+    ],
+    "calls": 26,
+    "noDisplacement": true
+  },
+  "portable": "file:///C:/Users/fillt/source/repos/threejs-conference-z31/Z31%20Materials%20Guide.html",
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "Brief relocation smoke checks only; no headset test or performance benchmark.",
+    "Audio decoding/playback verified; physical audibility is not measured."
+  ]
+}

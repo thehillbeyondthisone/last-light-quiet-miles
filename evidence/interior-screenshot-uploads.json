@@ -1,0 +1,128 @@
+{
+  "createdAt": "2026-10-06",
+  "project": "C:\\Users\\fillt\\Documents\\Codex\\2026-10-05\\task\\threejs-conference-z31",
+  "url": "http://127.0.0.1:5196/",
+  "screenshots": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/interior-before-reference-angle.png",
+      "file_id": "file_00000000f6ec81f6aac87a859e0a7f2b",
+      "library_file_id": "libfile_03cd9e423eb08191aa1d6f2a3b1030d3",
+      "file_name": "interior-before-reference-angle.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1716676,
+      "external_connectors_accessed": false
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/interior-final-driver.png",
+      "file_id": "file_00000000826882308073eb317c9261ef",
+      "library_file_id": "libfile_369f6985dfec81918c66f1905aca435f",
+      "file_name": "interior-final-driver.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1581721
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/interior-final-reference-angle.png",
+      "file_id": "file_00000000903481f4abef2ddcce384cb4",
+      "library_file_id": "libfile_ed1bfb0060688191a39702fca27097f9",
+      "file_name": "interior-final-reference-angle.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1771042
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/interior-final-cluster.png",
+      "file_id": "file_00000000037881f98c38c120c6ff63ff",
+      "library_file_id": "libfile_208e39d249308191874d05c16c758e6b",
+      "file_name": "interior-final-cluster.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1088731
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/interior-final-console.png",
+      "file_id": "file_00000000001081f6aafa751bb6f64b53",
+      "library_file_id": "libfile_1d5d1a407b10819185ef4d4f1057413f",
+      "file_name": "interior-final-console.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 1331779
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/emulated-stereo-final-interior.png",
+      "file_id": "file_000000001e5481f59787eec230a2d8f7",
+      "library_file_id": "libfile_8237489542cc81918bf4a8f5daaf9e4d",
+      "file_name": "emulated-stereo-final-interior.png",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "libdir_4c6a83ed16548191ac43844baf0b7599",
+      "mime_type": "image/png",
+      "library_artifact_type": "image",
+      "file_size_bytes": 784819
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Driver fidelity early checkpoint, 2026-10-07
+Canonical project: C:\Users\fillt\source\repos\threejs-conference-z31
+Recoverable baseline: checkpoints/working-before-driver-fidelity
+Real pixels inspected: RM Anniversary automatic full cabin and cluster photographs, plus preserved original close-ups. Source manifest: evidence/driver-fidelity-provenance.json.
+Largest original gaps: rectangular dashboard shelf/cowl, flat extruded wheel hub and horn pad, sparse flat HVAC/radio plates, flat console tunnel. Blender 5.2.1 is installed and has authored original curved meshes; build and first 29 browser behavior checks passed.
+Before/after captures use identical cameras, and neutral inspection light or unchanged night lighting. First review found and corrected blocked vent cups, angular horn highlights and oversized console cheeks. Final geometry, regressions, performance and Library screenshot delivery are still in progress.
+No actual headset test has been performed.

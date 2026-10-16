@@ -1,0 +1,13 @@
+import * as THREE from 'three/webgpu';
+export function seeded(seed=31){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+export function canvasTexture(w,h,draw,contextOptions){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',contextOptions);draw?.(ctx,w,h);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return{canvas,ctx,texture};}
+export function label(text,w,h,color='#afc8bd',background='#121b1c',fontSize=32){const a=canvasTexture(512,128,(c,W,H)=>{c.fillStyle=background;c.fillRect(0,0,W,H);c.fillStyle=color;c.font=`${fontSize}px monospace`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,W/2,H/2);});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:a.texture,toneMapped:false}));}
+export function beam(a,b,r,material,parent){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),dir=bv.clone().sub(av);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),8),material);mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());parent.add(mesh);return mesh;}
+export function glowTexture(){return canvasTexture(64,64,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(255,255,255,.5)');g.addColorStop(.4,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h);}).texture;}
+export function glow(map,color,size,parent,position){const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map,color,transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}));sprite.position.set(...position);sprite.scale.set(size,size,1);parent.add(sprite);return sprite;}
+export function sevenSegment(c,text,x,y,height,color='#63efa0'){
+  const width=height*.56,thick=height*.1,gap=height*.03;
+  const parts=[[thick,0,width-2*thick,thick],[width-thick,thick,thick,height/2-thick-gap],[width-thick,height/2+gap,thick,height/2-thick-gap],[thick,height-thick,width-2*thick,thick],[0,height/2+gap,thick,height/2-thick-gap],[0,thick,thick,height/2-thick-gap],[thick,height/2-thick/2,width-2*thick,thick]];
+  const codes={0:[0,1,2,3,4,5],1:[1,2],2:[0,1,6,4,3],3:[0,1,6,2,3],4:[5,6,1,2],5:[0,5,6,2,3],6:[0,5,6,4,2,3],7:[0,1,2],8:[0,1,2,3,4,5,6],9:[0,1,2,3,5,6]};
+  [...String(text)].forEach((digit,i)=>{parts.forEach(([px,py,w,h],j)=>{c.fillStyle=codes[digit]?.includes(j)?color:'#0a2c24';c.fillRect(x+i*(width+height*.12)+px,y+py,w,h);});});
+}
