@@ -22,7 +22,9 @@ export function createState() {
     source:'tape', band:'FM', FM:94.7, AM:760, dx:false, dolby:true, metal:false, defeat:false, bass:0, treble:0, balance:0, fader:0, repeat:true, tapeIndex:0, tapeEvents:0, tapeEvent:null, bodysonic:false, bodyLevel:.5,
     // Body: doors (L = driver), central locks, belts, visors, removable T-tops (true = fitted).
     doorL:false, doorR:false, locked:false, beltL:false, beltR:false, visorL:false, visorR:false, ttopL:true, ttopR:true, glovebox:false, mirrorDim:false,
-    clockMode:0, clock24:false, driveTime:0 };
+    clockMode:0, clock24:false, driveTime:0,
+    // Vibe controls are coordinated by vibeDrive; pedals can disarm tempo cruise.
+    beatVisuals:false, tempoCruise:false, neonCabin:true };
 }
 const toggles = ['hazards','rain','mapLight','window','windowDriver','muted','recirc','dx','dolby','metal','defeat','repeat','bodysonic','locked','beltL','beltR','visorL','visorR','ttopL','ttopR','glovebox','mirrorDim','ventL','ventC','ventR'];
 export function reception(s) {

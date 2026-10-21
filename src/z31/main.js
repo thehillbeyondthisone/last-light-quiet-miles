@@ -5,6 +5,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {createState,action,tick,clamp,WHEEL_LOCK,reception} from './state.js';
 import {createTraffic} from './traffic.js';
 import {createDebugMenu} from './debugMenu.js';
+import {createVibeDrive} from './vibeDrive.js';
+import {createVibeControls} from './vibeControls.js';
+import {createNeonCabin} from './neonCabin.js';
 import {createRearView} from './rearView.js';
 import {createXR} from './xr.js';
 import {createCockpit} from './cockpit.js';
@@ -66,6 +69,9 @@ if(!minimal&&road.isUpstreamCity&&params.get('post')!=='0'){
 let toastTimer,lastTime=0,elapsed=0,lastBumpAt=-1,statsTime=0,frameTimes=[],fps=0,lookDrag=null,bodyFrame=0;const bodyShake=new THREE.Vector3();
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2600);}
 const audio=createTapeAudio(notify,{initialTape:{url:'/local-tape.mp3',name:'NSANE (REDUX)'}});
+const vibeDrive=createVibeDrive(),neonCabin=!minimal?createNeonCabin({scene,road,cockpit}):null;
+const vibeControls=createVibeControls({cockpit,targets,activate,state});
+const baseBloomStrength=pipeline?.bloomPass.strength.value??2.5;
 // ?log=1: record headset sessions for tests/quest-session-report.mjs (QUEST3_SESSION.md).
 const sessionLog=params.get('log')==='1'?createSessionLog({renderer,camera,state,traffic,audio,asyncCompile,diagnostics:()=>window.__nightDrive.diagnostics()}):null;
 const debugMenu=createDebugMenu({traffic,onOpenChange:()=>keys.clear(),onTrafficChange:enabled=>{sessionLog?.event('traffic',{enabled});notify(`Traffic ${enabled?'on':'off'}`);}});
@@ -88,8 +94,19 @@ const messages={ignition:s=>s.ignition?'Ignition on':'Ignition off',lights:s=>['
 function activate(id){
   if(id==='recenter'){xr.recenter();return;}
   sessionLog?.event('control',{id});
+  if(id==='beatVisuals'||id==='tempoCruise'||id==='neonCabin'){
+    if(id==='beatVisuals')vibeDrive.setBeatVisuals(!vibeDrive.diagnostics().beatVisuals);
+    if(id==='tempoCruise')vibeDrive.setTempoCruise(!vibeDrive.diagnostics().tempoCruise,state);
+    if(id==='neonCabin'){state.neonCabin=!state.neonCabin;neonCabin?.setEnabled(state.neonCabin);}
+    state.beatVisuals=vibeDrive.diagnostics().beatVisuals;state.tempoCruise=vibeDrive.diagnostics().tempoCruise;
+    if(state.beatVisuals||state.tempoCruise)audio.prepareVibe().catch(()=>notify('Song analysis unavailable — try another local tape'));
+    audio.start(state).catch(()=>{});
+    vibeControls.update(audio.vibeFrame(state),vibeDrive.diagnostics(),elapsed,true);
+    notify(id==='neonCabin'?`Passing cabin neon ${state.neonCabin?'on':'off'}`:id==='beatVisuals'?`Beat visuals ${state.beatVisuals?'on':'off'}`:state.tempoCruise?'Tempo cruise armed — play tape and engage Cruise':'Tempo cruise off');return;
+  }
   if(id==='horn'){state.hornAt=elapsed;audio?.horn?.();traffic?.horn(state);notify('Horn');return;}
   const refused=action(state,id);
+  if(!refused)vibeDrive.manualControl(id,state);
   // Any switch is a user gesture: start (or resume) audio inside it.
   audio.start(state).catch(()=>{if(['ignition','tape','band','seek'].includes(id))notify('Audio needs a browser gesture');});
   audio.update(state);audio.beep();notify(refused||messages[id]?.(state)||id.replace(/([A-Z])/g,' $1'));syncUI();
@@ -106,7 +123,7 @@ document.querySelector('#hide-ui').addEventListener('click',()=>{document.body.c
 document.querySelector('#help-toggle').addEventListener('click',()=>document.querySelector('#help').hidden=false);document.querySelector('#close-help').addEventListener('click',()=>document.querySelector('#help').hidden=true);
 document.querySelector('#mute').addEventListener('click',()=>activate('muted'));
 document.querySelector('#eye-height').addEventListener('input',e=>{seat.y=Number(e.target.value);xr.recenter();});
-document.querySelector('#quality').addEventListener('change',e=>{const low=e.target.value==='low';resetFrameStats();renderer.setPixelRatio(Math.min(devicePixelRatio,low?1:1.5));road.setQuality(low);cockpit.setQuality(low);atmosphere?.setQuality(low);rearView?.setQuality(low);traffic?.setQuality(low);pipeline?.perf.setBloomEnabled(!low);notify(low?'Reduced effects':'Balanced effects');});
+document.querySelector('#quality').addEventListener('change',e=>{const low=e.target.value==='low';resetFrameStats();renderer.setPixelRatio(Math.min(devicePixelRatio,low?1:1.5));road.setQuality(low);cockpit.setQuality(low);atmosphere?.setQuality(low);rearView?.setQuality(low);traffic?.setQuality(low);neonCabin?.setQuality(low);pipeline?.perf.setBloomEnabled(!low);notify(low?'Reduced effects':'Balanced effects');});
 // W/S and the arrows drive; wipers moved from W to V.
 const shortcut={KeyI:'ignition',KeyL:'lights',KeyV:'wipers',KeyC:'cruise',KeyH:'hazards',KeyP:'tape',Space:'park',KeyF:'horn'};
 window.addEventListener('keydown',e=>{if(debugMenu.handleKeydown(e))return;if(e.target.closest?.('input:not([type="checkbox"]),select,textarea,[contenteditable="true"],#debug-menu'))return;if(e.code==='Space'&&e.target.matches?.('input[type="checkbox"]'))return;keys.add(e.code);if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='Tab'){e.preventDefault();document.querySelector('#hide-ui').click();}else if(e.code==='KeyR')xr.recenter();else if(e.code==='Escape')document.querySelector('#help').hidden=true;else if(shortcut[e.code]){e.preventDefault();activate(shortcut[e.code]);}});
@@ -130,7 +147,12 @@ renderer.setAnimationLoop((time,frame)=>{
   const keyThrottle=(keys.has('ArrowUp')||keys.has('KeyW')?1:0)-(keys.has('ArrowDown')||keys.has('KeyS')?1:0),keySteer=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0);
   const input=window.__nightDrive?.inputOverride?.()||{throttle:xrInput.throttle||keyThrottle,steer:xrInput.steer||keySteer,directSteer:xrInput.directSteer};
   if(wheelDrag&&!renderer.xr.isPresenting){input.steer=clamp(wheelDrag.steer-wheelDrag.turn/WHEEL_LOCK,-1,1);input.directSteer=true;}
-  tick(state,dt,input,world);road.update(state,dt,elapsed);traffic?.update(state,dt);
+  const musicFrame=audio.vibeFrame(state),tempoWasOn=state.tempoCruise;
+  vibeDrive.update(state,dt,input,musicFrame);tick(state,dt,input,world);vibeDrive.afterTick(state);
+  const vibe=vibeDrive.diagnostics();state.beatVisuals=vibe.beatVisuals;state.tempoCruise=vibe.tempoCruise;
+  if(tempoWasOn&&!state.tempoCruise){sessionLog?.event('tempoCruiseCancelled',{reason:vibe.status});if(vibe.status==='pedal-override')notify('Pedal override — tempo cruise cancelled');}
+  road.update(state,dt,elapsed);traffic?.update(state,dt);neonCabin?.update(state,dt,musicFrame,vibe.beatVisuals);vibeControls.update(musicFrame,vibe,elapsed);
+  if(pipeline)pipeline.bloomPass.strength.value=baseBloomStrength*(1+(vibe.beatVisuals&&musicFrame.playing?musicFrame.beat*.12:0));
   if(state.bumped&&elapsed-lastBumpAt>.5){lastBumpAt=elapsed;xr.pulse(.7,70);sessionLog?.event('bump',{speed:+state.speed.toFixed(1)});}cockpit.update(state,dt,elapsed);audio?.update?.(state);atmosphere?.update(state,dt);rearView?.update();
   // Bodysonic: the music's low end drives the controllers' haptics (VR) or a faint seat buzz.
   camera.position.sub(bodyShake);bodyShake.set(0,0,0);
@@ -142,4 +164,7 @@ renderer.setAnimationLoop((time,frame)=>{
 });
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
 window.__nightDrive={asyncCompile,atmosphere,pipeline,road,cockpit,state,activate,seat,rig,camera,targets,renderer,xr,traffic,rearView,audio,sessionLog,ready:true,project:(id)=>{scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);const target=targets.find(t=>t.userData.action===id);if(!target)return null;const p=target.getWorldPosition(new THREE.Vector3()).project(camera);return{x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,z:p.z};},diagnostics:()=>({backend:renderer.backend.isWebGLBackend?'WebGL2 / upstream WebGPURenderer':'WebGPU',revision:THREE.REVISION,upstreamCommit:'8cc20593b2270e2ce832e7b7b44356705daddec4',atmosphere:atmosphere?.diagnostics()||null,world:road.diagnostics?.()||null,post:{active:!!pipeline,upstreamBloom:!!pipeline,grade: pipeline?pipeline.look.getCurrentPresetId():null},glRenderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),secureContext:isSecureContext,webGPU:!!navigator.gpu,xr:xr.diagnostics(),asyncCompile:asyncCompile.diagnostics(),calls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles,fps,frameMs:frameTimes.length?{median:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.5)],p95:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)],sampleCount:frameTimes.length,windowFrames:240}:null,seat:seat.toArray(),audio:audio.diagnostics(),traffic:traffic?.diagnostics()||null,rearView:rearView?.diagnostics()||null,loopMeters:road.loopLength,state:{...state}})};
+Object.assign(window.__nightDrive,{vibeDrive,neonCabin,vibeControls});
+const originalDiagnostics=window.__nightDrive.diagnostics;
+window.__nightDrive.diagnostics=()=>({...originalDiagnostics(),vibe:vibeDrive.diagnostics(),cabinNeon:neonCabin?.diagnostics()||null});
 syncUI();

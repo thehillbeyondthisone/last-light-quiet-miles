@@ -2,13 +2,21 @@
 
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
-## Current state (as of 2026-10-16)
-- Active revision: **interactive-1** (cockpit), with drivable alley and traffic. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
+## Current state (as of 2026-10-20)
+- Active revision: **interactive-1** (cockpit), with drivable alley, optional Vibe mode and passing cabin neon; experimental traffic is off by default. Backtick (`) opens the debug menu to toggle traffic for the session. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
 - Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
 - Git: local branch **`z31`** on top of upstream `8cc2059` (ektogamat/threejs-conference). Nothing pushed. `git` is not on PATH here; GitHub Desktop's bundled git works (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
 - Sparse checkout (non-cone) includes root files plus `.cursor/ docs/ src/ authoring/ evidence/ tests/ guide-build/ public/notices/`. The rest of upstream `public/` (audio, video, models, fonts) is deliberately excluded; those assets are served from `local-reference-assets/`.
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
+
+## 2026-10-20 — Vibe mode and passing cabin neon
+- Separate Beat visuals and Tempo cruise options, with desktop checkboxes and BEATS / TEMPO / NEON cabin switches for VR. Music options default off; sign-driven cabin neon defaults on. Traffic remains off by default.
+- Loaded NSANE (REDUX) matches the user's Music/SLOPGOTT MP3 exactly. On-demand local decoding plus worker analysis extracts tempo, confidence, beat timestamps and an energy envelope. Playback-clock sampling follows pause/seek/repeat; replacement invalidates stale work and requires fresh tempo opt-in.
+- Tempo cruise uses existing D/cruise permission and eases phrase targets at 30–65 km/h, at most 1 km/h per second. Pedals, contact and manual cancellation disarm it until re-enabled. No automatic ignition, gear selection, steering or physics-clock scaling.
+- Two short-range unshadowed cabin lights blend actual nearby sign colors by route pose, heading and distance. Fixed light count, distance fade and reduced-quality sampling; no extra render passes. Beat visuals gently accent the washes and existing bloom.
+- Actual NSANE analysis: estimated 94.88 BPM, confidence 0.72; verified that this song engages tempo cruise. All authored sign cells remain in a spatial index, with only the four strongest nearby contributors per window; distant bright signs cannot remove nearby modest signs from consideration.
+- Verified final build, 39 unit tests, 16 Vibe browser checks (including physical switches in IWER), 9 audio checks and the GPU rain-height check (750 samples, zero roof penetrations). No browser errors/failed requests. Rendered on/off captures show a cabin wash at the same parked pose. Physical-headset comfort, audibility and frame rate remain unverified for this update.
 
 ## 2026-10-20 — Traffic debug switch
 - User reported getting stuck against traffic. Traffic now defaults off; backtick (`) or the Debug button opens a menu with a session-only Traffic checkbox. `?traffic=1` explicitly opts in; `?traffic=0` stays off. Set the option on desktop before entering VR.

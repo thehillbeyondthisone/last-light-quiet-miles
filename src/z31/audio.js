@@ -1,6 +1,7 @@
 // Head unit, cabin and engine sound. All synthesized locally except the user's cassette file.
 // Signal path: tape/radio -> tone (bass, treble, METAL) -> balance -> fader -> volume -> master.
 import {reception,STATIONS} from './state.js';
+import {MUSIC_SAMPLE_RATE,sampleMusicAnalysis} from './musicAnalysis.js';
 const SYNTH_TAPE='Night Demo (synth)';
 export function createTapeAudio(notify,{initialTape=null}={}){
   let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,engineGain,engine,rainGain,fanGain,analyser,freq,tapeOut;
@@ -8,6 +9,8 @@ export function createTapeAudio(notify,{initialTape=null}={}){
   const stations=new Map(),synthTape={buffer:null,source:null,offset:0,startedAt:0};
   const fileInput=document.querySelector('#audio-file'),name=document.querySelector('#tape-name');
   let tapeName=initialTape?.name||SYNTH_TAPE;
+  let trackId=0,vibeRequested=false,vibeStatus='idle',vibeAnalysis=null,vibePromise=null,cancelVibeWork=null,vibeError=null;
+  const vibe={status:'idle',title:tapeName,trackId,bpm:null,confidence:0,time:0,duration:0,playing:false,beat:0,energy:0};
   if(initialTape){loaded=new Audio(initialTape.url);loaded.loop=true;name.textContent=initialTape.name;const media=loaded;media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('Local cassette unavailable — load a supported file');});}
   else name.textContent=SYNTH_TAPE;
   const noiseBuffer=(seconds,amp=.15)=>{const b=ctx.createBuffer(1,ctx.sampleRate*seconds,ctx.sampleRate),a=b.getChannelData(0);let seed=31;for(let i=0;i<a.length;i++){seed=(seed*1664525+1013904223)>>>0;a[i]=(seed/4294967296*2-1)*amp;}return b;};
@@ -68,7 +71,78 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     if(file)loaded.currentTime=clamped;else if(ctx)synthSeek(clamped);
   }
   function currentName(s){return s.tapeIndex===0?tapeName:SYNTH_TAPE;}
-  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];if(!file)return;if(file.size>150*1024*1024){notify('Choose an audio file under 150 MB');return;}if(loaded){loaded.pause();loaded.src='';}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);loaded=new Audio(objectURL);loaded.loop=true;playError=false;decodeError=false;pendingMedia=null;tapeName=file.name;name.textContent=file.name;const media=loaded;if(ctx)attach(media);media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('This browser could not decode the tape');});notify('Local tape loaded — press Play');});
+  function resetVibe(){
+    trackId++;cancelVibeWork?.();cancelVibeWork=null;vibePromise=null;vibeAnalysis=null;vibeStatus='idle';vibeError=null;
+    if(vibeRequested)void prepareVibe();
+  }
+  async function monoForAnalysis(buffer,generation){
+    const channels=[];for(let channel=0;channel<buffer.numberOfChannels;channel++)channels.push(buffer.getChannelData(channel));
+    const ratio=buffer.sampleRate/MUSIC_SAMPLE_RATE,mono=new Float32Array(Math.floor(buffer.duration*MUSIC_SAMPLE_RATE));
+    // Average source intervals as well as channels. Yield between small chunks so
+    // decoding a long local cassette never monopolizes the driving render loop.
+    for(let chunk=0;chunk<mono.length;chunk+=16384){
+      if(generation!==trackId)return null;
+      const limit=Math.min(mono.length,chunk+16384);
+      for(let i=chunk;i<limit;i++){
+        const start=Math.floor(i*ratio),end=Math.min(buffer.length,Math.max(start+1,Math.floor((i+1)*ratio)));
+        let sum=0;for(let channel=0;channel<channels.length;channel++)for(let j=start;j<end;j++)sum+=channels[channel][j];
+        mono[i]=sum/Math.max(1,(end-start)*channels.length);
+      }
+      if(limit<mono.length)await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    return mono;
+  }
+  function prepareVibe(){
+    vibeRequested=true;
+    if(vibePromise)return vibePromise;
+    if(!loaded){vibeStatus='unavailable';return Promise.resolve(null);}
+    const generation=trackId,url=loaded.currentSrc||loaded.src,abort=new AbortController();
+    let worker=null,rejectWorker=null;
+    const cancel=()=>{abort.abort();worker?.terminate();rejectWorker?.(new DOMException('Cassette replaced','AbortError'));};
+    cancelVibeWork=cancel;vibeStatus='analyzing';vibeError=null;
+    vibePromise=(async()=>{
+      try{
+        if(Number.isFinite(loaded.duration)&&loaded.duration>1200){vibeStatus='unavailable';return null;}
+        const response=await fetch(url,{signal:abort.signal});
+        if(!response.ok)throw new Error('Could not read the loaded cassette');
+        const encoded=await response.arrayBuffer();
+        if(generation!==trackId)return null;
+        // Offline decoding does not start playback or alter the head-unit graph.
+        const decoder=ctx||new OfflineAudioContext(1,1,44100);
+        const decoded=await decoder.decodeAudioData(encoded);
+        if(generation!==trackId)return null;
+        if(decoded.duration>1200){vibeStatus='unavailable';return null;}
+        const samples=await monoForAnalysis(decoded,generation);
+        if(!samples||generation!==trackId)return null;
+        const result=await new Promise((resolve,reject)=>{
+          rejectWorker=reject;
+          worker=new Worker(new URL('./musicAnalysisWorker.js',import.meta.url),{type:'module'});
+          worker.onmessage=event=>{worker.terminate();worker=null;rejectWorker=null;resolve(event.data);};
+          worker.onerror=()=>{worker.terminate();worker=null;rejectWorker=null;reject(new Error('Music analysis worker failed'));};
+          worker.postMessage({samples,sampleRate:MUSIC_SAMPLE_RATE},[samples.buffer]);
+        });
+        if(generation!==trackId)return null;
+        if(result.status==='error')throw new Error(result.message);
+        vibeAnalysis=result.status==='ready'?result:null;vibeStatus=result.status;
+        return result;
+      }catch(error){
+        if(generation!==trackId||error.name==='AbortError')return null;
+        vibeStatus='error';vibeError=error.message||'Music analysis failed';return null;
+      }finally{if(cancelVibeWork===cancel)cancelVibeWork=null;}
+    })();
+    return vibePromise;
+  }
+  function vibeFrame(s){
+    const selected=s.source==='tape'&&useFile(s),duration=loaded?.duration;
+    vibe.status=selected?vibeStatus:'unavailable';vibe.title=currentName(s);vibe.trackId=trackId;
+    vibe.bpm=selected?vibeAnalysis?.bpm??null:null;vibe.confidence=selected?vibeAnalysis?.confidence??0:0;
+    vibe.time=selected?loaded.currentTime||0:0;vibe.duration=selected?(Number.isFinite(duration)?duration:vibeAnalysis?.duration||0):0;
+    vibe.playing=!!(selected&&s.tape&&s.ignition&&!s.muted&&s.volume>0&&ctx?.state==='running'&&!loaded.paused&&!loaded.ended&&!decodeError&&!playError);
+    vibe.beat=0;vibe.energy=0;
+    if(vibe.playing&&vibeAnalysis)sampleMusicAnalysis(vibeAnalysis,vibe.time,vibe);
+    return vibe;
+  }
+  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];if(!file)return;if(file.size>150*1024*1024){notify('Choose an audio file under 150 MB');return;}if(loaded){loaded.pause();loaded.src='';}if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);loaded=new Audio(objectURL);loaded.loop=true;playError=false;decodeError=false;pendingMedia=null;tapeName=file.name;name.textContent=file.name;const media=loaded;if(ctx)attach(media);media.addEventListener('error',()=>{if(media!==loaded)return;decodeError=true;playError=true;notify('This browser could not decode the tape');});resetVibe();notify('Local tape loaded — press Play');});
   function updateMedia(s){
     const tapeOn=s.source==='tape'&&s.tape;
     if(ctx&&(!tapeOn||useFile(s)))synthPause();
@@ -124,6 +198,6 @@ export function createTapeAudio(notify,{initialTape=null}={}){
   function otherHorn(pan,distance){if(!ctx)return;const level=.03/Math.max(1,distance/8);tone(330,.45,level,'square',0,pan);tone(415,.45,level*.7,'square',0,pan);}
   // Low-frequency energy of the music bus (0..1), for the Bodysonic seat transducer.
   function lowEnergy(){if(!ctx||!analyser)return 0;analyser.getByteFrequencyData(freq);let sum=0;for(let i=1;i<5;i++)sum+=freq[i];return sum/(4*255);}
-  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,tapeNames:()=>[tapeName,SYNTH_TAPE],
-    diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null})};
+  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,prepareVibe,vibeFrame,tapeNames:()=>[tapeName,SYNTH_TAPE],
+    diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null,vibe:{...vibe,analysisStatus:vibeStatus,requested:vibeRequested,error:vibeError,beatCount:vibeAnalysis?.beatTimes.length||0,analysisDuration:vibeAnalysis?.duration||0}})};
 }

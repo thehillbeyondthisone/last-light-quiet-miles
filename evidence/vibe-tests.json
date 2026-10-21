@@ -1,0 +1,978 @@
+{
+  "testedAt": "2026-10-20T15:23:31.040Z",
+  "browser": "Installed Chrome, normal sandbox; IWER Quest 3 simulation",
+  "checks": [
+    "music controls default independently off, cabin neon on, traffic off, and the actual NSANE REDUX tape is loaded",
+    "the actual local MP3 decodes and analyzes to a tempo and beat grid without starting audio or the car",
+    "desktop Beat visuals and Tempo cruise toggles are independent; arming while parked cannot start or shift the car",
+    "beat visuals modulate the existing bloom using the loaded song clock",
+    "turning Beat visuals off restores the base bloom exactly and leaves the seated view stable",
+    "actual song playback advances, FF follows the media clock, and pause freezes time and removes beat/energy output",
+    "the actual loaded MP3 engages tempo cruise with sufficient rhythmic confidence",
+    "replacing the song stops the old media, invalidates its beat analysis, cancels tempo cruise, and analyzes a known 120 BPM WAV",
+    "known beats peak at the actual song phase, decay between beats, and resynchronize immediately after a media seek",
+    "ArrowUp overrides tempo cruise before physics in the same frame, and releasing the pedal cannot restart it",
+    "ArrowDown overrides tempo cruise before physics in the same frame, and releasing the pedal cannot restart it",
+    "ordinary driving remains available and switching tempo off restores the prior engaged cruise target",
+    "authored neon signs produce different passing colors and window exposure, remain steady while parked, turn off, and honor reduced-effects budgets without moving the view",
+    "IWER stereo frames and both controllers run; all three physical Vibe switches work by controller ray, and arming Tempo while parked stays parked",
+    "VR pedals and B parking cancel Tempo, and physical switches can explicitly re-enable and engage it afterward",
+    "Vibe effects leave the tracked VR camera and seated rig transforms unchanged"
+  ],
+  "actualSong": {
+    "frame": {
+      "status": "ready",
+      "title": "NSANE (REDUX)",
+      "trackId": 0,
+      "bpm": 94.88,
+      "confidence": 0.72,
+      "time": 0,
+      "duration": 237.816,
+      "playing": false,
+      "beat": 0,
+      "energy": 0
+    },
+    "audio": {
+      "context": "not started",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "routedThroughHeadUnit": false,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "ready",
+        "title": "NSANE (REDUX)",
+        "trackId": 0,
+        "bpm": 94.88,
+        "confidence": 0.72,
+        "time": 0,
+        "duration": 237.816,
+        "playing": false,
+        "beat": 0,
+        "energy": 0,
+        "analysisStatus": "ready",
+        "requested": true,
+        "error": null,
+        "beatCount": 376,
+        "analysisDuration": 237.81596371882085
+      }
+    }
+  },
+  "knownSong": {
+    "status": "ready",
+    "title": "vibe-known-120bpm.wav",
+    "trackId": 1,
+    "bpm": 119.95,
+    "confidence": 0.432,
+    "time": 0.0502,
+    "duration": 12,
+    "playing": true,
+    "beat": 0,
+    "energy": 0.9706538915634155,
+    "analysisStatus": "ready",
+    "requested": true,
+    "error": null,
+    "beatCount": 24,
+    "analysisDuration": 12
+  },
+  "neonSamples": {
+    "amber": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 81,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 16,
+      "nearestDistance": 10.25,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.032,
+          "color": "#cbdecd"
+        },
+        {
+          "side": "right",
+          "intensity": 0.82,
+          "color": "#cbdecd"
+        }
+      ]
+    },
+    "turned": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 81,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 16,
+      "nearestDistance": 10.25,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.82,
+          "color": "#cbdecd"
+        },
+        {
+          "side": "right",
+          "intensity": 0.032,
+          "color": "#cbdecd"
+        }
+      ]
+    },
+    "cyan": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 1.442,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.074,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "parked": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 1.442,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.074,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "parkedAgain": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 1.442,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.074,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "off": {
+      "enabled": false,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "low": {
+      "enabled": true,
+      "low": true,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 62,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 22,
+      "nearestDistance": 5.66,
+      "updateHz": 8.3,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.676,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.031,
+          "color": "#ffea9e"
+        }
+      ]
+    },
+    "cameraBefore": {
+      "position": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "quaternion": [
+        -0.04997916927067833,
+        0,
+        0,
+        0.9987502603949663
+      ]
+    },
+    "cameraAfter": {
+      "position": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "quaternion": [
+        -0.04997916927067833,
+        0,
+        0,
+        0.9987502603949663
+      ]
+    }
+  },
+  "desktop": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 77,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 735
+      },
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 215,
+    "triangles": 676886,
+    "fps": 10,
+    "frameMs": {
+      "median": 16.700000000000728,
+      "p95": 16.80000000000291,
+      "sampleCount": 232,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "vibe-known-120bpm.wav",
+      "mediaPaused": false,
+      "mediaTime": 3.588705,
+      "mediaDuration": 12,
+      "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "ready",
+        "title": "vibe-known-120bpm.wav",
+        "trackId": 1,
+        "bpm": 119.95,
+        "confidence": 0.432,
+        "time": 3.577542,
+        "duration": 12,
+        "playing": true,
+        "beat": 0.05666047566359396,
+        "energy": 0.9524068982710838,
+        "analysisStatus": "ready",
+        "requested": true,
+        "error": null,
+        "beatCount": 24,
+        "analysisDuration": 12
+      }
+    },
+    "traffic": {
+      "enabled": false,
+      "cars": [
+        {
+          "z": -175.7,
+          "x": 31.3,
+          "dir": -1,
+          "speed": 20,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -88.8,
+          "x": 13.3,
+          "dir": 1,
+          "speed": 23,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -42,
+          "x": 4.8,
+          "dir": -1,
+          "speed": 26,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 78,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": true
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 1.088598234495766,
+      "rpm": 997.1181005413839,
+      "hazards": false,
+      "rain": true,
+      "tape": true,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "windowDriver": false,
+      "muted": false,
+      "trip": 1.088598234495766,
+      "tripB": 1.088598234495766,
+      "tripMode": "A",
+      "odometer": 37399546.304598235,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true,
+      "gear": "P",
+      "x": 0,
+      "z": -1.088598234495766,
+      "heading": 0,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.97540250911693,
+      "fog": 0.2009038668812967,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.03426303689024248,
+      "fuel": 53.27894535008793,
+      "tripFuel": 0.0010546499120039545,
+      "mpg": 3.9770015185357313,
+      "avgMpg": 22,
+      "oil": 0.26951968342356397,
+      "volts": 13.5,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 1,
+      "tapeEvent": "tapeFF",
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 2.6000000000000023,
+      "beatVisuals": true,
+      "tempoCruise": false,
+      "neonCabin": true,
+      "tapeNames": [
+        "vibe-known-120bpm.wav",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 3.581147,
+      "tapeName": "vibe-known-120bpm.wav"
+    },
+    "vibe": {
+      "beatVisuals": true,
+      "tempoCruise": false,
+      "active": false,
+      "status": "off",
+      "message": "Tempo cruise off",
+      "bpm": 119.95,
+      "confidence": 0.432,
+      "targetSpeed": null,
+      "desiredSpeed": null,
+      "beat": 0.05666047566359396,
+      "energy": 0.9524068982710838,
+      "trackId": 1
+    },
+    "cabinNeon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 63,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 6,
+      "nearestDistance": 12.4,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.012,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.33,
+          "color": "#ffea9e"
+        }
+      ]
+    }
+  },
+  "xr": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 110,
+      "reflectionResolutionScale": 0.35,
+      "reflectionFrameSkip": 4,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        38,
+        38
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": true
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 622
+      },
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": true,
+      "frames": 304,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 10,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 39,
+      "completed": 39,
+      "lastCompletedAt": 11293.39999999106
+    },
+    "calls": 619,
+    "triangles": 2018812,
+    "fps": 60,
+    "frameMs": {
+      "median": 16.599999994039536,
+      "p95": 18.700000002980232,
+      "sampleCount": 240,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "vibe-known-120bpm.wav",
+      "mediaPaused": false,
+      "mediaTime": 0.362424,
+      "mediaDuration": 12,
+      "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "ready",
+        "title": "vibe-known-120bpm.wav",
+        "trackId": 1,
+        "bpm": 119.95,
+        "confidence": 0.432,
+        "time": 0.343096,
+        "duration": 12,
+        "playing": true,
+        "beat": 0.3564131529581647,
+        "energy": 0.9698168429489136,
+        "analysisStatus": "ready",
+        "requested": true,
+        "error": null,
+        "beatCount": 24,
+        "analysisDuration": 12
+      }
+    },
+    "traffic": {
+      "enabled": false,
+      "cars": [
+        {
+          "z": -175.7,
+          "x": 31.3,
+          "dir": -1,
+          "speed": 20,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -88.8,
+          "x": 13.3,
+          "dir": 1,
+          "speed": 23,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -42,
+          "x": 4.8,
+          "dir": -1,
+          "speed": 26,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 59,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 6,
+      "active": true
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": true,
+      "speed": 18.606082812257892,
+      "targetSpeed": 54.95740158363792,
+      "steer": 0,
+      "lane": 0,
+      "travel": 5.02899156786646,
+      "rpm": 1505.6372296780578,
+      "hazards": false,
+      "rain": true,
+      "tape": true,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "windowDriver": false,
+      "muted": false,
+      "trip": 5.02899156786646,
+      "tripB": 5.02899156786646,
+      "tripMode": "A",
+      "odometer": 37399550.24499157,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": false,
+      "gear": "D",
+      "x": 0,
+      "z": -5.02899156786646,
+      "heading": 0,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.96507301219756,
+      "fog": 0.22147951364182875,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.07075467809718186,
+      "fuel": 53.277694618550896,
+      "tripFuel": 0.002305381449029428,
+      "mpg": 9.551712182106037,
+      "avgMpg": 22,
+      "oil": 0.35427287161300963,
+      "volts": 14,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 5.388700000014907,
+      "beatVisuals": true,
+      "tempoCruise": true,
+      "neonCabin": true,
+      "tapeNames": [
+        "vibe-known-120bpm.wav",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 0.343096,
+      "tapeName": "vibe-known-120bpm.wav"
+    },
+    "vibe": {
+      "beatVisuals": true,
+      "tempoCruise": true,
+      "active": true,
+      "status": "active",
+      "message": "Tempo cruise following the song · pedals override",
+      "bpm": 119.95,
+      "confidence": 0.432,
+      "targetSpeed": 54.95740158363792,
+      "desiredSpeed": 54.549808373451235,
+      "beat": 0.3564131529581647,
+      "energy": 0.9698168429489136,
+      "trackId": 1
+    },
+    "cabinNeon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 67,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 16,
+      "nearestDistance": 10.76,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.023,
+          "color": "#f8e8a6"
+        },
+        {
+          "side": "right",
+          "intensity": 0.6,
+          "color": "#f8e8a6"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "IWER emulation verifies stereo, controller activation and stable transforms, not physical headset comfort or audio output.",
+    "No headset FPS claim; sign lighting comparisons isolate real authored anchors from motion and media-time changes."
+  ]
+}

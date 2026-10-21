@@ -1,0 +1,110 @@
+{
+  "on": {
+    "neon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 1.442,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.074,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "pose": {
+      "x": 0,
+      "z": -73.7,
+      "heading": 0
+    },
+    "camera": [
+      0.8869949227792842,
+      0,
+      0.4617791755414829,
+      0,
+      0.18829528583226984,
+      0.9130889403123083,
+      -0.36168145157401943,
+      0,
+      -0.42164545805346404,
+      0.4077604530595702,
+      0.8099052541029343,
+      0,
+      -0.36,
+      1.15,
+      0.36,
+      1
+    ]
+  },
+  "off": {
+    "neon": {
+      "enabled": false,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 105,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 37,
+      "nearestDistance": 5.66,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0,
+          "color": "#ffd690"
+        }
+      ]
+    },
+    "pose": {
+      "x": 0,
+      "z": -73.7,
+      "heading": 0
+    },
+    "camera": [
+      0.8869949227792842,
+      0,
+      0.4617791755414829,
+      0,
+      0.18829528583226984,
+      0.9130889403123083,
+      -0.36168145157401943,
+      0,
+      -0.42164545805346404,
+      0.4077604530595702,
+      0.8099052541029343,
+      0,
+      -0.36,
+      1.15,
+      0.36,
+      1
+    ]
+  }
+}
