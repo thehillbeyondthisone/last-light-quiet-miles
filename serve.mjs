@@ -5,8 +5,17 @@ import {fileURLToPath} from 'node:url';
 const folder=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist'),port=5196;
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wasm':'application/wasm','.mp4':'video/mp4','.hdr':'application/octet-stream','.ico':'image/x-icon'};
 await fs.access(path.join(folder,'index.html'));
+const sessions=path.join(path.dirname(folder),'evidence','quest3-sessions');
 const server=http.createServer(async(req,res)=>{try{
   const url=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(url.pathname),file=path.resolve(folder,'.'+(pathname==='/'?'/index.html':pathname));
+  if(pathname==='/session-log'){
+    // ?log=1 headset recorder (src/z31/sessionLog.js): append one NDJSON line per POST.
+    const id=url.searchParams.get('id')||'';if(req.method!=='POST'||!/^[\w-]{1,40}$/.test(id)){res.writeHead(400);res.end('Bad request');return;}
+    const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>64*1024*1024){res.writeHead(413);res.end('Too large');return;}parts.push(part);}
+    const body=Buffer.concat(parts).toString('utf8').trim();JSON.parse(body);
+    await fs.mkdir(sessions,{recursive:true});await fs.appendFile(path.join(sessions,`${id}.ndjson`),body+'\n');
+    res.writeHead(204);res.end();return;
+  }
   if(/^\/(models|textures|libs|hdri|video)\//.test(pathname)){
     const assetRoot=path.join(path.dirname(folder),'local-reference-assets'),asset=path.resolve(assetRoot,'.'+pathname);
     if(!asset.startsWith(assetRoot+path.sep)){res.writeHead(403);res.end('Forbidden');return;}

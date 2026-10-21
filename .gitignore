@@ -146,4 +146,6 @@ evidence/interior-research/
 # Large binary evidence stays on disk only (JSON/MD evidence is committed).
 evidence/**/*.png
 evidence/**/*.hdr
+# Raw headset session logs are large; their -report.json/.md summaries are committed.
+evidence/quest3-sessions/*.ndjson
 *.blend1

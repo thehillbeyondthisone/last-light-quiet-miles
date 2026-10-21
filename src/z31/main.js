@@ -12,6 +12,7 @@ import {createUpstreamCity} from './upstreamCity.js';
 import {createTapeAudio} from './audio.js';
 import {createAtmosphere} from './createAtmosphere.js';
 import {createAsyncPipelineCompile} from './asyncPipelines.js';
+import {createSessionLog} from './sessionLog.js';
 import {createPostProcessing} from '../post/postprocessing.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
 import {FEATURES} from '../world/features.js';
@@ -64,6 +65,8 @@ if(!minimal&&road.isUpstreamCity&&params.get('post')!=='0'){
 let toastTimer,lastTime=0,elapsed=0,lastBumpAt=-1,statsTime=0,frameTimes=[],fps=0,lookDrag=null,bodyFrame=0;const bodyShake=new THREE.Vector3();
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2600);}
 const audio=createTapeAudio(notify,{initialTape:{url:'/local-tape.mp3',name:'NSANE (REDUX)'}});
+// ?log=1: record headset sessions for tests/quest-session-report.mjs (QUEST3_SESSION.md).
+const sessionLog=params.get('log')==='1'?createSessionLog({renderer,camera,state,traffic,audio,asyncCompile,diagnostics:()=>window.__nightDrive.diagnostics()}):null;
 const onOff=v=>v?'on':'off',signed=v=>(v>0?'+':'')+v;
 // Toast for each control, read after the action has changed the state.
 const messages={ignition:s=>s.ignition?'Ignition on':'Ignition off',lights:s=>['Lights off','Low beam','High beam'][s.lights],wipers:s=>['Wipers off','Wipers slow','Wipers fast'][s.wipers],
@@ -82,13 +85,14 @@ const messages={ignition:s=>s.ignition?'Ignition on':'Ignition off',lights:s=>['
   ttopL:s=>s.ttopL?'Left T-top fitted':'Left T-top off — rain comes in',ttopR:s=>s.ttopR?'Right T-top fitted':'Right T-top off — rain comes in',glovebox:s=>`Glove box ${s.glovebox?'open':'closed'}`,mirrorDim:s=>`Mirror ${s.mirrorDim?'night':'day'}`,mapLight:s=>`Map lamp ${onOff(s.mapLight)}`,hazards:s=>`Hazards ${onOff(s.hazards)}`,rain:s=>`Rain ${onOff(s.rain)}`,muted:s=>s.muted?'Muted':'Sound on'};
 function activate(id){
   if(id==='recenter'){xr.recenter();return;}
+  sessionLog?.event('control',{id});
   if(id==='horn'){state.hornAt=elapsed;audio?.horn?.();traffic?.horn(state);notify('Horn');return;}
   const refused=action(state,id);
   // Any switch is a user gesture: start (or resume) audio inside it.
   audio.start(state).catch(()=>{if(['ignition','tape','band','seek'].includes(id))notify('Audio needs a browser gesture');});
   audio.update(state);audio.beep();notify(refused||messages[id]?.(state)||id.replace(/([A-Z])/g,' $1'));syncUI();
 }
-const xr=createXR({renderer,camera,rig,seat,targets,activate,notify,park:()=>activate('park'),wheel:cockpit.wheel||null,getSteer:()=>state.steer});
+const xr=createXR({renderer,camera,rig,seat,targets,activate,notify,park:()=>activate('park'),wheel:cockpit.wheel||null,getSteer:()=>state.steer,onEvent:(type,detail)=>sessionLog?.event(type,detail),onPulse:i=>sessionLog?.pulse(i)});
 const rearView=!minimal&&cockpit.setMirrorTexture?createRearView({renderer,scene,cockpit}):null;
 function resetFrameStats(){lastTime=0;frameTimes=[];statsTime=0;}renderer.xr.addEventListener('sessionstart',resetFrameStats);renderer.xr.addEventListener('sessionend',resetFrameStats);
 renderer.xr.addEventListener('sessionstart',()=>asyncCompile.setEnabled(params.get('asyncxr')!=='0'));renderer.xr.addEventListener('sessionend',()=>asyncCompile.setEnabled(false));
@@ -117,7 +121,7 @@ renderer.domElement.addEventListener('pointerup',()=>{lookDrag=null;wheelDrag=nu
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();activate('park');notify('Graphics context lost — reload the page');});
 renderer.setAnimationLoop((time,frame)=>{
-  renderer.info.reset();asyncCompile.poll();
+  const loopStart=performance.now();renderer.info.reset();asyncCompile.poll();
   const frameTime=Number.isFinite(time)?time:performance.now();
   const rawDelta=lastTime?Math.max(0,frameTime-lastTime):0,dt=Math.min(rawDelta/1000,.05);lastTime=frameTime;elapsed+=dt;
   const xrInput=xr.update(frame);if(renderer.xr.isPresenting)renderer.xr.updateCamera(camera);
@@ -125,14 +129,15 @@ renderer.setAnimationLoop((time,frame)=>{
   const input=window.__nightDrive?.inputOverride?.()||{throttle:xrInput.throttle||keyThrottle,steer:xrInput.steer||keySteer,directSteer:xrInput.directSteer};
   if(wheelDrag&&!renderer.xr.isPresenting){input.steer=clamp(wheelDrag.steer-wheelDrag.turn/WHEEL_LOCK,-1,1);input.directSteer=true;}
   tick(state,dt,input,world);road.update(state,dt,elapsed);traffic?.update(state,dt);
-  if(state.bumped&&elapsed-lastBumpAt>.5){lastBumpAt=elapsed;xr.pulse(.7,70);}cockpit.update(state,dt,elapsed);audio?.update?.(state);atmosphere?.update(state,dt);rearView?.update();
+  if(state.bumped&&elapsed-lastBumpAt>.5){lastBumpAt=elapsed;xr.pulse(.7,70);sessionLog?.event('bump',{speed:+state.speed.toFixed(1)});}cockpit.update(state,dt,elapsed);audio?.update?.(state);atmosphere?.update(state,dt);rearView?.update();
   // Bodysonic: the music's low end drives the controllers' haptics (VR) or a faint seat buzz.
   camera.position.sub(bodyShake);bodyShake.set(0,0,0);
   if(state.bodysonic){const energy=audio.lowEnergy()*state.bodyLevel;if(renderer.xr.isPresenting){if(energy>.04&&(bodyFrame++&1)===0)xr.pulse(Math.min(1,energy*1.4),30);}else bodyShake.set((Math.random()-.5)*energy*.003,(Math.random()-.5)*energy*.004,0);camera.position.add(bodyShake);}
   if(pipeline){if(renderer.xr.isPresenting)renderer.xr.updateCamera(camera);pipeline.syncCameras(camera);pipeline.post.render();}else renderer.render(scene,camera);
   if(renderer.xr.isPresenting)presentEmulator?.();
-  if(rawDelta>0){frameTimes.push(rawDelta);if(frameTimes.length>240)frameTimes.shift();}statsTime+=dt;if(statsTime>.4){fps=Math.round(1000/(frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length));document.querySelector('#perf').textContent=`${fps} fps · ${renderer.info.render.drawCalls} calls`;statsTime=0;syncUI();}
+  sessionLog?.frame(rawDelta,performance.now()-loopStart,xrInput.hands);
+  if(rawDelta>0){frameTimes.push(rawDelta);if(frameTimes.length>240)frameTimes.shift();}statsTime+=dt;if(statsTime>.4){fps=Math.round(1000/(frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length));document.querySelector('#perf').textContent=`${fps} fps · ${renderer.info.render.drawCalls} calls${sessionLog?' · LOG':''}`;statsTime=0;syncUI();}
 });
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
-window.__nightDrive={asyncCompile,atmosphere,pipeline,road,cockpit,state,activate,seat,rig,camera,targets,renderer,xr,traffic,rearView,audio,ready:true,project:(id)=>{scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);const target=targets.find(t=>t.userData.action===id);if(!target)return null;const p=target.getWorldPosition(new THREE.Vector3()).project(camera);return{x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,z:p.z};},diagnostics:()=>({backend:renderer.backend.isWebGLBackend?'WebGL2 / upstream WebGPURenderer':'WebGPU',revision:THREE.REVISION,upstreamCommit:'8cc20593b2270e2ce832e7b7b44356705daddec4',atmosphere:atmosphere?.diagnostics()||null,world:road.diagnostics?.()||null,post:{active:!!pipeline,upstreamBloom:!!pipeline,grade: pipeline?pipeline.look.getCurrentPresetId():null},glRenderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),secureContext:isSecureContext,webGPU:!!navigator.gpu,xr:xr.diagnostics(),asyncCompile:asyncCompile.diagnostics(),calls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles,fps,frameMs:frameTimes.length?{median:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.5)],p95:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)],sampleCount:frameTimes.length,windowFrames:240}:null,seat:seat.toArray(),audio:audio.diagnostics(),traffic:traffic?.diagnostics()||null,rearView:rearView?.diagnostics()||null,loopMeters:road.loopLength,state:{...state}})};
+window.__nightDrive={asyncCompile,atmosphere,pipeline,road,cockpit,state,activate,seat,rig,camera,targets,renderer,xr,traffic,rearView,audio,sessionLog,ready:true,project:(id)=>{scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);const target=targets.find(t=>t.userData.action===id);if(!target)return null;const p=target.getWorldPosition(new THREE.Vector3()).project(camera);return{x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,z:p.z};},diagnostics:()=>({backend:renderer.backend.isWebGLBackend?'WebGL2 / upstream WebGPURenderer':'WebGPU',revision:THREE.REVISION,upstreamCommit:'8cc20593b2270e2ce832e7b7b44356705daddec4',atmosphere:atmosphere?.diagnostics()||null,world:road.diagnostics?.()||null,post:{active:!!pipeline,upstreamBloom:!!pipeline,grade: pipeline?pipeline.look.getCurrentPresetId():null},glRenderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),secureContext:isSecureContext,webGPU:!!navigator.gpu,xr:xr.diagnostics(),asyncCompile:asyncCompile.diagnostics(),calls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles,fps,frameMs:frameTimes.length?{median:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.5)],p95:[...frameTimes].sort((a,b)=>a-b)[Math.floor(frameTimes.length*.95)],sampleCount:frameTimes.length,windowFrames:240}:null,seat:seat.toArray(),audio:audio.diagnostics(),traffic:traffic?.diagnostics()||null,rearView:rearView?.diagnostics()||null,loopMeters:road.loopLength,state:{...state}})};
 syncUI();

@@ -10,6 +10,13 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
 
+## 2026-10-17 — Quest 3 session kit
+- `QUEST3_SESSION.md`: one ~40 min seated run sheet (fit, readability, audio, haptics, grip steering, frame-rate stress) with a ratings sheet.
+- `?log=1` session recorder (`src/z31/sessionLog.js`): per XR frame interval, loop CPU, speed, steer, hands on wheel, nearest car, Bodysonic bass, haptic strength, draw calls, eye midpoint and state flags; events for controls, grabs/missed grabs (distance from rim), releases, bumps, recenters, visibility, and frame rates/framebuffer/controller profiles. Thumbstick click drops a marker (double buzz). Off without the parameter.
+- `serve.mjs` `POST /session-log` appends NDJSON chunks (every 20 s and at session end) to `evidence/quest3-sessions/` (raw logs git-ignored); download fallback when no endpoint.
+- `tests/quest-session-report.mjs`: timing per condition after the entry window, entry stats, hitches with preceding events, steering, haptics counters (sent / no actuator / rejected), audio, seated fit, markers. `xr.js` pulses now go through one counted helper.
+- Verified in IWER emulation only: `tests/session-log.mjs` (21 checks), `npm test` (14), interactivity (39), browser, interior-controls. No headset run yet; that is what the kit is for.
+
 ## 2026-10-16 — Everything interactive (revision interactive-1)
 - Goal: no visual-only controls. 82 physical targets (was 21), every one verified by mouse and VR trigger in `tests/interior-controls.mjs` (which now also checks each click lands on its own target, not a neighbour).
 - Drive: automatic selector P/R/N/D/2/1 (click the legend; lever moves; R refused while rolling forward, 2/1 hold 60/30 km/h; pedals auto-select D/R from P or a stop). Wheel RESUME/CANCEL/SET are real cruise controls (CANCEL no longer parks). W drives; wipers moved to V. Thumbsticks: per axis the stick pushed furthest wins.
