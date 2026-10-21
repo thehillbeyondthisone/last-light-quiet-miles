@@ -4,6 +4,7 @@ import {applyDevicePerformanceDefaults} from '../platform/performanceProfile.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {createState,action,tick,clamp,WHEEL_LOCK,reception} from './state.js';
 import {createTraffic} from './traffic.js';
+import {createDebugMenu} from './debugMenu.js';
 import {createRearView} from './rearView.js';
 import {createXR} from './xr.js';
 import {createCockpit} from './cockpit.js';
@@ -46,7 +47,7 @@ const camera=new THREE.PerspectiveCamera(69,innerWidth/innerHeight,.025,500);rig
 const state=createState(),targets=[],cockpit=minimal?{update(){},setQuality(){}}:createCockpit(scene,targets),road=minimal?{update(){},setQuality(){},loopLength:384}:params.get('scene')==='procedural'?createRoad(scene):await createUpstreamCity({scene,renderer,camera}),keys=new Set();
 if(minimal){const box=new THREE.Mesh(new THREE.BoxGeometry(.25,.25,.25),new THREE.MeshStandardMaterial({color:0x60bea0}));box.position.set(-.36,1,-1);scene.add(box);}
 // Built before the atmosphere so its glows/beams join the rain height-pass hide list.
-const traffic=road.driveMap&&params.get('traffic')!=='0'?createTraffic({scene,driveMap:road.driveMap,audio:{otherHorn:(...a)=>audio?.otherHorn(...a)},notify}):null;
+const traffic=road.driveMap?createTraffic({scene,driveMap:road.driveMap,audio:{otherHorn:(...a)=>audio?.otherHorn(...a)},notify,enabled:params.get('traffic')==='1'}):null;
 // Drive model collision: the drivable-area map, plus the other cars.
 const world=road.driveMap?{footprintFree:(x,z,h)=>road.driveMap.footprintFree(x,z,h)&&(!traffic||traffic.clear(x,z,h))}:null;
 const atmosphere=!minimal&&FEATURES.rain?await createAtmosphere({scene,renderer,camera,road}):null;
@@ -67,6 +68,7 @@ function notify(message){const el=document.querySelector('#toast');el.textConten
 const audio=createTapeAudio(notify,{initialTape:{url:'/local-tape.mp3',name:'NSANE (REDUX)'}});
 // ?log=1: record headset sessions for tests/quest-session-report.mjs (QUEST3_SESSION.md).
 const sessionLog=params.get('log')==='1'?createSessionLog({renderer,camera,state,traffic,audio,asyncCompile,diagnostics:()=>window.__nightDrive.diagnostics()}):null;
+const debugMenu=createDebugMenu({traffic,onOpenChange:()=>keys.clear(),onTrafficChange:enabled=>{sessionLog?.event('traffic',{enabled});notify(`Traffic ${enabled?'on':'off'}`);}});
 const onOff=v=>v?'on':'off',signed=v=>(v>0?'+':'')+v;
 // Toast for each control, read after the action has changed the state.
 const messages={ignition:s=>s.ignition?'Ignition on':'Ignition off',lights:s=>['Lights off','Low beam','High beam'][s.lights],wipers:s=>['Wipers off','Wipers slow','Wipers fast'][s.wipers],
@@ -107,7 +109,7 @@ document.querySelector('#eye-height').addEventListener('input',e=>{seat.y=Number
 document.querySelector('#quality').addEventListener('change',e=>{const low=e.target.value==='low';resetFrameStats();renderer.setPixelRatio(Math.min(devicePixelRatio,low?1:1.5));road.setQuality(low);cockpit.setQuality(low);atmosphere?.setQuality(low);rearView?.setQuality(low);traffic?.setQuality(low);pipeline?.perf.setBloomEnabled(!low);notify(low?'Reduced effects':'Balanced effects');});
 // W/S and the arrows drive; wipers moved from W to V.
 const shortcut={KeyI:'ignition',KeyL:'lights',KeyV:'wipers',KeyC:'cruise',KeyH:'hazards',KeyP:'tape',Space:'park',KeyF:'horn'};
-window.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;keys.add(e.code);if(e.repeat)return;if(e.code==='Tab'){e.preventDefault();document.querySelector('#hide-ui').click();}else if(e.code==='KeyR')xr.recenter();else if(e.code==='Escape')document.querySelector('#help').hidden=true;else if(shortcut[e.code]){e.preventDefault();activate(shortcut[e.code]);}});
+window.addEventListener('keydown',e=>{if(debugMenu.handleKeydown(e))return;if(e.target.closest?.('input:not([type="checkbox"]),select,textarea,[contenteditable="true"],#debug-menu'))return;if(e.code==='Space'&&e.target.matches?.('input[type="checkbox"]'))return;keys.add(e.code);if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='Tab'){e.preventDefault();document.querySelector('#hide-ui').click();}else if(e.code==='KeyR')xr.recenter();else if(e.code==='Escape')document.querySelector('#help').hidden=true;else if(shortcut[e.code]){e.preventDefault();activate(shortcut[e.code]);}});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();activate('park');}});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function pointerHit(e){pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);raycaster.setFromCamera(pointer,camera);return raycaster.intersectObjects(targets,false)[0];}

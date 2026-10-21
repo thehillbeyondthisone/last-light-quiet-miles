@@ -10,6 +10,12 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
 
+## 2026-10-20 — Traffic debug switch
+- User reported getting stuck against traffic. Traffic now defaults off; backtick (`) or the Debug button opens a menu with a session-only Traffic checkbox. `?traffic=1` explicitly opts in; `?traffic=0` stays off. Set the option on desktop before entering VR.
+- Disabling hides the cars, skips their simulation and collision checks, clears queued horn replies, and excludes disabled cars from session-log proximity/counts. City/road collision remains active.
+- Focused browser regression: `node tests/traffic-debug.mjs`; the existing interactivity test explicitly opts into traffic for its traffic checks.
+- Verified: production build, 14 state tests, 12 traffic/debug browser checks, 39 interactivity checks and 21 emulated VR recorder/report checks passed. No browser console/page errors. Physical-headset verification of this toggle remains outstanding.
+
 ## 2026-10-17 — Quest 3 session kit
 - `QUEST3_SESSION.md`: one ~40 min seated run sheet (fit, readability, audio, haptics, grip steering, frame-rate stress) with a ratings sheet.
 - `?log=1` session recorder (`src/z31/sessionLog.js`): per XR frame interval, loop CPU, speed, steer, hands on wheel, nearest car, Bodysonic bass, haptic strength, draw calls, eye midpoint and state flags; events for controls, grabs/missed grabs (distance from rim), releases, bumps, recenters, visibility, and frame rates/framebuffer/controller profiles. Thumbstick click drops a marker (double buzz). Off without the parameter.

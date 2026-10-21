@@ -30,7 +30,7 @@ export function createSessionLog({renderer,camera,state,traffic,audio,asyncCompi
   // Sends everything since the last save as one chunk; chunks are queued so file order matches.
   function save(reason){
     const frames={};for(let c=0;c<cols;c++){const out=new Array(count);for(let i=0;i<count;i++)out[i]=+data[i*cols+c].toFixed(c===0?1:2);frames[FRAME_COLUMNS[c]]=out;}
-    const chunk={type:'chunk',reason,session,at:+now().toFixed(1),frames,events,snapshot:{xr:diagnostics().xr,audio:diagnostics().audio,asyncCompile:diagnostics().asyncCompile,traffic:traffic?{cars:traffic.cars.length}:null,calls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles}};
+    const chunk={type:'chunk',reason,session,at:+now().toFixed(1),frames,events,snapshot:{xr:diagnostics().xr,audio:diagnostics().audio,asyncCompile:diagnostics().asyncCompile,traffic:traffic?{enabled:traffic.enabled,cars:traffic.enabled?traffic.cars.length:0}:null,calls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles}};
     count=0;events=[];lastSave=now();return queue(chunk);
   }
   const queue=line=>saving=(saving||Promise.resolve()).then(()=>post(line));
@@ -38,7 +38,7 @@ export function createSessionLog({renderer,camera,state,traffic,audio,asyncCompi
   renderer.xr.addEventListener('sessionstart',()=>{
     if(!t0){t0=performance.now();queue(header());}
     // Settings chosen on the desktop before entry, since controls are only logged while presenting.
-    const s=state,settings={ignition:s.ignition,lights:s.lights,wipers:s.wipers,source:s.source,tape:s.tape,muted:s.muted,volume:s.volume,bodysonic:s.bodysonic,bodyLevel:s.bodyLevel,rain:s.rain,ttopL:s.ttopL,ttopR:s.ttopR,fan:s.fan,low};
+    const s=state,settings={ignition:s.ignition,lights:s.lights,wipers:s.wipers,source:s.source,tape:s.tape,muted:s.muted,volume:s.volume,bodysonic:s.bodysonic,bodyLevel:s.bodyLevel,rain:s.rain,ttopL:s.ttopL,ttopR:s.ttopR,fan:s.fan,low,trafficEnabled:!!traffic?.enabled};
     session++;event('sessionStart',{session,settings,...sessionInfo()});
     // Input sources can arrive after the session starts; record them again once settled.
     setTimeout(()=>event('inputs',sessionInfo()),3000);
@@ -50,7 +50,7 @@ export function createSessionLog({renderer,camera,state,traffic,audio,asyncCompi
   function frame(interval,cpu,hands){
     if(!renderer.xr.isPresenting||!t0)return;
     if(count===CAPACITY)save('full');
-    let near=999;if(traffic)for(const c of traffic.cars)near=Math.min(near,Math.hypot(c.x-state.x,c.z-state.z));
+    let near=999;if(traffic?.enabled)for(const c of traffic.cars)near=Math.min(near,Math.hypot(c.x-state.x,c.z-state.z));
     const s=state,flags=(Math.abs(s.speed)>1?FLAGS.moving:0)|(s.bodysonic?FLAGS.bodysonic:0)|(s.ignition&&!s.muted&&(s.tape||s.source==='radio')?FLAGS.audio:0)|(s.rain?FLAGS.rain:0)|(low?FLAGS.low:0)|(asyncCompile?.pending>0?FLAGS.compiling:0)|(document.hidden?FLAGS.hidden:0)|(!s.ttopL||!s.ttopR?FLAGS.ttopOff:0);
     // Head in cabin space (the seated eye point is `seat`): midpoint of the two eye cameras. The
     // combined XR camera sits a few cm behind the eyes (three widens its frustum), so not that one.

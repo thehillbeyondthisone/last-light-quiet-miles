@@ -11,7 +11,7 @@ const run=(fn,arg)=>page.evaluate(fn,arg);
 const act=id=>run(id=>window.__nightDrive.activate(id),id);
 const ok=(condition,name)=>{assert.ok(condition,name);checks.push(name);};
 try{
-  await page.goto('http://127.0.0.1:5196/');await page.waitForFunction(()=>window.__nightDrive?.ready,{timeout:120000});await page.keyboard.press('Tab');await page.waitForTimeout(1500);
+  await page.goto('http://127.0.0.1:5196/?traffic=1');await page.waitForFunction(()=>window.__nightDrive?.ready,{timeout:120000});await page.keyboard.press('Tab');await page.waitForTimeout(1500);
   // Keyboard: W drives, V is the wiper key now.
   await act('ignition');let s=await state();const wipers=s.wipers;await page.keyboard.press('v');const cycled=(await state()).wipers;ok(cycled!==wipers,'V cycles wipers');
   await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');s=await state();ok(s.speed>4&&s.gear==='D','W accelerates and selects D');await act('park');

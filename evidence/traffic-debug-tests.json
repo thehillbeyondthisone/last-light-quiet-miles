@@ -1,0 +1,31 @@
+{
+  "testedAt": "2026-10-20T14:59:28.799Z",
+  "checks": [
+    "traffic exists for debugging but starts hidden and disabled",
+    "backquote opens the menu and enabling traffic makes its cars visible and solid",
+    "backquote works while the checkbox has focus; disabling removes traffic collisions",
+    "Escape closes the menu and both visible debug buttons work",
+    "typing into a text input does not trigger debug or ignition shortcuts",
+    "throttle moves the car out of an overlapping disabled traffic car without a contact",
+    "disabled traffic freezes car simulation and ignores horn reactions",
+    "disabling traffic also silences an already queued reply horn",
+    "enabled traffic still produces a reply horn through the same audio path",
+    "reloading returns traffic to its off default",
+    "?traffic=1 explicitly enables traffic and synchronizes the checkbox",
+    "?traffic=0 explicitly disables traffic while preserving its debug control"
+  ],
+  "errors": [],
+  "overlapDrive": {
+    "start": {
+      "x": 0,
+      "z": 0,
+      "travel": 0
+    },
+    "end": {
+      "x": 0,
+      "z": -0.2805497788888864,
+      "travel": 0.2805497788888864,
+      "bumped": false
+    }
+  }
+}

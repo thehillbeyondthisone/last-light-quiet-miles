@@ -55,8 +55,9 @@ function buildCar(color){
   g.traverse(o=>{o.castShadow=false;o.receiveShadow=false;});
   return{group:g,headMaterial,tailMaterial,amberMaterial,heads,tails,beamMaterial};
 }
-export function createTraffic({scene,driveMap,count=3,audio=null,notify=()=>{}}){
-  const lane=buildLane(driveMap),route=new THREE.Group();route.name='Traffic (route space)';route.matrixAutoUpdate=false;scene.add(route);
+export function createTraffic({scene,driveMap,count=3,audio=null,notify=()=>{},enabled=false}){
+  enabled=Boolean(enabled);
+  const lane=buildLane(driveMap),route=new THREE.Group();route.name='Traffic (route space)';route.matrixAutoUpdate=false;route.visible=enabled;scene.add(route);
   const colors=[0x8a1f24,0x23415f,0xb9b4a6,0x2f4a32,0x4b3a5c];
   const cars=[];
   const length=lane.zMax-lane.zMin;
@@ -70,10 +71,17 @@ export function createTraffic({scene,driveMap,count=3,audio=null,notify=()=>{}})
   const laneX=(z,dir,squeeze=0)=>{const hw=lane.halfWidth(z),base=Math.min(1.7,Math.max(0,hw-1.3));return lane.x(z)-dir*(base+squeeze*Math.max(0,hw-1.05-base));};
   const headingAt=(z,dir,squeeze=0)=>{const dx=laneX(z+dir,dir,squeeze)-laneX(z-dir,dir,squeeze);return Math.atan2(-dx,-2*dir);};
   for(const c of cars){c.x=laneX(c.z,c.dir);c.h=headingAt(c.z,c.dir);}
-  let lastHighBeam=false,elapsed=0,contacts=0,low=false;
+  let lastHighBeam=false,elapsed=0,contacts=0,low=false;const hornReplies=new Set();
+  function setEnabled(value){
+    enabled=Boolean(value);route.visible=enabled;
+    if(!enabled){
+      for(const timer of hornReplies)clearTimeout(timer);hornReplies.clear();lastHighBeam=false;
+      for(const c of cars){c.hit=false;c.blockedFor=0;c.flashUntil=0;c.hazardUntil=0;}
+    }
+  }
   const box=(c)=>({x:c.x,z:c.z,h:c.h,w:CAR.halfWidth,f:CAR.halfLength,r:CAR.halfLength});
   // Is the player's footprint at (x,z,heading) clear of every car? Used by the drive model.
-  function clear(x,z,heading){const p={x,z,h:heading,w:PLAYER.halfWidth,f:PLAYER.front,r:PLAYER.rear};for(const c of cars)if(obbOverlap(p,box(c))){c.hit=true;return false;}return true;}
+  function clear(x,z,heading){if(!enabled)return true;const p={x,z,h:heading,w:PLAYER.halfWidth,f:PLAYER.front,r:PLAYER.rear};for(const c of cars)if(obbOverlap(p,box(c))){c.hit=true;return false;}return true;}
   // Position of `o` in car c's frame: forward distance and lateral offset.
   const rel=(c,ox,oz)=>{const dx=ox-c.x,dz=oz-c.z,s=Math.sin(c.h),k=Math.cos(c.h);return{fwd:-(dx*s+dz*k),side:dx*k-dz*s};};
   function respawn(c,s){
@@ -82,11 +90,13 @@ export function createTraffic({scene,driveMap,count=3,audio=null,notify=()=>{}})
     c.z=far;c.dir=far===lane.zMax?-1:1;c.speed=c.cruise;c.x=laneX(c.z,c.dir);c.h=headingAt(c.z,c.dir);c.blockedFor=0;
   }
   function horn(s){
+    if(!enabled)return;
     // Your horn: cars ahead within 35 m answer: flash, hazards, and a short toot if close.
-    for(const c of cars){const r=rel({x:s.x,z:s.z,h:s.heading},c.x,c.z);if(r.fwd>0&&r.fwd<35&&Math.abs(r.side)<6){c.flashUntil=elapsed+.6;c.hazardUntil=elapsed+2.5;if(r.fwd<15&&elapsed>c.honkAt){c.honkAt=elapsed+2;setTimeout(()=>honk(c,s),350);}}}
+    for(const c of cars){const r=rel({x:s.x,z:s.z,h:s.heading},c.x,c.z);if(r.fwd>0&&r.fwd<35&&Math.abs(r.side)<6){c.flashUntil=elapsed+.6;c.hazardUntil=elapsed+2.5;if(r.fwd<15&&elapsed>c.honkAt){c.honkAt=elapsed+2;const timer=setTimeout(()=>{hornReplies.delete(timer);honk(c,s);},350);hornReplies.add(timer);}}}
   }
-  function honk(c,s){if(!audio)return;const dx=c.x-s.x,dz=c.z-s.z,dist=Math.hypot(dx,dz),right=Math.cos(s.heading)*dx-Math.sin(s.heading)*dz;audio.otherHorn(Math.max(-1,Math.min(1,right/Math.max(4,dist))),dist);}
+  function honk(c,s){if(!enabled||!audio)return;const dx=c.x-s.x,dz=c.z-s.z,dist=Math.hypot(dx,dz),right=Math.cos(s.heading)*dx-Math.sin(s.heading)*dz;audio.otherHorn(Math.max(-1,Math.min(1,right/Math.max(4,dist))),dist);}
   function update(s,dt){
+    if(!enabled)return;
     elapsed+=dt;
     route.matrix.makeTranslation(-s.x,0,-s.z).premultiply(new THREE.Matrix4().makeRotationY(-s.heading));route.matrixWorldNeedsUpdate=true;
     const highBeam=s.lights===2;
@@ -115,5 +125,5 @@ export function createTraffic({scene,driveMap,count=3,audio=null,notify=()=>{}})
     if(s.bumped){for(const c of cars)if(Math.hypot(c.x-s.x,c.z-s.z)<6&&elapsed>c.honkAt){c.honkAt=elapsed+3;c.hazardUntil=elapsed+4;contacts++;honk(c,s);notify('Another driver leans on the horn');}}
     lastHighBeam=highBeam;
   }
-  return{update,clear,horn,lane,cars,route,setQuality(value){low=value;},diagnostics:()=>({cars:cars.map(c=>({z:+c.z.toFixed(1),x:+c.x.toFixed(1),dir:c.dir,speed:+c.speed.toFixed(1),flashing:elapsed<c.flashUntil,hazards:elapsed<c.hazardUntil})),lane:{zMin:+lane.zMin.toFixed(1),zMax:+lane.zMax.toFixed(1)},contacts})};
+  return{update,clear,horn,lane,cars,route,get enabled(){return enabled;},setEnabled,setQuality(value){low=value;},diagnostics:()=>({enabled,cars:cars.map(c=>({z:+c.z.toFixed(1),x:+c.x.toFixed(1),dir:c.dir,speed:+c.speed.toFixed(1),flashing:elapsed<c.flashUntil,hazards:elapsed<c.hazardUntil})),lane:{zMin:+lane.zMin.toFixed(1),zMax:+lane.zMax.toFixed(1)},contacts})};
 }

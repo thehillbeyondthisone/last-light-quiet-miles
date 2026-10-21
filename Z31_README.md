@@ -12,6 +12,8 @@ Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **V**
 
 ## Actual upstream scene and effects
 
+Traffic is off by default while its blocking behavior is being evaluated. Press backtick (`) or click **Debug** to open the debug menu, then toggle **Traffic** for this session. Switching it off removes the cars and their collisions immediately. The setting resets on reload; `?traffic=1` explicitly starts with traffic enabled, and `?traffic=0` starts with it off. Configure this on desktop before entering VR.
+
 This is a source checkout of `https://github.com/ektogamat/threejs-conference`, pinned at detached HEAD `8cc20593b2270e2ce832e7b7b44356705daddec4`. No fork, push or publication was performed. The original README, LICENSE, AGENTS and technique docs remain. The original main entry is available with `git show HEAD:src/main.js`.
 
 The original `cyberpunk_compressed.glb` is loaded through the upstream Draco/KTX2 loader. Its 78 meshes and about 588,000 triangles retain their original geometry, material maps, signs, buildings, wires and props. A rigid translation/rotation places the original starting alley around the meter-scale cockpit; the city is not recreated. Original billboard meshes, the video material factory and six-clip video pool are retained. Face-distance updates account for the moving city group and tracked camera.
@@ -38,7 +40,7 @@ Run `npm run build`, `npm test`, `npm run test:browser`, `npm run test:audio`, `
 
 The build and six state tests pass; browser regression covers 29 controls, media and stereo checks. Final visual checks read both reflection targets from the GPU and record warnings/errors plus warmed timing. Timing at desktop 1920x1080 and IWER stereo 1280x720 is not a 72/90 Hz native Quest performance claim. First shader compilation can pause entry.
 
-The original scene is a finite alley. Since 15 October 2026 the whole alley (about 340 m, under the walkway and around the bend) is drivable with kinematic steering, reverse, and collision against a drivable-area map built once at startup (`src/z31/driveMap.js`); see HISTORY.md. Vehicle body physics and traffic are not implemented. The cockpit is an original, approximate Z31-inspired model, with a decorative rearview display; detailed body, footwell and trim refinement remains. The 1984 anniversary trim is provisional. No Z32 model is used.
+The original scene is a finite alley. Since 15 October 2026 the whole alley (about 340 m, under the walkway and around the bend) is drivable with kinematic steering, reverse, and collision against a drivable-area map built once at startup (`src/z31/driveMap.js`); see HISTORY.md. Experimental traffic is available in the debug menu but defaults off; vehicle body physics remains unimplemented. The cockpit is an original, approximate Z31-inspired model with a live rearview mirror; detailed body, footwell and trim refinement remains. The 1984 anniversary trim is provisional. No Z32 model is used.
 
 ## Asset provenance
 

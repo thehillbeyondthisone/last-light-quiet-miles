@@ -1,0 +1,103 @@
+{
+ "recordedAt": "2026-10-20T15:02:01.401Z",
+ "note": "Headless Chrome, IWER emulated Quest 3 stereo. Checks the recorder and report pipeline, not headset performance.",
+ "checks": [
+  "readout shows the log is on (1 fps · 487 calls · LOG)",
+  "car moves under cruise",
+  "chunks reach the loopback server",
+  "log starts with a header",
+  "periodic and session-end chunks are saved in order",
+  "1518 frames, all columns aligned",
+  "event recorded: sessionStart",
+  "event recorded: grab",
+  "event recorded: release",
+  "event recorded: grabMiss",
+  "event recorded: marker",
+  "event recorded: control",
+  "event recorded: sessionEnd",
+  "a missed grab records its distance from the rim",
+  "report has steady and moving frame timing",
+  "report separates the entry window",
+  "report counts the grab, miss and release",
+  "report lists the marker",
+  "haptic pulses are counted",
+  "report gives the head position against the seated eye point",
+  "no console or page errors"
+ ],
+ "frames": 1518,
+ "session": {
+  "id": "2026-10-20T15-01-13",
+  "startedAt": "2026-10-20T15:01:27.926Z",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "revision": "185",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+  "sessions": 1,
+  "settingsAtEntry": [
+   {
+    "ignition": true,
+    "lights": 1,
+    "wipers": 0,
+    "source": "tape",
+    "tape": false,
+    "muted": false,
+    "volume": 0.45,
+    "bodysonic": true,
+    "bodyLevel": 0.5,
+    "rain": true,
+    "ttopL": true,
+    "ttopR": true,
+    "fan": 0,
+    "low": false,
+    "trafficEnabled": false
+   }
+  ],
+  "presentingSeconds": 31.4,
+  "frameRateReported": 90,
+  "frameRateUsed": 90,
+  "budgetMs": 11.1,
+  "supportedFrameRates": [
+   72,
+   80,
+   90,
+   120
+  ],
+  "framebuffer": null,
+  "visibilityChanges": [],
+  "asyncCompile": {
+   "supported": true,
+   "enabled": true,
+   "pending": 28,
+   "linked": 67,
+   "completed": 39,
+   "lastCompletedAt": 23269.20000000298
+  },
+  "chunks": 2
+ },
+ "haptics": {
+  "controllers": [
+   {
+    "hand": "left",
+    "profile": "meta-quest-touch-plus",
+    "hapticActuators": 1,
+    "vibrationActuator": true
+   },
+   {
+    "hand": "right",
+    "profile": "meta-quest-touch-plus",
+    "hapticActuators": 1,
+    "vibrationActuator": true
+   }
+  ],
+  "counters": {
+   "sent": 5,
+   "noActuator": 0,
+   "rejected": 0,
+   "resolvedFalse": 0
+  },
+  "framesWithPulse": 4,
+  "bodysonicSeconds": 31.4,
+  "bodysonicBassEnergyP50": 0,
+  "bodysonicBassEnergyP95": 0
+ },
+ "errors": []
+}
