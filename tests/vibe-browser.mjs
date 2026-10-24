@@ -54,9 +54,9 @@ try{
   await page.goto(url);await ready();
   const initial=await diagnostics();
   const baseBloom=await page.evaluate(()=>window.__nightDrive.pipeline.bloomPass.strength.value);
-  assert.equal(initial.vibe.beatVisuals,false);assert.equal(initial.vibe.tempoCruise,false);assert.equal(initial.cabinNeon.enabled,true);assert.equal(initial.traffic.enabled,false);
+  assert.equal(initial.vibe.beatVisuals,true);assert.equal(initial.vibe.tempoCruise,false);assert.equal(initial.cabinNeon.enabled,true);assert.equal(initial.traffic.enabled,false);
   assert.match(initial.audio.title,/NSANE.*REDUX/i);assert.equal(initial.audio.mediaPaused,true);assert.equal(initial.audio.context,'not started');
-  check('music controls default independently off, cabin neon on, traffic off, and the actual NSANE REDUX tape is loaded');
+  check('beat visuals (reactive lights) default on, tempo cruise off, cabin neon on, traffic off, and the actual NSANE REDUX tape is loaded');
 
   await page.evaluate(()=>window.__nightDrive.audio.prepareVibe());
   actualSong=await page.evaluate(()=>{const a=window.__nightDrive;return{frame:{...a.audio.vibeFrame(a.state)},audio:a.audio.diagnostics()};});

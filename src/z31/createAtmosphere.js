@@ -5,7 +5,7 @@ import {collectCollisionHideObjects} from '../world/weather/collisionHideObjects
 import {createGround} from '../world/ground/createGround.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
 import {createOriginalAtmosphereMaps} from './originalAtmosphereMaps.js';
-export async function createAtmosphere({scene,renderer,camera,road}){
+export async function createAtmosphere({scene,renderer,camera,road,reflectionEffect=null}){
   Object.assign(performanceProfile,{collisionRainResolution:256,collisionRainFrameSkip:3,collisionRainCount:750,groundResolutionScale:.5,groundReflectionFrameSkip:3,bloom:false,ao:false,dof:false,lensflare:false,smaa:false});
   const maps={...createOriginalAtmosphereMaps(),...road.maps};
   const groundOptions={size:400,y:.03,uvRepeat:road.isUpstreamCity?14.9:18,textures:maps,fogNear:40,fogFar:180,reflectionStrength:.38,rippleScale:3,rippleNormalStrength:.007,rippleStrength:.016,projectiveReflection:!!road.isUpstreamCity};
@@ -34,9 +34,10 @@ export async function createAtmosphere({scene,renderer,camera,road}){
       scene.updateMatrixWorld(true);const wasVisible=road.mesh.visible,wasXR=renderer.xr.enabled;road.mesh.visible=false;
       try{
         renderer.xr.enabled=false;
+        reflectionEffect?.beginReflection();
         if(stereo){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){const eye=reflectionEye++%2;(eye?rightGround:ground).updateReflection(renderer,eyes[eye],{allowXR:true,force:true,resolutionScale:.35});reflectionUpdates[eye]++;}}
         else ground.updateReflection(renderer,camera);
-      }finally{renderer.xr.enabled=wasXR;road.mesh.visible=wasVisible;ground.mesh.visible=false;if(rightGround)rightGround.mesh.visible=false;}
+      }finally{reflectionEffect?.endReflection();renderer.xr.enabled=wasXR;road.mesh.visible=wasVisible;ground.mesh.visible=false;if(rightGround)rightGround.mesh.visible=false;}
     }
   }
   async function readRainSnapshot(){

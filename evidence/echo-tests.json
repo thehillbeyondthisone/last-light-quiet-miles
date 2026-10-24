@@ -1,0 +1,400 @@
+{
+  "checks": [
+    "Send echo works while parked, without starting music, engine or cruise",
+    "GPU pixel checks: the actual wet-ground reflection changes first; facade pixels stay identical, then react 1.2s later",
+    "Low effects retain the reduced facade response and disable the existing reflection passes",
+    "the actual tape drives automatic echo phrases; pausing it stops new musical cues",
+    "IWER stereo and both existing per-eye reflections run; physical SEND/ECHO switches work and preserve tracked camera/rig transforms"
+  ],
+  "pixels": {
+    "earlyFacade": {
+      "sum": 0,
+      "max": 0,
+      "count": 0
+    },
+    "earlyReflection": {
+      "sum": 6665.153010725975,
+      "max": 1.9951553344726562,
+      "count": 27976
+    },
+    "earlyPavement": {
+      "sum": 240.36668395996094,
+      "max": 0.48883056640625,
+      "count": 3457
+    },
+    "diagnostics": {
+      "enabled": true,
+      "time": 1.483399999999998,
+      "leadSeconds": 1.2,
+      "activePhrases": 1,
+      "totalPhrases": 2,
+      "capacity": 3,
+      "source": "manual",
+      "materialCount": 6,
+      "extraDrawCalls": 0,
+      "extraRenderTargets": 0,
+      "reflectionSamples": 33,
+      "reading": "facade",
+      "low": false,
+      "stereo": "existing per-eye planar targets"
+    },
+    "lateFacade": {
+      "sum": 1160.021411895752,
+      "max": 1.9775619506835938,
+      "count": 5518
+    }
+  },
+  "xr": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 15,
+      "reflectionResolutionScale": 0.35,
+      "reflectionFrameSkip": 4,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        5,
+        5
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": true
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 688
+      },
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": true,
+      "frames": 42,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 1,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 41,
+      "completed": 41,
+      "lastCompletedAt": 13696.5
+    },
+    "calls": 422,
+    "triangles": 1352794,
+    "fps": 4,
+    "frameMs": {
+      "median": 16.600000023841858,
+      "p95": 1740.1000000238419,
+      "sampleCount": 41,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "analyzing",
+        "title": "NSANE (REDUX)",
+        "trackId": 0,
+        "bpm": null,
+        "confidence": 0,
+        "time": 0,
+        "duration": 237.816,
+        "playing": false,
+        "beat": 0,
+        "energy": 0,
+        "analysisStatus": "analyzing",
+        "requested": true,
+        "error": null,
+        "beatCount": 0,
+        "analysisDuration": 0
+      }
+    },
+    "traffic": {
+      "enabled": false,
+      "cars": [
+        {
+          "z": -175.7,
+          "x": 31.3,
+          "dir": -1,
+          "speed": 20,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -88.8,
+          "x": 13.3,
+          "dir": 1,
+          "speed": 23,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -42,
+          "x": 4.8,
+          "dir": -1,
+          "speed": 26,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 9,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 6,
+      "active": true
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": false,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 0,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "windowDriver": false,
+      "muted": false,
+      "trip": 0,
+      "tripB": 0,
+      "tripMode": "A",
+      "odometer": 37399545.216,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true,
+      "gear": "P",
+      "x": 0,
+      "z": 0,
+      "heading": 0,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.994025578431575,
+      "fog": 0.16261620421050466,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0,
+      "fuel": 53.28,
+      "tripFuel": 0,
+      "mpg": 0,
+      "avgMpg": 22,
+      "oil": 0,
+      "volts": 12.25,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 0,
+      "beatVisuals": false,
+      "tempoCruise": false,
+      "neonCabin": true,
+      "tapeNames": [
+        "NSANE (REDUX)",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 0,
+      "tapeName": "NSANE (REDUX)",
+      "echoCity": true
+    },
+    "vibe": {
+      "beatVisuals": false,
+      "tempoCruise": false,
+      "active": false,
+      "status": "off",
+      "message": "Tempo cruise off",
+      "bpm": 0,
+      "confidence": 0,
+      "targetSpeed": null,
+      "desiredSpeed": null,
+      "beat": 0,
+      "energy": 0,
+      "trackId": 0
+    },
+    "cabinNeon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 63,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 5,
+      "nearestDistance": 13.04,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.01,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.27,
+          "color": "#ffea9e"
+        }
+      ]
+    },
+    "echoCity": {
+      "enabled": true,
+      "time": 0.2505,
+      "leadSeconds": 1.2,
+      "activePhrases": 1,
+      "totalPhrases": 1,
+      "capacity": 3,
+      "source": "manual",
+      "materialCount": 6,
+      "extraDrawCalls": 0,
+      "extraRenderTargets": 0,
+      "reflectionSamples": 15,
+      "reading": "facade",
+      "low": false,
+      "stereo": "existing per-eye planar targets"
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "IWER validates stereo plumbing and controls, not physical headset comfort or frame rate.",
+    "The first slice records cue origin, heading and steering; a full replayable driving trail is future work."
+  ]
+}

@@ -194,15 +194,17 @@ export function createNeonCabin({scene,road={},cockpit={}}={}){
     previousX=procedural?state.travel:state.x;previousZ=procedural?state.lane:state.z;previousHeading=heading;
   }
 
-  function update(state={},dt=0,vibe={},beatVisuals=false){
+  // pulse (optional): an external music multiplier, e.g. from the music reactor.
+  function update(state={},dt=0,vibe={},beatVisuals=false,pulse){
     const delta=clamp(Number.isFinite(dt)?dt:0,0,.1);sampleTimer+=delta;
     const x=procedural?state.travel:state.x,z=procedural?state.lane:state.z;
     const moved=!Number.isFinite(previousX)||Math.abs((x||0)-(previousX||0))>.015||Math.abs((z||0)-(previousZ||0))>.015||Math.abs((state.heading||0)-previousHeading)>.001;
     if(enabled&&sampleTimer>=(low?.12:1/15)&&moved){sample(state);sampleTimer=0;}
-    const boost=beatVisuals&&vibe.playing?1+clamp(vibe.beat||0,0,1)*.16+clamp(vibe.energy||0,0,1)*.06:1;
-    const ease=1-Math.exp(-delta*8);
+    const boost=Number.isFinite(pulse)?Math.max(0,pulse):beatVisuals&&vibe.playing?1+clamp(vibe.beat||0,0,1)*.16+clamp(vibe.energy||0,0,1)*.06:1;
+    // Music pulses need a fast attack to land on the beat; ordinary drift stays smooth.
+    const ease=1-Math.exp(-delta*(Number.isFinite(pulse)?30:8));
     for(let i=0;i<lamps.length;i++){
-      lamps[i].color.lerp(targets[i],ease);
+      lamps[i].color.lerp(targets[i],1-Math.exp(-delta*8));
       const target=enabled?targetIntensity[i]*boost:0;
       lamps[i].intensity+=(target-lamps[i].intensity)*ease;
       if(lamps[i].intensity<.00001)lamps[i].intensity=0;

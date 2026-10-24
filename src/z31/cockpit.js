@@ -216,22 +216,25 @@ export function createCockpit(scene,targets){
   plate('MANUAL DEF',.036,.145,.026,.077,.006,'#a5aba2',null,stack);
   // Factory stereo assembly: transport keys at the top, tape slot to the left,
   // a central metal volume knob, tuner to the right, and tone controls below.
-  box(.256,.145,.012,0,-.086,.011,graphite,stack,.004,false);box(.248,.137,.006,0,-.086,.020,black,stack,.002,false);
+  // It is its own group so the Alpine CDA-7894 (alpineDeck.js) can be fitted in its place.
+  const stockDeck=new THREE.Group();stockDeck.name='Factory stereo';stack.add(stockDeck);const stockFirstTarget=targets.length;
+  box(.256,.145,.012,0,-.086,.011,graphite,stockDeck,.004,false);box(.248,.137,.006,0,-.086,.020,black,stockDeck,.002,false);
   // Transport keys: FF/REW wind 15 s, APS returns to the start of the program, STOP/EJ stops
   // then ejects (swaps cassettes), PRO toggles repeat.
-  for(let n=0;n<5;n++){const x=-.110+n*.028;control(['tapeFF','tapeRew','tapeAps','tapeStop','repeat'][n],'',x,-.040,.026,.025,.020,stack,{face:buttonCap,minW:.026,minH:.022});plate(String(n+1),x,-.037,.031,.020,.006,'#303b37',null,stack);plate(['FF','REW','APS','STOP/EJ','PRO'][n],x,-.045,.031,.023,.0045,'#303b37',null,stack);}
-  const tapeDisplay=canvasTexture(512,128),tapePlane=new THREE.Mesh(new THREE.PlaneGeometry(.087,.021),new THREE.MeshBasicMaterial({map:tapeDisplay.texture,toneMapped:false}));tapePlane.position.set(.067,-.046,.028);tapePlane.name='Period green tuner readout';stack.add(tapePlane);
+  for(let n=0;n<5;n++){const x=-.110+n*.028;control(['tapeFF','tapeRew','tapeAps','tapeStop','repeat'][n],'',x,-.040,.026,.025,.020,stockDeck,{face:buttonCap,minW:.026,minH:.022});plate(String(n+1),x,-.037,.031,.020,.006,'#303b37',null,stockDeck);plate(['FF','REW','APS','STOP/EJ','PRO'][n],x,-.045,.031,.023,.0045,'#303b37',null,stockDeck);}
+  const tapeDisplay=canvasTexture(512,128),tapePlane=new THREE.Mesh(new THREE.PlaneGeometry(.087,.021),new THREE.MeshBasicMaterial({map:tapeDisplay.texture,toneMapped:false}));tapePlane.position.set(.067,-.046,.028);tapePlane.name='Period green tuner readout';stockDeck.add(tapePlane);
   // Cassette door: pressing it ejects and loads the other cassette.
-  box(.087,.023,.009,-.070,-.084,.025,black,stack,.002,false);plate('AUTO REVERSE',-.070,-.084,.031,.078,.006,'#929c8c',null,stack);hitBox('swapTape',.072,.024,.016,-.074,-.084,.030,stack);
-  control('tape','',-.013,-.084,.028,.012,.024,stack,{face:buttonCap,minW:.024,minH:.032});plate('PLAY',-.013,-.064,.035,.024,.006,'#b9bfb6',null,stack);
-  knob(.022,-.084,.035,.015,silver,stack,['volDown','volUp'],s=>s.volume*2-1);plate('SW · VOL',.026,-.062,.035,.052,.007,'#b9bfb6',null,stack);
-  control('seek','',.073,-.085,.028,.052,.009,stack,{face:buttonCap,minW:.040,minH:.018});plate('MANUAL',.073,-.071,.032,.052,.007,'#b9bfb6',null,stack);plate('SCAN',.073,-.102,.031,.041,.006,'#b9bfb6',null,stack);
-  control('volDown','−',.048,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.024,minH:.018});control('volUp','+',.075,-.113,.028,.018,.012,stack,{face:buttonCap,minW:.024,minH:.018});
-  box(.016,.044,.007,.113,-.091,.026,graphite,stack,.002,false);control('tuneUp','',.113,-.078,.032,.010,.016,stack,{face:buttonCap,minW:.016,minH:.022});control('tuneDown','',.113,-.104,.032,.010,.016,stack,{face:buttonCap,minW:.016,minH:.022});
-  for(let n=0;n<5;n++){const x=-.113+n*.021;control(['band','dx','dolby','metal','defeat'][n],'',x,-.137,.025,.013,.016,stack,{face:buttonCap,minW:.019,minH:.020});plate(['FM/AM','DX','DOLBY','METAL','DEFEAT'][n],x,-.124,.031,.021,.0045,'#aeb5aa',null,stack);}
+  box(.087,.023,.009,-.070,-.084,.025,black,stockDeck,.002,false);plate('AUTO REVERSE',-.070,-.084,.031,.078,.006,'#929c8c',null,stockDeck);hitBox('swapTape',.072,.024,.016,-.074,-.084,.030,stockDeck);
+  control('tape','',-.013,-.084,.028,.012,.024,stockDeck,{face:buttonCap,minW:.024,minH:.032});plate('PLAY',-.013,-.064,.035,.024,.006,'#b9bfb6',null,stockDeck);
+  knob(.022,-.084,.035,.015,silver,stockDeck,['volDown','volUp'],s=>s.volume*2-1);plate('SW · VOL',.026,-.062,.035,.052,.007,'#b9bfb6',null,stockDeck);
+  control('seek','',.073,-.085,.028,.052,.009,stockDeck,{face:buttonCap,minW:.040,minH:.018});plate('MANUAL',.073,-.071,.032,.052,.007,'#b9bfb6',null,stockDeck);plate('SCAN',.073,-.102,.031,.041,.006,'#b9bfb6',null,stockDeck);
+  control('volDown','−',.048,-.113,.028,.018,.012,stockDeck,{face:buttonCap,minW:.024,minH:.018});control('volUp','+',.075,-.113,.028,.018,.012,stockDeck,{face:buttonCap,minW:.024,minH:.018});
+  box(.016,.044,.007,.113,-.091,.026,graphite,stockDeck,.002,false);control('tuneUp','',.113,-.078,.032,.010,.016,stockDeck,{face:buttonCap,minW:.016,minH:.022});control('tuneDown','',.113,-.104,.032,.010,.016,stockDeck,{face:buttonCap,minW:.016,minH:.022});
+  for(let n=0;n<5;n++){const x=-.113+n*.021;control(['band','dx','dolby','metal','defeat'][n],'',x,-.137,.025,.013,.016,stockDeck,{face:buttonCap,minW:.019,minH:.020});plate(['FM/AM','DX','DOLBY','METAL','DEFEAT'][n],x,-.124,.031,.021,.0045,'#aeb5aa',null,stockDeck);}
   const tone=[['bassDown','bassUp',s=>s.bass/5],['trebleDown','trebleUp',s=>s.treble/5],['balL','balR',s=>s.balance/5],['fadeF','fadeR',s=>s.fader/5]];
-  for(let n=0;n<4;n++){const x=.025+n*.025;knob(x,-.139,.031,.0045,silver,stack,tone[n].slice(0,2),tone[n][2]);plate(['BASS','TREB','BAL','FAD'][n],x,-.125,.031,.023,.005,'#aeb5aa',null,stack);}
-  box(.236,.0015,.003,0,-.153,.026,silver,stack);plate('OUTPUT 80 WATTS',.070,-.153,.030,.079,.005,'#afb7ad',null,stack);
+  for(let n=0;n<4;n++){const x=.025+n*.025;knob(x,-.139,.031,.0045,silver,stockDeck,tone[n].slice(0,2),tone[n][2]);plate(['BASS','TREB','BAL','FAD'][n],x,-.125,.031,.023,.005,'#aeb5aa',null,stockDeck);}
+  box(.236,.0015,.003,0,-.153,.026,silver,stockDeck);plate('OUTPUT 80 WATTS',.070,-.153,.030,.079,.005,'#afb7ad',null,stockDeck);
+  const stockTargets=targets.slice(stockFirstTarget);
 
   const spools=[]; // Factory tape slot is closed; no exposed cassette reels.
   // Glove-box seam, latch and passenger rectangular vent.
@@ -392,10 +395,10 @@ export function createCockpit(scene,targets){
   for(const [material,geometries] of staticParts){car.add(new THREE.Mesh(mergeGeometries(geometries,false),material));geometries.forEach(g=>g.dispose());}
   // Moving parts merge only within themselves; `userData.dynamic` parts stay separate meshes.
   const visorRoots=Object.values(visors),doorRoots=Object.values(doors);
-  const movingRoots=[wheel,key,accelerationPointer,compassPointer,glass,...wipers,dashScreen,tapePlane,auxPlane,mapLight,shifter,glovebox,...doorRoots,...visorRoots];
+  const movingRoots=[wheel,key,accelerationPointer,compassPointer,glass,...wipers,dashScreen,tapePlane,auxPlane,mapLight,shifter,glovebox,stockDeck,...doorRoots,...visorRoots];
   const frozenUnder=(mesh,root)=>{for(let n=mesh;n&&n!==root;n=n.parent)if(n.userData.dynamic||movingRoots.includes(n))return true;return false;};
   car.updateMatrixWorld(true);
-  for(const root of [wheel,car,shifter,glovebox,...doorRoots,...visorRoots]){
+  for(const root of [wheel,car,shifter,glovebox,stockDeck,...doorRoots,...visorRoots]){
     const groups=new Map(),remove=[],inverse=root.matrixWorld.clone().invert();
     root.traverse(mesh=>{
       if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.action||mesh.userData.wheelGrip||mesh.material===hitMaterial||mesh.material.transparent&&!mesh.userData.factoryPrint)return;
@@ -452,7 +455,24 @@ export function createCockpit(scene,targets){
     }
   }
   instruments.draw(defaults,0);drawClimate(defaults);drawClock('12:00');drawCassette('Spare tape');
-  return{update,setQuality:value=>low=value,car,wheel,wheelGrip,instruments,mirrorFace,
+  // Head unit: factory stereo, or the Alpine CDA-7894 in a dash kit. The Alpine module and its
+  // authored geometry load on first use.
+  let alpine=null,alpineLoad=null,deck='stock',skin=null,spectrumSource=null;
+  function setDeck(kind){
+    deck=kind==='alpine'?'alpine':'stock';
+    const stock=deck==='stock';stockDeck.visible=stock;stockTargets.forEach(t=>t.layers.set(stock?0:31));alpine?.setVisible(!stock);
+    if(stock||alpine)return Promise.resolve(deck);
+    alpineLoad??=import('./alpineDeck.js').then(({createAlpineDeck})=>{
+      alpine=createAlpineDeck({parent:stack,targets,hitMaterial});alpine.setSkin(skin);alpine.setSpectrumSource(spectrumSource);return alpine;});
+    return alpineLoad.then(()=>{alpine.setVisible(deck==='alpine');return deck;});
+  }
+  const updateStock=update;
+  function updateAll(s,dt,time){updateStock(s,dt,time);alpine?.update(s,dt,time);}
+  return{update:updateAll,setQuality:value=>low=value,car,wheel,wheelGrip,instruments,mirrorFace,setDeck,
+    get deck(){return deck;},
+    setSkin(next){skin=next;alpine?.setSkin(next);},
+    setSpectrumSource(fn){spectrumSource=fn;alpine?.setSpectrumSource(fn);},
+    alpineDiagnostics:()=>alpine?.diagnostics()||null,
     setMirrorTexture(texture){mirrorTexture=texture;mirrorMaterial.map=texture;mirrorMaterial.color.set(0xffffff);mirrorMaterial.needsUpdate=true;},
     diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }

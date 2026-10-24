@@ -179,6 +179,8 @@ export function sampleMusicAnalysis(analysis, time, frame) {
   while (left < right) { const middle = (left + right) >>> 1; if (beats[middle] <= time) left = middle + 1; else right = middle; }
   const elapsed = left ? time - beats[left - 1] : Infinity;
   frame.beat = elapsed < .5 ? Math.exp(-elapsed / .13) : 0;
+  // Beats passed so far and the time since the latest: lets visuals fire exactly once per beat.
+  frame.beatIndex = left; frame.beatElapsed = elapsed;
   // Half-second windows describe their centers; interpolate for smooth cruise.
   const index = Math.max(0, Math.min(analysis.energy.length - 1, time / analysis.energyStep - .5));
   frame.energy = clamp01(interpolate(analysis.energy, index));

@@ -19,6 +19,14 @@ export const performanceProfile = {
   groundReflection: true,
   groundResolutionScale: 0.5,
   groundReflectionFrameSkip: 1,
+  // Echo City reuses those reflection passes; fade its facade work locally.
+  echoCityRadius: 38,
+  // Procedural skyline: shared batches, local fade and throttled spectrum upload.
+  reactiveCityBuildings: 12,
+  reactiveCityDistance: 95,
+  reactiveCityLowDistance: 55,
+  reactiveCityUpdateHz: 30,
+  reactiveCityLowUpdateHz: 15,
 
   bloom: true,
   bloomResolutionScale: 0.5,

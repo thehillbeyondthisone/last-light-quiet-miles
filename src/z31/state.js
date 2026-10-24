@@ -20,6 +20,9 @@ export function createState() {
     coolant:0, fuel:.74*TANK_LITERS, tripFuel:0, mpg:0, avgMpg:22, oil:0, volts:12.4, lateralG:0, throttle:0,
     // Audio head unit. tapeEvents counts transport presses so the audio module applies each once.
     source:'tape', band:'FM', FM:94.7, AM:760, dx:false, dolby:true, metal:false, defeat:false, bass:0, treble:0, balance:0, fader:0, repeat:true, tapeIndex:0, tapeEvents:0, tapeEvent:null, bodysonic:false, bodyLevel:.5,
+    // Alternate Alpine CDA-7894 deck: which deck is fitted, VFD view (0 Alpine, 1 Winamp skin),
+    // clock line, motorized face angle, last preset (0 = none) and its six memories per band.
+    deck:'stock', deckView:0, deckClock:false, deckAngle:false, preset:0, presets:{FM:[88.3,94.7,101.9,106.5,90.1,99.5],AM:[760,1340,530,900,1100,1600]},
     // Body: doors (L = driver), central locks, belts, visors, removable T-tops (true = fitted).
     doorL:false, doorR:false, locked:false, beltL:false, beltR:false, visorL:false, visorR:false, ttopL:true, ttopR:true, glovebox:false, mirrorDim:false,
     clockMode:0, clock24:false, driveTime:0,
@@ -36,6 +39,18 @@ export function reception(s) {
     if (v > strength) { strength = v; best = st; }
   }
   return { station: strength > .05 ? best : null, strength, frequency: f };
+}
+// Alpine preset keys. On the radio: recall memory n. On the disc (the loaded tape), the keys
+// follow their printed functions: 1 folder down (back to start), 2 folder up (next disc),
+// 3 file search (forward 15 s), 4 repeat, 5 M.I.X. (back 15 s), 6 scan (seek on radio).
+function preset(s, n) {
+  if (s.source === 'radio') { s[s.band] = s.presets[s.band][n - 1]; s.preset = n; return; }
+  s.preset = 0;
+  if (n === 1) { s.tapeEvents++; s.tapeEvent = 'tapeAps'; }
+  else if (n === 2) { s.tapeIndex = 1 - s.tapeIndex; s.tapeEvents++; s.tapeEvent = 'tapeEject'; }
+  else if (n === 3 || n === 5) { s.tapeEvents++; s.tapeEvent = n === 3 ? 'tapeFF' : 'tapeRew'; }
+  else if (n === 4) s.repeat = !s.repeat;
+  else { s.source = 'radio'; seek(s); }
 }
 function seek(s, direction = 1) {
   const band = BAND[s.band], list = STATIONS[s.band].filter(st => st.power * (s.dx ? 1.6 : 1) >= .45);
@@ -59,12 +74,21 @@ export function action(s, id) {
     case 'gearN': s.gear='N';s.parked=false;s.cruise=false;break;
     case 'gearD': case 'gear2': case 'gear1': if(s.speed<-2)return 'Stop before selecting a forward gear'; s.gear=id.slice(4);s.parked=false;if(s.gear!=='D')s.cruise=false;break;
     case 'tape': if(s.source!=='tape'){s.source='tape';s.tape=true;}else s.tape=!s.tape; break;
-    case 'band': if(s.source==='radio')s.band=s.band==='FM'?'AM':'FM'; s.source='radio'; break;
-    case 'seek': s.source='radio'; seek(s); break;
-    case 'tuneUp': case 'tuneDown': {s.source='radio';const b=BAND[s.band],d=id==='tuneUp'?1:-1;let f=Math.round((s[s.band]+d*b.step)*10)/10;if(f>b.max)f=b.min;if(f<b.min)f=b.max;s[s.band]=f;break;}
+    case 'band': if(s.source==='radio')s.band=s.band==='FM'?'AM':'FM'; s.source='radio'; s.preset=0; break;
+    case 'seek': s.source='radio'; seek(s); s.preset=0; break;
+    case 'tuneUp': case 'tuneDown': {s.source='radio';s.preset=0;const b=BAND[s.band],d=id==='tuneUp'?1:-1;let f=Math.round((s[s.band]+d*b.step)*10)/10;if(f>b.max)f=b.min;if(f<b.min)f=b.max;s[s.band]=f;break;}
     case 'tapeFF': case 'tapeRew': case 'tapeAps': s.source='tape';s.tapeEvents++;s.tapeEvent=id;break;
     case 'tapeStop': s.source='tape';s.tapeEvents++;if(s.tape){s.tape=false;s.tapeEvent='tapeStop';}else{s.tapeIndex=1-s.tapeIndex;s.tapeEvent='tapeEject';}break;
     case 'swapTape': s.tapeIndex=1-s.tapeIndex;s.tapeEvents++;s.tapeEvent='tapeEject';break;
+    // Alpine CDA-7894 keys.
+    case 'deckSource': if(s.source==='radio'){s.source='tape';s.tape=true;}else s.source='radio'; s.preset=0; break;
+    case 'trackUp': case 'trackDown': {const up=id==='trackUp';s.preset=0;if(s.source==='radio')seek(s,up?1:-1);else{s.tapeEvents++;s.tapeEvent=up?'tapeFF':'tapeRew';}break;}
+    case 'preset1': case 'preset2': case 'preset3': case 'preset4': case 'preset5': case 'preset6': preset(s,Number(id.slice(6))); break;
+    case 'deckView': s.deckView=(s.deckView+1)%2; break;
+    case 'deckClock': s.deckClock=!s.deckClock; break;
+    case 'deckAngle': s.deckAngle=!s.deckAngle; break;
+    case 'bassStep': s.bass=s.bass>=4?-2:s.bass<0?0:s.bass+2; break;
+    case 'fadeStep': s.fader=s.fader<0?0:s.fader===0?3:-3; break;
     case 'volDown':s.volume=clamp(s.volume-.1,0,1);break;
     case 'volUp':s.volume=clamp(s.volume+.1,0,1);break;
     case 'bassUp':case 'bassDown':s.bass=clamp(s.bass+(id.endsWith('Up')?1:-1),-5,5);break;
@@ -115,7 +139,12 @@ export function tick(s, dt, input={}, world=null) {
     else if(throttle<0)s.speed=Math.max(0,s.speed+throttle*35*dt);
     else s.speed=Math.min(Math.max(top,s.speed),s.speed+throttle*22*dt);
   }
-  else if(s.cruise&&s.gear==='D')s.speed+=(s.targetSpeed-s.speed)*(1-Math.exp(-dt*.8));
+  else if(s.cruise&&s.gear==='D'){
+    // The alley guide may slow for a bend without replacing the driver's (or tape's) target.
+    const limit=Number.isFinite(input.cruiseSpeedLimit)?Math.max(0,input.cruiseSpeedLimit):Infinity;
+    const target=Math.min(s.targetSpeed,limit);
+    s.speed=s.speed>limit?Math.max(target,s.speed-25*dt):s.speed+(target-s.speed)*(1-Math.exp(-dt*.8));
+  }
   else s.speed=decay(s.speed,(s.gear==='1'?5:s.gear==='2'?3:1.5)*dt);
   if(top&&s.speed>top)s.speed=Math.max(top,s.speed-12*dt);
   const targetSteer=input.steer||0;

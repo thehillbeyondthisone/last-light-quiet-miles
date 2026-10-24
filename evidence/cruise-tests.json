@@ -1,0 +1,435 @@
+{
+  "testedAt": "2026-10-24T04:15:51.506Z",
+  "checks": [
+    "manual throttle passes the former invisible roadblock without cruise assistance",
+    "Start night drive passes 160 m with neutral controls and zero contacts",
+    "guidance leaves the seated camera and rig transforms unchanged",
+    "manual steering takes over until cruise is explicitly re-engaged",
+    "parking, explicit cruise re-engagement and pedal cancellation work",
+    "no browser errors or failed asset requests"
+  ],
+  "samples": [
+    {
+      "x": -0.05445788439131754,
+      "z": -1.2774414075147904,
+      "heading": 0.0754031810039386,
+      "speed": 9.179057109238077,
+      "travel": 1.2789447275003836,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 23.371827894350027,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 295.7061776583686
+      }
+    },
+    {
+      "x": -0.515941419240361,
+      "z": -6.461454294127743,
+      "heading": 0.07173538279498728,
+      "speed": 25.613143666448977,
+      "travel": 6.4836253384330504,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 37.89459551474427,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 290.7680199250205
+      }
+    },
+    {
+      "x": -0.802437164663793,
+      "z": -15.074148048142636,
+      "heading": 0.005184112999106076,
+      "speed": 34.479303666647354,
+      "travel": 15.102678272612435,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 282.27096857524657
+      }
+    },
+    {
+      "x": -0.5547510256342469,
+      "z": -25.44530755968935,
+      "heading": -0.0636421627883946,
+      "speed": 37.031150130060006,
+      "travel": 25.478757050155792,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 37.031150130060006,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 271.9835135170604
+      }
+    },
+    {
+      "x": 0.6768542967266536,
+      "z": -35.45015056066672,
+      "heading": -0.16838376358556262,
+      "speed": 37.63130202504209,
+      "travel": 35.56422157198774,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 261.6047642276188
+      }
+    },
+    {
+      "x": 2.523261156191063,
+      "z": -46.504313727461316,
+      "heading": -0.15379704795892524,
+      "speed": 40.088620909399594,
+      "travel": 46.771828218970334,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 250.6689480719631
+      }
+    },
+    {
+      "x": 4.571065485055103,
+      "z": -57.494772353248294,
+      "heading": -0.22872832336609364,
+      "speed": 40.33311576627901,
+      "travel": 57.95473471077035,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 239.36538649881845
+      }
+    },
+    {
+      "x": 7.049330612438339,
+      "z": -68.24938499363395,
+      "heading": -0.184899858186656,
+      "speed": 33.939836715298995,
+      "travel": 68.99270906528334,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 33.939836715298995,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 228.15259467129692
+      }
+    },
+    {
+      "x": 8.158195493724023,
+      "z": -77.50393941355851,
+      "heading": -0.0603844082299548,
+      "speed": 34.63129724333262,
+      "travel": 78.31976187507301,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 41.50146141247473,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 218.7100213172651
+      }
+    },
+    {
+      "x": 8.515201086350817,
+      "z": -87.93547893419394,
+      "heading": -0.04213050934037275,
+      "speed": 38.07794602992821,
+      "travel": 88.75787079326061,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 35.23018941926405,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 208.42259389468566
+      }
+    },
+    {
+      "x": 9.376900563545554,
+      "z": -96.10837393064496,
+      "heading": -0.18668361395075966,
+      "speed": 25.16452306421999,
+      "travel": 96.98342835662875,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 25.16452306421999,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 199.8857494354405
+      }
+    },
+    {
+      "x": 11.279357111073223,
+      "z": -102.75136389562002,
+      "heading": -0.3643505139468571,
+      "speed": 24.97785548188523,
+      "travel": 103.90292843035905,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 28.692277226406418,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 192.82319821749473
+      }
+    },
+    {
+      "x": 14.543538806082733,
+      "z": -110.26096784147174,
+      "heading": -0.412650387104511,
+      "speed": 33.236670409171474,
+      "travel": 112.09235440890396,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 37.7944796757297,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 184.82629716589696
+      }
+    },
+    {
+      "x": 17.875315020376632,
+      "z": -119.23336327326808,
+      "heading": -0.2947591678820411,
+      "speed": 34.38346889733138,
+      "travel": 121.66934004953855,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 36.50429105103236,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 175.32822788154866
+      }
+    },
+    {
+      "x": 20.309954986850194,
+      "z": -128.99847199715276,
+      "heading": -0.21073552212647856,
+      "speed": 38.13964949163043,
+      "travel": 131.73639579992775,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 165.2241233150587
+      }
+    },
+    {
+      "x": 22.461037849051078,
+      "z": -139.90718262303508,
+      "heading": -0.1779775490040089,
+      "speed": 40.28831548069577,
+      "travel": 142.85562707550383,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 154.25993476291336
+      }
+    },
+    {
+      "x": 24.51690698723439,
+      "z": -151.25473170654985,
+      "heading": -0.20502609076669917,
+      "speed": 41.24109753569325,
+      "travel": 154.38850068765686,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 42,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 142.47682349012914
+      }
+    },
+    {
+      "x": 27.100042470966685,
+      "z": -162.440323329421,
+      "heading": -0.21199377989750787,
+      "speed": 39.105723028721414,
+      "travel": 165.86895264819668,
+      "contacts": 0,
+      "cruise": true,
+      "target": 55,
+      "guide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 38.251244552077914,
+        "leg": "forward",
+        "cuts": 0,
+        "cutPending": false,
+        "waypoints": 736,
+        "routeMeters": 337.72302986341214,
+        "remaining": 130.8585363213137
+      }
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "manual": {
+    "x": 0,
+    "z": -65.08676787222215,
+    "heading": 0,
+    "speed": 95,
+    "travel": 65.08676787222215,
+    "contacts": 0,
+    "cruise": false,
+    "target": 55,
+    "guide": {
+      "active": false,
+      "status": "manual",
+      "speedLimit": 0,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 337.72302986341214
+    }
+  },
+  "drive": {
+    "x": 27.100042470966685,
+    "z": -162.440323329421,
+    "heading": -0.21199377989750787,
+    "speed": 39.105723028721414,
+    "travel": 165.86895264819668,
+    "contacts": 0,
+    "cruise": true,
+    "target": 55,
+    "guide": {
+      "active": true,
+      "status": "following",
+      "speedLimit": 38.251244552077914,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 130.8585363213137
+    }
+  }
+}

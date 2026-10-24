@@ -12,6 +12,49 @@ Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **V**
 
 ## Actual upstream scene and effects
 
+Cruise now follows a clearance-constrained, smoothed route using continuous
+distance targets, speed-dependent preview and bounded steering corrections.
+This follows the same general approach as the inspected public
+[Teleoperator](https://teleoperator.mindblown.ai/?mb=game) controller; no game code
+was copied. On the captured original alley, total normalized steering correction
+falls from 14.91 to 6.19 (58%), peak correction speed from 3.05 to 1.30 per second,
+and meaningful direction reversals from 19 to 11. These are deterministic route
+measurements, including full-route clearance at 20, 60 and 90 Hz; they do not
+establish physical-headset comfort. Straight-road convergence, manual takeover,
+obstruction braking and repeated endless turns have regression coverage.
+
+The **Equalizer skyline** section in Debug controls new spectrum slabs, stepped
+terraces and twin spires. Their dense window columns follow sixteen actual
+logarithmic FFT bands (45 Hz–12 kHz), with fast attack, slower release and held
+peak markers. Bass lifts, traveling beat light, changes in musical energy and
+color drift give the city distinct movement across quiet and loud sections.
+The existing neon, cabin light, bloom and wet-road reflections join the response.
+Lower frontages mount just ahead of sampled original masonry, above the car's
+clearance, so the frequency columns remain visible through the windshield.
+Pausing, muting, switching the ignition off or disabling Beat visuals fades the
+musical contribution out. Source changes and seeks reset stale peaks and accents.
+
+The building geometry is merged into three draws, with one 16×1 spectrum texture,
+no additional render targets or passes, a local distance fade and spectrum
+uploads limited to 30 Hz (15 Hz with a 55 m fade in Low effects). The solid
+architecture joins the existing rain height pass. The head unit's existing
+analyser exposes its frequency bytes to the city; stereo controls and audio
+routing are unchanged by this work. Run `npm run test:reactive-city` for actual
+local-tape playback, seated GPU pixels, wet-reflection pixels and mute/pause/Low
+checks. Screenshots and results are in `evidence/reactive-city-*`.
+
+**Start night drive / Cruise** follows the drivable alley, slowing for bends and
+roadside props. Manual throttle, steering or a wheel grab takes over immediately;
+switch Cruise off and on to resume route guidance. The existing collision check
+still applies during manual driving, and the finite route stops at the alley's
+end. The guide keeps the selected cruise/tempo target and limits the effective
+speed locally. Its collision forecasts run at 10 Hz without moving the seated
+camera. The driving map now uses the same 2.2 m clearance for overhead back faces
+as other obstacles, so raised signs no longer become invisible roadblocks.
+Closed kiosk walls and low ceilings remain solid. `npm run test:cruise` checks
+manual throttle past the former stop and the normal button flow past 160 m
+with no test-only driving input.
+
 Traffic is off by default while its blocking behavior is being evaluated. Press backtick (`) or click **Debug** to open the debug menu, then toggle **Traffic** for this session. Switching it off removes the cars and their collisions immediately. The setting resets on reload; `?traffic=1` explicitly starts with traffic enabled, and `?traffic=0` starts with it off. Configure this on desktop before entering VR.
 
 This is a source checkout of `https://github.com/ektogamat/threejs-conference`, pinned at detached HEAD `8cc20593b2270e2ce832e7b7b44356705daddec4`. No fork, push or publication was performed. The original README, LICENSE, AGENTS and technique docs remain. The original main entry is available with `git show HEAD:src/main.js`.
@@ -25,6 +68,50 @@ The black pavement was fixed by replacing reversed-bound smoothstep operations w
 Planar reflection is adapted to separate left/right render targets and world-projected UVs selected by the renderer's camera index. In XR, one eye capture refreshes every fourth frame, alternating eyes: each eye refreshes every eighth frame, at 35% of its viewport resolution. Desktop uses half resolution every third frame. This avoids applying one screen-UV image to both eyes. GPU readback verifies finite, nonempty, distinct eye images and projection matrices. Reflected motion can lag because captures are staggered. Reduced effects disables reflection passes, rain and bloom. It retains the original city and grade.
 
 The original bloom/grade pipeline also renders in emulated stereo. A small r185 adapter binds an existing XR framebuffer before configuring draw buffers, resolving the observed entry warning. XR camera updates resolve through the seated application camera so the rig parent is retained. Chromatic aberration, depth of field, film grain, GTAO and lens flare stay off. Cloud sky, smoke, planes, original Quadra car, BVH walk mode and upstream ambient audio are deferred.
+
+## Echo City prototype · 23 October 2026
+
+Click **Send echo · E** below Vibe mode, or press **E** while parked. In Balanced
+effects, a cyan/violet phrase appears in the wet road reflection before the
+matching facade light reaches the real buildings **1.2 seconds later**. The
+cue is projected 14 m beyond the bonnet so both layers are visible from the
+seat. It remembers that cue's route position, heading and steering bend as the
+city moves past. This first slice records cues, rather than a full driving-trail
+replay. **Echo City** turns it off; it defaults off on reload. `?echo=1` starts
+with a manual cue. Echo does not start the engine or music.
+
+With Echo City enabled, the playing local tape also sends phrases at eight-beat
+intervals using the existing estimated BPM, media clock and musical energy.
+This is an interval grid, not authored bar/downbeat detection. Pausing or muting
+the tape stops new musical cues; existing phrases finish. Source changes and
+seeks clear old phrases. A silent/manual demonstration remains available.
+The passenger accessory now has **ECHO / SEND** controller-ray switches beside
+BEATS / TEMPO / NEON.
+
+Six shared facade materials use a TSL emissive contribution, bounded to three
+phrases and faded by 38 m (`performanceProfile.echoCityRadius`). The existing
+planar render temporarily reads their undelayed light state, then restores the
+1.2-second-delayed facade state in `finally`. Ground geometry, wetness, rain
+collision, lighting/exposure and head tracking keep their existing behavior.
+The facade contribution adds no render targets, passes or geometry draws; the
+accessory has two additional LED quads. Projective reflection UVs now convert
+clip-space Y into TSL's texture convention for both eyes, correcting an upside-down
+sample that previously read sky on the pavement. Low
+effects uses a softer facade contribution with the existing reflections off;
+choose Balanced to see the reflection lead.
+
+The VR path reuses the existing separate, world-projected eye reflections and
+their staggered refresh budget. Only decorative light has a different time;
+tracked viewpoint, car pose and stereo projection remain current. Physical
+headset comfort and performance still require a headset check. A short parked
+comparison is the first review, followed by gentle driving.
+
+Code: `src/z31/echoCity.js`, `echoTimeline.js`, and the reflection hook in
+`createAtmosphere.js`. Validation: `npm test`, `npm run build`, and
+`npm run test:echo`. The browser check reads actual GPU mirror/facade pixels to
+establish the early-reflection interval, exercises the local tape and Low
+effects, and checks IWER stereo/controller controls. Captures and results are
+under `evidence/echo-*`. Emulation cannot establish headset comfort or frame rate.
 
 ## Music and checkpoint
 
@@ -44,7 +131,7 @@ The user confirmed music and smoothness through Steam Link on the earlier proced
 
 Run `npm run build`, `npm test`, `npm run test:vibe`, `npm run test:browser`, `npm run test:audio`, `node tests/music.mjs`, `node tests/atmosphere.mjs`, and `node tests/visual-final.mjs`. Use the loopback Node launcher for asset/audio routes; a bare Vite dev server does not provide those sidecar routes. Tests use installed Chrome, its normal sandbox and the RTX 4060. Evidence is in `evidence/`, including before/after and explicitly emulated stereo PNGs.
 
-The build and 39 unit tests pass, covering driving state, song analysis, tempo control and cabin-light locality. The Vibe regression covers the actual MP3, independent controls, pedal override, media-clock synchronization, sign lighting and emulated VR switches. Final visual checks read both reflection targets from the GPU and record warnings/errors plus warmed timing. Timing at desktop 1920x1080 and IWER stereo 1280x720 is not a 72/90 Hz native Quest performance claim. First shader compilation can pause entry.
+The build and 74 unit tests pass, covering driving state, continuous cruise guidance, song analysis, tempo control, cabin-light locality, spectrum dynamics and architectural clearance. The Vibe regression covers the actual MP3, independent controls, pedal override, media-clock synchronization, sign lighting and emulated VR switches. Final visual checks read both reflection targets from the GPU and record warnings/errors plus warmed timing. Timing at desktop 1920x1080 and IWER stereo 1280x720 is not a 72/90 Hz native Quest performance claim. First shader compilation can pause entry.
 
 The original scene is a finite alley. Since 15 October 2026 the whole alley (about 340 m, under the walkway and around the bend) is drivable with kinematic steering, reverse, and collision against a drivable-area map built once at startup (`src/z31/driveMap.js`); see HISTORY.md. Experimental traffic is available in the debug menu but defaults off; vehicle body physics remains unimplemented. The cockpit is an original, approximate Z31-inspired model with a live rearview mirror; detailed body, footwell and trim refinement remains. The 1984 anniversary trim is provisional. No Z32 model is used.
 

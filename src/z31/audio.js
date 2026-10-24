@@ -4,7 +4,7 @@ import {reception,STATIONS} from './state.js';
 import {MUSIC_SAMPLE_RATE,sampleMusicAnalysis} from './musicAnalysis.js';
 const SYNTH_TAPE='Night Demo (synth)';
 export function createTapeAudio(notify,{initialTape=null}={}){
-  let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,engineGain,engine,rainGain,fanGain,analyser,freq,tapeOut;
+  let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,engineGain,engine,rainGain,fanGain,analyser,freq,tapeOut,bandAnalyser,bandFreq;
   let loaded=null,loadedSource=null,objectURL=null,playError=false,decodeError=false,pendingMedia=null,lastEvents=0,volumeLevel=0;
   const stations=new Map(),synthTape={buffer:null,source:null,offset:0,startedAt:0};
   const fileInput=document.querySelector('#audio-file'),name=document.querySelector('#tape-name');
@@ -26,6 +26,8 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     music.connect(bass);bass.connect(treble);treble.connect(metal);metal.connect(balance);balance.connect(front);balance.connect(rear);
     front.connect(volumeGain);rear.connect(rearTone);rearTone.connect(rearDelay);rearDelay.connect(volumeGain);volumeGain.connect(master);
     analyser=ctx.createAnalyser();analyser.fftSize=256;freq=new Uint8Array(analyser.frequencyBinCount);metal.connect(analyser);
+    // Finer, less smoothed spectrum for music-reactive lights (kick drums need ~40 Hz bins and fast attack).
+    bandAnalyser=ctx.createAnalyser();bandAnalyser.fftSize=2048;bandAnalyser.smoothingTimeConstant=.2;bandAnalyser.minDecibels=-85;bandAnalyser.maxDecibels=-15;bandFreq=new Uint8Array(bandAnalyser.frequencyBinCount);metal.connect(bandAnalyser);
     tapeOut=ctx.createGain();tapeOut.connect(music);
     hissGain=ctx.createGain();hissGain.gain.value=0;const hiss=filter('highpass',4200);loop(noiseBuffer(2,.5),hiss);hiss.connect(hissGain);hissGain.connect(music);
     radioBus=ctx.createGain();radioTone=filter('lowpass',15000);radioBus.connect(radioTone);radioTone.connect(music);radioBus.gain.value=0;
@@ -138,7 +140,7 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     vibe.bpm=selected?vibeAnalysis?.bpm??null:null;vibe.confidence=selected?vibeAnalysis?.confidence??0:0;
     vibe.time=selected?loaded.currentTime||0:0;vibe.duration=selected?(Number.isFinite(duration)?duration:vibeAnalysis?.duration||0):0;
     vibe.playing=!!(selected&&s.tape&&s.ignition&&!s.muted&&s.volume>0&&ctx?.state==='running'&&!loaded.paused&&!loaded.ended&&!decodeError&&!playError);
-    vibe.beat=0;vibe.energy=0;
+    vibe.beat=0;vibe.energy=0;vibe.beatIndex=-1;vibe.beatElapsed=Infinity;
     if(vibe.playing&&vibeAnalysis)sampleMusicAnalysis(vibeAnalysis,vibe.time,vibe);
     return vibe;
   }
@@ -190,6 +192,7 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     const flash=s.hazards&&Math.sin(performance.now()/1000*8)>0;if(flash!==lastHazard&&s.hazards)tone(flash?1800:1300,.012,.03,'square');lastHazard=flash;
     updateMedia(s);
     s.tapeTime=useFile(s)?loaded?.currentTime||0:synthPosition();s.tapeName=currentName(s);
+    const length=useFile(s)?loaded?.duration:synthTape.buffer?.duration;s.tapeDuration=Number.isFinite(length)?length:0;
   }
   function tone(hz,duration,level,type='sine',delay=0,pan=0){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner(),t=ctx.currentTime+delay;o.type=type;o.frequency.value=hz;p.pan.value=pan;g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.0005,t+duration);o.connect(g);g.connect(p);p.connect(master);o.start(t);o.stop(t+duration+.02);}
   function beep(){tone(610,.035,.025);}
@@ -198,6 +201,30 @@ export function createTapeAudio(notify,{initialTape=null}={}){
   function otherHorn(pan,distance){if(!ctx)return;const level=.03/Math.max(1,distance/8);tone(330,.45,level,'square',0,pan);tone(415,.45,level*.7,'square',0,pan);}
   // Low-frequency energy of the music bus (0..1), for the Bodysonic seat transducer.
   function lowEnergy(){if(!ctx||!analyser)return 0;analyser.getByteFrequencyData(freq);let sum=0;for(let i=1;i<5;i++)sum+=freq[i];return sum/(4*255);}
-  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,prepareVibe,vibeFrame,tapeNames:()=>[tapeName,SYNTH_TAPE],
+  // Live band levels (0..1, dB-scaled) of the head unit's music bus, before the volume knob.
+  function bands(out={}){
+    out.bass=out.mid=out.high=0;out.live=false;out.spectrum=null;out.sampleRate=out.fftSize=0;
+    if(!ctx||!bandAnalyser||ctx.state!=='running')return out;
+    bandAnalyser.getByteFrequencyData(bandFreq);
+    // Read-only view of the existing music analyser for the city's window equalizers.
+    out.spectrum=bandFreq;out.sampleRate=ctx.sampleRate;out.fftSize=bandAnalyser.fftSize;
+    const hz=ctx.sampleRate/bandAnalyser.fftSize,top=bandFreq.length-1;
+    const avg=(a,b)=>{let sum=0,n=0;for(let i=Math.max(1,Math.floor(a/hz));i<=Math.min(top,Math.ceil(b/hz));i++){sum+=bandFreq[i];n++;}return n?sum/(n*255):0;};
+    out.bass=avg(35,140);out.mid=avg(300,2000);out.high=avg(4000,11000);out.live=true;return out;
+  }
+  // Log-spaced spectrum (0..1 per bar, 40 Hz-16 kHz) for head-unit analyzers; zeros when silent.
+  function spectrum(out){
+    out.fill(0);
+    if(!ctx||!bandAnalyser||ctx.state!=='running')return out;
+    bandAnalyser.getByteFrequencyData(bandFreq);
+    const hz=ctx.sampleRate/bandAnalyser.fftSize,top=bandFreq.length-1,n=out.length;
+    for(let b=0;b<n;b++){
+      const lo=40*Math.pow(400,b/n),hi=40*Math.pow(400,(b+1)/n);let peak=0;
+      for(let i=Math.max(1,Math.floor(lo/hz));i<=Math.min(top,Math.ceil(hi/hz));i++)peak=Math.max(peak,bandFreq[i]);
+      out[b]=peak/255;
+    }
+    return out;
+  }
+  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,bands,spectrum,prepareVibe,vibeFrame,tapeNames:()=>[tapeName,SYNTH_TAPE],
     diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null,vibe:{...vibe,analysisStatus:vibeStatus,requested:vibeRequested,error:vibeError,beatCount:vibeAnalysis?.beatTimes.length||0,analysisDuration:vibeAnalysis?.duration||0}})};
 }

@@ -1,0 +1,337 @@
+{
+  "testedAt": "2026-10-20T15:16:20.756Z",
+  "checks": [
+    "music controls default independently off, cabin neon on, traffic off, and the actual NSANE REDUX tape is loaded",
+    "the actual local MP3 decodes and analyzes to a tempo and beat grid without starting audio or the car",
+    "desktop Beat visuals and Tempo cruise toggles are independent; arming while parked cannot start or shift the car",
+    "beat visuals modulate the existing bloom using the loaded song clock",
+    "turning Beat visuals off restores the base bloom exactly and leaves the seated view stable"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "snapshot": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 60,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 751
+      },
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 217,
+    "triangles": 677518,
+    "fps": 8,
+    "frameMs": {
+      "median": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "sampleCount": 181,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 15.581333,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "ready",
+        "title": "NSANE (REDUX)",
+        "trackId": 0,
+        "bpm": 94.88,
+        "confidence": 0.72,
+        "time": 15.581333,
+        "duration": 237.816,
+        "playing": false,
+        "beat": 0,
+        "energy": 0,
+        "analysisStatus": "ready",
+        "requested": true,
+        "error": null,
+        "beatCount": 376,
+        "analysisDuration": 237.81596371882085
+      }
+    },
+    "traffic": {
+      "enabled": false,
+      "cars": [
+        {
+          "z": -175.7,
+          "x": 31.3,
+          "dir": -1,
+          "speed": 20,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -88.8,
+          "x": 13.3,
+          "dir": 1,
+          "speed": 23,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -42,
+          "x": 4.8,
+          "dir": -1,
+          "speed": 26,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 61,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": true
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": true,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 780,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "windowDriver": false,
+      "muted": false,
+      "trip": 0,
+      "tripB": 0,
+      "tripMode": "A",
+      "odometer": 37399545.216,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true,
+      "gear": "P",
+      "x": 0,
+      "z": 0,
+      "heading": 0,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.98056344158194,
+      "fog": 0.19044845873016183,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0.014883942073827712,
+      "fuel": 53.2795816234166,
+      "tripFuel": 0.0004183765833333331,
+      "mpg": 0,
+      "avgMpg": 22,
+      "oil": 0.23333333333333334,
+      "volts": 13.5,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 1,
+      "tapeEvent": "tapeFF",
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 1.1332999999999986,
+      "beatVisuals": true,
+      "tempoCruise": false,
+      "neonCabin": true,
+      "tapeNames": [
+        "NSANE (REDUX)",
+        "Night Demo (synth)"
+      ],
+      "tapeTime": 15.581333,
+      "tapeName": "NSANE (REDUX)"
+    },
+    "vibe": {
+      "beatVisuals": true,
+      "tempoCruise": false,
+      "active": false,
+      "status": "off",
+      "message": "Tempo cruise off",
+      "bpm": 94.88,
+      "confidence": 0.72,
+      "targetSpeed": null,
+      "desiredSpeed": null,
+      "beat": 0,
+      "energy": 0,
+      "trackId": 0
+    },
+    "cabinNeon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 256,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 2,
+      "nearestDistance": 14.28,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.007,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.188,
+          "color": "#ffea9e"
+        }
+      ]
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.1058578079779276\n- 0\n\n    at file:///C:/Users/thisi/OneDrive/Documents/repos/threejs-conference-z31/tests/vibe-browser.mjs:94:10"
+}

@@ -121,14 +121,17 @@ export function createGround(scene, {
   // Warp reflection UV by normal map and rain ripples.
   const normalOffset = normalSample.xy.mul(2).sub(1).mul(uNormalWarp);
   const reflectedClip = uReflectionProjection.mul(vec4(positionWorld, 1));
-  const projectedUV = reflectedClip.xy.div(reflectedClip.w).mul(0.5).add(0.5);
+  // Clip-space Y points up; TSL texture UVs point down. TextureNode performs
+  // the backend-specific render-target flip afterwards (including WebGL XR).
+  // Without this conversion the projective path samples the sky on the road.
+  const projectedUV = reflectedClip.xy.div(reflectedClip.w).mul(0.5).add(0.5).flipY();
   const reflectionUV = (projectiveReflection ? projectedUV : screenUV.flipX())
     .add(normalOffset)
     .add(rippleReflectionOffset);
   let reflectionTex = texture(renderTarget.texture, reflectionUV);
   if (stereoReflection) {
     const rightClip = stereoReflection.projection.mul(vec4(positionWorld, 1));
-    const rightUV = rightClip.xy.div(rightClip.w).mul(0.5).add(0.5).add(normalOffset).add(rippleReflectionOffset);
+    const rightUV = rightClip.xy.div(rightClip.w).mul(0.5).add(0.5).flipY().add(normalOffset).add(rippleReflectionOffset);
     reflectionTex = mix(reflectionTex, texture(stereoReflection.texture, rightUV), float(cameraIndex).min(1).mul(uStereoReflection));
   }
 

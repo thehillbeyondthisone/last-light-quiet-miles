@@ -11,10 +11,14 @@ import {float,frontFacing,positionWorld,vec4} from 'three/tsl';
 // The city GLB has no street surface (the separate ground plane is the road), so the drivable
 // area is the region reachable from the start without crossing a blocked cell.
 // Coordinates are scene space with the city frame at its starting pose (the car's route space).
-export async function createDriveMap({renderer,scene,root,center=new THREE.Vector3(),start=new THREE.Vector3(),size=360,resolution=1024,clearance=2.2,obstacle=.35,tilt=.7,seal=1,buildingHeight=18,maxHalfWidth=30,minWidth=3,openEnd=8,insideMaxHeight=4.5,debug=false}){
+export async function createDriveMap({renderer,scene,root,center=new THREE.Vector3(),start=new THREE.Vector3(),size=360,resolution=1024,clearance=2.2,obstacle=.35,tilt=.7,seal=1,buildingHeight=18,maxHalfWidth=30,minWidth=3,openEnd=8,insideMaxHeight=clearance,debug=false}){
   const half=size/2,cell=size/resolution,output=vec4(positionWorld,frontFacing.select(float(1),float(.5)));
   const clipped=new THREE.MeshBasicNodeMaterial({side:THREE.DoubleSide}),open=new THREE.MeshBasicNodeMaterial({side:THREE.DoubleSide});
   clipped.outputNode=open.outputNode=output;
+  // scene.overrideMaterial inherits each mesh's `transparent` flag, which turns on alpha blending
+  // for glass, wires and neon. Blending scales the stored position by alpha (0.5 on back faces),
+  // planting phantom obstacles halfway to the origin. Positions must be written exactly.
+  clipped.blending=open.blending=THREE.NoBlending;
   const clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),0);clipped.clippingPlanes=[clipPlane];
   const target=new THREE.RenderTarget(resolution,resolution,{type:THREE.FloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false});
   const camera=new THREE.OrthographicCamera(-half,half,half,-half,.01,1200);
@@ -45,9 +49,12 @@ export async function createDriveMap({renderer,scene,root,center=new THREE.Vecto
   const up=await capture(open,c=>{c.up.set(0,0,-1);c.position.set(center.x,roadY+1,center.z);c.lookAt(center.x,roadY+10,center.z);c.far=400;});
   // Overhead clearance per cell: the first surface above, if it faces down (awning, walkway).
   const clearanceAbove=new Float32Array(resolution*resolution).fill(Infinity);
-  // Only a low back face counts as "inside": single-sided decks and sign tops facing up also show
-  // their back face from below, but anything above insideMaxHeight is clearance for the car.
-  for(let p=0;p<up.length;p+=4){if(!up[p+3])continue;const c=toCell(up[p],up[p+2]);if(c<0)continue;const h=up[p+1]-roadY;if(up[p+3]===.5){if(grid[c]===1&&h<insideMaxHeight)grid[c]=3;}else clearanceAbove[c]=Math.min(clearanceAbove[c],h);}
+  const insideHeight=debug?new Float32Array(resolution*resolution).fill(Infinity):null;
+  // Back faces on single-sided decks and sign tops do not imply an enclosed shell.
+  // Apply the same vehicle clearance as the obstacle passes: the old 4.5 m cutoff
+  // made signs 2.3–3.4 m above the road act like invisible walls. Closed kiosk
+  // walls still block the clipped passes and their interiors stay outside the flood fill.
+  for(let p=0;p<up.length;p+=4){if(!up[p+3])continue;const c=toCell(up[p],up[p+2]);if(c<0)continue;const h=up[p+1]-roadY;if(up[p+3]===.5){if(grid[c]===1&&h<insideMaxHeight){grid[c]=3;if(insideHeight)insideHeight[c]=h;}}else clearanceAbove[c]=Math.min(clearanceAbove[c],h);}
   // Roof heights from straight above. The street-facing building rows are tall facade blocks
   // (roofs >20 m, often with no street-level geometry), while the curved walkway over the street
   // tops out at 10-20 m with ~8 m clearance, so roof height alone separates walls from bridges.
@@ -107,7 +114,7 @@ export async function createDriveMap({renderer,scene,root,center=new THREE.Vecto
       }
       return true;
     },
-    layers:debug?{building,clearanceAbove,corridor,roof}:null,
+    layers:debug?{building,clearanceAbove,insideHeight,corridor,roof}:null,
     counts:()=>{const n=[0,0,0,0,0,0];for(const v of grid)n[v]++;return {offGround:n[0],openUnreachable:n[1],obstacle:n[2],inside:n[3],drivable:n[4],outsideCorridor:n[5]};},
     grid
   };

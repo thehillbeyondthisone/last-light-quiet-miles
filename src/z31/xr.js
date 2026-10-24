@@ -33,7 +33,7 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
     c.addEventListener('disconnected',()=>{c.userData.source=null;line.visible=false;grip.visible=false;cursor.visible=false;tip.visible=false;});
     c.addEventListener('selectstart',()=>{
       if(c.userData.grab)return;// that hand's trigger is the pedal while it holds the wheel
-      const hit=pick(c);if(hit){activate(hit.object.userData.action);buzz(c,.3,25);}
+      const hit=pick(c);if(hit){hit.object.userData.onPress?.();activate(hit.object.userData.action);buzz(c,.3,25);}
     });
     // Grip (squeeze) near the rim takes hold of the wheel; turning the hand turns the wheel.
     c.addEventListener('squeezestart',()=>{

@@ -10,6 +10,12 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Evidence PNG/HDR captures are git-ignored and live on disk only. Folder checkpoints in `checkpoints/` remain.
 - Not yet tested in a physical Quest 3 since the procedural 5196 build (city, interior, materials and driver-fidelity passes are all headset-unverified).
 
+## 2026-10-24 — Alpine CDA-7894 detail pass (revision alpine-cda7894-2)
+- Re-laid the nose from a front photo (pixel positions corrected for the camera angle; still estimated, not measured). `authoring/author_alpine_cda7894.py` now builds outlines with a per-corner fillet helper, so keys can lean or step.
+- Shapes: TUNE / play-pause / DISP are leaning keys in a recessed top slot. The 2x2 cluster and the encoder share one raised smoked bezel (block joined to a ring), and UP is narrower than BAND to clear the ring. The knob is now 22 mm. MUTE's top-left edge follows the ring, and F and TITLE lean to match. MX / T.CORR / CENTER and ANGLE / eject are satin silver-grey. There is a tall release key at the left end and a raised display window curving round the knob. The preset row moved down to v 43–50 mm. The chrome crescent was removed (the bezel ring replaces it).
+- Each key's face outline is exported in the JSON. `alpineDeck.js` prints fills to the true shape, and MODE/Q.S. now follows the arc with its end bracket. Logos and labels moved to the photo positions.
+- Verified: build, guide rebuild + pack, 74 unit tests, Blender renders and live Materials Lab views. Not checked in a headset.
+
 ## 2026-10-20 — Vibe mode and passing cabin neon
 - Separate Beat visuals and Tempo cruise options, with desktop checkboxes and BEATS / TEMPO / NEON cabin switches for VR. Music options default off; sign-driven cabin neon defaults on. Traffic remains off by default.
 - Loaded NSANE (REDUX) matches the user's Music/SLOPGOTT MP3 exactly. On-demand local decoding plus worker analysis extracts tempo, confidence, beat timestamps and an energy envelope. Playback-clock sampling follows pause/seek/repeat; replacement invalidates stale work and requires fresh tempo opt-in.

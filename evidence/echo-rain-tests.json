@@ -1,0 +1,358 @@
+{
+  "testedAt": "2026-10-23T17:32:58.456Z",
+  "checks": [
+    "750 actual GPU particle positions are finite and change over time",
+    "height RT contains elevated building surfaces",
+    "GPU positions remain above their sampled collision height"
+  ],
+  "sampled": 750,
+  "penetrating": 0,
+  "minClearance": 0.11234855651855469,
+  "pixelType": "Uint16Array",
+  "heightMaximum": 38.6875,
+  "diagnostics": {
+    "backend": "WebGL2 / upstream WebGPURenderer",
+    "revision": "185",
+    "upstreamCommit": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 750,
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 27,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 51084,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 865
+      },
+      "videoBillboards": true,
+      "low": false
+    },
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "secureContext": true,
+    "webGPU": true,
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "asyncCompile": {
+      "supported": true,
+      "enabled": false,
+      "pending": 0,
+      "linked": 0,
+      "completed": 0,
+      "lastCompletedAt": 0
+    },
+    "calls": 499,
+    "triangles": 1895576,
+    "fps": 3,
+    "frameMs": {
+      "median": 16.700000000000728,
+      "p95": 83.40000000000146,
+      "sampleCount": 80,
+      "windowFrames": 240
+    },
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "audio": {
+      "context": "not started",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": true,
+      "mediaTime": 0,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "routedThroughHeadUnit": false,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "vibe": {
+        "status": "idle",
+        "title": "NSANE (REDUX)",
+        "trackId": 0,
+        "bpm": null,
+        "confidence": 0,
+        "time": 0,
+        "duration": 237.816,
+        "playing": false,
+        "beat": 0,
+        "energy": 0,
+        "analysisStatus": "idle",
+        "requested": false,
+        "error": null,
+        "beatCount": 0,
+        "analysisDuration": 0
+      }
+    },
+    "traffic": {
+      "enabled": false,
+      "cars": [
+        {
+          "z": -175.7,
+          "x": 31.3,
+          "dir": -1,
+          "speed": 20,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -88.8,
+          "x": 13.3,
+          "dir": 1,
+          "speed": 23,
+          "flashing": false,
+          "hazards": false
+        },
+        {
+          "z": -42,
+          "x": 4.8,
+          "dir": -1,
+          "speed": 26,
+          "flashing": false,
+          "hazards": false
+        }
+      ],
+      "lane": {
+        "zMin": -219.1,
+        "zMax": 41.5
+      },
+      "contacts": 0
+    },
+    "rearView": {
+      "renders": 27,
+      "resolution": [
+        256,
+        64
+      ],
+      "frameSkip": 3,
+      "active": true
+    },
+    "loopMeters": 80,
+    "state": {
+      "ignition": false,
+      "lights": 1,
+      "wipers": 0,
+      "cruise": false,
+      "speed": 0,
+      "targetSpeed": 55,
+      "steer": 0,
+      "lane": 0,
+      "travel": 0,
+      "rpm": 0,
+      "hazards": false,
+      "rain": true,
+      "tape": false,
+      "volume": 0.45,
+      "fan": 0,
+      "mapLight": false,
+      "window": false,
+      "windowDriver": false,
+      "muted": false,
+      "trip": 0,
+      "tripB": 0,
+      "tripMode": "A",
+      "odometer": 37399545.216,
+      "dimmer": 1,
+      "hornAt": -10,
+      "parked": true,
+      "gear": "P",
+      "x": 0,
+      "z": 0,
+      "heading": 0,
+      "bumped": false,
+      "climateAuto": false,
+      "recirc": false,
+      "defrost": false,
+      "setTemp": 75,
+      "ambient": 57,
+      "cabinTemp": 59.99051679196129,
+      "fog": 0.16994906296018808,
+      "ventL": true,
+      "ventC": true,
+      "ventR": true,
+      "coolant": 0,
+      "fuel": 53.28,
+      "tripFuel": 0,
+      "mpg": 0,
+      "avgMpg": 22,
+      "oil": 0,
+      "volts": 12.25,
+      "lateralG": 0,
+      "throttle": 0,
+      "source": "tape",
+      "band": "FM",
+      "FM": 94.7,
+      "AM": 760,
+      "dx": false,
+      "dolby": true,
+      "metal": false,
+      "defeat": false,
+      "bass": 0,
+      "treble": 0,
+      "balance": 0,
+      "fader": 0,
+      "repeat": true,
+      "tapeIndex": 0,
+      "tapeEvents": 0,
+      "tapeEvent": null,
+      "bodysonic": false,
+      "bodyLevel": 0.5,
+      "doorL": false,
+      "doorR": false,
+      "locked": false,
+      "beltL": false,
+      "beltR": false,
+      "visorL": false,
+      "visorR": false,
+      "ttopL": true,
+      "ttopR": true,
+      "glovebox": false,
+      "mirrorDim": false,
+      "clockMode": 0,
+      "clock24": false,
+      "driveTime": 0,
+      "beatVisuals": false,
+      "tempoCruise": false,
+      "neonCabin": true,
+      "tapeNames": [
+        "NSANE (REDUX)",
+        "Night Demo (synth)"
+      ]
+    },
+    "vibe": {
+      "beatVisuals": false,
+      "tempoCruise": false,
+      "active": false,
+      "status": "off",
+      "message": "Tempo cruise off",
+      "bpm": 0,
+      "confidence": 0,
+      "targetSpeed": null,
+      "desiredSpeed": null,
+      "beat": 0,
+      "energy": 0,
+      "trackId": 0
+    },
+    "cabinNeon": {
+      "enabled": true,
+      "low": false,
+      "sourceMode": "authored city emissive geometry",
+      "sourceCount": 1432,
+      "spatialBuckets": 449,
+      "nearbyCandidates": 63,
+      "emissiveMeshes": 27,
+      "triangleSamples": 57313,
+      "activeSources": 5,
+      "nearestDistance": 13.04,
+      "updateHz": 15,
+      "lightCount": 2,
+      "range": 2.8,
+      "shadows": false,
+      "passes": 0,
+      "lights": [
+        {
+          "side": "left",
+          "intensity": 0.01,
+          "color": "#ffea9e"
+        },
+        {
+          "side": "right",
+          "intensity": 0.27,
+          "color": "#ffea9e"
+        }
+      ]
+    },
+    "echoCity": {
+      "enabled": false,
+      "time": 0,
+      "leadSeconds": 1.2,
+      "activePhrases": 0,
+      "totalPhrases": 0,
+      "capacity": 3,
+      "source": "manual",
+      "materialCount": 6,
+      "extraDrawCalls": 0,
+      "extraRenderTargets": 0,
+      "reflectionSamples": 81,
+      "reading": "facade",
+      "low": false,
+      "stereo": "existing per-eye planar targets"
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "Sparse top-down height field is approximate, especially at roof edges.",
+    "Readback validates the simulated renderer; it does not measure physical headset performance."
+  ]
+}

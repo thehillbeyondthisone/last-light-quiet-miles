@@ -1,0 +1,266 @@
+{
+  "testedAt": "2026-10-24T04:16:53.965Z",
+  "browser": "Installed Chrome, normal sandbox; IWER Quest 3 simulation",
+  "checks": [
+    "stereo VR cruise progresses 20 m with neutral controls and zero contacts",
+    "VR thumbstick steering takes over and releasing it does not recapture guidance",
+    "explicit VR cruise re-engagement works; pedal override and release leave guidance cancelled",
+    "B controller button parks immediately",
+    "no browser errors or failed asset requests"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "Emulation verifies stereo and controller behavior, not physical headset comfort or performance."
+  ],
+  "initial": {
+    "x": 0,
+    "z": 0,
+    "heading": 0,
+    "speed": 0,
+    "travel": 0,
+    "steer": 0,
+    "gear": "P",
+    "contacts": 0,
+    "cruise": false,
+    "guide": {
+      "active": false,
+      "status": "idle",
+      "speedLimit": 0,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 337.72302986341214
+    },
+    "xr": {
+      "presenting": true,
+      "frames": 14,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "guided": {
+    "x": -0.7675029541707803,
+    "z": -20.066315225976396,
+    "heading": -0.0189529919136137,
+    "speed": 36.95427587742829,
+    "travel": 20.0950952971847,
+    "steer": 0.05966880950562813,
+    "gear": "D",
+    "contacts": 0,
+    "cruise": true,
+    "guide": {
+      "active": true,
+      "status": "following",
+      "speedLimit": 42,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 277.3512442226689
+    },
+    "xr": {
+      "presenting": true,
+      "frames": 221,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 1,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "steeringReleased": {
+    "x": -0.6648990426761872,
+    "z": -23.33523219075965,
+    "heading": -0.03797749700624157,
+    "speed": 40.69169133874279,
+    "travel": 23.36566968917169,
+    "steer": 0.024983692019382664,
+    "gear": "D",
+    "contacts": 0,
+    "cruise": true,
+    "guide": {
+      "active": false,
+      "status": "manual",
+      "speedLimit": 42,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 276.9039799163682
+    },
+    "xr": {
+      "presenting": true,
+      "frames": 239,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 1,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "pedalReleased": {
+    "x": -0.6132662505150223,
+    "z": -24.689811377541492,
+    "heading": -0.03836171711907787,
+    "speed": 10.088252614109848,
+    "travel": 24.72123259497289,
+    "steer": 0.001136865124884819,
+    "gear": "D",
+    "contacts": 0,
+    "cruise": false,
+    "guide": {
+      "active": false,
+      "status": "manual",
+      "speedLimit": 42,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 273.3256768345728
+    },
+    "xr": {
+      "presenting": true,
+      "frames": 300,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 2,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "parked": {
+    "x": -0.6111119900879967,
+    "z": -24.745927782326028,
+    "heading": -0.038370296652165424,
+    "speed": 0,
+    "travel": 24.77739033463475,
+    "steer": 0.00018646244713612005,
+    "gear": "P",
+    "contacts": 0,
+    "cruise": false,
+    "guide": {
+      "active": false,
+      "status": "manual",
+      "speedLimit": 42,
+      "leg": "forward",
+      "cuts": 0,
+      "cutPending": false,
+      "waypoints": 736,
+      "routeMeters": 337.72302986341214,
+      "remaining": 273.3256768345728
+    },
+    "xr": {
+      "presenting": true,
+      "frames": 317,
+      "views": 2,
+      "controllers": 2,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 2,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

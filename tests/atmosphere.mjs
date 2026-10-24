@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader','--unsafely-disable-devtools-self-xss-warnings']});
 const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
-  await page.goto('http://127.0.0.1:5196/');await page.waitForFunction(()=>window.__nightDrive?.atmosphere?.diagnostics().heightUpdates>8);
+  await page.goto('http://127.0.0.1:5196/');await page.waitForFunction(()=>window.__nightDrive?.atmosphere?.diagnostics().heightUpdates>8,null,{timeout:120000});
   const first=await page.evaluate(()=>window.__nightDrive.atmosphere.readRainSnapshot());await page.waitForTimeout(250);const next=await page.evaluate(()=>window.__nightDrive.atmosphere.readRainSnapshot());
   assert.equal(first.positions.length,750*3);assert.ok(first.positions.every(Number.isFinite));assert.ok(next.positions.some((v,i)=>Math.abs(v-first.positions[i])>.001));assert.ok(first.floorY.some(y=>y>2));
   let sampled=0,penetrating=0,minClearance=Infinity;

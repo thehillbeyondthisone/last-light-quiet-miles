@@ -3,6 +3,14 @@ import {createState,action,tick,reception,MAX_YAW_RATE,MAX_REVERSE} from '../src
 import {recenterTransform} from '../src/z31/xr.js';import {roadCurve,wrapRoad} from '../src/z31/road.js';import * as THREE from 'three';
 test('ignition interlock, cruise acceleration and immediate parking',()=>{const s=createState();action(s,'cruise');assert.equal(s.cruise,false);action(s,'ignition');action(s,'cruise');for(let i=0;i<600;i++)tick(s,1/90);assert.ok(s.speed>54&&s.speed<=55);assert.ok(s.travel>60);action(s,'park');assert.equal(s.speed,0);const t=s.travel;tick(s,1/90);assert.equal(s.travel,t);});
 test('power off disables cruise and decelerates',()=>{const s=createState();s.speed=55;s.ignition=true;s.cruise=true;action(s,'ignition');assert.equal(s.cruise,false);for(let i=0;i<200;i++)tick(s,1/90);assert.equal(s.speed,0);assert.equal(s.rpm,0);});
+test('cruise guide slows for corners without replacing the selected target or taking pedal control',()=>{
+  const s=createState();action(s,'ignition');action(s,'cruise');s.speed=55;
+  for(let i=0;i<120;i++)tick(s,1/60,{cruiseSpeedLimit:18});
+  assert.equal(s.speed,18);assert.equal(s.targetSpeed,55);assert.equal(s.cruise,true);
+  for(let i=0;i<180;i++)tick(s,1/60);
+  assert.ok(s.speed>50,'resumes the selected target after the bend');
+  tick(s,1/60,{throttle:1,cruiseSpeedLimit:0});assert.equal(s.cruise,false);assert.ok(s.speed>50,'pedal remains authoritative');
+});
 test('kinematic steering turns the route pose and respects the yaw-rate cap',()=>{const s=createState();s.ignition=true;s.parked=false;s.speed=30;for(let i=0;i<120;i++)tick(s,1/60,{throttle:.0001,steer:-1});assert.ok(s.heading>0,'left steer turns left');assert.ok(s.heading<=MAX_YAW_RATE*2+1e-9);assert.ok(s.z<0&&s.x<0,'moves forward (-Z) and drifts left');const h=s.heading;for(let i=0;i<120;i++)tick(s,1/60,{throttle:.0001,steer:1});assert.ok(s.heading<h,'right steer turns right');});
 test('reverse after stopping, blocked footprint stops or slides',()=>{const s=createState();s.ignition=true;for(let i=0;i<120;i++)tick(s,1/60,{throttle:-1});assert.ok(s.speed<0&&s.speed>=-MAX_REVERSE);assert.ok(s.z>0,'reversing moves +Z');
   const wall={footprintFree:(x,z)=>z>-5};const f=createState();f.ignition=true;f.cruise=true;f.parked=false;f.speed=40;for(let i=0;i<600;i++)tick(f,1/60,{},wall);assert.equal(f.speed,0);assert.ok(f.z>-5&&f.z<-4);assert.equal(f.cruise,false);
