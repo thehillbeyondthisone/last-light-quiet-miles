@@ -1,0 +1,1090 @@
+{
+  "testedAt": "2026-10-26T20:25:18.103Z",
+  "runtime": "Installed Chrome / IWER Quest 3 emulation",
+  "checks": [
+    "local profiling server identifies itself",
+    "secure localhost; recording is opt-in; desktop benchmark rejected and parked",
+    "profile=1 enables recording",
+    "stereo entry, guarded detail changes, guided benchmark, marker, and immediate parking",
+    "browser POST reaches disk as NDJSON and offline report summarizes it; uploads are batched"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "These checks verify recording and control behavior. They do not establish physical Quest GPU time, compositor performance, thermals, or comfort."
+  ],
+  "server": {
+    "app": "xr-lite-quest-dev",
+    "schemaVersion": 1,
+    "revision": "18f73ebd4b6c2a62",
+    "capture": "Browser XR cadence and JS CPU only; hardware GPU/compositor metrics require Meta tooling.",
+    "sessions": [
+      {
+        "id": "2026-10-26T20-13-37-466Z-887f8e8e",
+        "records": 1,
+        "ended": false,
+        "lastRecordAt": "2026-10-26T20:13:24.327Z"
+      },
+      {
+        "id": "2026-10-26T20-13-54-190Z-0ea4125f",
+        "records": 2,
+        "ended": false,
+        "lastRecordAt": "2026-10-26T20:15:12.215Z"
+      },
+      {
+        "id": "2026-10-26T20-15-26-300Z-80328b9b",
+        "records": 29,
+        "ended": false,
+        "lastRecordAt": "2026-10-26T20:16:53.209Z"
+      },
+      {
+        "id": "2026-10-26T20-17-59-012Z-540870c4",
+        "records": 3,
+        "ended": true,
+        "lastRecordAt": "2026-10-26T20:17:59.064Z"
+      },
+      {
+        "id": "2026-10-26T20-17-59-578Z-2b5ebc8a",
+        "records": 3,
+        "ended": true,
+        "lastRecordAt": "2026-10-26T20:18:01.333Z"
+      },
+      {
+        "id": "2026-10-26T20-19-10-716Z-7e4f329c",
+        "records": 1,
+        "ended": false,
+        "lastRecordAt": "2026-10-26T20:22:20.956Z"
+      },
+      {
+        "id": "2026-10-26T20-22-34-634Z-e85e0a04",
+        "records": 3,
+        "ended": true,
+        "lastRecordAt": "2026-10-26T20:24:04.590Z"
+      },
+      {
+        "id": "2026-10-26T20-24-19-312Z-7b9f7dac",
+        "records": 5,
+        "ended": true,
+        "lastRecordAt": "2026-10-26T20:24:36.085Z"
+      }
+    ]
+  },
+  "initial": {
+    "recording": false,
+    "id": null,
+    "label": null,
+    "startedAt": null,
+    "elapsedSeconds": 0,
+    "totalFrames": 0,
+    "retainedFrames": 0,
+    "droppedHistoryFrames": 0,
+    "bufferedFrames": 0,
+    "queuedRecords": 0,
+    "uploadedRecords": 0,
+    "uploadFailures": 0,
+    "droppedRecords": 0,
+    "droppedEvents": 0,
+    "lastError": null,
+    "endpoint": "/__quest/profile",
+    "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment."
+  },
+  "recording": {
+    "recording": true,
+    "id": "2026-10-26T20-25-23-584Z-062ca24a",
+    "label": "browser-pipeline-check",
+    "startedAt": "2026-10-26T20:25:23.584Z",
+    "elapsedSeconds": 0.004,
+    "totalFrames": 0,
+    "retainedFrames": 0,
+    "droppedHistoryFrames": 0,
+    "bufferedFrames": 0,
+    "queuedRecords": 1,
+    "uploadedRecords": 0,
+    "uploadFailures": 0,
+    "droppedRecords": 0,
+    "droppedEvents": 0,
+    "lastError": null,
+    "endpoint": "/__quest/profile",
+    "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment."
+  },
+  "summary": {
+    "schemaVersion": 1,
+    "id": "2026-10-26T20-25-23-584Z-062ca24a",
+    "label": "browser-pipeline-check",
+    "startedAt": "2026-10-26T20:25:23.584Z",
+    "endedAt": "2026-10-26T20:25:25.311Z",
+    "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment.",
+    "missingCallbackDefinition": "Intervals greater than 1.5 times the reported XR frame period; estimated missing callbacks are rounded interval/frame-period minus one. This is not a count of compositor-dropped frames.",
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "url": "http://127.0.0.1:5197/xr-lite.html?xrtest=1&profile=1",
+      "secureContext": true,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 32,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "settings": {
+      "build": {
+        "revision": "18f73ebd4b6c2a62"
+      },
+      "route": "highway",
+      "detail": "comfort",
+      "targetHz": 72,
+      "framebufferScale": 0.7,
+      "benchmark": {
+        "route": "highway",
+        "detail": "comfort",
+        "startedAt": "2026-10-26T20:25:23.572Z",
+        "speedKmh": 55
+      }
+    },
+    "diagnosticsAtStart": {
+      "edition": "XR Lite / Quest 3",
+      "backend": "WebGPURenderer / WebGL2",
+      "secureContext": true,
+      "detail": "comfort",
+      "routePreference": "highway",
+      "targetHz": 72,
+      "framebufferScale": 0.7,
+      "foveation": 1,
+      "calls": 53,
+      "triangles": 20229,
+      "postPasses": 0,
+      "reflectionPasses": 0,
+      "externalAssets": 0,
+      "frameMs": {
+        "median": 16.5,
+        "samples": 16
+      },
+      "world": {
+        "lite": true,
+        "externalAssets": 0,
+        "renderTargets": 0,
+        "batches": 12,
+        "visibleInstances": 278,
+        "route": "Midnight Coast",
+        "surface": {
+          "x": 0.5,
+          "y": 0,
+          "z": -0.002053062734682742,
+          "distance": 0.002053062734682742,
+          "heading": 0,
+          "pitch": 0,
+          "segmentId": "approach",
+          "width": 10.7,
+          "zone": "East Port",
+          "speedLimit": 35,
+          "covered": false,
+          "height": 0,
+          "lateralDistance": 0.49999998552287017
+        },
+        "map": {
+          "continuous": true,
+          "elevated": true,
+          "cityMeters": 2579.8139202799016,
+          "highwayMeters": 4510.0174376087125,
+          "segments": 4,
+          "spatialBuckets": 320
+        }
+      },
+      "cockpit": {
+        "mode": "xr-lite",
+        "draws": 9,
+        "triangles": 902,
+        "controlTargets": 4,
+        "displayUploads": 1,
+        "displayHz": 10,
+        "wheelDiameterMeters": 0.416,
+        "seatMeters": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "textures": 2,
+        "authoredGeometryBytes": 0,
+        "reflectionPasses": 0
+      },
+      "xr": {
+        "presenting": true,
+        "frames": 17,
+        "views": 2,
+        "controllers": 2,
+        "handsOnWheel": 0,
+        "haptics": {
+          "sent": 0,
+          "noActuator": 0,
+          "rejected": 0,
+          "resolvedFalse": 0
+        },
+        "rawPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rigPosition": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "cruiseGuide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 35,
+        "route": "highway",
+        "preference": "highway",
+        "laps": 0,
+        "continuous": true,
+        "cutPending": false,
+        "cuts": 0,
+        "waypoints": 1506,
+        "routeMeters": 4510.0174376087125,
+        "remaining": 0.002019890587689588
+      }
+    },
+    "latestSnapshot": {
+      "settings": {
+        "build": {
+          "revision": "18f73ebd4b6c2a62"
+        },
+        "route": "highway",
+        "detail": "comfort",
+        "targetHz": 72,
+        "framebufferScale": 0.7,
+        "benchmark": {
+          "route": "highway",
+          "detail": "comfort",
+          "startedAt": "2026-10-26T20:25:23.572Z",
+          "speedKmh": 55
+        }
+      },
+      "diagnostics": {
+        "edition": "XR Lite / Quest 3",
+        "backend": "WebGPURenderer / WebGL2",
+        "secureContext": true,
+        "detail": "comfort",
+        "routePreference": "highway",
+        "targetHz": 72,
+        "framebufferScale": 0.7,
+        "foveation": 1,
+        "calls": 53,
+        "triangles": 20061,
+        "postPasses": 0,
+        "reflectionPasses": 0,
+        "externalAssets": 0,
+        "frameMs": {
+          "median": 16.699999928474426,
+          "samples": 120
+        },
+        "world": {
+          "lite": true,
+          "externalAssets": 0,
+          "renderTargets": 0,
+          "batches": 12,
+          "visibleInstances": 271,
+          "route": "Midnight Coast",
+          "surface": {
+            "x": 0.5,
+            "y": 0,
+            "z": -7.917168262157176,
+            "distance": 7.917168262157176,
+            "heading": 0,
+            "pitch": 0,
+            "segmentId": "approach",
+            "width": 10.7,
+            "zone": "East Port",
+            "speedLimit": 35,
+            "covered": false,
+            "height": 0,
+            "lateralDistance": 0.2892424713997867
+          },
+          "map": {
+            "continuous": true,
+            "elevated": true,
+            "cityMeters": 2579.8139202799016,
+            "highwayMeters": 4510.0174376087125,
+            "segments": 4,
+            "spatialBuckets": 320
+          }
+        },
+        "cockpit": {
+          "mode": "xr-lite",
+          "draws": 9,
+          "triangles": 902,
+          "controlTargets": 4,
+          "displayUploads": 17,
+          "displayHz": 10,
+          "wheelDiameterMeters": 0.416,
+          "seatMeters": [
+            -0.36,
+            1.15,
+            0.36
+          ],
+          "textures": 2,
+          "authoredGeometryBytes": 0,
+          "reflectionPasses": 0
+        },
+        "xr": {
+          "presenting": true,
+          "frames": 121,
+          "views": 2,
+          "controllers": 2,
+          "handsOnWheel": 0,
+          "haptics": {
+            "sent": 0,
+            "noActuator": 0,
+            "rejected": 0,
+            "resolvedFalse": 0
+          },
+          "rawPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rigPosition": [
+            -0.36,
+            1.15,
+            0.36
+          ],
+          "worldScale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "cruiseGuide": {
+          "active": true,
+          "status": "following",
+          "speedLimit": 35,
+          "route": "highway",
+          "preference": "highway",
+          "laps": 0,
+          "continuous": true,
+          "cutPending": false,
+          "cuts": 0,
+          "waypoints": 1506,
+          "routeMeters": 4510.0174376087125,
+          "remaining": 4502.226929787438
+        }
+      }
+    },
+    "warmupSeconds": 0,
+    "recordedFrames": 104,
+    "coverage": {
+      "source": "in-memory-ring",
+      "analyzedFrames": 104,
+      "totalRecordedFrames": 104,
+      "historyFramesEvicted": 0,
+      "complete": true,
+      "firstSampleMs": 11.2,
+      "lastSampleMs": 1726.5,
+      "note": "This summary analyzes only the bounded in-memory history (up to 65536 latest frames). Use the NDJSON report for the full uploaded capture; history eviction does not delete frames already uploaded."
+    },
+    "xrVisible": {
+      "frames": 104,
+      "observedSeconds": 1.734,
+      "callbackHz": 59.984,
+      "reportedFrameRates": [
+        72
+      ],
+      "rateKnownFrames": 104,
+      "intervalMs": {
+        "p50": 16.7,
+        "p95": 19.7,
+        "p99": 21.6,
+        "max": 22.3
+      },
+      "jsCpuMs": {
+        "p50": 1.9,
+        "p95": 3.5,
+        "p99": 4.3,
+        "max": 5.1
+      },
+      "calls": {
+        "p50": 53,
+        "p95": 53,
+        "p99": 53,
+        "max": 53
+      },
+      "triangles": {
+        "p50": 20133,
+        "p95": 20229,
+        "p99": 20229,
+        "max": 20229
+      },
+      "longIntervals": 4,
+      "estimatedMissingCallbacks": 4,
+      "longIntervalPercent": 3.846
+    },
+    "xrWarmup": {
+      "frames": 0,
+      "observedSeconds": 0,
+      "callbackHz": null,
+      "reportedFrameRates": [],
+      "rateKnownFrames": 0,
+      "intervalMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "jsCpuMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "calls": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "triangles": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "longIntervals": null,
+      "estimatedMissingCallbacks": null,
+      "longIntervalPercent": null
+    },
+    "xrSteady": {
+      "frames": 104,
+      "observedSeconds": 1.734,
+      "callbackHz": 59.984,
+      "reportedFrameRates": [
+        72
+      ],
+      "rateKnownFrames": 104,
+      "intervalMs": {
+        "p50": 16.7,
+        "p95": 19.7,
+        "p99": 21.6,
+        "max": 22.3
+      },
+      "jsCpuMs": {
+        "p50": 1.9,
+        "p95": 3.5,
+        "p99": 4.3,
+        "max": 5.1
+      },
+      "calls": {
+        "p50": 53,
+        "p95": 53,
+        "p99": 53,
+        "max": 53
+      },
+      "triangles": {
+        "p50": 20133,
+        "p95": 20229,
+        "p99": 20229,
+        "max": 20229
+      },
+      "longIntervals": 4,
+      "estimatedMissingCallbacks": 4,
+      "longIntervalPercent": 3.846
+    },
+    "desktopVisible": {
+      "frames": 0,
+      "observedSeconds": 0,
+      "callbackHz": null,
+      "reportedFrameRates": [],
+      "rateKnownFrames": 0,
+      "intervalMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "jsCpuMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "calls": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "triangles": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "longIntervals": null,
+      "estimatedMissingCallbacks": null,
+      "longIntervalPercent": null
+    },
+    "hiddenFrames": 0,
+    "sessions": [
+      {
+        "t": 3.1,
+        "type": "sessionstart",
+        "detail": {
+          "session": 1,
+          "settings": {
+            "build": {
+              "revision": "18f73ebd4b6c2a62"
+            },
+            "route": "highway",
+            "detail": "comfort",
+            "targetHz": 72,
+            "framebufferScale": 0.7,
+            "benchmark": {
+              "route": "highway",
+              "detail": "comfort",
+              "startedAt": "2026-10-26T20:25:23.572Z",
+              "speedKmh": 55
+            }
+          },
+          "frameRate": 72,
+          "supportedFrameRates": [
+            72,
+            80,
+            90,
+            120
+          ],
+          "enabledFeatures": [
+            "local-floor",
+            "viewer",
+            "local"
+          ],
+          "framebuffer": [
+            1280,
+            800
+          ]
+        }
+      }
+    ],
+    "markers": [
+      {
+        "t": 11.8,
+        "type": "marker",
+        "detail": {
+          "label": "browser-test-marker"
+        }
+      }
+    ],
+    "errors": [],
+    "transport": {
+      "recording": false,
+      "id": "2026-10-26T20-25-23-584Z-062ca24a",
+      "label": "browser-pipeline-check",
+      "startedAt": "2026-10-26T20:25:23.584Z",
+      "elapsedSeconds": 1.727,
+      "totalFrames": 104,
+      "retainedFrames": 104,
+      "droppedHistoryFrames": 0,
+      "bufferedFrames": 0,
+      "queuedRecords": 0,
+      "uploadedRecords": 3,
+      "uploadFailures": 0,
+      "droppedRecords": 0,
+      "droppedEvents": 0,
+      "lastError": null,
+      "endpoint": "/__quest/profile",
+      "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment.",
+      "inMemorySummaryOnly": true
+    }
+  },
+  "report": {
+    "schemaVersion": 1,
+    "id": "2026-10-26T20-25-23-584Z-062ca24a",
+    "label": "browser-pipeline-check",
+    "startedAt": "2026-10-26T20:25:23.584Z",
+    "endedAt": "2026-10-26T20:25:25.311Z",
+    "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment.",
+    "missingCallbackDefinition": "Intervals greater than 1.5 times the reported XR frame period; estimated missing callbacks are rounded interval/frame-period minus one. This is not a count of compositor-dropped frames.",
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.6478.122 VR Safari/537.36",
+      "url": "http://127.0.0.1:5197/xr-lite.html?xrtest=1&profile=1",
+      "secureContext": true,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 32,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "settings": {
+      "build": {
+        "revision": "18f73ebd4b6c2a62"
+      },
+      "route": "highway",
+      "detail": "comfort",
+      "targetHz": 72,
+      "framebufferScale": 0.7,
+      "benchmark": {
+        "route": "highway",
+        "detail": "comfort",
+        "startedAt": "2026-10-26T20:25:23.572Z",
+        "speedKmh": 55
+      }
+    },
+    "diagnosticsAtStart": {
+      "edition": "XR Lite / Quest 3",
+      "backend": "WebGPURenderer / WebGL2",
+      "secureContext": true,
+      "detail": "comfort",
+      "routePreference": "highway",
+      "targetHz": 72,
+      "framebufferScale": 0.7,
+      "foveation": 1,
+      "calls": 53,
+      "triangles": 20229,
+      "postPasses": 0,
+      "reflectionPasses": 0,
+      "externalAssets": 0,
+      "frameMs": {
+        "median": 16.5,
+        "samples": 16
+      },
+      "world": {
+        "lite": true,
+        "externalAssets": 0,
+        "renderTargets": 0,
+        "batches": 12,
+        "visibleInstances": 278,
+        "route": "Midnight Coast",
+        "surface": {
+          "x": 0.5,
+          "y": 0,
+          "z": -0.002053062734682742,
+          "distance": 0.002053062734682742,
+          "heading": 0,
+          "pitch": 0,
+          "segmentId": "approach",
+          "width": 10.7,
+          "zone": "East Port",
+          "speedLimit": 35,
+          "covered": false,
+          "height": 0,
+          "lateralDistance": 0.49999998552287017
+        },
+        "map": {
+          "continuous": true,
+          "elevated": true,
+          "cityMeters": 2579.8139202799016,
+          "highwayMeters": 4510.0174376087125,
+          "segments": 4,
+          "spatialBuckets": 320
+        }
+      },
+      "cockpit": {
+        "mode": "xr-lite",
+        "draws": 9,
+        "triangles": 902,
+        "controlTargets": 4,
+        "displayUploads": 1,
+        "displayHz": 10,
+        "wheelDiameterMeters": 0.416,
+        "seatMeters": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "textures": 2,
+        "authoredGeometryBytes": 0,
+        "reflectionPasses": 0
+      },
+      "xr": {
+        "presenting": true,
+        "frames": 17,
+        "views": 2,
+        "controllers": 2,
+        "handsOnWheel": 0,
+        "haptics": {
+          "sent": 0,
+          "noActuator": 0,
+          "rejected": 0,
+          "resolvedFalse": 0
+        },
+        "rawPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rigPosition": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "cruiseGuide": {
+        "active": true,
+        "status": "following",
+        "speedLimit": 35,
+        "route": "highway",
+        "preference": "highway",
+        "laps": 0,
+        "continuous": true,
+        "cutPending": false,
+        "cuts": 0,
+        "waypoints": 1506,
+        "routeMeters": 4510.0174376087125,
+        "remaining": 0.002019890587689588
+      }
+    },
+    "latestSnapshot": {
+      "settings": {
+        "build": {
+          "revision": "18f73ebd4b6c2a62"
+        },
+        "route": "highway",
+        "detail": "comfort",
+        "targetHz": 72,
+        "framebufferScale": 0.7,
+        "benchmark": {
+          "route": "highway",
+          "detail": "comfort",
+          "startedAt": "2026-10-26T20:25:23.572Z",
+          "speedKmh": 55
+        }
+      },
+      "diagnostics": {
+        "edition": "XR Lite / Quest 3",
+        "backend": "WebGPURenderer / WebGL2",
+        "secureContext": true,
+        "detail": "comfort",
+        "routePreference": "highway",
+        "targetHz": 72,
+        "framebufferScale": 0.7,
+        "foveation": 1,
+        "calls": 53,
+        "triangles": 20061,
+        "postPasses": 0,
+        "reflectionPasses": 0,
+        "externalAssets": 0,
+        "frameMs": {
+          "median": 16.699999928474426,
+          "samples": 120
+        },
+        "world": {
+          "lite": true,
+          "externalAssets": 0,
+          "renderTargets": 0,
+          "batches": 12,
+          "visibleInstances": 271,
+          "route": "Midnight Coast",
+          "surface": {
+            "x": 0.5,
+            "y": 0,
+            "z": -7.917168262157176,
+            "distance": 7.917168262157176,
+            "heading": 0,
+            "pitch": 0,
+            "segmentId": "approach",
+            "width": 10.7,
+            "zone": "East Port",
+            "speedLimit": 35,
+            "covered": false,
+            "height": 0,
+            "lateralDistance": 0.2892424713997867
+          },
+          "map": {
+            "continuous": true,
+            "elevated": true,
+            "cityMeters": 2579.8139202799016,
+            "highwayMeters": 4510.0174376087125,
+            "segments": 4,
+            "spatialBuckets": 320
+          }
+        },
+        "cockpit": {
+          "mode": "xr-lite",
+          "draws": 9,
+          "triangles": 902,
+          "controlTargets": 4,
+          "displayUploads": 17,
+          "displayHz": 10,
+          "wheelDiameterMeters": 0.416,
+          "seatMeters": [
+            -0.36,
+            1.15,
+            0.36
+          ],
+          "textures": 2,
+          "authoredGeometryBytes": 0,
+          "reflectionPasses": 0
+        },
+        "xr": {
+          "presenting": true,
+          "frames": 121,
+          "views": 2,
+          "controllers": 2,
+          "handsOnWheel": 0,
+          "haptics": {
+            "sent": 0,
+            "noActuator": 0,
+            "rejected": 0,
+            "resolvedFalse": 0
+          },
+          "rawPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rigPosition": [
+            -0.36,
+            1.15,
+            0.36
+          ],
+          "worldScale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "cruiseGuide": {
+          "active": true,
+          "status": "following",
+          "speedLimit": 35,
+          "route": "highway",
+          "preference": "highway",
+          "laps": 0,
+          "continuous": true,
+          "cutPending": false,
+          "cuts": 0,
+          "waypoints": 1506,
+          "routeMeters": 4510.0174376087125,
+          "remaining": 4502.226929787438
+        }
+      }
+    },
+    "warmupSeconds": 0,
+    "recordedFrames": 104,
+    "coverage": {
+      "source": "uploaded-records",
+      "analyzedFrames": 104,
+      "totalRecordedFrames": 104,
+      "historyFramesEvicted": 0,
+      "complete": true,
+      "firstSampleMs": 11.2,
+      "lastSampleMs": 1726.5,
+      "note": "This summary analyzes all samples present in the uploaded NDJSON records. Complete frame coverage requires an end record and an analyzed frame count matching the recorder total."
+    },
+    "xrVisible": {
+      "frames": 104,
+      "observedSeconds": 1.734,
+      "callbackHz": 59.984,
+      "reportedFrameRates": [
+        72
+      ],
+      "rateKnownFrames": 104,
+      "intervalMs": {
+        "p50": 16.7,
+        "p95": 19.7,
+        "p99": 21.6,
+        "max": 22.3
+      },
+      "jsCpuMs": {
+        "p50": 1.9,
+        "p95": 3.5,
+        "p99": 4.3,
+        "max": 5.1
+      },
+      "calls": {
+        "p50": 53,
+        "p95": 53,
+        "p99": 53,
+        "max": 53
+      },
+      "triangles": {
+        "p50": 20133,
+        "p95": 20229,
+        "p99": 20229,
+        "max": 20229
+      },
+      "longIntervals": 4,
+      "estimatedMissingCallbacks": 4,
+      "longIntervalPercent": 3.846
+    },
+    "xrWarmup": {
+      "frames": 0,
+      "observedSeconds": 0,
+      "callbackHz": null,
+      "reportedFrameRates": [],
+      "rateKnownFrames": 0,
+      "intervalMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "jsCpuMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "calls": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "triangles": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "longIntervals": null,
+      "estimatedMissingCallbacks": null,
+      "longIntervalPercent": null
+    },
+    "xrSteady": {
+      "frames": 104,
+      "observedSeconds": 1.734,
+      "callbackHz": 59.984,
+      "reportedFrameRates": [
+        72
+      ],
+      "rateKnownFrames": 104,
+      "intervalMs": {
+        "p50": 16.7,
+        "p95": 19.7,
+        "p99": 21.6,
+        "max": 22.3
+      },
+      "jsCpuMs": {
+        "p50": 1.9,
+        "p95": 3.5,
+        "p99": 4.3,
+        "max": 5.1
+      },
+      "calls": {
+        "p50": 53,
+        "p95": 53,
+        "p99": 53,
+        "max": 53
+      },
+      "triangles": {
+        "p50": 20133,
+        "p95": 20229,
+        "p99": 20229,
+        "max": 20229
+      },
+      "longIntervals": 4,
+      "estimatedMissingCallbacks": 4,
+      "longIntervalPercent": 3.846
+    },
+    "desktopVisible": {
+      "frames": 0,
+      "observedSeconds": 0,
+      "callbackHz": null,
+      "reportedFrameRates": [],
+      "rateKnownFrames": 0,
+      "intervalMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "jsCpuMs": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "calls": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "triangles": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "longIntervals": null,
+      "estimatedMissingCallbacks": null,
+      "longIntervalPercent": null
+    },
+    "hiddenFrames": 0,
+    "sessions": [
+      {
+        "t": 3.1,
+        "type": "sessionstart",
+        "detail": {
+          "session": 1,
+          "settings": {
+            "build": {
+              "revision": "18f73ebd4b6c2a62"
+            },
+            "route": "highway",
+            "detail": "comfort",
+            "targetHz": 72,
+            "framebufferScale": 0.7,
+            "benchmark": {
+              "route": "highway",
+              "detail": "comfort",
+              "startedAt": "2026-10-26T20:25:23.572Z",
+              "speedKmh": 55
+            }
+          },
+          "frameRate": 72,
+          "supportedFrameRates": [
+            72,
+            80,
+            90,
+            120
+          ],
+          "enabledFeatures": [
+            "local-floor",
+            "viewer",
+            "local"
+          ],
+          "framebuffer": [
+            1280,
+            800
+          ]
+        }
+      }
+    ],
+    "markers": [
+      {
+        "t": 11.8,
+        "type": "marker",
+        "detail": {
+          "label": "browser-test-marker"
+        }
+      }
+    ],
+    "errors": [],
+    "transport": {
+      "recording": false,
+      "id": "2026-10-26T20-25-23-584Z-062ca24a",
+      "label": "browser-pipeline-check",
+      "startedAt": "2026-10-26T20:25:23.584Z",
+      "elapsedSeconds": 1.727,
+      "totalFrames": 104,
+      "retainedFrames": 104,
+      "droppedHistoryFrames": 0,
+      "bufferedFrames": 0,
+      "queuedRecords": 0,
+      "uploadedRecords": 2,
+      "uploadFailures": 0,
+      "droppedRecords": 0,
+      "droppedEvents": 0,
+      "lastError": null,
+      "endpoint": "/__quest/profile",
+      "note": "XR callback intervals and JavaScript loop CPU work only. These are not GPU timings, compositor-delivered FPS, reprojection counts, or a comfort assessment."
+    }
+  },
+  "log": "evidence\\quest3-usb\\2026-10-26T20-25-23-584Z-062ca24a.ndjson"
+}

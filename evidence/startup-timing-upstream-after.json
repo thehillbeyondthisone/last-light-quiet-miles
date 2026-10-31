@@ -1,0 +1,240 @@
+{
+  "scene": "upstream",
+  "readyMs": 32120,
+  "failure": null,
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:5196/local-tape.mp3",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "observation": {
+    "time": 32329.399999976158,
+    "long": [
+      {
+        "start": 166,
+        "ms": 646
+      },
+      {
+        "start": 1170,
+        "ms": 291
+      },
+      {
+        "start": 1718,
+        "ms": 55
+      },
+      {
+        "start": 1968,
+        "ms": 12393
+      },
+      {
+        "start": 14366,
+        "ms": 5962
+      },
+      {
+        "start": 20357,
+        "ms": 86
+      },
+      {
+        "start": 20451,
+        "ms": 1011
+      }
+    ],
+    "gl": [],
+    "ready": true,
+    "calls": 237,
+    "compile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 77,
+      "completed": 77,
+      "lastCompletedAt": 32071.5
+    },
+    "startup": {
+      "ready": true,
+      "readyMs": 32061,
+      "failed": false,
+      "stages": [
+        {
+          "message": "Loading cockpit and scene…",
+          "atMs": 0
+        },
+        {
+          "message": "Starting graphics…",
+          "atMs": 159
+        },
+        {
+          "message": "Preparing the cockpit…",
+          "atMs": 173
+        },
+        {
+          "message": "Loading the road and scenery…",
+          "atMs": 778
+        },
+        {
+          "message": "Preparing rain and wet roads…",
+          "atMs": 14183
+        },
+        {
+          "message": "Preparing the scene shaders…",
+          "atMs": 14262
+        }
+      ]
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "hot": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": -1,
+      "ms": 10966.257000000083
+    },
+    {
+      "function": "Ns",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 2667.8390000000027
+    },
+    {
+      "function": "getX",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 1995.232000000001
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 1208.4270000000001
+    },
+    {
+      "function": "getY",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 1127.4490000000012
+    },
+    {
+      "function": "getZ",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 1048.7429999999997
+    },
+    {
+      "function": "_computeIntersections",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 951.2519999999995
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": -1,
+      "ms": 943.2290000000002
+    },
+    {
+      "function": "fromBufferAttribute",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 889.4390000000005
+    },
+    {
+      "function": "intersectTriangle",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 640.1330000000004
+    },
+    {
+      "function": "subVectors",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 634.7319999999995
+    },
+    {
+      "function": "crossVectors",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 507.28200000000015
+    },
+    {
+      "function": "dot",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 499.22999999999973
+    },
+    {
+      "function": "getVertexPosition",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 438.13600000000014
+    },
+    {
+      "function": "analyze",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 335.926
+    },
+    {
+      "function": "getDataFromNode",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 335.837
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": -1,
+      "ms": 332.37800000000004
+    },
+    {
+      "function": "_getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 320.599
+    },
+    {
+      "function": "hd",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 4,
+      "ms": 317.88699999999994
+    },
+    {
+      "function": "P1",
+      "url": "http://127.0.0.1:5196/assets/cockpit-Dr7z0LnF.js",
+      "line": 1,
+      "ms": 251.516
+    },
+    {
+      "function": "generate",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 239.80699999999993
+    },
+    {
+      "function": "getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 222.55
+    },
+    {
+      "function": "proto.<computed>",
+      "url": "",
+      "line": 4,
+      "ms": 211.25100000000006
+    },
+    {
+      "function": "updateTexture",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 240,
+      "ms": 168.475
+    },
+    {
+      "function": "setup",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 157.17299999999997
+    }
+  ]
+}

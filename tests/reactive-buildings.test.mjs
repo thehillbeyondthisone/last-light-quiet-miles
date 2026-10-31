@@ -79,3 +79,42 @@ test('visible window retrofits mount in front of original walls above the car cl
   assert.ok(Array.from(coordinates.array).some((v,i)=>i%2===0&&Math.abs(v-1/16)<1e-8),'independent mounted strips retain their global 16-column FFT UV');
   assert.equal(buildings.diagnostics().draws,3);assert.equal(buildings.diagnostics().facadeRetrofitColumns,panels.length);buildings.dispose();
 });
+
+test('bucketed facade queries preserve native nearest hits for quantized transformed material groups',()=>{
+  const city=new THREE.Group(),frame=new THREE.Group();frame.add(city);frame.rotation.set(.005,.015,.025);frame.position.y=.15;
+  const masonry=new THREE.MeshStandardMaterial({name:'Concrete',side:THREE.DoubleSide}),sign=new THREE.MeshStandardMaterial({name:'sign'});
+  for(const side of [-1,1]){
+    const geometry=side<0?new THREE.BoxGeometry(1,1,1):new THREE.BoxGeometry(1,1,1).toNonIndexed();
+    const source=geometry.attributes.position,packed=new Int16Array(source.count*3);
+    for(let i=0;i<source.count;i++)for(let axis=0;axis<3;axis++)packed[i*3+axis]=Math.round(source.array[i*3+axis]*32767);
+    geometry.setAttribute('position',new THREE.Int16BufferAttribute(packed,3,true));
+    const wall=new THREE.Mesh(geometry,[masonry,masonry,sign,masonry,masonry,masonry]);wall.position.set(side*7,8,-40);wall.scale.set(side*.8,16,130);city.add(wall);
+  }
+  // A narrower ledge projects from the large masonry face; nearer valid hits
+  // across all three heights must still win over the wall behind it.
+  const ledge=new THREE.Mesh(new THREE.BoxGeometry(.4,2,12),masonry);ledge.position.set(6.3,7.2,-30);city.add(ledge);
+  const snapshots=city.children.map(mesh=>({positions:Array.from(mesh.geometry.attributes.position.array),index:mesh.geometry.index&&Array.from(mesh.geometry.index.array),groups:structuredClone(mesh.geometry.groups)}));
+  const road={city,frame,driveMap:street()},plans=planReactiveBuildings(road.driveMap),optimized=planFacadeRetrofits(road,plans);
+  const native=[],ray=new THREE.Raycaster(),origin=new THREE.Vector3(),direction=new THREE.Vector3(),normal=new THREE.Vector3(),matrix=new THREE.Matrix3();
+  const map=road.driveMap,{resolution:n,cell,size,center,grid}=map,half=size/2;
+  city.updateWorldMatrix(true,true);
+  for(const plan of plans)for(let column=0;column<16;column++){
+    const z=(plan.id<2?-26-plan.id*9:plan.z)+column+.5-8,j=Math.floor((z-center.z+half)/cell);if(j<0||j>=n)continue;
+    let left=n,right=-1;for(let i=0;i<n;i++)if(grid[j*n+i]===4){left=Math.min(left,i);right=Math.max(right,i);}if(right<left)continue;
+    const middle=center.x-half+(left+right+1)*cell/2;let wallX=null,best=Infinity;direction.set(plan.side,0,0);
+    for(const y of [4,7.2,10.6]){
+      origin.set(middle,y,z);ray.set(origin,direction);ray.near=.5;ray.far=34;
+      for(const hit of ray.intersectObjects(city.children,false)){
+        const material=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;
+        if(!/concrete|plaster|window|\broom\b/i.test(material.name))continue;
+        matrix.getNormalMatrix(hit.object.matrixWorld);normal.copy(hit.face.normal).applyNormalMatrix(matrix);
+        if(Math.abs(normal.y)>.3||normal.dot(direction)>-.4)continue;
+        if(hit.distance<best){best=hit.distance;wallX=hit.point.x;}break;
+      }
+    }
+    if(wallX!==null&&best>=2.2)native.push({building:plan.id,column,wallX});
+  }
+  assert.ok(native.length>50);
+  assert.deepEqual(optimized.map(({building,column,wallX})=>({building,column,wallX})),native,'same native ray/triangle intersections and nearest accepted masonry');
+  assert.deepEqual(city.children.map(mesh=>({positions:Array.from(mesh.geometry.attributes.position.array),index:mesh.geometry.index&&Array.from(mesh.geometry.index.array),groups:structuredClone(mesh.geometry.groups)})),snapshots,'source geometry, quantization, indices and material groups stay untouched');
+});

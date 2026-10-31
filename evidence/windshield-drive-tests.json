@@ -1,0 +1,175 @@
+{
+  "errors": [],
+  "running": {
+    "historyResolution": [
+      96,
+      40
+    ],
+    "historyUpdateHz": 15,
+    "version": 156,
+    "low": false,
+    "wiperAngle": 1.48,
+    "wipedCells": 0,
+    "meanWetness": 0.822,
+    "meanTrail": 0,
+    "meanDemisted": 0,
+    "defrostReach": 0.075,
+    "rainExposure": 1,
+    "fog": 0,
+    "airflow": {
+      "x": 0.008099242726376696,
+      "y": -0.012630986836595581,
+      "speed": 0,
+      "crosswind": 1.3498737877294493
+    },
+    "renderPasses": 0,
+    "beads": {
+      "beadCount": 280,
+      "merges": 34,
+      "respawns": 77,
+      "rainExposure": 1,
+      "wiperBeads": 0,
+      "collectedBeadVolume": 0,
+      "edgePool": 50,
+      "mobileBeads": 190,
+      "visibleBeads": 224,
+      "coalescence": "volume conserving spatial hash"
+    },
+    "wiperWater": {
+      "bins": 16,
+      "reservoir": 0,
+      "reservoirByBlade": [
+        0,
+        0
+      ],
+      "collected": 0,
+      "released": 0,
+      "beadVolume": 0,
+      "smearVolume": 0,
+      "drained": 0,
+      "reversals": 0,
+      "beads": 0,
+      "segments": 0,
+      "frameSegments": 0,
+      "frameBeads": 0,
+      "maxSegments": 64,
+      "maxBeads": 8,
+      "meanRadius": 0,
+      "massError": 0,
+      "units": "cubic metres",
+      "renderPasses": 0
+    },
+    "trails": {
+      "resolution": [
+        256,
+        108
+      ],
+      "version": 158,
+      "activeCells": 5107,
+      "smearCells": 0,
+      "depositedSegments": 15524,
+      "rejectedSegments": 0,
+      "wipedCells": 0,
+      "textureBytes": 110592,
+      "historyBytes": 110592,
+      "decayHalfLifeSeconds": 2.8881132523331057,
+      "renderPasses": 0
+    },
+    "beadCount": 280,
+    "beadUpdateHz": 20,
+    "historyBytes": 15360,
+    "refractionPass": true,
+    "refractionResolutionScale": 0.5,
+    "refractionStrength": 0.012,
+    "sceneSource": "current beauty + falling rain",
+    "coveredPixels": 11825,
+    "refractedPixels": 11292,
+    "finite": true
+  },
+  "wiped": {
+    "historyResolution": [
+      96,
+      40
+    ],
+    "historyUpdateHz": 15,
+    "version": 216,
+    "low": false,
+    "wiperAngle": 1.291,
+    "wipedCells": 7970,
+    "meanWetness": 0.503,
+    "meanTrail": 0.004,
+    "meanDemisted": 0,
+    "defrostReach": 0.075,
+    "rainExposure": 0,
+    "fog": 0,
+    "airflow": {
+      "x": 0.008099242726376696,
+      "y": -0.012630986836595581,
+      "speed": 0,
+      "crosswind": 1.3498737877294493
+    },
+    "renderPasses": 0,
+    "beads": {
+      "beadCount": 280,
+      "merges": 55,
+      "respawns": 77,
+      "rainExposure": 0,
+      "wiperBeads": 125,
+      "collectedBeadVolume": 0.000005806209998382522,
+      "edgePool": 50,
+      "mobileBeads": 104,
+      "visibleBeads": 137,
+      "coalescence": "volume conserving spatial hash"
+    },
+    "wiperWater": {
+      "bins": 16,
+      "reservoir": 0.000002460325167607095,
+      "reservoirByBlade": [
+        7.566744456014116e-7,
+        0.0000017036507220056832
+      ],
+      "collected": 0.00000878275774123985,
+      "released": 0.000006322432573632758,
+      "beadVolume": 0.000004636746691227275,
+      "smearVolume": 2.5060022379581143e-7,
+      "drained": 0.000001435085658609666,
+      "reversals": 10,
+      "beads": 125,
+      "segments": 3413,
+      "frameSegments": 64,
+      "frameBeads": 1,
+      "maxSegments": 64,
+      "maxBeads": 8,
+      "meanRadius": 0.3583005228853116,
+      "massError": -4.235164736271502e-21,
+      "units": "cubic metres",
+      "renderPasses": 0
+    },
+    "trails": {
+      "resolution": [
+        256,
+        108
+      ],
+      "version": 218,
+      "activeCells": 4498,
+      "smearCells": 1972,
+      "depositedSegments": 23241,
+      "rejectedSegments": 153,
+      "wipedCells": 15026,
+      "textureBytes": 110592,
+      "historyBytes": 110592,
+      "decayHalfLifeSeconds": 2.8881132523331057,
+      "renderPasses": 0
+    },
+    "beadCount": 280,
+    "beadUpdateHz": 20,
+    "historyBytes": 15360,
+    "refractionPass": true,
+    "refractionResolutionScale": 0.5,
+    "refractionStrength": 0.012,
+    "sceneSource": "current beauty + falling rain"
+  },
+  "low": {
+    "alphaPixels": 0
+  }
+}

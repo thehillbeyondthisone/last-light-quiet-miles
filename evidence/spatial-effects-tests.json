@@ -1,0 +1,542 @@
+[
+  {
+    "backend": "WebGPU",
+    "errors": [],
+    "mist": {
+      "count": 3491,
+      "sum": 79.11968958377838
+    },
+    "occlusion": {
+      "count": 0,
+      "sum": 0
+    },
+    "parallax": {
+      "count": 2967,
+      "sum": 125.95272636413574
+    },
+    "physicalLighting": {
+      "count": 4111,
+      "sum": 345.7033925652504
+    },
+    "restored": {
+      "count": 0,
+      "sum": 0
+    },
+    "finite": true,
+    "eyeDifference": 39890,
+    "eyeEnergy": [
+      2243.625454187393,
+      2241.9312772750854
+    ],
+    "eyeLit": [
+      11126,
+      11089
+    ],
+    "normal": {
+      "mist": {
+        "active": false,
+        "sources": 8,
+        "visible": 8,
+        "capacity": 8,
+        "distance": 150,
+        "strength": 0,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": false
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 4,
+        "ribs": 16,
+        "capacity": 8,
+        "layers": 4,
+        "amount": 1.3499999999986707,
+        "music": 0.6274999999999996,
+        "spatial": 0.85,
+        "nearestDistance": 50.87020520675906,
+        "peakHeight": 28.045408499936833,
+        "selectedFacades": [
+          {
+            "x": -11,
+            "y": 16,
+            "z": -79.66666666666666,
+            "depth": 79.66666666666666,
+            "side": -11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -84.33333333333333,
+            "depth": 84.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": false,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    },
+    "reduced": {
+      "mist": {
+        "active": true,
+        "sources": 8,
+        "visible": 3,
+        "capacity": 8,
+        "distance": 65,
+        "strength": 0.9841859999999998,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": true
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 2,
+        "ribs": 4,
+        "capacity": 8,
+        "layers": 2,
+        "amount": 1.3499999999986707,
+        "music": 0.6274999999999996,
+        "spatial": 0.85,
+        "nearestDistance": 50.87020520675906,
+        "peakHeight": 26.295560354875114,
+        "selectedFacades": [
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": true,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    },
+    "off": {
+      "mist": {
+        "active": false,
+        "sources": 8,
+        "visible": 8,
+        "capacity": 8,
+        "distance": 150,
+        "strength": 0,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": false
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 0,
+        "ribs": 0,
+        "capacity": 8,
+        "layers": 4,
+        "amount": 0,
+        "music": 0.6274999999999996,
+        "spatial": 0,
+        "nearestDistance": null,
+        "peakHeight": 0,
+        "selectedFacades": [
+          {
+            "x": -11,
+            "y": 16,
+            "z": -79.66666666666666,
+            "depth": 79.66666666666666,
+            "side": -11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -84.33333333333333,
+            "depth": 84.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": false,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    }
+  },
+  {
+    "backend": "WebGL2",
+    "errors": [],
+    "mist": {
+      "count": 3491,
+      "sum": 79.11959946155548
+    },
+    "occlusion": {
+      "count": 0,
+      "sum": 0
+    },
+    "parallax": {
+      "count": 2945,
+      "sum": 125.88129234313965
+    },
+    "physicalLighting": {
+      "count": 4108,
+      "sum": 345.92696368694305
+    },
+    "restored": {
+      "count": 0,
+      "sum": 0
+    },
+    "finite": true,
+    "eyeDifference": 3734,
+    "eyeEnergy": [
+      2319.6994658112526,
+      2292.511224746704
+    ],
+    "eyeLit": [
+      11152,
+      11063
+    ],
+    "normal": {
+      "mist": {
+        "active": false,
+        "sources": 8,
+        "visible": 8,
+        "capacity": 8,
+        "distance": 150,
+        "strength": 0,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": false
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 4,
+        "ribs": 16,
+        "capacity": 8,
+        "layers": 4,
+        "amount": 1.3499999999986707,
+        "music": 0.6274999999999996,
+        "spatial": 0.85,
+        "nearestDistance": 50.87020520675906,
+        "peakHeight": 28.045408499936833,
+        "selectedFacades": [
+          {
+            "x": -11,
+            "y": 16,
+            "z": -79.66666666666666,
+            "depth": 79.66666666666666,
+            "side": -11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -84.33333333333333,
+            "depth": 84.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": false,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    },
+    "reduced": {
+      "mist": {
+        "active": true,
+        "sources": 8,
+        "visible": 3,
+        "capacity": 8,
+        "distance": 65,
+        "strength": 0.9841859999999998,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": true
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 2,
+        "ribs": 4,
+        "capacity": 8,
+        "layers": 2,
+        "amount": 1.3499999999986707,
+        "music": 0.6274999999999996,
+        "spatial": 0.85,
+        "nearestDistance": 50.87020520675906,
+        "peakHeight": 26.295560354875114,
+        "selectedFacades": [
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": true,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    },
+    "off": {
+      "mist": {
+        "active": false,
+        "sources": 8,
+        "visible": 8,
+        "capacity": 8,
+        "distance": 150,
+        "strength": 0,
+        "draws": 2,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "worldAnchored": true,
+        "heightExcluded": true,
+        "volumetricShadows": false,
+        "low": false
+      },
+      "unfolding": {
+        "anchors": 6,
+        "visibleFacades": 0,
+        "ribs": 0,
+        "capacity": 8,
+        "layers": 4,
+        "amount": 0,
+        "music": 0.6274999999999996,
+        "spatial": 0,
+        "nearestDistance": null,
+        "peakHeight": 0,
+        "selectedFacades": [
+          {
+            "x": -11,
+            "y": 16,
+            "z": -79.66666666666666,
+            "depth": 79.66666666666666,
+            "side": -11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -84.33333333333333,
+            "depth": 84.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": 11,
+            "y": 16,
+            "z": -54.33333333333333,
+            "depth": 54.33333333333333,
+            "side": 11,
+            "worldY": 16
+          },
+          {
+            "x": -11,
+            "y": 16,
+            "z": -49.666666666666664,
+            "depth": 49.666666666666664,
+            "side": -11,
+            "worldY": 16
+          }
+        ],
+        "low": false,
+        "solidGeometry": true,
+        "worldAnchored": true,
+        "sharedDmtClock": true,
+        "originalCityUnmodified": true,
+        "trackedCameraMotion": false,
+        "heightExcluded": true,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "draws": 2
+      },
+      "sharedDmtClock": true,
+      "geometry": [
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 2652
+        },
+        {
+          "depth": 0.2199999913573265,
+          "normalCount": 420
+        }
+      ]
+    }
+  }
+]

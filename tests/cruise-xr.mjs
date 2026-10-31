@@ -65,6 +65,7 @@ try{
   result.checks.push('no browser errors or failed asset requests');
 }catch(error){result.error=error.stack;result.final=await snapshot().catch(()=>null);throw error;}
 finally{
-  await fs.writeFile('evidence/cruise-xr-tests.json',JSON.stringify(result,null,2));
+  const evidenceFile=url.searchParams.get('scene')==='east-port'?'evidence/east-port-cruise-xr-tests.json':'evidence/cruise-xr-tests.json';
+  await fs.writeFile(evidenceFile,JSON.stringify(result,null,2));
   await browser.close();console.log(JSON.stringify(result,null,2));
 }

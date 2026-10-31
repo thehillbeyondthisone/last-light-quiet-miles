@@ -13,6 +13,9 @@ let pixels,xr;
 try{
   await fs.mkdir('evidence',{recursive:true});
   await page.goto(`${base}?debug=1`);await ready();
+  assert.equal((await diagnostics()).echoCity.enabled,true,'Echo City is discoverable by default');
+  assert.equal((await diagnostics()).echoCity.activePhrases,0,'default enable does not start music or invent a cue');
+  await page.locator('#echo-enabled').uncheck();
   assert.equal((await diagnostics()).echoCity.enabled,false);
   await page.locator('#echo-send').click();
   await page.waitForFunction(()=>window.__nightDrive.echoCity.diagnostics().activePhrases>0);
@@ -21,8 +24,8 @@ try{
   check('Send echo works while parked, without starting music, engine or cruise');
   await page.screenshot({path:'evidence/echo-controls.png'});
 
-  // Freeze all animated inputs. Read the real planar RT and render facades without
-  // the ground so the early reflected light cannot contaminate the facade test.
+  // Freeze all animated inputs. Read the real planar RT and isolate facades
+  // from the ground while the car-centered wave travels through the alley.
   pixels=await page.evaluate(async()=>{
     const a=window.__nightDrive,T=window.THREE,r=a.renderer,e=a.echoCity,scene=a.rig.parent;
     window.__echoLoop=r.getAnimationLoop();r.setAnimationLoop(null);
@@ -54,7 +57,8 @@ try{
     return{earlyFacade:difference(facadeOff,earlyFacade),earlyReflection:difference(mirrorOff,earlyMirror),earlyPavement:difference(pavementOff,earlyPavement),diagnostics:e.diagnostics()};
   });
   console.log(JSON.stringify({pixels}));
-  assert.equal(pixels.earlyFacade.max,0,'buildings must remain unchanged during the reflection preview');
+  assert.ok(pixels.earlyFacade.count>100,'nearby buildings must react as the radial pulse reaches them');
+  assert.equal(pixels.diagnostics.cueOrigin,'car at emission');
   assert.ok(pixels.earlyReflection.count>100,'actual mirror pixels must show the early phrase');
   assert.ok(pixels.earlyPavement.count>100,'the reflected phrase must also reach visible wet pavement');
   assert.equal(pixels.diagnostics.reading,'facade','mirror rendering must restore the normal light clock');
@@ -62,7 +66,7 @@ try{
   const late=await page.evaluate(async()=>{const v=window.__echoReview;v.advance(1.2);const image=await v.facades();await v.reflection();v.draw();return v.difference(v.facadeOff,image);});
   assert.ok(late.count>100,'facades must subsequently show the delayed phrase');
   await page.screenshot({path:'evidence/echo-02-buildings-answer.png'});pixels.lateFacade=late;
-  check('GPU pixel checks: the actual wet-ground reflection changes first; facade pixels stay identical, then react 1.2s later');
+  check('GPU pixel checks: the radial Echo reaches facades, wet pavement and the real planar reflection, and restores its render clock');
 
   await page.evaluate(()=>{const a=window.__nightDrive;a.echoCity.setEnabled(false);a.echoCity.update(a.state,0,{});window.__echoReview.target.dispose();a.renderer.setAnimationLoop(window.__echoLoop);});
   await page.keyboard.press('Tab');

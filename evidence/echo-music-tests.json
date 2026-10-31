@@ -1,0 +1,141 @@
+{
+  "checks": [
+    "Settings controls reach the running echo; Music pulses off suppresses actual playing audio",
+    "lowering the threshold sends a half-intensity traveling wave from real music with window weave at zero",
+    "GPU pixels show stronger traveling echoes when the music pulse intensity increases",
+    "manual Send retains full strength with automatic pulses off, zero intensity and maximum threshold",
+    "pulse preferences survive reload and Reset Echo City restores the default controls"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "music": {
+    "echo": {
+      "enabled": true,
+      "time": 2.033200000000004,
+      "leadSeconds": 1.2,
+      "waveSpeed": 72,
+      "persistence": 1,
+      "automatic": true,
+      "pulseIntensity": 0.5,
+      "pulseThreshold": 0.03,
+      "activePhrases": 1,
+      "totalPhrases": 1,
+      "capacity": 3,
+      "source": "music · spectrum, energy and onsets",
+      "musicEnergy": 0.10549871296874673,
+      "materialCount": 25,
+      "extraDrawCalls": 0,
+      "extraRenderTargets": 0,
+      "reflectionSamples": 89,
+      "reading": "facade",
+      "low": false,
+      "stereo": "existing per-eye planar targets",
+      "musicReactive": false,
+      "musicBands": {
+        "bass": 0,
+        "mid": 0,
+        "high": 0
+      },
+      "spectrumUploads": 0,
+      "liveGain": 0,
+      "liveDistance": 76,
+      "brightness": 1.6,
+      "hue": 0,
+      "radius": 900,
+      "cueOrigin": "car at emission",
+      "sphericalWave": true,
+      "dmtAmount": 0,
+      "dmtFineDetail": false
+    },
+    "packets": [
+      0.20116517407342543,
+      0,
+      0
+    ],
+    "audio": {
+      "context": "running",
+      "source": "local file",
+      "title": "NSANE (REDUX)",
+      "mediaPaused": false,
+      "mediaTime": 1.298667,
+      "mediaDuration": 237.816,
+      "volume": 0.27,
+      "routedThroughHeadUnit": true,
+      "radioStations": 0,
+      "synthTapePlaying": false,
+      "error": false,
+      "decodeError": false,
+      "pending": false,
+      "soundscape": {
+        "synthesized": true,
+        "musicBusIsolated": true,
+        "layers": 12,
+        "speed": 0,
+        "load": 0,
+        "open": 0,
+        "covered": false,
+        "rain": 0.8390853722742568,
+        "wet": 0.8809911953672251,
+        "rpm": 780,
+        "running": true,
+        "coast": false,
+        "firingHz": 39,
+        "engine": 0.024448571428571427,
+        "engineCutoff": 162.3,
+        "intake": 0,
+        "transmission": 0,
+        "tire": 0,
+        "tireCutoff": 2171.4867930508376,
+        "wind": 0,
+        "windCutoff": 758.4425111013518,
+        "exteriorCutoff": 1450,
+        "glassRain": 0.028528902657324735,
+        "roofRain": 0.020977134306856424,
+        "exteriorRain": 0.005034512233645541,
+        "ambience": 0.005,
+        "sea": 0,
+        "reverb": 0.005,
+        "pan": 0,
+        "wiperPhase": 0,
+        "events": {
+          "puddles": 0,
+          "wiperSwishes": 0,
+          "switches": 0,
+          "roofTaps": 5,
+          "exteriorEvents": 0
+        }
+      },
+      "vibe": {
+        "status": "analyzing",
+        "title": "NSANE (REDUX)",
+        "trackId": 0,
+        "bpm": null,
+        "confidence": 0,
+        "time": 1.290667,
+        "duration": 237.816,
+        "playing": true,
+        "beat": 0,
+        "energy": 0,
+        "beatIndex": -1,
+        "beatElapsed": null,
+        "analysisStatus": "analyzing",
+        "requested": true,
+        "error": null,
+        "beatCount": 0,
+        "analysisDuration": 0
+      }
+    }
+  },
+  "gpu": {
+    "low": {
+      "strength": 0.10793731464936744,
+      "sum": 1620.1754541993141,
+      "count": 41419
+    },
+    "high": {
+      "strength": 0.6476238878962046,
+      "sum": 9721.217991888523,
+      "count": 41560
+    }
+  }
+}

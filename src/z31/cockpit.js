@@ -1,15 +1,16 @@
 import * as THREE from 'three/webgpu';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {canvasTexture,beam,seeded,glowTexture,glow} from './visuals.js';
+import {canvasTexture,beam,glowTexture,glow} from './visuals.js';
 import {createZ31Instruments} from './z31Instruments.js';
 import {createCockpitMaterials,applyMetricUV} from './cockpitMaterials.js';
+import {createWindshield} from './windshield.js';
 import driverGeometry from './authored/driverGeometry.json';
 import {WHEEL_LOCK,GEARS,reception,createState} from './state.js';
 
 export function createCockpit(scene,targets){
   const car=new THREE.Group();car.name='1984 Z31 Anniversary automatic - reference refined';scene.add(car);
-  const random=seeded(1984),staticParts=new Map();
+  const staticParts=new Map();
   const {vinyl,leather,plastic,graphite,silver,gold,black,carpet,buttonCap,quiltMat,gaugeGlass}=createCockpitMaterials();
   const authoredMaterials={vinyl,leather,plastic,graphite,black,quiltMat,silver};
   function authored(name,parent=car){
@@ -99,12 +100,12 @@ export function createCockpit(scene,targets){
   // Vent louvres are one instanced mesh; each vent opens/closes by rotating its slats.
   const slats=[];function slat(vent,w,h,d,x,y,z){slats.push({vent,w,h,d,x,y,z});}
   // Left slatted vent and the compact factory switch pod.
-  box(.088,.193,.060,-.777,.926,-.605,plastic,car,.008);
-  box(.068,.083,.014,-.777,.979,-.566,black,car,.003);
-  for(let n=0;n<6;n++)slat('ventL',.062,.003,.010,-.777,.944+n*.013,-.552);
-  for(let n=0;n<3;n++)box(.002,.077,.009,-.801+n*.024,.979,-.550,graphite);
-  hitBox('ventL',.070,.085,.02,-.777,.979,-.55);
-  const pod=new THREE.Group();pod.position.set(-.747,.836,-.554);car.add(pod);
+  box(.088,.193,.060,-.720,.926,-.605,plastic,car,.008);
+  box(.068,.083,.014,-.720,.979,-.566,black,car,.003);
+  for(let n=0;n<6;n++)slat('ventL',.062,.003,.010,-.720,.944+n*.013,-.552);
+  for(let n=0;n<3;n++)box(.002,.077,.009,-.744+n*.024,.979,-.550,graphite);
+  hitBox('ventL',.070,.085,.02,-.720,.979,-.55);
+  const pod=new THREE.Group();pod.position.set(-.710,.836,-.554);car.add(pod);
   box(.060,.167,.038,0,0,-.013,plastic,pod,.006,false);
   control('lights','◐',0,.061,.010,.043,.026,pod);
   control('hazards','△',0,.021,.010,.043,.026,pod);
@@ -371,13 +372,10 @@ export function createCockpit(scene,targets){
   const mirrorFace=new THREE.Mesh(new THREE.PlaneGeometry(.232,.058),mirrorMaterial);mirrorFace.position.set(0,1.48,-.629);mirrorFace.name='Rear-view mirror glass';car.add(mirrorFace);
   box(.03,.008,.012,0,1.437,-.640,graphite,car,.002);hitBox('mirrorDim',.06,.022,.03,0,1.437,-.636);
   const glass=new THREE.Group();glass.position.set(0,1.28,-.895);glass.rotation.x=.47;car.add(glass);glass.add(new THREE.Mesh(new THREE.PlaneGeometry(1.43,.61),new THREE.MeshBasicMaterial({color:0x81a9bb,transparent:true,opacity:.019,side:THREE.DoubleSide,depthWrite:false})));
-  const beadMat=new THREE.MeshBasicMaterial({color:0x9bbfca,transparent:true,opacity:.20,depthWrite:false});const beads=new THREE.InstancedMesh(new THREE.SphereGeometry(1,5,4),beadMat,130);
-  const beadData=Array.from({length:130},()=>({x:(random()-.5)*1.37,y:(random()-.5)*.58,r:.0012+random()*.0018,speed:.008+random()*.014}));glass.add(beads);beads.frustumCulled=false;
   const dummy=new THREE.Object3D(),wipers=[];for(const x of [-.335,.365]){const arm=new THREE.Group();arm.position.set(x,-.277,.012);glass.add(arm);beam([0,0,0],[.01,.25,.013],.0045,black,arm);beam([.01,.20,.016],[.01,.462,.016],.007,graphite,arm);wipers.push(arm);}
-  // Interior condensation on the windshield; HVAC airflow, defrost and open glass clear it.
-  const fogTexture=canvasTexture(256,128,(c,w,h)=>{const img=c.createImageData(w,h);for(let i=0;i<w*h;i++){const x=i%w,y=Math.floor(i/w),n=.55+.45*Math.sin(x*.11+Math.sin(y*.07)*3)*Math.sin(y*.13+x*.02)+(random()-.5)*.3;const edge=Math.min(1,Math.min(x,w-x,y,h-y)/18);img.data[i*4]=img.data[i*4+1]=img.data[i*4+2]=255;img.data[i*4+3]=Math.max(0,Math.min(255,(.55+.45*n)*edge*255));}c.putImageData(img,0,0);});
-  const fogMaterial=new THREE.MeshBasicMaterial({color:0x9aa7ad,alphaMap:fogTexture.texture,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
-  const fogPlane=new THREE.Mesh(new THREE.PlaneGeometry(1.40,.59),fogMaterial);fogPlane.position.z=.006;fogPlane.name='Windshield condensation';glass.add(fogPlane);
+  // Actual blade sweeps leave local history; demister plumes grow from the lower
+  // grille rather than fading the entire glass at once. No scene render pass.
+  const windshield=createWindshield({glass,wipers});
   // Side glass follows the door opening (shape x = car z, y = height) and rides in the door;
   // each pane drops into its door with its window switch.
   const sideGlassMaterial=new THREE.MeshBasicMaterial({color:0x93b9c7,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false});
@@ -413,7 +411,7 @@ export function createCockpit(scene,targets){
   lockKnobs.forEach(k=>k.userData.y=k.position.y);
   {const uv=mirrorFace.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));}// a mirror reverses left/right
   const defaults=createState(),glowMaterials=[dashMaterial,tapePlane.material,climateFace.material,clockFace.material];
-  let displayTimer=1,auxTimer=1,low=false,wiperPhase=0,lastTape='',lastAux='',lastClimate='',lastClock='',lastGear='',lastCassette='',lastAuxIgnition=null,mirrorTexture=null;
+  let displayTimer=1,auxTimer=1,low=false,lastTape='',lastAux='',lastClimate='',lastClock='',lastGear='',lastCassette='',lastAuxIgnition=null,mirrorTexture=null;
   const ease=(object,key,target,rate,dt)=>{object[key]+=(target-object[key])*Math.min(1,dt*rate);};
   const two=n=>String(n).padStart(2,'0');
   function update(s,dt,time){
@@ -433,10 +431,8 @@ export function createCockpit(scene,targets){
     ease(shifter.position,'z',gearZ(Math.max(0,GEARS.indexOf(s.gear)))+.012,10,dt);
     let moved=false;slats.forEach((v,i)=>{const target=s[v.vent]===false?1.35:0;if(Math.abs(target-slatAngle[i])>.001){ease(slatAngle,i,target,8,dt);moved=true;}});if(moved)placeSlats();
     for(const d of dials){const v=d.value(s);d.pivot.rotation.z=-(Number.isFinite(v)?Math.max(-1,Math.min(1,v)):0)*2.4;}
-    fogMaterial.opacity=Math.min(.82,s.fog*.9);
     if(mirrorTexture)mirrorMaterial.color.setScalar(s.mirrorDim?.3:1);
-    wiperPhase+=dt*(s.wipers===2?3.4:1.9);for(const arm of wipers){const target=s.wipers?.62+Math.sin(wiperPhase)*.92:1.48;arm.rotation.z+=(target-arm.rotation.z)*Math.min(1,dt*14);}
-    beads.visible=s.rain&&!low;beadMat.opacity=s.wipers?.085:.20;if(beads.visible){beadData.forEach((b,i)=>{b.y-=dt*b.speed;if(b.y<-.29)b.y=.29;dummy.position.set(b.x,b.y,.002);dummy.scale.set(b.r,b.r*(1.8+b.speed*90),b.r*.35);dummy.rotation.set(0,0,0);dummy.updateMatrix();beads.setMatrixAt(i,dummy.matrix);});beads.instanceMatrix.needsUpdate=true;}
+    windshield.update(s,dt);
     displayTimer+=dt;auxTimer+=dt;if(displayTimer>.10){displayTimer=0;instruments.draw(s,time);glowMaterials.forEach(m=>m.color.setScalar(s.dimmer));
       const radio=s.source==='radio',rx=radio?reception(s):null,mm=Math.floor((s.tapeTime||0)/60),ss=Math.floor((s.tapeTime||0)%60);
       const tapeKey=radio?[s.band,s[s.band],rx.station?.name,Math.round(rx.strength*5),s.dx]:[s.tape,s.tapeName,mm,ss,s.dolby,s.metal,s.repeat,s.defeat];
@@ -468,13 +464,19 @@ export function createCockpit(scene,targets){
   }
   const updateStock=update;
   function updateAll(s,dt,time){updateStock(s,dt,time);alpine?.update(s,dt,time);}
-  return{update:updateAll,setQuality:value=>low=value,car,wheel,wheelGrip,instruments,mirrorFace,setDeck,
+  // All aftermarket controls share a passenger-fascia mount, below the sightline
+  // and clear of the factory gauges, center vents and right vent.
+  const accessoryMount=new THREE.Group();accessoryMount.name='Passenger fascia accessory mount';
+  accessoryMount.userData.collisionHeightIgnore=true;
+  accessoryMount.position.set(.51,.91,-.53);accessoryMount.rotation.y=-.20;car.add(accessoryMount);
+  return{update:updateAll,setQuality(value){low=!!value;windshield.setQuality(low);},car,accessoryMount,wheel,wheelGrip,instruments,mirrorFace,setDeck,windshield,
     get deck(){return deck;},
     setSkin(next){skin=next;alpine?.setSkin(next);},
     setSpectrumSource(fn){spectrumSource=fn;alpine?.setSpectrumSource(fn);},
     alpineDiagnostics:()=>alpine?.diagnostics()||null,
+    windshieldDiagnostics:()=>windshield.diagnostics(),
     setMirrorTexture(texture){mirrorTexture=texture;mirrorMaterial.map=texture;mirrorMaterial.color.set(0xffffff);mirrorMaterial.needsUpdate=true;},
-    diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-1',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored normal, pigment, roughness and seat-seam AO; no displacement',factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
+    diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-2',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored fine grain, directional trim, woven carpet and seat-seam AO; no displacement',windshield:windshield.diagnostics(),factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }
 
 

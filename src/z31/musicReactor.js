@@ -19,6 +19,9 @@ function classify(material){
  * wet-street reflection follow), plus bloom, fog and exposure. Beats come from the song's
  * analysed beat grid when available, otherwise from live onsets of the head unit's bass. */
 export function createMusicReactor({road={},settings,scene=null,pipeline=null,renderer=null}){
+  // The long drive has more simultaneous lights than the original alley.
+  // Keep musical contrast without washing the whole view white on a kick.
+  const responseScale=road.isJourney?.55:1;
   const u={beatEnv:uniform(0),beatAge:uniform(10),accent:uniform(0),bass:uniform(0),mid:uniform(0),high:uniform(0),drop:uniform(0),hue:uniform(0),waveSpeed:uniform(55),
     flash:uniform(0),ring:uniform(0),bassGlow:uniform(0)};
   const gains={signs:uniform(1),windows:uniform(.45),billboards:uniform(.7)};
@@ -65,7 +68,7 @@ export function createMusicReactor({road={},settings,scene=null,pipeline=null,re
     u.beatEnv.value=out.beat;u.beatAge.value=out.beatAge;u.accent.value=out.accent;
     u.bass.value=out.bass;u.mid.value=out.mid;u.high.value=out.high;u.drop.value=out.drop;
     u.hue.value=out.hue*Math.min(1,Math.max(0,s.intensity));u.waveSpeed.value=s.waveSpeed;
-    u.flash.value=s.beatFlash*s.intensity;u.ring.value=s.beatWave*s.intensity;u.bassGlow.value=s.bassGlow*s.intensity;
+    u.flash.value=s.beatFlash*s.intensity*responseScale;u.ring.value=s.beatWave*s.intensity*responseScale;u.bassGlow.value=s.bassGlow*s.intensity*responseScale;
     gains.signs.value=s.signs;gains.windows.value=s.windows;gains.billboards.value=s.billboards;
     return out;
   }
@@ -73,18 +76,18 @@ export function createMusicReactor({road={},settings,scene=null,pipeline=null,re
   function apply({fade=1}={}){
     const s=settings.values,beat=out.beat,bass=out.bass;
     if(pipeline){
-      pipeline.bloomPass.strength.value=s.bloomStrength*(1+Math.min(2.2,(beat*.8+bass*.16+out.high*.12+out.drop*.9)*s.bloomPulse*s.intensity));
+      pipeline.bloomPass.strength.value=s.bloomStrength*(1+Math.min(2.2,(beat*.8+bass*.16+out.high*.12+out.drop*.9)*s.bloomPulse*s.intensity*responseScale));
       pipeline.bloomPass.radius.value=s.bloomRadius;
       pipeline.look.uniforms.vignetteIntensity.value=s.vignette;
     }
-    if(renderer)renderer.toneMappingExposure=s.exposure*(1+(beat*.65+out.drop*.35)*Math.min(.16,s.exposureKick*s.intensity))*fade;
+    if(renderer)renderer.toneMappingExposure=s.exposure*(1+(beat*.65+out.drop*.35)*Math.min(.16,s.exposureKick*s.intensity*responseScale))*fade;
     if(fogBase&&scene.fog){
       fogNeon.setHSL((hsl.h+out.hue/TAU)%1,hsl.s,hsl.l);
       scene.fog.color.copy(fogBase).add(fogNeon.multiplyScalar(s.fogGlow*s.intensity*(bass*.035+beat*.055+out.drop*.035)));
     }
   }
   // Multiplier for the passing cabin neon lamps.
-  const cabinBoost=()=>1+Math.min(3,(out.beat+out.bass*.35+out.drop*.7)*settings.values.cabinPulse*settings.values.intensity);
+  const cabinBoost=()=>1+Math.min(3,(out.beat+out.bass*.35+out.drop*.7)*settings.values.cabinPulse*settings.values.intensity*responseScale);
   return{update,apply,cabinBoost,levels:out,uniforms:u,
     diagnostics:()=>({source:out.source,spectrumSource:out.spectrumSource,gate:+out.gate.toFixed(3),beats:out.beats,liveBpm:Math.round(out.liveBpm),bass:+out.bass.toFixed(3),mid:+out.mid.toFixed(3),high:+out.high.toFixed(3),energy:+out.energy.toFixed(3),drop:+out.drop.toFixed(3),beat:+out.beat.toFixed(3),hue:+out.hue.toFixed(3),waveSpeed:u.waveSpeed.value,spectrum:Array.from(out.spectrum,v=>+v.toFixed(3)),peaks:Array.from(out.peaks,v=>+v.toFixed(3)),materials:{...counts}})};
 }

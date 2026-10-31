@@ -1,0 +1,61 @@
+{
+  "samples": [
+    {
+      "name": "Cope - Passage (mandala mix)",
+      "source": "tape",
+      "quality": "balanced",
+      "lit": 190714,
+      "max": 255
+    },
+    {
+      "name": "Cope - Passage (mandala mix)",
+      "source": "tape",
+      "quality": "low",
+      "lit": 67244,
+      "max": 255
+    },
+    {
+      "name": "Eo.S. - repeater 15 - kaleidoscope b",
+      "source": "tape",
+      "quality": "balanced",
+      "lit": 219656,
+      "max": 255
+    },
+    {
+      "name": "Eo.S. - repeater 15 - kaleidoscope b",
+      "source": "tape",
+      "quality": "low",
+      "lit": 92617,
+      "max": 255
+    },
+    {
+      "name": "Cope - Passage (mandala mix)",
+      "source": "radio",
+      "quality": "balanced",
+      "lit": 199098,
+      "max": 255
+    },
+    {
+      "name": "Cope - Passage (mandala mix)",
+      "source": "radio",
+      "quality": "low",
+      "lit": 76656,
+      "max": 255
+    },
+    {
+      "name": "Eo.S. - repeater 15 - kaleidoscope b",
+      "source": "radio",
+      "quality": "balanced",
+      "lit": 207258,
+      "max": 255
+    },
+    {
+      "name": "Eo.S. - repeater 15 - kaleidoscope b",
+      "source": "radio",
+      "quality": "low",
+      "lit": 93060,
+      "max": 255
+    }
+  ],
+  "errors": []
+}

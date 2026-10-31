@@ -1,0 +1,952 @@
+[
+  {
+    "backend": "WebGPU",
+    "before": {
+      "backend": "WebGPU",
+      "secureContext": true,
+      "frames": 2,
+      "simulatedTime": 7.999999999999977,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 121,
+        "low": false,
+        "wiperAngle": 1.48,
+        "wipedCells": 0,
+        "meanWetness": 0.766,
+        "meanTrail": 0,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 84,
+          "respawns": 126,
+          "rainExposure": 0.88,
+          "wiperBeads": 0,
+          "collectedBeadVolume": 0,
+          "edgePool": 64,
+          "mobileBeads": 345,
+          "visibleBeads": 441,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0,
+          "reservoirByBlade": [
+            0,
+            0
+          ],
+          "collected": 0,
+          "released": 0,
+          "beadVolume": 0,
+          "smearVolume": 0,
+          "drained": 0,
+          "reversals": 0,
+          "beads": 0,
+          "segments": 0,
+          "frameSegments": 0,
+          "frameBeads": 0,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0,
+          "massError": 0,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 240,
+          "activeCells": 11580,
+          "smearCells": 0,
+          "depositedSegments": 41193,
+          "rejectedSegments": 0,
+          "wipedCells": 0,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "midstroke": {
+      "backend": "WebGPU",
+      "secureContext": true,
+      "frames": 3,
+      "simulatedTime": 8.966666666666692,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 135,
+        "low": false,
+        "wiperAngle": 0.679,
+        "wipedCells": 1689,
+        "meanWetness": 0.671,
+        "meanTrail": 0.019,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 103,
+          "respawns": 182,
+          "rainExposure": 0.88,
+          "wiperBeads": 51,
+          "collectedBeadVolume": 0.000004213265622272023,
+          "edgePool": 64,
+          "mobileBeads": 330,
+          "visibleBeads": 449,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.0000030975068697699866,
+          "reservoirByBlade": [
+            0.0000011465900447255429,
+            0.000001950916825044444
+          ],
+          "collected": 0.000005368294254330883,
+          "released": 0.000002270787384560897,
+          "beadVolume": 0.0000011565523823855985,
+          "smearVolume": 5.7571741847111954e-8,
+          "drained": 0.0000010566632603281864,
+          "reversals": 4,
+          "beads": 51,
+          "segments": 886,
+          "frameSegments": 0,
+          "frameBeads": 1,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.3306830133091201,
+          "massError": -8.470329472543003e-22,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 269,
+          "activeCells": 10945,
+          "smearCells": 1209,
+          "depositedSegments": 46913,
+          "rejectedSegments": 88,
+          "wipedCells": 6723,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "turnaround": {
+      "backend": "WebGPU",
+      "secureContext": true,
+      "frames": 5,
+      "simulatedTime": 9.466666666666717,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 143,
+        "low": false,
+        "wiperAngle": -0.272,
+        "wipedCells": 2833,
+        "meanWetness": 0.525,
+        "meanTrail": 0.046,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 120,
+          "respawns": 203,
+          "rainExposure": 0.88,
+          "wiperBeads": 91,
+          "collectedBeadVolume": 0.000007028862007895604,
+          "edgePool": 64,
+          "mobileBeads": 258,
+          "visibleBeads": 464,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.000003392557974527176,
+          "reservoirByBlade": [
+            0.0000014312660640251057,
+            0.00000196129191050207
+          ],
+          "collected": 0.000009819558957876358,
+          "released": 0.000006427000983349176,
+          "beadVolume": 0.0000021547530128071025,
+          "smearVolume": 1.1807655613586219e-7,
+          "drained": 0.000004154171414406219,
+          "reversals": 6,
+          "beads": 91,
+          "segments": 1404,
+          "frameSegments": 96,
+          "frameBeads": 12,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.34108775841220423,
+          "massError": 5.929230630780102e-21,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 284,
+          "activeCells": 8650,
+          "smearCells": 3138,
+          "depositedSegments": 49432,
+          "rejectedSegments": 88,
+          "wipedCells": 11310,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "after": {
+      "backend": "WebGPU",
+      "secureContext": true,
+      "frames": 6,
+      "simulatedTime": 12.00000000000013,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 180,
+        "low": false,
+        "wiperAngle": 1.275,
+        "wipedCells": 7933,
+        "meanWetness": 0.535,
+        "meanTrail": 0.012,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 216,
+          "respawns": 400,
+          "rainExposure": 0.88,
+          "wiperBeads": 238,
+          "collectedBeadVolume": 0.000011049212541913108,
+          "edgePool": 64,
+          "mobileBeads": 278,
+          "visibleBeads": 452,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.0000029116125068386495,
+          "reservoirByBlade": [
+            0.0000010163278660175886,
+            0.000001895284640821061
+          ],
+          "collected": 0.000014738869410315002,
+          "released": 0.000011827256903476345,
+          "beadVolume": 0.000006247526338867571,
+          "smearVolume": 3.086779232254069e-7,
+          "drained": 0.000005271052641383376,
+          "reversals": 10,
+          "beads": 238,
+          "segments": 3662,
+          "frameSegments": 0,
+          "frameBeads": 1,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.36330101938550896,
+          "massError": 6.776263578034403e-21,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 359,
+          "activeCells": 10572,
+          "smearCells": 3266,
+          "depositedSegments": 61941,
+          "rejectedSegments": 170,
+          "wipedCells": 28467,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "pixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 33812,
+      "maxAlpha": 1
+    },
+    "midPixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 30194,
+      "maxAlpha": 1
+    },
+    "dry": {
+      "backend": "WebGPU",
+      "secureContext": true,
+      "frames": 2,
+      "simulatedTime": 5.999999999999984,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 91,
+        "low": false,
+        "wiperAngle": 1.49,
+        "wipedCells": 11919,
+        "meanWetness": 0,
+        "meanTrail": 0,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 0,
+          "respawns": 0,
+          "rainExposure": 0,
+          "wiperBeads": 0,
+          "collectedBeadVolume": 0,
+          "edgePool": 64,
+          "mobileBeads": 0,
+          "visibleBeads": 0,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0,
+          "reservoirByBlade": [
+            0,
+            0
+          ],
+          "collected": 0,
+          "released": 0,
+          "beadVolume": 0,
+          "smearVolume": 0,
+          "drained": 0,
+          "reversals": 14,
+          "beads": 0,
+          "segments": 0,
+          "frameSegments": 0,
+          "frameBeads": 0,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0,
+          "massError": 0,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 0,
+          "activeCells": 0,
+          "smearCells": 0,
+          "depositedSegments": 0,
+          "rejectedSegments": 0,
+          "wipedCells": 0,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "dryPixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 0,
+      "maxAlpha": 0
+    },
+    "errors": []
+  },
+  {
+    "backend": "WebGL2",
+    "before": {
+      "backend": "WebGL2",
+      "secureContext": true,
+      "frames": 2,
+      "simulatedTime": 7.999999999999977,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 121,
+        "low": false,
+        "wiperAngle": 1.48,
+        "wipedCells": 0,
+        "meanWetness": 0.766,
+        "meanTrail": 0,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 84,
+          "respawns": 126,
+          "rainExposure": 0.88,
+          "wiperBeads": 0,
+          "collectedBeadVolume": 0,
+          "edgePool": 64,
+          "mobileBeads": 345,
+          "visibleBeads": 441,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0,
+          "reservoirByBlade": [
+            0,
+            0
+          ],
+          "collected": 0,
+          "released": 0,
+          "beadVolume": 0,
+          "smearVolume": 0,
+          "drained": 0,
+          "reversals": 0,
+          "beads": 0,
+          "segments": 0,
+          "frameSegments": 0,
+          "frameBeads": 0,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0,
+          "massError": 0,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 240,
+          "activeCells": 11580,
+          "smearCells": 0,
+          "depositedSegments": 41193,
+          "rejectedSegments": 0,
+          "wipedCells": 0,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "midstroke": {
+      "backend": "WebGL2",
+      "secureContext": true,
+      "frames": 3,
+      "simulatedTime": 8.966666666666692,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 135,
+        "low": false,
+        "wiperAngle": 0.679,
+        "wipedCells": 1689,
+        "meanWetness": 0.671,
+        "meanTrail": 0.019,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 103,
+          "respawns": 182,
+          "rainExposure": 0.88,
+          "wiperBeads": 51,
+          "collectedBeadVolume": 0.000004213265622272023,
+          "edgePool": 64,
+          "mobileBeads": 330,
+          "visibleBeads": 449,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.0000030975068697699866,
+          "reservoirByBlade": [
+            0.0000011465900447255429,
+            0.000001950916825044444
+          ],
+          "collected": 0.000005368294254330883,
+          "released": 0.000002270787384560897,
+          "beadVolume": 0.0000011565523823855985,
+          "smearVolume": 5.7571741847111954e-8,
+          "drained": 0.0000010566632603281864,
+          "reversals": 4,
+          "beads": 51,
+          "segments": 886,
+          "frameSegments": 0,
+          "frameBeads": 1,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.3306830133091201,
+          "massError": -8.470329472543003e-22,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 269,
+          "activeCells": 10945,
+          "smearCells": 1209,
+          "depositedSegments": 46913,
+          "rejectedSegments": 88,
+          "wipedCells": 6723,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "turnaround": {
+      "backend": "WebGL2",
+      "secureContext": true,
+      "frames": 5,
+      "simulatedTime": 9.466666666666717,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 143,
+        "low": false,
+        "wiperAngle": -0.272,
+        "wipedCells": 2833,
+        "meanWetness": 0.525,
+        "meanTrail": 0.046,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 120,
+          "respawns": 203,
+          "rainExposure": 0.88,
+          "wiperBeads": 91,
+          "collectedBeadVolume": 0.000007028862007895604,
+          "edgePool": 64,
+          "mobileBeads": 258,
+          "visibleBeads": 464,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.000003392557974527176,
+          "reservoirByBlade": [
+            0.0000014312660640251057,
+            0.00000196129191050207
+          ],
+          "collected": 0.000009819558957876358,
+          "released": 0.000006427000983349176,
+          "beadVolume": 0.0000021547530128071025,
+          "smearVolume": 1.1807655613586219e-7,
+          "drained": 0.000004154171414406219,
+          "reversals": 6,
+          "beads": 91,
+          "segments": 1404,
+          "frameSegments": 96,
+          "frameBeads": 12,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.34108775841220423,
+          "massError": 5.929230630780102e-21,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 284,
+          "activeCells": 8650,
+          "smearCells": 3138,
+          "depositedSegments": 49432,
+          "rejectedSegments": 88,
+          "wipedCells": 11310,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "after": {
+      "backend": "WebGL2",
+      "secureContext": true,
+      "frames": 6,
+      "simulatedTime": 12.00000000000013,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 180,
+        "low": false,
+        "wiperAngle": 1.275,
+        "wipedCells": 7933,
+        "meanWetness": 0.535,
+        "meanTrail": 0.012,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0.88,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 216,
+          "respawns": 400,
+          "rainExposure": 0.88,
+          "wiperBeads": 238,
+          "collectedBeadVolume": 0.000011049212541913108,
+          "edgePool": 64,
+          "mobileBeads": 278,
+          "visibleBeads": 452,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0.0000029116125068386495,
+          "reservoirByBlade": [
+            0.0000010163278660175886,
+            0.000001895284640821061
+          ],
+          "collected": 0.000014738869410315002,
+          "released": 0.000011827256903476345,
+          "beadVolume": 0.000006247526338867571,
+          "smearVolume": 3.086779232254069e-7,
+          "drained": 0.000005271052641383376,
+          "reversals": 10,
+          "beads": 238,
+          "segments": 3662,
+          "frameSegments": 0,
+          "frameBeads": 1,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0.36330101938550896,
+          "massError": 6.776263578034403e-21,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 359,
+          "activeCells": 10572,
+          "smearCells": 3266,
+          "depositedSegments": 61941,
+          "rejectedSegments": 170,
+          "wipedCells": 28467,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "pixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 33816,
+      "maxAlpha": 1
+    },
+    "midPixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 30195,
+      "maxAlpha": 1
+    },
+    "dry": {
+      "backend": "WebGL2",
+      "secureContext": true,
+      "frames": 2,
+      "simulatedTime": 5.999999999999984,
+      "wiperMode": true,
+      "windshield": {
+        "historyResolution": [
+          96,
+          40
+        ],
+        "historyUpdateHz": 15,
+        "version": 91,
+        "low": false,
+        "wiperAngle": 1.49,
+        "wipedCells": 11919,
+        "meanWetness": 0,
+        "meanTrail": 0,
+        "meanDemisted": 0,
+        "defrostReach": 0.075,
+        "rainExposure": 0,
+        "fog": 0,
+        "airflow": {
+          "x": 0,
+          "y": -0.016,
+          "speed": 0,
+          "crosswind": 0
+        },
+        "renderPasses": 0,
+        "beads": {
+          "beadCount": 520,
+          "merges": 0,
+          "respawns": 0,
+          "rainExposure": 0,
+          "wiperBeads": 0,
+          "collectedBeadVolume": 0,
+          "edgePool": 64,
+          "mobileBeads": 0,
+          "visibleBeads": 0,
+          "coalescence": "volume conserving spatial hash"
+        },
+        "wiperWater": {
+          "bins": 16,
+          "reservoir": 0,
+          "reservoirByBlade": [
+            0,
+            0
+          ],
+          "collected": 0,
+          "released": 0,
+          "beadVolume": 0,
+          "smearVolume": 0,
+          "drained": 0,
+          "reversals": 14,
+          "beads": 0,
+          "segments": 0,
+          "frameSegments": 0,
+          "frameBeads": 0,
+          "maxSegments": 96,
+          "maxBeads": 12,
+          "meanRadius": 0,
+          "massError": 0,
+          "units": "cubic metres",
+          "renderPasses": 0
+        },
+        "trails": {
+          "resolution": [
+            384,
+            160
+          ],
+          "version": 0,
+          "activeCells": 0,
+          "smearCells": 0,
+          "depositedSegments": 0,
+          "rejectedSegments": 0,
+          "wipedCells": 0,
+          "textureBytes": 245760,
+          "historyBytes": 245760,
+          "decayHalfLifeSeconds": 2.8881132523331057,
+          "renderPasses": 0
+        },
+        "beadCount": 520,
+        "beadUpdateHz": 30,
+        "historyBytes": 15360,
+        "refractionPass": true,
+        "refractionResolutionScale": 0.75,
+        "refractionStrength": 0.012,
+        "sceneSource": "current beauty + falling rain"
+      }
+    },
+    "dryPixels": {
+      "width": 720,
+      "height": 450,
+      "finite": true,
+      "covered": 0,
+      "maxAlpha": 0
+    },
+    "errors": []
+  }
+]

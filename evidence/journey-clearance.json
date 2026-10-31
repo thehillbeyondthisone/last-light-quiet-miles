@@ -1,0 +1,37 @@
+{
+  "testedAt": "2026-10-30T23:32:53.275Z",
+  "check": "Exact exported triangle / vehicle-prism intersection",
+  "cause": "PORT 07 facade and lit band overlapped west on-ramp lane; local branch furniture overlapped descending merge.",
+  "repairs": [
+    "PORT 07 keeps west wall at x=13 m while east wall moves from57 to41 m.",
+    "Guardrails and lamp bases are omitted where their geometry intersects another road corridor at vehicle height."
+  ],
+  "coverage": {
+    "onRamp": {
+      "fromMeters": 36,
+      "toMeters": 300,
+      "widthMeters": 15
+    },
+    "offRamp": {
+      "fromMeters": 2126.517450675076,
+      "toMeters": 2521.517450675076,
+      "widthMeters": 8.7
+    },
+    "heightAboveRoadMeters": [
+      0.35,
+      2.2
+    ],
+    "longitudinalHalfLengthMeters": 2.6,
+    "sampleSpacingMeters": 3
+  },
+  "result": {
+    "onRampIntersections": 0,
+    "offRampIntersections": 0,
+    "triangles": 175504,
+    "batches": 94,
+    "bytes": 9485656
+  },
+  "test": "node --test tests/journey-clearance.test.mjs",
+  "export": "Headless Blender 5.2.2; user live scene unchanged",
+  "limits": "Sweeps the authored route and imported scenery; excludes distant scenery and the shared fork/merge endpoints."
+}

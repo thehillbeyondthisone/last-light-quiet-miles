@@ -1,0 +1,250 @@
+{
+  "testedAt": "2026-10-26T19:21:48.526Z",
+  "url": "https://midnight-coast-xr-lite.vercel.app/?route=city&xrtest=1",
+  "checks": [
+    "static entry preserves route, starts parked and excludes the development emulator",
+    "the published Start drive follows the harbor route and Park stops immediately",
+    "render budget holds, with no full-game assets, emulator downloads, browser errors or failed requests"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "requests": [
+    "https://midnight-coast-xr-lite.vercel.app/?route=city&xrtest=1",
+    "https://midnight-coast-xr-lite.vercel.app/xr-lite.html?route=city&xrtest=1",
+    "https://midnight-coast-xr-lite.vercel.app/assets/xr-lite-BB5Zn2cf.js",
+    "https://midnight-coast-xr-lite.vercel.app/assets/three-VkLgiNO9.js",
+    "https://midnight-coast-xr-lite.vercel.app/assets/xr-lite-DR4w23Fi.css"
+  ],
+  "limitations": [
+    "Desktop verification does not measure physical Quest 3 performance or comfort."
+  ],
+  "initial": {
+    "diagnostics": {
+      "edition": "XR Lite / Quest 3",
+      "backend": "WebGPURenderer / WebGL2",
+      "secureContext": true,
+      "targetHz": 72,
+      "framebufferScale": 0.7,
+      "foveation": 1,
+      "calls": 23,
+      "triangles": 9947,
+      "postPasses": 0,
+      "reflectionPasses": 0,
+      "externalAssets": 0,
+      "frameMs": {
+        "median": 33.200000000000045,
+        "samples": 1
+      },
+      "world": {
+        "lite": true,
+        "externalAssets": 0,
+        "renderTargets": 0,
+        "batches": 12,
+        "visibleInstances": 278,
+        "route": "Midnight Coast",
+        "surface": {
+          "x": 0.499991840084028,
+          "y": 0,
+          "z": 0.002019874105423758,
+          "distance": 1713.4979670430484,
+          "heading": -0.004039792163429324,
+          "pitch": 0,
+          "segmentId": "return",
+          "width": 12,
+          "zone": "East Port",
+          "speedLimit": 35,
+          "covered": false,
+          "height": 0,
+          "lateralDistance": 0.4999959200253678
+        },
+        "map": {
+          "continuous": true,
+          "elevated": true,
+          "cityMeters": 2579.8139202799016,
+          "highwayMeters": 4510.0174376087125,
+          "segments": 4,
+          "spatialBuckets": 320
+        }
+      },
+      "cockpit": {
+        "mode": "xr-lite",
+        "draws": 9,
+        "triangles": 902,
+        "controlTargets": 4,
+        "displayUploads": 1,
+        "displayHz": 10,
+        "wheelDiameterMeters": 0.416,
+        "seatMeters": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "textures": 2,
+        "authoredGeometryBytes": 0,
+        "reflectionPasses": 0
+      },
+      "xr": {
+        "presenting": false,
+        "frames": 0,
+        "views": 0,
+        "controllers": 0,
+        "handsOnWheel": 0,
+        "haptics": {
+          "sent": 0,
+          "noActuator": 0,
+          "rejected": 0,
+          "resolvedFalse": 0
+        },
+        "rawPosition": null,
+        "rigPosition": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "cruiseGuide": {
+        "active": false,
+        "status": "idle",
+        "speedLimit": 0,
+        "route": "highway",
+        "preference": "city",
+        "laps": 0,
+        "continuous": true,
+        "cutPending": false,
+        "cuts": 0,
+        "waypoints": 1506,
+        "routeMeters": 4510.0174376087125,
+        "remaining": 4510.0174376087125
+      }
+    },
+    "gear": "P",
+    "emulator": false,
+    "route": "city"
+  },
+  "driving": {
+    "travel": 12.075150317757197,
+    "contacts": 0,
+    "guide": {
+      "active": true,
+      "status": "following",
+      "speedLimit": 35,
+      "route": "city",
+      "preference": "city",
+      "laps": 0,
+      "continuous": true,
+      "cutPending": false,
+      "cuts": 0,
+      "waypoints": 862,
+      "routeMeters": 2579.8139202799016,
+      "remaining": 2567.8796750877154
+    }
+  },
+  "final": {
+    "edition": "XR Lite / Quest 3",
+    "backend": "WebGPURenderer / WebGL2",
+    "secureContext": true,
+    "targetHz": 72,
+    "framebufferScale": 0.85,
+    "foveation": 0.7,
+    "calls": 23,
+    "triangles": 9815,
+    "postPasses": 0,
+    "reflectionPasses": 0,
+    "externalAssets": 0,
+    "frameMs": {
+      "median": 16.699999999999818,
+      "samples": 144
+    },
+    "world": {
+      "lite": true,
+      "externalAssets": 0,
+      "renderTargets": 0,
+      "batches": 12,
+      "visibleInstances": 267,
+      "route": "Midnight Coast",
+      "surface": {
+        "x": 0.5,
+        "y": 0,
+        "z": -12.893058097118239,
+        "distance": 12.893058097118239,
+        "heading": 0,
+        "pitch": 0,
+        "segmentId": "approach",
+        "width": 10.7,
+        "zone": "East Port",
+        "speedLimit": 35,
+        "covered": false,
+        "height": 0,
+        "lateralDistance": 0.1528273646915458
+      },
+      "map": {
+        "continuous": true,
+        "elevated": true,
+        "cityMeters": 2579.8139202799016,
+        "highwayMeters": 4510.0174376087125,
+        "segments": 4,
+        "spatialBuckets": 320
+      }
+    },
+    "cockpit": {
+      "mode": "xr-lite",
+      "draws": 9,
+      "triangles": 902,
+      "controlTargets": 4,
+      "displayUploads": 22,
+      "displayHz": 10,
+      "wheelDiameterMeters": 0.416,
+      "seatMeters": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "textures": 2,
+      "authoredGeometryBytes": 0,
+      "reflectionPasses": 0
+    },
+    "xr": {
+      "presenting": false,
+      "frames": 0,
+      "views": 0,
+      "controllers": 0,
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": null,
+      "rigPosition": [
+        0,
+        0,
+        0
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "cruiseGuide": {
+      "active": false,
+      "status": "idle",
+      "speedLimit": 35,
+      "route": "city",
+      "preference": "city",
+      "laps": 0,
+      "continuous": true,
+      "cutPending": false,
+      "cuts": 0,
+      "waypoints": 862,
+      "routeMeters": 2579.8139202799016,
+      "remaining": 2567.0598933611973
+    }
+  }
+}

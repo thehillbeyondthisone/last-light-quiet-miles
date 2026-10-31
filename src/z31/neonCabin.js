@@ -119,8 +119,8 @@ function collectProceduralSources(road){
 /** Passing reflected sign light, evaluated in route space; no render pass. */
 export function createNeonCabin({scene,road={},cockpit={}}={}){
   road||={};cockpit||={};
-  const procedural=!road.isUpstreamCity&&!!road.mesh;
-  const collected=procedural?collectProceduralSources(road):collectCitySources(road);
+  const procedural=!road.isUpstreamCity&&!road.isEastPort&&!!road.mesh;
+  const collected=road.neonSources?{sources:road.neonSources,meshCount:0,triangleSamples:0}:procedural?collectProceduralSources(road):collectCitySources(road);
   const sources=collected.sources,lamps=[],targets=[new THREE.Color(),new THREE.Color()],targetIntensity=[0,0],weights=[[],[]];
   const sourceBuckets=new Map();
   if(!procedural)for(const source of sources){

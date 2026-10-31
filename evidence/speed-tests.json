@@ -1,0 +1,114 @@
+{
+  "checks": [
+    "at about 12 fps, driving distance matches dashboard speed; stalls above the 250 ms safety cap are reported separately",
+    "world-anchored roadside reflectors produce visible near-field detail with a single bounded draw",
+    "stereo retains the seated camera and shares the same physical road detail"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "motion": {
+    "seconds": 4.002,
+    "distance": 72.00200611958077,
+    "clampedStallSeconds": 0.4,
+    "observedKmh": 64.76942079722409,
+    "simulatedKmh": 71.96202721557212,
+    "dashboardKmh": 72.00395989000003,
+    "contacts": 0,
+    "intervals": [
+      83.5,
+      83.10000000000582,
+      83.39999999999418,
+      83.39999999999418,
+      83.20000000001164,
+      83.39999999999418,
+      83.39999999999418,
+      83.20000000001164,
+      83.39999999999418,
+      83.30000000000291,
+      83.30000000000291,
+      650,
+      83.29999999998836,
+      83.40000000000873,
+      83.30000000000291,
+      83.29999999998836,
+      83.30000000000291,
+      83.40000000000873,
+      83.29999999998836,
+      83.40000000000873,
+      83.19999999999709,
+      83.39999999999418,
+      83.30000000000291,
+      83.40000000000873,
+      83.29999999998836,
+      83.30000000000291,
+      83.40000000000873,
+      83.29999999998836,
+      83.30000000000291,
+      83.40000000000873,
+      83.29999999998836,
+      83.30000000000291,
+      83.30000000000291,
+      83.30000000000291,
+      83.39999999999418,
+      83.30000000000291,
+      83.30000000000291,
+      83.5,
+      83.19999999999709,
+      83.39999999999418,
+      83.30000000000291
+    ],
+    "frame": {
+      "median": 16.69999999999709,
+      "p95": 83.40000000000873,
+      "sampleCount": 176,
+      "windowFrames": 240
+    }
+  },
+  "markers": {
+    "placements": 2254,
+    "visible": 130,
+    "capacity": 240,
+    "distance": 130,
+    "updateHz": 5,
+    "draws": 1,
+    "extraPasses": 0,
+    "worldAnchored": true,
+    "heightExcluded": true,
+    "changed": 888,
+    "max": 2.4931640625,
+    "camera": [
+      -0.36,
+      1.15,
+      0.36
+    ]
+  },
+  "xr": {
+    "views": 2,
+    "head": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "seat": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "camera": [
+      0,
+      0,
+      0.03937500063329935
+    ],
+    "markers": {
+      "placements": 2254,
+      "visible": 130,
+      "capacity": 240,
+      "distance": 130,
+      "updateHz": 5,
+      "draws": 1,
+      "extraPasses": 0,
+      "worldAnchored": true,
+      "heightExcluded": true
+    }
+  }
+}

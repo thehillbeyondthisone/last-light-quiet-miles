@@ -1,0 +1,47 @@
+{
+  "testedAt": "2026-10-26T19:22:47.156Z",
+  "edition": "XR Lite / Quest 3",
+  "fileCount": 6,
+  "totalBytes": 831744,
+  "totalGzipBytes": 236147,
+  "fullGameAssetsIncluded": false,
+  "emulatorIncluded": false,
+  "files": [
+    {
+      "file": "LICENSE.txt",
+      "bytes": 2275,
+      "gzipBytes": 809,
+      "sha256": "94996bb9aa4bd9048a46e81bc663d68628b088033464c9dae6bec3afcee496c8"
+    },
+    {
+      "file": "assets/three-VkLgiNO9.js",
+      "bytes": 774209,
+      "gzipBytes": 211798,
+      "sha256": "90f93b1c0e6798dc3fc50ded4e4edc3c6b0862a6f0402fbe400b5c98f635d3a3"
+    },
+    {
+      "file": "assets/xr-lite-BB5Zn2cf.js",
+      "bytes": 49324,
+      "gzipBytes": 20742,
+      "sha256": "46777ef370b51c555f4c85c982c10891e799c23ec4233686f49ddb263ee06f0d"
+    },
+    {
+      "file": "assets/xr-lite-DR4w23Fi.css",
+      "bytes": 2622,
+      "gzipBytes": 1153,
+      "sha256": "02e6e545f78c87842b8db15a8528d91e2f7b699ebb0ca594f050002c8aa33472"
+    },
+    {
+      "file": "index.html",
+      "bytes": 213,
+      "gzipBytes": 157,
+      "sha256": "5386d39fe7cde8462911b361586dda3d450e448d95ce7c00e37d6d905c01029a"
+    },
+    {
+      "file": "xr-lite.html",
+      "bytes": 3101,
+      "gzipBytes": 1488,
+      "sha256": "ce3204a3d8526a7ac271184bb3c489aabdd332dcc1a32eeb19345c5928bb0ae1"
+    }
+  ]
+}

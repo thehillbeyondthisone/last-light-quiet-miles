@@ -1,80 +1,141 @@
 import * as THREE from 'three/webgpu';
-import {Fn,uniform,positionWorld,normalWorld,materialEmissive,vec2,vec3,float,sin,cos,smoothstep,mix} from 'three/tsl';
-import {createEchoTimeline,ECHO_LEAD,ECHO_SPEED} from './echoTimeline.js';
+import {Fn,uniform,positionWorld,normalWorld,normalWorldGeometry,materialEmissive,vec2,vec3,vec4,float,sin,smoothstep,mix,texture,fract,hue} from 'three/tsl';
+import {createEchoTimeline,projectEchoCue,echoOptions} from './echoTimeline.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
+import {createEchoPulse} from './echoPulse.js';
+import {visionPattern} from '../tsl/visionPattern.js';
+import {applyVisionSurface} from '../tsl/visionSurface.js';
+import {createDmtJourney} from './dmtJourney.js';
 
 /** Temporal facade light, rendered through the existing per-eye wet-ground pass.
  * No new geometry, targets, lights, collision surfaces or camera offsets.
  */
-export function createEchoCity({road}) {
-  const timeline=createEchoTimeline({projectPose:cuePose}),pose=uniform(new THREE.Vector3()),clock=uniform(0),delay=uniform(ECHO_LEAD),gain=uniform(0);
-  const packets=timeline.events.map(()=>uniform(new THREE.Vector4(0,0,-100,0)));
-  const turns=timeline.events.map(()=>uniform(new THREE.Vector2()));
+export function createEchoCity({road,settings={values:{}}}) {
+  const options=()=>echoOptions(settings.values);
+  const timeline=createEchoTimeline({projectPose:projectEchoCue,getOptions:options}),clock=uniform(0),gain=uniform(0);
+  const tuning={radius:uniform(performanceProfile.echoCityRadius),hue:uniform(0)};
+  const music={bass:uniform(0),mid:uniform(0),high:uniform(0),energy:uniform(0),drop:uniform(0),hue:uniform(0),gain:uniform(0),distance:uniform(performanceProfile.echoCityRadius*2)};
+  const silentLevels={gate:0};
+  const spectrumBytes=new Uint8Array(16*4);
+  for(let i=0;i<16;i++)spectrumBytes[i*4+3]=255;
+  const spectrumTexture=new THREE.DataTexture(spectrumBytes,16,1,THREE.RGBAFormat,THREE.UnsignedByteType);
+  spectrumTexture.minFilter=spectrumTexture.magFilter=THREE.NearestFilter;spectrumTexture.generateMipmaps=false;spectrumTexture.needsUpdate=true;
+  const pulse=createEchoPulse({road,timeline}),visionJourney=createDmtJourney({settings}),visionReach=uniform(180);
+  const {amount:vision,clock:visionClock,form:visionForm}=visionJourney.uniforms;
+  const visionDetail=uniform(performanceProfile.dmtFineDetail?1:0);
+  const visionReliefDetail=uniform(performanceProfile.dmtSurfaceRelief?1:0);
+  const visionReliefReach=uniform(performanceProfile.dmtReliefDistance??65);
+  const visionFade=float(1).sub(smoothstep(visionReach.mul(.65),visionReach,positionWorld.length()));
+  const reliefFade=float(1).sub(smoothstep(visionReliefReach.mul(.5),visionReliefReach,positionWorld.length()));
   const replacements=new Map(),bindings=[];
-  let low=false,reflectionDepth=0,reflectionSamples=0;
+  let low=false,reflectionDepth=0,reflectionSamples=0,uploadClock=0,spectrumUploads=0,wasAudible=false;
+  const clamp=(value,max=1)=>Math.min(max,Math.max(0,Number.isFinite(value)?value:0));
   const ripple=Fn(()=>{
-    const c=cos(pose.z),s=sin(pose.z);
-    // Inverse of upstreamCity's moving city frame. Echoes stay at their recorded
-    // route positions as the car translates and turns beneath the seated viewer.
-    const route=vec2(c.mul(positionWorld.x).add(s.mul(positionWorld.z)).add(pose.x),
-      c.mul(positionWorld.z).sub(s.mul(positionWorld.x)).add(pose.y));
+    const route=pulse.routePosition.xz;
     const sum=vec3(0).toVar();
-    for(let i=0;i<packets.length;i++) {
-      const event=packets[i],turn=turns[i],delta=route.sub(event.xy),distance=delta.length();
-      const across=delta.x.mul(cos(turn.x)).sub(delta.y.mul(sin(turn.x)));
-      const bend=sin(across.mul(.42)).mul(turn.y).mul(.16);
-      const arrival=distance.sub(3).max(0).div(ECHO_SPEED).add(positionWorld.y.max(0).mul(.025));
-      const phase=clock.sub(event.z).sub(delay).sub(arrival).add(bend);
-      // Rounded, broad envelopes avoid a strobe and tolerate frame-skipped mirrors.
-      const envelope=smoothstep(0,.38,phase).mul(float(1).sub(smoothstep(.85,1.8,phase)));
-      const local=float(1).sub(smoothstep(performanceProfile.echoCityRadius*.63,performanceProfile.echoCityRadius,distance));
-      const thread=sin(positionWorld.y.mul(2.4).add(across.mul(.22)).sub(phase.mul(2))).mul(.5).add(.5).pow(8);
-      const color=mix(vec3(.025,.80,.68),vec3(.45,.10,.85),smoothstep(.25,1.5,phase));
-      sum.addAssign(color.mul(envelope).mul(local).mul(event.w).mul(thread.mul(.7).add(.3)));
-    }
+    // Real spectral columns keep the nearer shopfronts alive between phrases.
+    // Bass spreads a broad wash, mids move vertical ribbons, and treble sharpens
+    // the fine threads. Route coordinates register that pattern to the masonry.
+    const spectral=texture(spectrumTexture,vec2(fract(route.y.mul(.035).add(route.x.mul(.012))),.5)).r;
+    const ribbons=sin(positionWorld.y.mul(1.7).add(route.y.mul(.19)).sub(clock.mul(music.mid.mul(1.6).add(.35)))).mul(.5).add(.5).pow(5);
+    const threads=sin(route.y.mul(2.8).add(positionWorld.y.mul(5.5)).add(clock.mul(1.4))).mul(.5).add(.5).pow(12);
+    const reach=float(1).sub(smoothstep(music.distance.mul(.55),music.distance,positionWorld.xz.length()));
+    const forward=float(1).sub(smoothstep(1,8,positionWorld.z));
+    const spectrumHeight=smoothstep(.35,1.2,positionWorld.y).mul(float(1).sub(smoothstep(spectral.mul(13).add(3),spectral.mul(13).add(6),positionWorld.y)));
+    const spectralStrength=music.bass.mul(.42).add(spectral.mul(.9)).add(ribbons.mul(music.mid).mul(1.4)).add(threads.mul(music.high).mul(2)).add(music.drop.mul(.35));
+    const spectralColor=hue(mix(vec3(.025,.8,.67),vec3(.48,.09,1),spectral),music.hue);
+    sum.addAssign(spectralColor.mul(spectralStrength).mul(music.gain).mul(spectrumHeight).mul(reach).mul(forward));
     // Facade surfaces only; shared concrete materials also cover horizontal ledges.
     const facade=float(1).sub(smoothstep(.35,.7,normalWorld.y.abs()));
-    const height=smoothstep(.5,2,positionWorld.y).mul(float(1).sub(smoothstep(22,30,positionWorld.y)));
-    return sum.mul(facade).mul(height).mul(gain).min(vec3(2.2));
+    const height=smoothstep(.35,1.2,positionWorld.y).mul(float(1).sub(smoothstep(22,30,positionWorld.y)));
+    return hue(sum,tuning.hue).mul(facade).mul(height).mul(gain).min(vec3(2.8));
   })();
+  const wave=pulse.sample().mul(1.3);
+  // Route-space normals keep the engraving attached when the car turns.
+  const routeNormal=pulse.uniforms.route.mul(vec4(normalWorldGeometry,0)).xyz.abs();
+  const facadeUV=vec2(mix(pulse.routePosition.x,pulse.routePosition.z,routeNormal.x),pulse.routePosition.y);
+  const surfaceUV=mix(facadeUV,pulse.routePosition.xz,smoothstep(.5,.85,routeNormal.y));
+  const pattern=visionPattern(surfaceUV,visionClock,{amount:vision,detail:visionDetail,form:visionForm});
+  const surfaceLight=hue(wave,tuning.hue).add(pattern.mul(vision).mul(visionFade).mul(.6));
   road.city?.traverse(mesh=>{
     if(!mesh.isMesh) return;
     const original=mesh.material;
     const replace=source=>{
-      if(!source?.isMeshStandardMaterial || source.transparent || !/^(window|room|Concrete|Black Painted Plaster)$/i.test(source.name)) return source;
+      if(!source?.isMeshStandardMaterial || source.transparent || /^(red|steel)$/.test(mesh.userData?.journeyMaterial||'')) return source;
+      // Distant skyline receives the same field in its existing material wrapper.
+      if(mesh.userData?.journeyChunk==='skyline'||/skyline/i.test(mesh.name))return source;
       if(replacements.has(source)) return replacements.get(source);
       const material=new THREE.MeshStandardNodeMaterial().copy(source);
       material.name=`${source.name} · Echo City`;
-      material.emissiveNode=materialEmissive.add(ripple.mul(/window|room/i.test(source.name)?2.3:1.6));
+      const facade=source.userData?.echoFacade||/window|room|Concrete|Black Painted Plaster/i.test(source.name);
+      material.emissiveNode=(source.emissiveNode||materialEmissive).add(surfaceLight.mul(/window|room/i.test(source.name)?1.3:.5)).add(facade?ripple:vec3(0));
+      applyVisionSurface(material,{point:surfaceUV,clock:visionClock,amount:vision,detail:visionDetail,form:visionForm,
+        fade:reliefFade,reliefDetail:visionReliefDetail});
       replacements.set(source,material);return material;
     };
     mesh.material=Array.isArray(original)?original.map(replace):replace(original);
     if(mesh.material!==original) bindings.push({mesh,original});
   });
-  function cuePose(state) {
-    const heading=state.heading||0;
-    return {...state,x:(state.x||0)-Math.sin(heading)*14,z:(state.z||0)-Math.cos(heading)*14};
+  function update(state,dt,frame={},paused=false,levels=null) {
+    const values=settings.values||{},master=clamp(values.intensity??1.5,3)/1.5;
+    const config=options();
+    tuning.radius.value=config.radius;tuning.hue.value=clamp(values.echoHue??0);
+    music.distance.value=performanceProfile.echoCityRadius*(low?1.35:2);
+    const liveGain=clamp(values.echoIntensity??.3,1.5)*master;
+    // Traveling music pulses have their own intensity; window weave brightness
+    // must not suppress them. Both still follow the master music intensity.
+    const pulseLevels=master<=0?silentLevels:levels;
+    const audibleLevels=levels&&liveGain<=0?silentLevels:levels;
+    timeline.update(dt,state,frame,paused,pulseLevels);
+    pulse.update(config,timeline.enabled&&clamp(values.echoBrightness??1,2)>0,state);
+    if(low)pulse.uniforms.reach.value=Math.min(config.radius,performanceProfile.echoPulseLowDistance);
+    pulse.uniforms.gain.value*=clamp(values.echoBrightness??1,2)*(low?.7:1);
+    visionJourney.update(dt,paused);
+    visionReach.value=low?90:180;
+    visionReliefReach.value=low?(performanceProfile.dmtLowReliefDistance??24):(performanceProfile.dmtReliefDistance??65);
+    clock.value=timeline.time;
+    gain.value=timeline.enabled?(low?.8:1.6)*clamp(values.echoBrightness??1,2)*(road.isJourney?.65:1):0;
+    if(!paused){
+      const audible=timeline.enabled&&audibleLevels&&audibleLevels.gate>.001;
+      music.gain.value=liveGain;
+      for(const key of ['bass','mid','high','energy','drop'])music[key].value=audible?clamp(audibleLevels[key]):0;
+      music.hue.value=audible&&Number.isFinite(audibleLevels.hue)?audibleLevels.hue:0;
+      uploadClock+=clamp(dt,.1);
+      const interval=1/(low?15:30);
+      if(uploadClock>=interval||wasAudible&&!audible){
+        uploadClock%=interval;
+        let changed=false;
+        for(let i=0;i<16;i++){
+          const next=audible?Math.round(clamp(audibleLevels.spectrum?.[i])*255):0;
+          if(spectrumBytes[i*4]!==next){spectrumBytes[i*4]=next;changed=true;}
+        }
+        if(changed){spectrumTexture.needsUpdate=true;spectrumUploads++;}
+      }
+      wasAudible=!!audible;
+    }
+
   }
-  function update(state,dt,music={},paused=false) {
-    timeline.update(dt,state,music,paused);
-    pose.value.set(state.x||0,state.z||0,state.heading||0);clock.value=timeline.time;
-    gain.value=timeline.enabled?(low?.45:1.6):0;
-    timeline.events.forEach((event,i)=>{
-      packets[i].value.set(event.x,event.z,event.born,event.strength);
-      turns[i].value.set(event.heading,event.bend);
-    });
-  }
-  function beginReflection() { reflectionDepth++;delay.value=0;reflectionSamples++; }
-  function endReflection() { reflectionDepth=Math.max(0,reflectionDepth-1);if(!reflectionDepth)delay.value=ECHO_LEAD; }
+  function beginReflection() { reflectionDepth++;pulse.uniforms.delay.value=-options().lead;reflectionSamples++; }
+  function endReflection() { reflectionDepth=Math.max(0,reflectionDepth-1);if(!reflectionDepth)pulse.uniforms.delay.value=0; }
   function trigger(state={},strength=1) {
-    // Place the cue beyond the bonnet so the reflection and its source are both
-    // visible from a seated eye position; remember its route location and bend.
+    // The wave remains at this route position as the car drives away.
     return timeline.trigger(state,strength);
   }
-  return {timeline,update,beginReflection,endReflection,setEnabled:timeline.setEnabled,trigger,
-    setQuality:value=>{low=!!value;},
+  function bindGround(material){
+    material.emissiveNode=(material.emissiveNode||materialEmissive).add(hue(pulse.sample(),tuning.hue).mul(.85))
+      .add(visionPattern(pulse.routePosition.xz,visionClock,{amount:vision,detail:visionDetail,form:visionForm,scale:.45}).mul(vision).mul(visionFade).mul(.22));
+    applyVisionSurface(material,{point:pulse.routePosition.xz,clock:visionClock,amount:vision,detail:visionDetail,form:visionForm,
+      fade:reliefFade,reliefDetail:visionReliefDetail,scale:.45,strength:.06});
+    material.needsUpdate=true;
+  }
+  return {timeline,pulse,vision,visionClock,visionForm,visionJourney,visionDetail,bindGround,update,beginReflection,endReflection,setEnabled:timeline.setEnabled,trigger,
+    setQuality:value=>{low=!!value;music.distance.value=performanceProfile.echoCityRadius*(low?1.35:2);visionDetail.value=!low&&performanceProfile.dmtFineDetail?1:0;
+      visionReliefDetail.value=!low&&performanceProfile.dmtSurfaceRelief?1:0;},
     diagnostics:()=>({...timeline.diagnostics(),materialCount:replacements.size,extraDrawCalls:0,extraRenderTargets:0,
-      reflectionSamples,reading:reflectionDepth?'reflection':'facade',low,stereo:'existing per-eye planar targets'}),
-    dispose(){for(const {mesh,original} of bindings)mesh.material=original;for(const material of replacements.values())material.dispose();replacements.clear();}
+      reflectionSamples,reading:reflectionDepth?'reflection':'facade',low,stereo:'existing per-eye planar targets',
+      musicReactive:music.energy.value>.001,musicBands:{bass:music.bass.value,mid:music.mid.value,high:music.high.value},spectrumUploads,liveGain:music.gain.value,liveDistance:music.distance.value,
+      brightness:gain.value,hue:tuning.hue.value,radius:tuning.radius.value,cueOrigin:'car at emission',sphericalWave:true,dmtAmount:vision.value,dmtFineDetail:visionDetail.value>0,
+      dmtJourney:visionJourney.diagnostics(),dmtSurfaceRelief:visionReliefDetail.value>0,dmtReliefDistance:visionReliefReach.value}),
+    dispose(){for(const {mesh,original} of bindings)mesh.material=original;for(const material of replacements.values())material.dispose();replacements.clear();spectrumTexture.dispose();}
   };
 }

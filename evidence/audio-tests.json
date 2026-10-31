@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-20T15:11:31.435Z",
+  "testedAt": "2026-10-26T22:25:48.408Z",
   "browser": "Installed Chrome; isolated headless session; VR via IWER simulation",
   "checks": [
     "media play is called within the desktop user gesture; simulated policy block is distinguishable from decode failure",

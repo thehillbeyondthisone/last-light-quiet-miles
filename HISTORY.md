@@ -2,6 +2,60 @@
 
 Running log of recent changes. Newest first. Detailed write-ups live in the linked handoff docs.
 
+## 2026-10-31 — Spatial atmosphere and propulsive NSANE drive
+
+- Added local lamp/neon scattering and low mist in two distance-budgeted instanced
+  draws, with per-eye view-space shading and rain-height exclusion.
+- Added opaque, bevelled upper-facade layers that peel outward into nested solid
+  forms. DMT shares its experience clock and supplies restrained material relief;
+  the original road, buildings, collision map and seated pose remain intact.
+- Gave NSANE authored passage speeds and a faster bounded route pace. Desktop
+  peripheral blur is on for the song, protects cockpit depth edges and stays off
+  in XR. Existing driver/source overrides retain priority.
+- Validated controller/geometry tests, real local playback, both rendering
+  backends, occlusion, parallax, emission-free lighting and stereo buffers.
+  See [spatial atmosphere](docs/techniques/spatial-atmosphere.md).
+
+## 2026-10-26 — Midnight Coast connected journey
+
+- Added a 4.51 km expressway/coast tour and 2.58 km local harbor circuit, with
+  an optional physical fork, continuous return and saved per-junction route choice.
+- Authored elevated road structure, tunnel, lamps/signs, waterfront, cranes,
+  ships, skyline and overlook in a separate Blender scene/project; exported
+  spatial material batches for runtime distance culling.
+- Added height-aware road following and cruise, desktop J/route selector and
+  controller-accessible passenger ROUTE switch. Existing cockpit/head tracking,
+  GPU rain and per-eye planar reflection budgets are reused.
+- Moved the journey visualizer onto the passenger dash to preserve its vistas;
+  corrected the condensation texture mask channel and enabled automatic climate
+  control for a clear initial journey view. Tunnel rain audio softens under cover.
+- Added unit/full-lap physics checks and browser/GPU/emulated-XR journey evidence.
+  Native physical-headset performance and comfort remain unverified.
+## 2026-10-24 — Echo City driving and MilkDrop
+
+- Echo cues predict forward travel so driving no longer overtakes their delayed
+  facade answer. Continuous low-window light follows 16 real FFT bands; energy
+  rises, spectral changes and onsets trigger phrases on tape, synth and radio.
+- Added real Butterchurn MilkDrop presets to a labeled passenger display and two
+  shared street screens, with saved switches, brightness and preset controls.
+  Lazy loading and small 24/12 Hz feedback canvases bound the added work.
+- Added seated driving GPU checks and rain-height exclusion checks, plus music
+  cue and visualizer lifecycle tests. Details: Z31_README.md.
+
+## 2026-10-24 — East Port is drivable
+
+- Added `?scene=east-port`, a City selector, and `Play East Port.cmd`. The original
+  alley remains available. East Port loads the authored Blender kit as 22
+  instanced material batches across three two-sided blocks.
+- Shared placement data supplies a 170 m street, service alleys, authored obstacle
+  collision, cruise guidance and a separate straight traffic corridor.
+- Integrated existing GPU rain, wet-road per-eye planar reflections, bloom/grade,
+  passing cabin neon, music response and semantic Echo City facade bindings.
+- Public runtime assets are original geometry plus attributed CC0 Poly Haven
+  materials/props; the runtime scene does not load the evaluation-only alley.
+- Reproducible runtime exporter: `authoring/export_east_port_runtime.py`. Checks:
+  `npm test`, `npm run build`, `npm run test:east-port`. See Z31_README.md for usage.
+
 ## Current state (as of 2026-10-20)
 - Active revision: **interactive-1** (cockpit), with drivable alley, optional Vibe mode and passing cabin neon; experimental traffic is off by default. Backtick (`) opens the debug menu to toggle traffic for the session. Game at http://127.0.0.1:5196/ (`Play Z31 Upstream.cmd` / `node launch.mjs`).
 - Location: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31`.
@@ -120,3 +174,13 @@ Running log of recent changes. Newest first. Detailed write-ups live in the link
 - Driving: whole alley with kinematic steering, map collision and simple traffic; no body physics or pedestrians. Steering feel/yaw cap and hand-on-wheel steering need a headset check.
 - Cold first desktop load still compiles shaders synchronously (~4.4 s first frame on a fresh Chrome profile; ~0.8 s warm).
 - City/pavement/video asset redistribution rights unresolved (local-only).
+
+## 2026-10-26 — Cinematic night-drive upgrade
+
+- Launch **Play Midnight Coast.cmd** or open `http://127.0.0.1:5196/?scene=journey` through the existing loopback launcher. Gaussian dashboard authoring remains deferred.
+- Rain now has its own half-resolution, scene-depth-aware pass. Stereo eye viewports are scaled for the reduced-resolution target and restored afterwards; the existing GPU height texture still handles roof and road collisions.
+- Windshield wetness retains swept wiper history, residual trails and gradual rewetting; condensation has an explicit fog-mask channel and responds locally to defrost. Cabin finishes and moving window-light cookies deepen the seated view.
+- Shared weather drives rain, wind, local mist and surface wetness. Road shading distinguishes drained tire tracks and pooled areas while retaining the budgeted planar reflections. Suspension feedback moves the vehicle body; tracked head position and the seated camera are preserved.
+- Layered local synthesis adds engine load/coast detail, tire and puddle transients, wipers and switches, differentiated rain impacts, exterior events and tunnel acoustics. Cassette/radio routing is retained; `serve.mjs` still serves the personal cassette only from the local sidecar path.
+- Midnight Coast gains sparse scripted scenic delivery vehicles, a warm-window night train, a moving ferry, navigation lights, a breakwater beacon and a Bay Rest silhouette. These are scenic encounters, not collision-enabled traffic. Harbor normals and roughness animate without another render target; actors and mist are excluded from the rain-height pass and use distance/Reduced-effects budgets.
+- Verification commands: `npm test`, `npm run build`, `npm run test:cinematic`, and `npm run test:journey` (`tests/journey-browser.mjs`). Browser and emulated stereo evidence do not establish native headset performance; a fresh physical headset run remains outstanding.

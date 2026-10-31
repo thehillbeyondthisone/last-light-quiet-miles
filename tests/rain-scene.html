@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Rain collision verification</title>
+<style>body{margin:0;background:#07101b}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {createCollisionRain} from '../src/world/weather/createCollisionRain.js';
+import {createCollisionHeight} from '../src/world/weather/createCollisionHeight.js';
+import {performanceProfile} from '../src/platform/performanceProfile.js';
+import {createOriginalAtmosphereMaps} from '../src/z31/originalAtmosphereMaps.js';
+
+const renderer=new THREE.WebGPURenderer({forceWebGL:new URLSearchParams(location.search).has('webgl')});
+await renderer.init();renderer.setSize(960,600);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07101b);
+const camera=new THREE.PerspectiveCamera(60,960/600,.1,100);camera.position.set(0,2.5,9);camera.lookAt(0,2,-5);
+scene.add(new THREE.HemisphereLight(0xb2d4ee,0x101827,1));
+const floor=new THREE.Mesh(new THREE.BoxGeometry(38,.2,38),new THREE.MeshStandardNodeMaterial({color:0x223544,roughness:.3}));
+floor.position.y=-.1;scene.add(floor);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(6,.25,5),new THREE.MeshStandardNodeMaterial({color:0x56757d}));
+roof.position.set(1,4,-5);scene.add(roof);
+const slope=new THREE.Mesh(new THREE.BoxGeometry(5,.2,4),new THREE.MeshStandardNodeMaterial({color:0x655342}));
+slope.position.set(-6,1.4,-5);slope.rotation.z=.15;scene.add(slope);
+for(const [x,colour] of [[-4,0x50becf],[4,0xffbd73]]){
+  const light=new THREE.PointLight(colour,36,25,2);light.position.set(x,3,-3);scene.add(light);
+}
+performanceProfile.collisionRainFrameSkip=1;
+const height=createCollisionHeight({scene,renderer,width:40,height:40,resolution:256});
+const rain=await createCollisionRain({scene,renderer,camera,collisionHeight:height,count:1600,rainArea:{width:24,height:30},splashTexture:createOriginalAtmosphereMaps().splash});
+rain.setOpacity(.65);rain.setWind(1.8,.5);
+let frames=0;
+const target=new THREE.RenderTarget(960,600,{type:THREE.HalfFloatType});
+const probeTarget=new THREE.RenderTarget(960,600,{type:THREE.HalfFloatType});
+function step(dt=1/60){
+  height.update({camera,hideObjects:[rain.group]});rain.update(dt,camera);
+  renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(scene,camera);frames++;
+}
+async function motionProbe({speed=0,side=false}={}){
+  const savedBackground=scene.background,savedMask=camera.layers.mask,savedRotation=camera.quaternion.clone();
+  const savedClear=renderer.getClearColor(new THREE.Color()),savedAlpha=renderer.getClearAlpha();
+  camera.lookAt(side?new THREE.Vector3(14,2.5,-5):new THREE.Vector3(0,2,-5));camera.updateMatrixWorld(true);
+  rain.setSurfaceVelocity(0,speed);rain.splashParticles.visible=rain.impactRings.visible=false;
+  scene.background=null;camera.layers.set(rain.layer);renderer.setClearColor(0,0);
+  try{
+    renderer.setRenderTarget(probeTarget);renderer.render(scene,camera);
+    const data=await renderer.readRenderTargetPixelsAsync(probeTarget,0,0,probeTarget.width,probeTarget.height);
+    return Array.from(data,v=>data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v);
+  }finally{
+    renderer.setRenderTarget(null);renderer.setClearColor(savedClear,savedAlpha);scene.background=savedBackground;
+    camera.layers.mask=savedMask;camera.quaternion.copy(savedRotation);camera.updateMatrixWorld(true);
+    rain.splashParticles.visible=rain.impactRings.visible=true;rain.setSurfaceVelocity(0,0);
+  }
+}
+window.rainScene={THREE,renderer,scene,camera,height,rain,target,step,motionProbe,stop:()=>renderer.setAnimationLoop(null),
+  diagnostics:()=>({backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2',frames,secureContext:isSecureContext,rain:rain.diagnostics()})};
+renderer.setAnimationLoop(()=>step());
+</script></html>

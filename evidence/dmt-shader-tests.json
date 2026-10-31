@@ -1,0 +1,100 @@
+[
+  {
+    "backend": "WebGPU",
+    "errors": [],
+    "enabled": {
+      "count": 165924,
+      "sum": 6663.905518531799
+    },
+    "intensity": {
+      "count": 180448,
+      "sum": 29105.129718780518
+    },
+    "detail": {
+      "count": 87034,
+      "sum": 2446.7968368530273
+    },
+    "motion": {
+      "count": 155074,
+      "sum": 6047.859994888306
+    },
+    "surfaces": {
+      "count": 81721,
+      "sum": 1537.998812675476
+    },
+    "morphStructure": {
+      "count": 94104,
+      "sum": 19220.527313232422
+    },
+    "foldStructure": {
+      "count": 97950,
+      "sum": 11871.181045532227
+    },
+    "fineDetail": {
+      "count": 92109,
+      "sum": 3495.3007316589355
+    },
+    "materialFinish": {
+      "count": 93951,
+      "sum": 952.4295949935913
+    },
+    "embossedNormals": {
+      "count": 13941,
+      "sum": 146.41741037368774
+    },
+    "restored": {
+      "count": 0,
+      "sum": 0
+    },
+    "finite": true
+  },
+  {
+    "backend": "WebGL2",
+    "errors": [],
+    "enabled": {
+      "count": 165956,
+      "sum": 6650.235369682312
+    },
+    "intensity": {
+      "count": 180431,
+      "sum": 29130.517915725708
+    },
+    "detail": {
+      "count": 86786,
+      "sum": 2437.2910709381104
+    },
+    "motion": {
+      "count": 154759,
+      "sum": 6045.408012390137
+    },
+    "surfaces": {
+      "count": 81732,
+      "sum": 1530.042664527893
+    },
+    "morphStructure": {
+      "count": 94104,
+      "sum": 19220.52621459961
+    },
+    "foldStructure": {
+      "count": 97950,
+      "sum": 11871.174179077148
+    },
+    "fineDetail": {
+      "count": 91848,
+      "sum": 3481.639518737793
+    },
+    "materialFinish": {
+      "count": 94030,
+      "sum": 952.9926037788391
+    },
+    "embossedNormals": {
+      "count": 13877,
+      "sum": 140.94059371948242
+    },
+    "restored": {
+      "count": 0,
+      "sum": 0
+    },
+    "finite": true
+  }
+]

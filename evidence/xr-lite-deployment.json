@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_nW3GQCQ0UkSXlVU8kzU3NFZysOW1",
+  "projectName": "midnight-coast-xr-lite",
+  "accountId": "team_z0OG4QBYMleMXqZXvRv7uKI1",
+  "framework": "static",
+  "sourceDirectory": "dist-xr-lite",
+  "status": "READY",
+  "deploymentId": "dpl_7BaU4uiXG9snS95NudJX6RbT1wY3",
+  "url": "https://midnight-coast-xr-lite.vercel.app/",
+  "deploymentUrl": "https://midnight-coast-xr-lite-gfwxizkkh-linus-projects-8a2dd349.vercel.app/",
+  "target": "production",
+  "sourceState": "Local uncommitted isolated XR Lite files, built and uploaded as static output",
+  "publicBrowserCheck": "passed; no login, failed requests or browser errors",
+  "nativeQuest3Performance": "requires physical headset verification",
+  "scope": "Only the isolated XR Lite output; the full game is not deployed."
+}

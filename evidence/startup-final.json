@@ -1,0 +1,58 @@
+{
+  "testedAt": "2026-10-26T22:27:16.657Z",
+  "scene": "upstream",
+  "startup": {
+    "ready": true,
+    "readyMs": 20409,
+    "failed": false,
+    "stages": [
+      {
+        "message": "Loading cockpit and scene…",
+        "atMs": 0
+      },
+      {
+        "message": "Starting graphics…",
+        "atMs": 104
+      },
+      {
+        "message": "Preparing the cockpit…",
+        "atMs": 240
+      },
+      {
+        "message": "Loading the road and scenery…",
+        "atMs": 863
+      },
+      {
+        "message": "Preparing rain and wet roads…",
+        "atMs": 3088
+      },
+      {
+        "message": "Preparing the scene shaders…",
+        "atMs": 3148
+      }
+    ]
+  },
+  "facadePlanningMs": 70.19999992847443,
+  "compile": {
+    "supported": true,
+    "enabled": true,
+    "pending": 0,
+    "linked": 77,
+    "completed": 77,
+    "lastCompletedAt": 20401.299999952316
+  },
+  "rain": {
+    "sampled": 750,
+    "penetrating": 0,
+    "minClearance": 0.3808426856994629,
+    "heightMaximum": 38.6875
+  },
+  "errors": [],
+  "baseline": {
+    "facadeTaskMs": 12393,
+    "upstreamReadyBeforeFacadeOptimizationMs": 32120
+  },
+  "limitations": [
+    "Cold headless desktop Chrome on RTX4060; physical headset performance not measured."
+  ]
+}

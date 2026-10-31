@@ -90,6 +90,7 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-xr-lite/
 
 # Gatsby files
 .cache/
@@ -148,4 +149,11 @@ evidence/**/*.png
 evidence/**/*.hdr
 # Raw headset session logs are large; their -report.json/.md summaries are committed.
 evidence/quest3-sessions/*.ndjson
+# Local USB tools, headset identifiers, raw captures and system traces.
+.runtime/
+evidence/quest3-usb/
 *.blend1
+
+# Python authoring caches.
+__pycache__/
+*.pyc

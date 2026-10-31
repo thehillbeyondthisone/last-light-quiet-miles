@@ -1,7 +1,8 @@
 EAST PORT / CITY KIT PREVIEW
 
 An original street-corner art-direction slice for the Z31 night-drive project.
-This is an editable Blender preview; it is not yet wired into the driving game.
+The editable Blender preview is integrated into the driving game at
+http://127.0.0.1:5196/?scene=east-port (or launch Play East Port.cmd).
 
 Open East-Port-City-Kit.blend and choose the scene "East Port - city kit preview".
 The previous Alpine scene remains in the same file without edits.
@@ -33,7 +34,8 @@ Reproduction:
   4. Run ../refine_east_port_preview.py once to add balconies, shallow puddles,
      localized background haze, and the final camera compositions.
 
-Next runtime work: consolidate repeated meshes/materials, export reusable
-modules, expose sign-light positions, and derive driving clearance and
-rain-catching surfaces from the same placement plan. The existing Z31 app,
-rain, reflection pipeline, cockpit, and settings are unchanged by this preview.
+Runtime export: run ../export_east_port_runtime.py with this Blender file open.
+It exports material batches, smaller texture copies, obstacle bounds and sign
+light positions to public/east-port/. The runtime instantiates three blocks
+on each side and reuses the existing cockpit, rain and wet-reflection pipeline.
+The exporter preserves this editable preview and the original Alpine scene.

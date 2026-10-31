@@ -81,6 +81,8 @@ export function createCollisionHeight({
 } = {}) {
   const collision = new CollisionHeight({ width, height, depth, resolution });
   let frameCounter = 0;
+  let initialized = false;
+  const previousClearColor = new THREE.Color();
 
   function update({ camera, hideObjects = [] } = {}) {
     if (!camera) {
@@ -92,7 +94,7 @@ export function createCollisionHeight({
       1,
       performanceProfile.collisionRainFrameSkip ?? 1,
     );
-    if (frameCounter % frameSkip !== 0) {
+    if (initialized && frameCounter % frameSkip !== 0) {
       return;
     }
 
@@ -120,20 +122,25 @@ export function createCollisionHeight({
     const prevXREnabled = renderer.xr.enabled;
     const prevFog = scene.fog;
     const prevBackground = scene.background;
+    renderer.getClearColor(previousClearColor);
+    const previousClearAlpha = renderer.getClearAlpha();
 
     try {
       // The height map is a world-space offscreen pass, independent of XR eyes.
       renderer.xr.enabled = false;
       scene.fog = null;scene.background = null;
+      renderer.setClearColor(0x000000, 0);
       scene.overrideMaterial = collision.material;
       renderer.setMRT?.(null);
       renderer.setRenderTarget(collision.renderTarget);
       renderer.render(scene, collision.camera);
+      initialized = true;
     } finally {
       renderer.setMRT?.(prevMRT);
       renderer.setRenderTarget(prevTarget);
       scene.overrideMaterial = prevOverride;
       scene.fog = prevFog;scene.background = prevBackground;
+      renderer.setClearColor(previousClearColor, previousClearAlpha);
       renderer.xr.enabled = prevXREnabled;
       for (const { object, visible } of visibilityStates) object.visible = visible;
     }

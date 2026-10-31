@@ -1,11 +1,16 @@
 // Head unit, cabin and engine sound. All synthesized locally except the user's cassette file.
 // Signal path: tape/radio -> tone (bass, treble, METAL) -> balance -> fader -> volume -> master.
+// DMT ambience joins the master directly with its own headphone-stereo volume.
 import {reception,STATIONS} from './state.js';
 import {MUSIC_SAMPLE_RATE,sampleMusicAnalysis} from './musicAnalysis.js';
+import {createDriveSoundscape} from './driveSoundscape.js';
+import {createDmtSoundscape} from './dmtSoundscape.js';
 const SYNTH_TAPE='Night Demo (synth)';
-export function createTapeAudio(notify,{initialTape=null}={}){
-  let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,engineGain,engine,rainGain,fanGain,analyser,freq,tapeOut,bandAnalyser,bandFreq;
+export function createTapeAudio(notify,{initialTape=null,settings=null}={}){
+  let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,fanGain,analyser,freq,tapeOut,bandAnalyser,bandFreq,soundscape;
   let loaded=null,loadedSource=null,objectURL=null,playError=false,decodeError=false,pendingMedia=null,lastEvents=0,volumeLevel=0;
+  let resumePending=null,resumeAfter=0,resumeAttempts=0,resumeError=null;
+  let dmtSoundscape=null,musicDucking=null,lastState=null;
   const stations=new Map(),synthTape={buffer:null,source:null,offset:0,startedAt:0};
   const fileInput=document.querySelector('#audio-file'),name=document.querySelector('#tape-name');
   let tapeName=initialTape?.name||SYNTH_TAPE;
@@ -24,7 +29,8 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     // Rear speakers sit behind the seats: duller and slightly later than the dash speakers.
     const rearTone=filter('lowpass',2400),rearDelay=ctx.createDelay(.05);rearDelay.delayTime.value=.006;
     music.connect(bass);bass.connect(treble);treble.connect(metal);metal.connect(balance);balance.connect(front);balance.connect(rear);
-    front.connect(volumeGain);rear.connect(rearTone);rearTone.connect(rearDelay);rearDelay.connect(volumeGain);volumeGain.connect(master);
+    musicDucking=ctx.createGain();musicDucking.gain.value=1;
+    front.connect(volumeGain);rear.connect(rearTone);rearTone.connect(rearDelay);rearDelay.connect(volumeGain);volumeGain.connect(musicDucking);musicDucking.connect(master);
     analyser=ctx.createAnalyser();analyser.fftSize=256;freq=new Uint8Array(analyser.frequencyBinCount);metal.connect(analyser);
     // Finer, less smoothed spectrum for music-reactive lights (kick drums need ~40 Hz bins and fast attack).
     bandAnalyser=ctx.createAnalyser();bandAnalyser.fftSize=2048;bandAnalyser.smoothingTimeConstant=.2;bandAnalyser.minDecibels=-85;bandAnalyser.maxDecibels=-15;bandFreq=new Uint8Array(bandAnalyser.frequencyBinCount);metal.connect(bandAnalyser);
@@ -32,12 +38,34 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     hissGain=ctx.createGain();hissGain.gain.value=0;const hiss=filter('highpass',4200);loop(noiseBuffer(2,.5),hiss);hiss.connect(hissGain);hissGain.connect(music);
     radioBus=ctx.createGain();radioTone=filter('lowpass',15000);radioBus.connect(radioTone);radioTone.connect(music);radioBus.gain.value=0;
     staticGain=ctx.createGain();staticGain.gain.value=0;loop(noiseBuffer(2,.4),staticGain);staticGain.connect(radioBus);
-    engineGain=ctx.createGain();engineGain.gain.value=0;engineGain.connect(master);engine=ctx.createOscillator();engine.type='sawtooth';const ef=filter('lowpass',140);engine.connect(ef);ef.connect(engineGain);engine.start();
-    rainGain=ctx.createGain();rainGain.gain.value=0;rainGain.connect(master);const rf=filter('lowpass',1800);loop(noiseBuffer(2),rf);rf.connect(rainGain);
+    soundscape=createDriveSoundscape(ctx,master);
+    dmtSoundscape=createDmtSoundscape(ctx,master);
     fanGain=ctx.createGain();fanGain.gain.value=0;fanGain.connect(master);const ff=filter('bandpass',700,0,.6);loop(noiseBuffer(3,.6),ff);ff.connect(fanGain);
     if(loaded)attach(loaded);
+    // Desktop output-device changes and browser interruptions can suspend the
+    // entire graph while the cassette's media clock keeps advancing.
+    ctx.addEventListener('statechange',recover);
   }
-  async function ensure(){if(!ctx)build();if(ctx.state==='suspended')await ctx.resume();}
+  function resume(gesture=false){
+    if(!ctx||ctx.state==='running'||ctx.state==='closed'||document.hidden)return Promise.resolve();
+    // Use wall time: an interrupted AudioContext's clock is frozen. A fresh
+    // gesture may retry even when a previous policy-blocked resume is pending.
+    if(!gesture&&(resumePending||performance.now()<resumeAfter))return resumePending||Promise.resolve();
+    resumeAfter=performance.now()+1000;resumeAttempts++;
+    let attempt;
+    try{attempt=Promise.resolve(ctx.resume());}catch(error){attempt=Promise.reject(error);}
+    const pending=attempt.then(()=>{resumeError=null;},error=>{resumeError=error.message||'Audio output could not resume';throw error;})
+      .finally(()=>{if(resumePending===pending)resumePending=null;});
+    resumePending=pending;return pending;
+  }
+  function recover(){if(ctx&&ctx.state!=='running')void resume().catch(()=>{});}
+  async function ensure(){if(!ctx)build();await resume(true);}
+  // These listeners only recover an existing graph; they never start one.
+  window.addEventListener('focus',recover);window.addEventListener('pageshow',recover);
+  document.addEventListener('visibilitychange',()=>{syncDmt(lastState);recover();});
+  window.addEventListener('pagehide',()=>dmtSoundscape?.dispose());
+  const gestureRecovery=()=>{void resume(true).catch(()=>{});};
+  window.addEventListener('pointerdown',gestureRecovery);window.addEventListener('keydown',gestureRecovery);
   function attach(media){
     loadedSource?.disconnect();loadedSource=null;
     try{loadedSource=ctx.createMediaElementSource(media);loadedSource.connect(tapeOut);}catch(error){console.warn('tape routing',error);}
@@ -171,9 +199,14 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     return ensure().then(()=>update(s));
   }
   let chimeAt=0,lastHazard=false,lastIgnition=false,ignitionAt=-10;
-  function update(s){volumeLevel=s.muted?0:s.volume*.6;if(!ctx)return;const now=ctx.currentTime,set=(param,value,tc=.06)=>param.setTargetAtTime(value,now,tc);
+  function syncDmt(s){
+    const values=settings?.values;
+    dmtSoundscape?.update({enabled:!!(values?.dmtMode&&values.dmtAudio),volume:(values?.dmtAudioVolume??0)/100,muted:!!s?.muted,hidden:document.hidden});
+  }
+  function update(s){lastState=s;volumeLevel=s.muted?0:s.volume*.6;syncDmt(s);if(!ctx)return;recover();if(ctx.state!=='running')return;const now=ctx.currentTime,set=(param,value,tc=.06)=>param.setTargetAtTime(value,now,tc);
     transport(s);
     set(master.gain,s.muted?0:.6,.035);set(volumeGain.gain,s.volume*1.2);
+    set(musicDucking.gain,dmtSoundscape?.musicDuck()??1,.65);
     const flat=s.defeat;set(bass.gain,flat?0:s.bass*2.4);set(treble.gain,flat?0:s.treble*2.4);set(metal.gain,s.source==='tape'&&s.metal?3:0);
     set(balance.pan,s.balance/5);set(front.gain,Math.min(1,1-s.fader/5));set(rear.gain,Math.min(1,1+s.fader/5)*.8);
     const tapeOn=s.source==='tape'&&s.tape;set(tapeOut.gain,tapeOn?1:0);set(hissGain.gain,tapeOn?(s.dolby?.002:.012):0);
@@ -181,9 +214,7 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     set(radioBus.gain,radio?1:0);set(radioTone.frequency,s.band==='AM'?3200:15000,.02);
     for(const st of STATIONS.FM.concat(STATIONS.AM)){if(st===rx.station)station(st);if(stations.has(st))set(stations.get(st).gain,radio&&st===rx.station?Math.pow(rx.strength,1.5):0,.03);}
     set(staticGain.gain,radio?.09*(1-rx.strength)**2+.004:0,.03);
-    set(engineGain.gain,s.ignition?.038:0,.1);set(engine.frequency,29+s.rpm/48,.1);
-    const open=(s.window?1:0)+(s.windowDriver?1:0)+(s.doorL?1.5:0)+(s.doorR?1.5:0)+(s.ttopL===false?1.4:0)+(s.ttopR===false?1.4:0);
-    set(rainGain.gain,s.rain?.08+.07*open+(s.ignition?.05:0):0,.15);
+    soundscape.update(s);
     set(fanGain.gain,s.ignition?(s.fan/3)*.05*(.3+.7*((s.ventL+s.ventC+s.ventR)/3||0))+(s.defrost?.02:0):0,.2);
     // Chimes: door open with the key on, and the seat-belt reminder for six seconds after start.
     if(s.ignition&&!lastIgnition)ignitionAt=now;lastIgnition=s.ignition;
@@ -225,6 +256,9 @@ export function createTapeAudio(notify,{initialTape=null}={}){
     }
     return out;
   }
-  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,bands,spectrum,prepareVibe,vibeFrame,tapeNames:()=>[tapeName,SYNTH_TAPE],
-    diagnostics:()=>({context:ctx?.state||'not started',source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null,vibe:{...vibe,analysisStatus:vibeStatus,requested:vibeRequested,error:vibeError,beatCount:vibeAnalysis?.beatTimes.length||0,analysisDuration:vibeAnalysis?.duration||0}})};
+  // Read-only tap of music after tone controls, before engine/rain and the speakers.
+  // Visualizers connect an analyser here without reconnecting audible output.
+  const visualizerSource=()=>ctx&&metal?{context:ctx,node:metal}:null;
+  return{ensure,start,update,beep,horn,otherHorn,lowEnergy,bands,spectrum,prepareVibe,vibeFrame,visualizerSource,tapeNames:()=>[tapeName,SYNTH_TAPE],
+    diagnostics:()=>({context:ctx?.state||'not started',recovery:{attempts:resumeAttempts,pending:!!resumePending,error:resumeError},source:loaded?'local file':'original synth',title:name.textContent,mediaPaused:loaded?.paused??null,mediaTime:loaded?.currentTime??null,mediaDuration:Number.isFinite(loaded?.duration)?loaded.duration:null,volume:volumeLevel,routedThroughHeadUnit:!!loadedSource,radioStations:stations.size,synthTapePlaying:ctx?synthPlaying():false,error:playError,decodeError,pending:pendingMedia!==null,soundscape:soundscape?.diagnostics()||null,dmtSoundscape:dmtSoundscape?.diagnostics()||null,vibe:{...vibe,analysisStatus:vibeStatus,requested:vibeRequested,error:vibeError,beatCount:vibeAnalysis?.beatTimes.length||0,analysisDuration:vibeAnalysis?.duration||0}})};
 }

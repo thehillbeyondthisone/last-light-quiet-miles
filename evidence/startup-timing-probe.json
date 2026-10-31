@@ -1,0 +1,576 @@
+{
+  "failure": null,
+  "observation": {
+    "time": 50064.299999952316,
+    "long": [
+      {
+        "start": 73,
+        "ms": 1810
+      },
+      {
+        "start": 1981,
+        "ms": 260
+      },
+      {
+        "start": 2241,
+        "ms": 38041
+      },
+      {
+        "start": 40286,
+        "ms": 53
+      }
+    ],
+    "gl": [
+      {
+        "name": "getProgramParameter",
+        "ms": 134,
+        "at": 204,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 110,
+        "at": 499,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 643,
+        "at": 630,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 116,
+        "at": 2089,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty.createComputePipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:253:357)\n    at gP._getComputePipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97947)\n    at gP.getForCompute (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:95920)\n    at UQ.compute (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:14366)\n    at Fc (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:146597)\n    at Gc (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:159739)\n    at http://127.0.0.1:5196/assets/game-D9SthN0W.js:2:35280"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 409,
+        "at": 2359,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 456,
+        "at": 2803,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 573,
+        "at": 3298,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 548,
+        "at": 3909,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 606,
+        "at": 4505,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 503,
+        "at": 5144,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 540,
+        "at": 5678,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 429,
+        "at": 6349,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1065,
+        "at": 6972,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 697,
+        "at": 8144,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1111,
+        "at": 8893,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 480,
+        "at": 10010,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 648,
+        "at": 10564,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1279,
+        "at": 11274,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 559,
+        "at": 12624,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 551,
+        "at": 13256,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 937,
+        "at": 13920,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 949,
+        "at": 14899,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 883,
+        "at": 15888,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1018,
+        "at": 16806,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1142,
+        "at": 17853,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 917,
+        "at": 19027,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 885,
+        "at": 19988,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 856,
+        "at": 20905,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 854,
+        "at": 21791,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 950,
+        "at": 22677,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1044,
+        "at": 23668,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 965,
+        "at": 24740,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 833,
+        "at": 25732,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 870,
+        "at": 26610,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1009,
+        "at": 27518,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1081,
+        "at": 28569,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1065,
+        "at": 29684,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 904,
+        "at": 30840,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1082,
+        "at": 31776,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1215,
+        "at": 32893,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 1131,
+        "at": 34148,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 948,
+        "at": 35307,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 956,
+        "at": 36320,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 583,
+        "at": 37283,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:21955)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 446,
+        "at": 37943,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 440,
+        "at": 38393,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:21955)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 442,
+        "at": 38938,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 472,
+        "at": 39387,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 471,
+        "at": 41323,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 410,
+        "at": 41821,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 434,
+        "at": 42257,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 464,
+        "at": 42766,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 457,
+        "at": 43261,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 445,
+        "at": 43743,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 437,
+        "at": 44213,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 444,
+        "at": 44684,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 547,
+        "at": 45158,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 429,
+        "at": 45764,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 473,
+        "at": 46227,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 418,
+        "at": 46724,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 429,
+        "at": 47170,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 435,
+        "at": 47641,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 444,
+        "at": 48102,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 437,
+        "at": 48579,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 421,
+        "at": 49040,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 551,
+        "at": 49502,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:339)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-Ds8796TA.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/game-D9SthN0W.js:1:168445)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-Ds8796TA.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-Ds8796TA.js:52:19097)"
+      }
+    ],
+    "ready": true,
+    "calls": 343
+  },
+  "hot": [
+    {
+      "function": "proto.<computed>",
+      "url": "",
+      "line": 4,
+      "ms": 37111.172999999675
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 350.195
+    },
+    {
+      "function": "F1",
+      "url": "http://127.0.0.1:5196/assets/cockpit-BGwd6auS.js",
+      "line": 1,
+      "ms": 256.00199999999995
+    },
+    {
+      "function": "updateTexture",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 240,
+      "ms": 165.375
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": -1,
+      "ms": 138.88900000000004
+    },
+    {
+      "function": "getDataFromNode",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 42,
+      "ms": 110.66599999999998
+    },
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": -1,
+      "ms": 91.62900000000002
+    },
+    {
+      "function": "_1",
+      "url": "http://127.0.0.1:5196/assets/cockpit-BGwd6auS.js",
+      "line": 1,
+      "ms": 90.46799999999998
+    },
+    {
+      "function": "_getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 88.489
+    },
+    {
+      "function": "generate",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 82.58800000000001
+    },
+    {
+      "function": "analyze",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 70.02399999999999
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": -1,
+      "ms": 69.61599999999999
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 28,
+      "ms": 56.911
+    },
+    {
+      "function": "getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 55.249
+    },
+    {
+      "function": "getHash",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 53.716
+    },
+    {
+      "function": "init",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 240,
+      "ms": 47.36900000000001
+    },
+    {
+      "function": "Vr",
+      "url": "http://127.0.0.1:5196/assets/game-D9SthN0W.js",
+      "line": 0,
+      "ms": 39.029
+    },
+    {
+      "function": "D9",
+      "url": "http://127.0.0.1:5196/assets/cockpit-BGwd6auS.js",
+      "line": 1,
+      "ms": 33.65599999999999
+    },
+    {
+      "function": "getNodeType",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 31.799999999999997
+    },
+    {
+      "function": "",
+      "url": "http://127.0.0.1:5196/assets/game-D9SthN0W.js",
+      "line": 0,
+      "ms": 31.685
+    },
+    {
+      "function": "getNodeFromHash",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 42,
+      "ms": 30.663
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 40,
+      "ms": 29.841000000000005
+    },
+    {
+      "function": "setData",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 42,
+      "ms": 29.802
+    },
+    {
+      "function": "setup",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 29.682000000000002
+    },
+    {
+      "function": "generateNodeType",
+      "url": "http://127.0.0.1:5196/assets/three-Ds8796TA.js",
+      "line": 15,
+      "ms": 29.056
+    }
+  ]
+}

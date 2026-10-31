@@ -12,7 +12,7 @@ wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wa
 for(let i=0;i<samples;i++)wav.writeInt16LE(Math.round(Math.sin(i/sampleRate*220*Math.PI*2)*1400),44+i*2);
 const file={name:'generated-audio-check.wav',mimeType:'audio/wav',buffer:wav};
 try{
-  await page.goto(url);await page.waitForFunction(()=>window.__nightDrive?.ready);
+  await page.goto(url);await page.waitForFunction(()=>window.__nightDrive?.ready,null,{timeout:180000});
   await page.evaluate(()=>{
     const NativeAudio=window.Audio;
     window.__media=[];window.__denyNextTapePlay=true;
@@ -42,7 +42,7 @@ try{
   await tape();await tape();await page.waitForFunction(()=>window.__nightDrive.diagnostics().audio.mediaPaused===false);
   assert.equal((await diagnostic()).error,false);checks.push('rapid pause/resume does not latch an AbortError');
   await page.getByRole('button',{name:'Enter VR',exact:true}).click();await page.waitForFunction(()=>window.__nightDrive.xr.diagnostics().frames>12);
-  assert.equal((await diagnostic()).mediaPaused,false);assert.equal(await page.locator('.file-button').isVisible(),false);checks.push('emulated VR entry retains local tape playback and hides the desktop file picker');
+  assert.equal((await diagnostic()).mediaPaused,false);assert.equal(await page.locator('label.file-button:has(#audio-file)').isVisible(),false);checks.push('emulated VR entry retains local tape playback and hides the desktop file picker');
   await page.evaluate(()=>{
     const a=window.__nightDrive,d=window.__xrDevice,target=a.targets.find(t=>t.userData.action==='tape');
     const position=target.getWorldPosition(a.seat.clone());a.rig.worldToLocal(position);

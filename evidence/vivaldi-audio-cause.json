@@ -1,0 +1,35 @@
+{
+  "testedAt": "2026-10-31T03:06:12.361Z",
+  "browser": "Installed Vivaldi, normal desktop profile",
+  "sampleRate": 48000,
+  "cause": {
+    "layer": "Sea ambience",
+    "filter": "Native BiquadFilterNode lowpass, 420 Hz",
+    "firstInvalidFilterSeconds": 6.96,
+    "firstInvalidOutputSeconds": 19.010666666666665,
+    "mediaInputHealthyAtFailure": {
+      "index": 28,
+      "label": "media input",
+      "rms": 0.2292331403554634,
+      "invalid": 0
+    },
+    "contextAtFailure": "running"
+  },
+  "fix": "Bake the fixed sea lowpass into its generated stereo noise loop; remove the live 420 Hz filter.",
+  "verification": {
+    "samples": 90,
+    "seconds": 92.04,
+    "invalidSamples": 0,
+    "minimumOutputRms": 0.03794636004122609,
+    "context": "running",
+    "recoveryAttempts": 0,
+    "mediaTime": 91.872
+  },
+  "traces": {
+    "before": "evidence/quest3-sessions/audio-filter-vivaldi.ndjson",
+    "after": "evidence/quest3-sessions/audio-filter-vivaldi-fixed.ndjson"
+  },
+  "limits": [
+    "Read-only native-browser analyser taps measured the Web Audio signal; physical speaker output was not recorded."
+  ]
+}

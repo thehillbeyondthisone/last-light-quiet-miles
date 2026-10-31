@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Windshield refraction verification</title>
+<style>body{margin:0;background:#07101b}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {floor,mix,uniform,uv,vec3,vec4} from 'three/tsl';
+import {createWindshield} from '../src/z31/windshield.js';
+import {createPostProcessing} from '../src/post/postprocessing.js';
+import {performanceProfile} from '../src/platform/performanceProfile.js';
+import {WINDSHIELD} from '../src/z31/windshieldModel.js';
+
+Object.assign(performanceProfile,{bloom:false,ao:false,dof:false,lensflare:false,smaa:false,windshieldResolutionScale:.75});
+const parameters=new URLSearchParams(location.search),wiperMode=parameters.has('wipers');
+const renderer=new THREE.WebGPURenderer({forceWebGL:parameters.has('webgl')});
+await renderer.init();renderer.setSize(960,600);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07101b);
+const camera=new THREE.PerspectiveCamera(45,960/600,.025,50);camera.position.set(0,0,1.5);camera.lookAt(0,0,0);
+const phase=uniform(0),colour=uniform(new THREE.Color(.08,.24,.70));
+const checker=new THREE.MeshBasicNodeMaterial({fog:false,toneMapped:false});
+const cells=floor(uv().x.mul(110).add(phase)).add(floor(uv().y.mul(70))).mod(2);
+checker.colorNode=mix(vec3(.015,.025,.035),vec3(.90,.95,1),cells).mul(colour);
+const background=new THREE.Mesh(new THREE.PlaneGeometry(8,5),checker);background.position.z=-3;scene.add(background);
+const glass=new THREE.Group();scene.add(glass);
+const wipers=[];
+if(wiperMode){
+  for(const pivotX of WINDSHIELD.pivots){
+    const arm=new THREE.Group();arm.position.set(pivotX,WINDSHIELD.pivotY,.012);glass.add(arm);wipers.push(arm);
+    const armMesh=new THREE.Mesh(new THREE.BoxGeometry(.004,.29,.006),new THREE.MeshBasicNodeMaterial({color:0x353f45}));
+    armMesh.position.set(0,.145,.004);arm.add(armMesh);
+    const blade=new THREE.Mesh(new THREE.BoxGeometry(.009,WINDSHIELD.bladeEnd-WINDSHIELD.bladeStart,.009),new THREE.MeshBasicNodeMaterial({color:0x101619}));
+    blade.position.set(0,(WINDSHIELD.bladeStart+WINDSHIELD.bladeEnd)/2,.009);arm.add(blade);
+  }
+}
+const windshield=createWindshield({glass,wipers});
+const pipeline=createPostProcessing(renderer,scene,camera,{windshield});
+const water=pipeline.windshieldPass.getTextureNode('output');
+pipeline.post.outputNode=vec4(pipeline.scenePassColor.rgb.mul(water.a.oneMinus()).add(water.rgb),1);
+pipeline.post.needsUpdate=true;
+windshield.film.visible=windshield.condensation.visible=false;
+const dummy=new THREE.Object3D();
+if(!wiperMode){
+const placements=[[-.24,.06,.015],[.05,.13,.012],[.23,-.11,.018],[-.10,-.16,.010]];
+windshield.beads.count=placements.length;
+for(let i=0;i<placements.length;i++){
+  const [x,y,r]=placements[i];dummy.position.set(x,y,.002);dummy.scale.set(r,r*1.45,r*.42);dummy.updateMatrix();windshield.beads.setMatrixAt(i,dummy.matrix);
+}
+windshield.beads.instanceMatrix.needsUpdate=true;
+for(let i=0;i<24;i++){
+  const y=.17-i*.012,x=.08+Math.sin(i*.2)*.006;
+  const nextY=y-.012,nextX=.08+Math.sin((i+1)*.2)*.006;
+  windshield.trails.depositSegment(x,y,nextX,nextY,.0035,1);
+}
+windshield.trails.update(0,{wetnessAt:()=>1});windshield.trailTexture.needsUpdate=true;
+}
+const cover=new THREE.Mesh(new THREE.PlaneGeometry(4,3),new THREE.MeshBasicNodeMaterial({color:0x162027,fog:false}));
+cover.position.z=.3;cover.visible=false;scene.add(cover);
+let frames=0;
+let simulatedTime=0;
+const state={rain:!parameters.has('dry'),wipers:0,weatherIntensity:.88,weatherWindX:0,weatherWindZ:0,speed:0,fog:0};
+function render(){scene.updateMatrixWorld(true);pipeline.syncCameras(camera);pipeline.post.render();frames++;}
+function advance(seconds=1/60,patch={},renderFrame=true){
+  Object.assign(state,patch);
+  let remaining=Math.max(0,Math.min(30,Number.isFinite(seconds)?seconds:0));
+  while(remaining>.000001){const dt=Math.min(remaining,1/60);windshield.update(state,dt);simulatedTime+=dt;remaining-=dt;}
+  if(renderFrame)render();
+}
+window.windshieldScene={THREE,renderer,scene,camera,windshield,pipeline,background,phase,colour,cover,render,advance,state,wipers,
+  diagnostics:()=>({backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2',secureContext:isSecureContext,frames,simulatedTime,wiperMode,windshield:windshield.diagnostics()})};
+if(wiperMode)windshield.update(state,0);
+render();
+</script></html>

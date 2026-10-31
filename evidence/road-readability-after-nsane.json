@@ -1,0 +1,257 @@
+{
+  "phase": "after",
+  "nsane": true,
+  "testedAt": "2026-10-31T01:17:02.557Z",
+  "checks": [
+    "highway, tunnel approach, coast, tunnel and city render from the unchanged driver seat",
+    "no browser errors or failed asset requests"
+  ],
+  "poses": {
+    "highway": {
+      "authored": {
+        "x": 160.5273567038167,
+        "y": 12,
+        "z": -1039.352737492589,
+        "distance": 876,
+        "heading": -1.090826850294591,
+        "pitch": 0,
+        "segmentId": "highway",
+        "width": 15,
+        "zone": "Bay Expressway",
+        "speedLimit": 75,
+        "covered": false
+      },
+      "seat": {
+        "position": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "rotation": [
+          -0.04997916927067833,
+          0,
+          0,
+          0.9987502603949663
+        ],
+        "rig": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "approach": {
+      "authored": {
+        "x": 60.32891722262749,
+        "y": 7.992324837058916,
+        "z": -476.0901629037017,
+        "distance": 246,
+        "heading": 0.07596597543603803,
+        "pitch": 0.003909814959406876,
+        "segmentId": "highway",
+        "width": 15,
+        "zone": "Expressway ramp",
+        "speedLimit": 45,
+        "covered": false
+      },
+      "seat": {
+        "position": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "rotation": [
+          -0.04997916927067833,
+          0,
+          0,
+          0.9987502603949663
+        ],
+        "rig": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "coast": {
+      "authored": {
+        "x": 667.2966076540652,
+        "y": 0,
+        "z": -93.72332030349432,
+        "distance": 591,
+        "heading": -3.09814025024316,
+        "pitch": 0,
+        "segmentId": "return",
+        "width": 12,
+        "zone": "Coast road",
+        "speedLimit": 55,
+        "covered": false
+      },
+      "seat": {
+        "position": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "rotation": [
+          -0.04997916927067833,
+          0,
+          0,
+          0.9987502603949663
+        ],
+        "rig": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "tunnel": {
+      "authored": {
+        "x": 0.5590165540166891,
+        "y": 11.814194095398534,
+        "z": -686.0438378327575,
+        "distance": 465,
+        "heading": 0.10103435914596322,
+        "pitch": 0.010349333168430829,
+        "segmentId": "highway",
+        "width": 15,
+        "zone": "Bay tunnel",
+        "speedLimit": 60,
+        "covered": true
+      },
+      "seat": {
+        "position": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "rotation": [
+          -0.04997916927067833,
+          0,
+          0,
+          0.9987502603949663
+        ],
+        "rig": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "city": {
+      "authored": {
+        "x": 0.5,
+        "y": 0,
+        "z": -81,
+        "distance": 81,
+        "heading": 0,
+        "pitch": 0,
+        "segmentId": "approach",
+        "width": 10.7,
+        "zone": "East Port",
+        "speedLimit": 35,
+        "covered": false
+      },
+      "seat": {
+        "position": [
+          -0.36,
+          1.15,
+          0.36
+        ],
+        "rotation": [
+          -0.04997916927067833,
+          0,
+          0,
+          0.9987502603949663
+        ],
+        "rig": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "songTreatment": {
+    "active": true,
+    "profile": "nsane-redux",
+    "phase": "intro",
+    "drive": 0.24,
+    "energy": 0.36,
+    "palette": "steel / sodium amber",
+    "lightCount": 7,
+    "facadeMaterials": 12,
+    "plasterMaterials": 1,
+    "rainOpacity": 0.31360000000000005,
+    "passes": 0,
+    "trackedCameraMotion": false
+  }
+}

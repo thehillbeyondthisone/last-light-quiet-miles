@@ -1,0 +1,162 @@
+[
+  {
+    "backend": "WebGPU",
+    "frames": 83,
+    "secureContext": true,
+    "rain": {
+      "model": "perspective exposure / light sheets / impact-driven",
+      "capacity": 1600,
+      "dropCount": 1600,
+      "fallSpeedMetersPerSecond": [
+        5.07,
+        9.438
+      ],
+      "shutterSeconds": 0.020833333333333332,
+      "lightSlots": 4,
+      "impactDriven": true,
+      "surfaceRings": true,
+      "computePasses": 1,
+      "drawCalls": 3,
+      "distanceFade": [
+        20,
+        48
+      ],
+      "projectedMotion": true,
+      "coherentSheets": true,
+      "lightDependentVisibility": true,
+      "frameVelocity": [
+        0,
+        0
+      ]
+    },
+    "finite": true,
+    "moving": true,
+    "penetrating": 0,
+    "activeImpacts": 223,
+    "elevatedImpacts": 16,
+    "minVelocity": 5.069999694824219,
+    "maxVelocity": 9.435160636901855,
+    "motion": {
+      "parked": {
+        "finite": true,
+        "litPixels": 514,
+        "radiance": 64.20630383491516,
+        "maxAlpha": 0.356689453125,
+        "count": 3,
+        "horizontal": 0.13621693111473474,
+        "meanLength": 2.329623678447158,
+        "lengthRange": [
+          1.118033988749895,
+          3.537902756139477
+        ]
+      },
+      "forward": {
+        "finite": true,
+        "litPixels": 929,
+        "radiance": 108.42156636714935,
+        "maxAlpha": 0.54150390625,
+        "count": 38,
+        "horizontal": 0.761498582849968,
+        "meanLength": 2.1894669049845006,
+        "lengthRange": [
+          1.118033988749895,
+          17.452668863443453
+        ]
+      },
+      "side": {
+        "finite": true,
+        "litPixels": 971,
+        "radiance": 107.62893068790436,
+        "maxAlpha": 0.496826171875,
+        "count": 41,
+        "horizontal": 0.9560890686785185,
+        "meanLength": 2.375565056167068,
+        "lengthRange": [
+          1.118033988749895,
+          18.27514634875394
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "backend": "WebGL2",
+    "frames": 82,
+    "secureContext": true,
+    "rain": {
+      "model": "perspective exposure / light sheets / impact-driven",
+      "capacity": 1600,
+      "dropCount": 1600,
+      "fallSpeedMetersPerSecond": [
+        5.07,
+        9.438
+      ],
+      "shutterSeconds": 0.020833333333333332,
+      "lightSlots": 4,
+      "impactDriven": true,
+      "surfaceRings": true,
+      "computePasses": 1,
+      "drawCalls": 3,
+      "distanceFade": [
+        20,
+        48
+      ],
+      "projectedMotion": true,
+      "coherentSheets": true,
+      "lightDependentVisibility": true,
+      "frameVelocity": [
+        0,
+        0
+      ]
+    },
+    "finite": true,
+    "moving": true,
+    "penetrating": 0,
+    "activeImpacts": 220,
+    "elevatedImpacts": 15,
+    "minVelocity": 5.069999694824219,
+    "maxVelocity": 9.435160636901855,
+    "motion": {
+      "parked": {
+        "finite": true,
+        "litPixels": 490,
+        "radiance": 60.22925239801407,
+        "maxAlpha": 0.546875,
+        "count": 3,
+        "horizontal": 0.1463621814595019,
+        "meanLength": 2.731279833676283,
+        "lengthRange": [
+          1.118033988749895,
+          3.537902756139477
+        ]
+      },
+      "forward": {
+        "finite": true,
+        "litPixels": 860,
+        "radiance": 107.96022599935532,
+        "maxAlpha": 0.51416015625,
+        "count": 27,
+        "horizontal": 0.6983027994637463,
+        "meanLength": 2.374341221488195,
+        "lengthRange": [
+          1.118033988749895,
+          16.405756133082974
+        ]
+      },
+      "side": {
+        "finite": true,
+        "litPixels": 939,
+        "radiance": 101.0591692328453,
+        "maxAlpha": 0.437744140625,
+        "count": 45,
+        "horizontal": 0.956007285740831,
+        "meanLength": 2.2038555706727396,
+        "lengthRange": [
+          1.118033988749895,
+          17.350631920576053
+        ]
+      }
+    },
+    "errors": []
+  }
+]

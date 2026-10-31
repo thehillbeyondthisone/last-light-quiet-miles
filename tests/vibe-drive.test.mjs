@@ -103,3 +103,28 @@ test('successful manual SET preserves the selected speed, refused controls do no
   v.setTempoCruise(true,s);step(v,s);s.speed=20;action(s,'cruiseSet');v.manualControl('cruiseSet',s);assert.equal(v.diagnostics().tempoCruise,true);
   action(s,'gearR');v.manualControl('gearR',s);assert.equal(s.gear,'D');assert.equal(v.diagnostics().tempoCruise,true);
 });
+
+test('NSANE follows its authored passage pace while retaining every ordinary cruise override',()=>{
+  const s=driving(),v=createVibeDrive();
+  s.songDrive={active:true,profile:'nsane-redux',targetSpeed:94};
+  const f=song({trackId:0,bpm:94.9,confidence:0,status:'analyzing'});
+  v.setTempoCruise(true,s);let previous=s.targetSpeed;
+  for(let i=0;i<45*60;i++){
+    step(v,s,{}, {...f,time:i/60});
+    assert.ok(Math.abs(s.targetSpeed-previous)<=2.5/60+1e-8,'Authored pace must accelerate gradually');
+    assert.ok(s.targetSpeed<=GEAR_TOP.D);previous=s.targetSpeed;
+  }
+  assert.ok(s.targetSpeed>90,'A half-time banger must not be reduced to the generic 30–65 km/h tempo map');
+  assert.equal(v.diagnostics().authoredProfile,'nsane-redux');
+  v.update(s,1/60,{throttle:-.5},f);
+  assert.equal(s.cruise,false);assert.equal(v.diagnostics().tempoCruise,false);assert.equal(s.targetSpeed,55);
+  for(let i=0;i<60;i++)step(v,s,{},f);
+  assert.equal(v.diagnostics().active,false,'The authored sheet cannot rearm itself after a pedal override');
+});
+
+test('an unrelated cassette cannot inherit the NSANE speed range from stale treatment state',()=>{
+  const s=driving(),v=createVibeDrive();s.songDrive={active:true,profile:'nsane-redux',targetSpeed:94};
+  v.setTempoCruise(true,s);
+  for(let i=0;i<600;i++)step(v,s,{},song({trackId:1,bpm:95,time:i/60}));
+  assert.ok(s.targetSpeed<=65);assert.equal(v.diagnostics().authoredProfile,null);
+});

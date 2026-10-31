@@ -44,6 +44,10 @@ export function createDebugMenu({traffic,settings=null,levels=()=>null,onTraffic
         controls.set(item.key,{item,input});body.append(row);
         if(item.note)body.append(element('p',{className:'debug-note',textContent:item.note}));
       }
+      if(section.section==='Echo City'){
+        const reset=element('button',{textContent:'Reset Echo City',type:'button'});
+        reset.addEventListener('click',()=>{for(const item of section.items)settings.set(item.key,item.default);});body.append(reset);
+      }
     }
     settings.onChange((key,value)=>{
       const control=controls.get(key);if(!control)return;

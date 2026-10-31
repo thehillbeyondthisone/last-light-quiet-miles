@@ -1,0 +1,266 @@
+{
+  "url": "http://127.0.0.1:5196/?scene=journey&debug=1",
+  "errors": [],
+  "dmt": {
+    "enabled": true,
+    "active": true,
+    "low": false,
+    "musicActive": false,
+    "echoActive": true,
+    "milkdropActive": false,
+    "energy": [
+      0,
+      0,
+      0
+    ],
+    "intensity": 0.7,
+    "cover": 1,
+    "ribbons": 4,
+    "draws": 2,
+    "triangles": 4032,
+    "distance": 1400,
+    "heightExcluded": true,
+    "dmtMode": true,
+    "dmtAmount": 0.6646240281673895,
+    "canopy": true,
+    "dmtFineDetail": false,
+    "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+    "dmtJourney": {
+      "stage": "onset",
+      "progress": 0.057035555555555596,
+      "elapsed": 5.133200000000003,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "active": true,
+      "amount": 0.6646240281673895,
+      "clock": 5.133200000000003,
+      "morph": 0.06433639065502425,
+      "fold": 0.04265523286222816,
+      "detail": 0.14232182388061193,
+      "finish": 0.13462338280077052
+    },
+    "additionalRenderTargets": 0,
+    "additionalPostPasses": 0,
+    "sharedMilkdropTexture": true,
+    "routeAnchored": true
+  },
+  "gpu": {
+    "dmt": {
+      "count": 120299,
+      "sum": 4286.571067810059
+    },
+    "skyMotion": {
+      "count": 113226,
+      "sum": 5419.330997467041
+    },
+    "pulseSamples": [
+      {
+        "seconds": 0.5,
+        "count": 53115,
+        "sum": 25466.78770828247
+      },
+      {
+        "seconds": 1.5,
+        "count": 1829,
+        "sum": 226.44967460632324
+      },
+      {
+        "seconds": 3,
+        "count": 4466,
+        "sum": 1105.4138793945312
+      },
+      {
+        "seconds": 5,
+        "count": 14512,
+        "sum": 745.7729415893555
+      },
+      {
+        "seconds": 8,
+        "count": 2521,
+        "sum": 89.69282341003418
+      },
+      {
+        "seconds": 11,
+        "count": 4174,
+        "sum": 304.6869411468506
+      }
+    ],
+    "origin": {
+      "x": 114.45561884089327,
+      "y": 12.7,
+      "z": -1011.277451535224,
+      "born": 7.449800000000026,
+      "strength": 1,
+      "bend": 0,
+      "heading": -0.9437209021125692
+    },
+    "heightIdentical": true,
+    "eyeUnchanged": true
+  },
+  "low": {
+    "sky": {
+      "enabled": true,
+      "active": true,
+      "low": true,
+      "musicActive": false,
+      "echoActive": true,
+      "milkdropActive": false,
+      "energy": [
+        0,
+        0,
+        0
+      ],
+      "intensity": 0.504,
+      "cover": 1,
+      "ribbons": 4,
+      "draws": 1,
+      "triangles": 3072,
+      "distance": 950,
+      "heightExcluded": true,
+      "dmtMode": true,
+      "dmtAmount": 0.7124067611145994,
+      "canopy": false,
+      "dmtFineDetail": false,
+      "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+      "dmtJourney": {
+        "stage": "unfolding",
+        "progress": 0.1822211111111111,
+        "elapsed": 16.399899999999953,
+        "cycles": 0,
+        "duration": 90,
+        "evolution": "journey",
+        "active": true,
+        "amount": 0.7124067611145994,
+        "clock": 21.39990000000004,
+        "morph": 0.1782614648737099,
+        "fold": 0.1483891958322292,
+        "detail": 0.2483869694469392,
+        "finish": 0.2975136229013298
+      },
+      "additionalRenderTargets": 0,
+      "additionalPostPasses": 0,
+      "sharedMilkdropTexture": true,
+      "routeAnchored": true
+    },
+    "reach": 420
+  },
+  "journey": [
+    {
+      "stage": "unfolding",
+      "progress": 0.30000000000000143,
+      "elapsed": 27.000000000000142,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "active": true,
+      "amount": 0.7263894350470129,
+      "clock": 32.00000000000023,
+      "morph": 0.3700141228851311,
+      "fold": 0.40911017340104056,
+      "detail": 0.4572881362320233,
+      "finish": 0.5072881295314117
+    },
+    {
+      "stage": "chamber",
+      "progress": 0.5999999999999979,
+      "elapsed": 54.00000000000036,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "active": true,
+      "amount": 0.7499999999999998,
+      "clock": 59.00000000000056,
+      "morph": 0.8912996754034541,
+      "fold": 0.9896109282940688,
+      "detail": 0.9844163953772512,
+      "finish": 0.9896109291329683
+    },
+    {
+      "stage": "return",
+      "progress": 0.8999999999999809,
+      "elapsed": 80.99999999999915,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "active": true,
+      "amount": 0.3027935733667019,
+      "clock": 85.999999999999,
+      "morph": 0.3398097897687306,
+      "fold": 0.4023661084844663,
+      "detail": 0.4371900673721668,
+      "finish": 0.4476055531821568
+    }
+  ],
+  "hold": {
+    "stage": "hold",
+    "progress": 0.9098155555555368,
+    "elapsed": 82.05009999999915,
+    "cycles": 0,
+    "duration": 90,
+    "evolution": "hold",
+    "active": true,
+    "amount": 0.4114947957605497,
+    "clock": 87.050099999999,
+    "morph": 0.33351682571804914,
+    "fold": 0.4303110416321424,
+    "detail": 0.47328325264115045,
+    "finish": 0.4853067931587527
+  },
+  "tunnel": true,
+  "final": {
+    "enabled": true,
+    "time": 25.149599999999893,
+    "leadSeconds": 1.2,
+    "waveSpeed": 72,
+    "persistence": 1,
+    "automatic": false,
+    "pulseIntensity": 1,
+    "pulseThreshold": 0.05,
+    "activePhrases": 0,
+    "totalPhrases": 1,
+    "capacity": 3,
+    "source": "manual",
+    "musicEnergy": 0,
+    "materialCount": 36,
+    "extraDrawCalls": 0,
+    "extraRenderTargets": 0,
+    "reflectionSamples": 765,
+    "reading": "facade",
+    "low": false,
+    "stereo": "existing per-eye planar targets",
+    "musicReactive": false,
+    "musicBands": {
+      "bass": 0,
+      "mid": 0,
+      "high": 0
+    },
+    "spectrumUploads": 0,
+    "liveGain": 0.3,
+    "liveDistance": 76,
+    "brightness": 1.04,
+    "hue": 0,
+    "radius": 900,
+    "cueOrigin": "car at emission",
+    "sphericalWave": true,
+    "dmtAmount": 0.03283681942426768,
+    "dmtFineDetail": false,
+    "dmtJourney": {
+      "stage": "return",
+      "progress": 0.9099999999999813,
+      "elapsed": 82.08349999999915,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "active": true,
+      "amount": 0.03283681942426768,
+      "clock": 89.11699999999891,
+      "morph": 0.03499507655621721,
+      "fold": 0.045415181977105076,
+      "detail": 0.0499144653821637,
+      "finish": 0.05120401413596541
+    },
+    "dmtSurfaceRelief": false,
+    "dmtReliefDistance": 65
+  }
+}

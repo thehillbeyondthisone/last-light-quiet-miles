@@ -21,14 +21,55 @@ export const performanceProfile = {
   groundReflectionFrameSkip: 1,
   // Echo City reuses those reflection passes; fade its facade work locally.
   echoCityRadius: 38,
+  milkdropWidth: 384,
+  milkdropHeight: 216,
+  milkdropUpdateHz: 24,
+  milkdropLowWidth: 256,
+  milkdropLowHeight: 144,
+  milkdropLowUpdateHz: 12,
   // Procedural skyline: shared batches, local fade and throttled spectrum upload.
   reactiveCityBuildings: 12,
   reactiveCityDistance: 95,
   reactiveCityLowDistance: 55,
   reactiveCityUpdateHz: 30,
   reactiveCityLowUpdateHz: 15,
+  // Journey scenery is authored in spatial batches; visibility updates at 5 Hz.
+  journeyDistance: 360,
+  journeyLowDistance: 220,
+  journeyLifeDistance: 420,
+  journeyLifeLowDistance: 180,
+  roadDelineatorCount: 240,
+  roadDelineatorDistance: 130,
+  roadDelineatorLowDistance: 75,
+  // Local scattering and lit architectural forms share the beauty/reflection
+  // draws. Bound their visible instances rather than adding full-screen passes.
+  lightMistCount: 12,
+  lightMistLowCount: 5,
+  lightMistDistance: 150,
+  lightMistLowDistance: 80,
+  lightMistUpdateHz: 10,
+  unfoldingCityCount: 12,
+  unfoldingCityDistance: 210,
+  unfoldingCityLowDistance: 95,
+  // Existing skyline materials, folded aurora and canopy; no new passes.
+  echoPulseLowDistance: 420,
+  skylineReactionDistance: 1250,
+  skylineReactionLowDistance: 800,
+  skylineReactionUpdateHz: 20,
+  skylineReactionLowUpdateHz: 10,
+  skyRibbonDistance: 1400,
+  skyRibbonLowDistance: 950,
+  skyCanopyRadius: 850,
+  // Fine DMT engraving shares the existing surface/sky draws. Mobile keeps
+  // the broad geometry; reduced quality also removes the canopy entirely.
+  dmtFineDetail: true,
+  dmtSurfaceRelief: true,
+  dmtReliefDistance: 65,
+  dmtLowReliefDistance: 24,
 
   bloom: true,
+  motionBlur: false,
+  motionBlurResolutionScale: 0.75,
   bloomResolutionScale: 0.5,
   // Off by default on all devices — enable only via Development Mode inspector.
   dof: false,
@@ -59,6 +100,20 @@ export const performanceProfile = {
   collisionRainResolution: 512,
   collisionRainFrameSkip: 1,
   collisionRainCount: 5000,
+  driveRainCount: 3600,
+  rainShutterSeconds: 1 / 48,
+  rainLightCount: 4,
+  rainLightUpdateHz: 10,
+  windshieldBeadCount: 520,
+  windshieldBeadUpdateHz: 30,
+  windshieldResolutionScale: 0.75,
+  windshieldTrailWidth: 384,
+  windshieldTrailHeight: 160,
+  windshieldRefractionStrength: 0.012,
+  wiperWaterSegments: 96,
+  wiperWaterBeads: 12,
+  rainPassResolutionScale: 0.5,
+  roadMistCount: 32,
 };
 
 /**
@@ -77,8 +132,25 @@ export function applyDevicePerformanceDefaults() {
   }
 
   performanceProfile.lensflare = false;
+  performanceProfile.motionBlurResolutionScale = 0.5;
   performanceProfile.billboardsEnabled = false;
   performanceProfile.ao = false;
+  performanceProfile.dmtFineDetail = false;
+  performanceProfile.dmtSurfaceRelief = false;
+  performanceProfile.lightMistCount = performanceProfile.lightMistLowCount;
+  performanceProfile.unfoldingCityCount = 5;
+  performanceProfile.driveRainCount = 1600;
+  performanceProfile.rainLightCount = 2;
+  performanceProfile.windshieldBeadCount = 280;
+  performanceProfile.wiperWaterSegments = 64;
+  performanceProfile.wiperWaterBeads = 8;
+  performanceProfile.windshieldBeadUpdateHz = 20;
+  performanceProfile.windshieldResolutionScale = 0.5;
+  performanceProfile.windshieldTrailWidth = 256;
+  performanceProfile.windshieldTrailHeight = 108;
+  performanceProfile.milkdropWidth = performanceProfile.milkdropLowWidth;
+  performanceProfile.milkdropHeight = performanceProfile.milkdropLowHeight;
+  performanceProfile.milkdropUpdateHz = performanceProfile.milkdropLowUpdateHz;
 
   if (isAppleMobile() || isSafari()) {
     performanceProfile.maxPixelRatio = 1.25;

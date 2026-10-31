@@ -43,15 +43,61 @@ function tag(geometry,columns,rows,palette,type){
 // useful mounting surface. Sample the original facade once, before the world
 // starts moving, so window retrofits sit on visible masonry rather than behind
 // it. These upper elevations all clear the 2.2 m vehicle envelope.
+const FACADE_HEIGHTS=[4,7.2,10.6];
+const materialIsWall=m=>/concrete|plaster|window|\broom\b/i.test(m?.name||'');
+
+function facadeRaycastBuckets(walls,plans){
+  const buckets=new Map(),geometries=[],fallback=[],epsilon=1e-6;
+  const zs=plans.flatMap(plan=>Array.from({length:16},(_,column)=>(plan.id<2?-26-plan.id*9:plan.z)+column+.5-8));
+  const first=Math.floor(Math.min(...zs)-epsilon),last=Math.floor(Math.max(...zs)+epsilon);
+  for(const mesh of walls){
+    // Keep custom/instanced raycasts intact. The original alley uses static meshes.
+    if(mesh.isInstancedMesh||mesh.isSkinnedMesh||mesh.raycast!==THREE.Mesh.prototype.raycast){fallback.push(mesh);continue;}
+    const source=mesh.geometry,position=source.attributes.position;
+    if(!position)continue;
+    const local=new Float64Array(position.count*3),worldY=new Float64Array(position.count),worldZ=new Float64Array(position.count),vertex=new THREE.Vector3();
+    // Quantized GLB attributes otherwise get decoded for every triangle of every
+    // ray. Float64 keeps exactly the coordinates returned by getVertexPosition.
+    for(let i=0;i<position.count;i++){
+      mesh.getVertexPosition(i,vertex);vertex.toArray(local,i*3);vertex.applyMatrix4(mesh.matrixWorld);worldY[i]=vertex.y;worldZ[i]=vertex.z;
+    }
+    const decoded=new THREE.BufferAttribute(local,3),bounds=new THREE.Box3().setFromBufferAttribute(decoded),sphere=bounds.getBoundingSphere(new THREE.Sphere());
+    const index=source.index,count=index?.count??position.count,range=source.drawRange;
+    const groups=Array.isArray(mesh.material)?source.groups:[{start:0,count,materialIndex:0}];
+    const materialBuckets=new Map();
+    for(const group of groups){
+      const material=Array.isArray(mesh.material)?mesh.material[group.materialIndex]:mesh.material;
+      if(!materialIsWall(material))continue;
+      const begin=Math.max(0,group.start,range.start),end=Math.min(count,group.start+group.count,range.start+range.count);
+      for(let i=begin;i<end;i+=3){
+        const a=index?index.getX(i):i,b=index?index.getX(i+1):i+1,c=index?index.getX(i+2):i+2;
+        const minY=Math.min(worldY[a],worldY[b],worldY[c]),maxY=Math.max(worldY[a],worldY[b],worldY[c]);
+        if(!FACADE_HEIGHTS.some(y=>y>=minY-epsilon&&y<=maxY+epsilon))continue;
+        const minZ=Math.max(first,Math.floor(Math.min(worldZ[a],worldZ[b],worldZ[c])-epsilon)),maxZ=Math.min(last,Math.floor(Math.max(worldZ[a],worldZ[b],worldZ[c])+epsilon));
+        for(let z=minZ;z<=maxZ;z++){
+          let materials=materialBuckets.get(z);if(!materials)materialBuckets.set(z,materials=new Map());
+          let indices=materials.get(material);if(!indices)materials.set(material,indices=[]);indices.push(a,b,c);
+        }
+      }
+    }
+    for(const [z,materials] of materialBuckets)for(const [material,indices] of materials){
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',decoded);geometry.setIndex(indices);geometry.boundingBox=bounds;geometry.boundingSphere=sphere;geometries.push(geometry);
+      const proxy=new THREE.Mesh(geometry,material);proxy.matrixWorld.copy(mesh.matrixWorld);proxy.matrixWorldAutoUpdate=false;proxy.layers.mask=mesh.layers.mask;
+      let candidates=buckets.get(z);if(!candidates)buckets.set(z,candidates=[]);candidates.push(proxy);
+    }
+  }
+  return {at:z=>fallback.concat(buckets.get(Math.floor(z))||[]),dispose:()=>geometries.forEach(geometry=>geometry.dispose())};
+}
+
 export function planFacadeRetrofits(road,plans){
-  if(!road?.city||!road?.driveMap)return [];
-  const walls=[],materialIsWall=m=>/concrete|plaster|window|\broom\b/i.test(m?.name||'');
+  if(!road?.city||!road?.driveMap||!plans.length)return [];
+  const walls=[];
   road.city.updateWorldMatrix(true,true);
   road.city.traverse(mesh=>{if(mesh.isMesh&&(Array.isArray(mesh.material)?mesh.material.some(materialIsWall):materialIsWall(mesh.material)))walls.push(mesh);});
   if(!walls.length)return [];
   const map=road.driveMap,{resolution:n,cell,size,center,grid}=map,half=size/2;
   const ray=new THREE.Raycaster(),origin=new THREE.Vector3(),direction=new THREE.Vector3(),normal=new THREE.Vector3(),normalMatrix=new THREE.Matrix3();
-  const panels=[];
+  const panels=[],candidates=facadeRaycastBuckets(walls,plans);
   for(const plan of plans){
     const zCenter=plan.id<2?-26-plan.id*9:plan.z,length=16,base=3.2;
     for(let column=0;column<16;column++){
@@ -64,9 +110,9 @@ export function planFacadeRetrofits(road,plans){
       direction.set(plan.side,0,0);let wallX=null,best=Infinity;
       // A projecting column/ledge must not sit in front of our new windows.
       // Taking the nearest valid masonry hit at all sampled heights handles it.
-      for(const y of [4,7.2,10.6]){
+      for(const y of FACADE_HEIGHTS){
         origin.set(middle,y,z);ray.set(origin,direction);ray.near=.5;ray.far=34;
-        for(const hit of ray.intersectObjects(walls,false)){
+        for(const hit of ray.intersectObjects(candidates.at(z),false)){
           if(!hit.face)continue;
           const material=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;
           if(!materialIsWall(material))continue;
@@ -81,6 +127,7 @@ export function planFacadeRetrofits(road,plans){
       panels.push({building:plan.id,column,type,palette:plan.palette,side:plan.side,x:wallX-plan.side*.22,z,width:length/16,height,base,wallX});
     }
   }
+  candidates.dispose();
   return panels;
 }
 
@@ -125,7 +172,7 @@ export function createReactiveBuildings({road,settings={values:{}},profile={}}={
       box(plan.x+plan.side*plan.depth*.36,plan.base+plan.height*.66,plan.z,plan.depth*.65,1.2,plan.length,plan.palette,2);
     }
   }
-  const retrofits=planFacadeRetrofits(road,plans);
+  const planningStarted=performance.now(),retrofits=planFacadeRetrofits(road,plans),facadePlanningMs=performance.now()-planningStarted;
   for(const panel of retrofits){
     const {x,z,side,base,height,width,column,palette,type}=panel,y=base+height/2;
     const geometry=new THREE.PlaneGeometry(width,height).rotateY(side<0?Math.PI/2:-Math.PI/2).translate(x,y,z);
@@ -198,5 +245,5 @@ export function createReactiveBuildings({road,settings={values:{}},profile={}}={
   function setQuality(value){low=!!value;uniforms.distance.value=low?(profile.reactiveCityLowDistance??55):(profile.reactiveCityDistance??95);}
   function dispose(){for(const mesh of batches)mesh.geometry.dispose();windowMaterial.dispose();bodyMaterial.dispose();trimMaterial.dispose();spectrumTexture.dispose();group.removeFromParent();}
   return {group,plans,retrofits,update,setQuality,dispose,uniforms,spectrumTexture,
-    diagnostics:()=>({buildings:plans.length,types:[...new Set(plans.map(p=>p.type))],windowCells,facadeRetrofitColumns:retrofits.length,facadeRetrofitBuildings:new Set(retrofits.map(p=>p.building)).size,draws:batches.length,extraRenderTargets:0,extraPasses:0,low,active,distanceFade:uniforms.distance.value,spectrumUploads:uploads,spectrum:Array.from(levels),gate:uniforms.gate.value})};
+    diagnostics:()=>({buildings:plans.length,types:[...new Set(plans.map(p=>p.type))],windowCells,facadeRetrofitColumns:retrofits.length,facadeRetrofitBuildings:new Set(retrofits.map(p=>p.building)).size,facadePlanningMs,draws:batches.length,extraRenderTargets:0,extraPasses:0,low,active,distanceFade:uniforms.distance.value,spectrumUploads:uploads,spectrum:Array.from(levels),gate:uniforms.gate.value})};
 }

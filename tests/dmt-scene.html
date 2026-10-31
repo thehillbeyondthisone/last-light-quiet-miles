@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>DMT shader verification</title>
+<style>body{margin:0;background:#07101b}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {uniform,positionWorld,vec3,materialEmissive,materialNormal,mix} from 'three/tsl';
+import {createSkyRibbons} from '../src/z31/skyRibbons.js';
+import {createEchoCity} from '../src/z31/echoCity.js';
+import {visionRelief} from '../src/tsl/visionPattern.js';
+
+const renderer=new THREE.WebGPURenderer({forceWebGL:new URLSearchParams(location.search).has('webgl')});
+await renderer.init();renderer.setSize(640,400);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07101b);
+const camera=new THREE.PerspectiveCamera(70,640/400,.1,2000);camera.position.set(0,2,9);camera.lookAt(0,4,-25);
+scene.add(new THREE.HemisphereLight(0x90a8bb,0x101827,.5));
+const keyLight=new THREE.DirectionalLight(0xffe2bd,2.8);keyLight.position.set(-5,12,8);scene.add(keyLight);
+const rimLight=new THREE.PointLight(0x8edaff,90,55,2);rimLight.position.set(7,6,-13);scene.add(rimLight);
+const frame=new THREE.Group(),city=new THREE.Group();scene.add(frame);frame.add(city);
+const wall=new THREE.Mesh(new THREE.BoxGeometry(9,14,6),new THREE.MeshStandardNodeMaterial({color:0x243039,roughness:.7}));
+wall.position.set(-10,7,-15);city.add(wall);
+const road={frame,city},settings={values:{dmtMode:true,dmtIntensity:.75,intensity:1.5,skyRibbonIntensity:.7}};
+const echo=createEchoCity({road,settings});
+const groundMaterial=new THREE.MeshStandardNodeMaterial({color:0x18202b,roughness:.6});echo.bindGround(groundMaterial);
+const ground=new THREE.Mesh(new THREE.BoxGeometry(60,.1,100),groundMaterial);ground.position.z=-30;frame.add(ground);
+const sky=createSkyRibbons({road,settings,echoCity:echo});
+const emissiveGate=uniform(1),normalGate=uniform(1),wallMaterial=wall.material;
+for(const material of [wallMaterial,groundMaterial]){
+  material.emissiveNode=(material.emissiveNode||materialEmissive).mul(emissiveGate);
+  // The QA surfaces have no authored normal maps. This gate isolates the
+  // production embossed normal while leaving roughness and metalness intact.
+  material.normalNode=mix(materialNormal,material.normalNode||materialNormal,normalGate);
+}
+// Grayscale relief removes palette and illumination from structure comparisons.
+// These QA-only materials share the production shape graph and control uniforms.
+function reliefMaterial(point,scale){
+  const material=new THREE.MeshBasicNodeMaterial({toneMapped:false});
+  material.colorNode=vec3(visionRelief(point,echo.visionClock,
+    {amount:echo.vision,detail:echo.visionDetail,form:echo.visionForm,scale}).x);
+  return material;
+}
+const wallRelief=reliefMaterial(positionWorld.xy,.32),groundRelief=reliefMaterial(positionWorld.xz,.45);
+const target=new THREE.RenderTarget(320,200,{type:THREE.HalfFloatType});
+async function sample({amount=.75,detail=1,time=4,part='all',form=[.5,.55,.7,.75],emissive=true,normals=true,structure=false}={}){
+  sky.uniforms.vision.value=amount;sky.uniforms.visionDetail.value=detail;sky.uniforms.clock.value=4;
+  sky.uniforms.visionClock.value=time;
+  sky.uniforms.visionForm.value.fromArray(form);
+  sky.uniforms.gain.value=.7;sky.uniforms.cover.value=1;
+  echo.vision.value=amount;echo.visionDetail.value=detail;echo.visionClock.value=time;
+  echo.visionForm.value.fromArray(form);emissiveGate.value=emissive?1:0;normalGate.value=normals?1:0;
+  wall.material=structure?wallRelief:wallMaterial;ground.material=structure?groundRelief:groundMaterial;
+  sky.root.visible=part!=='surface';wall.visible=ground.visible=part!=='sky';
+  scene.updateMatrixWorld(true);renderer.setRenderTarget(target);renderer.render(scene,camera);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,target.width,target.height);
+  renderer.setRenderTarget(null);renderer.render(scene,camera);
+  return Array.from(data,v=>data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v);
+}
+window.dmtScene={sample,shader:()=>renderer.debug.getShaderAsync(scene,camera,wall),backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2'};
+</script></html>

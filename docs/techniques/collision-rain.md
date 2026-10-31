@@ -119,7 +119,7 @@ During the height pass, these are set `visible = false`:
 
 If you add new **large transparent layers** (fullscreen quads, particle systems), add them here or exclude them via layers.
 
-**Note:** Rain renders on **layer 2** (`RAIN_LAYER`) for the beauty pass; the height pass uses the default scene render with override material — rain is hidden by **visibility**, not layer mask.
+**Note:** Rain renders on **layer 4** (`RAIN_LAYER`); layers 1/2 are reserved for XR eyes. The height pass hides weather by visibility and clears empty texels to alpha zero.
 
 ---
 
@@ -131,8 +131,9 @@ If you add new **large transparent layers** (fullscreen quads, particle systems)
 ### Buffers
 
 - `instancedArray(activeCount, "vec3")` — positions, velocities.
-- Splash: position buffer + `uint` cycle index.
+- Splash: `vec4` impact position + age, and `vec3` surface normal.
 - Default count: **5000** (`collisionRainCount`), clamped **[500, 5000]**.
+- Four compute outputs also fit WebGL2 transform feedback. Native WebGPU pads `vec3` storage to `vec4`; vertex graphs explicitly select XYZ and readback removes padding.
 
 ### Camera-centered toroidal volume
 
@@ -147,36 +148,43 @@ Rain simulates in a box **in front of the camera**:
 Pseudocode matching the TSL graph:
 
 ```
-position += velocity
+impactAge += deltaSeconds
+velocity.xz approaches wind + a small coherent flutter
+velocity.y = size-dependent fall speed in meters/second
+position += velocity * deltaSeconds
 wrap XZ around centerPos in rainArea
-coords = collisionHeight.getUV(position)
-floorHeight = texture(heightRT, coords).y
-if position.y < floorHeight + 0.05:
-  respawn y in [20, 35] with hash
-  respawn xz in rainArea around centerPos
-  re-roll velocity.y
+sample current and swept-midpoint collision heights
+if position crosses a valid surface:
+  save impact position + normal; set impactAge = 0
+if below surface:
+  respawn in a fresh column above its roof
 ```
 
 Uses TSL **`If(...)`** inside `Fn(() => ...).compute(activeCount)`.
 
-### Compute: splashes
+### Impact water
 
 - Horizontal **5-frame** atlas: `/textures/water-splash.webp`.
-- Phase per instance: `floor(time * splashSpeed + hash)`.
-- On new cycle: pick random XZ, set `splashPos.y = floorY + 0.06` from same height texture.
+- Crown animation starts only when its falling drop crosses a surface. No independent random splash timer.
+- Rings expand from the same impact position, aligned to the local height-field normal. Height discontinuities are excluded from slope estimation.
+- Crowns fade over about 0.29 seconds; rings over about 0.59 seconds. Both fade with distance.
+- `setSurfaceVelocity(x, z)` advects impacts with the moving road in the car-relative Z31 scene.
 - **Opacity uses `.r`** — asset has no real alpha (documented in source).
 
 ### Draw
 
-- One **instanced** `PlaneGeometry` for streaks, one for splashes.
-- **`billboarding()`** with buffer attributes from compute.
+- Three instanced draws: falling drops, crown sprites, surface rings. One compute update feeds all three.
+- Streaks project both shutter endpoints before constructing their screen-space width. Forward travel produces perspective expansion; a sideways glance produces lateral streaks. Air-wind response is smoothed separately from immediate vehicle/frame motion, and tracked/walk translation contributes to relative exposure.
+- Size, exposure, diameter, caustic lobes and coherent gust sheets vary across drops. Rain visibility depends on illumination, with faint subpixel drops contributing less opacity. It fades near the camera and at 20–48 m.
+- A bounded light list samples nearby real lamp colours and headlight cones at 10 Hz. This is an illumination approximation, with no extra render target.
+- Crowns use **`billboarding()`**; rings use a tangent basis from the impact normal.
 - `depthWrite: false`, `transparent: true`, `toneMapped: false`.
-- **`frustumCulled = false`** + huge bounding sphere — instances live in world space; incorrect culling is worse than always drawing.
+- **`frustumCulled = false`** — instances live in world space.
 
 ### Render layer and post
 
-- `RAIN_LAYER = 2`; main camera enables this layer.
-- Returns **`useDedicatedPass: false`** — rain composites in the main beauty pass (post has optional dedicated rain pass; this project does not use it for collision rain).
+- `RAIN_LAYER = 4`; main camera enables this layer.
+- The factory defaults to **`useDedicatedPass: false`** for the upstream world. Z31's `createAtmosphere` opts into the existing half-resolution, depth-aware weather pass. Depth fade uses the actual particle position separately for each XR eye.
 - GTAO pre-pass disables rain layer so streaks do not corrupt AO.
 
 ---
@@ -203,6 +211,16 @@ From [`performanceProfile.js`](../../src/platform/performanceProfile.js):
 | `collisionRainResolution` | 512 | Height RT size |
 | `collisionRainFrameSkip` | 1 | Skip height renders |
 | `collisionRainCount` | 5000 | Compute + instance count |
+| `driveRainCount` | 3600 / mobile 1600 | Z31 pool capacity |
+| `rainShutterSeconds` | 1/48 | Velocity streak exposure |
+| `rainLightCount` | 4 / mobile 2 | Maximum sampled scene lights |
+| `rainLightUpdateHz` | 10 | Light-list update rate |
+
+Z31 uses a 24×48 m rain footprint, a 256² height map updated every third frame, and a half-resolution weather pass. Its wet-road material confines ripple distortion to standing water and suppresses it on covered road. Glass uses a separate bounded bead pool (360 / mobile 180), updated at 30 / 20 Hz, with volume-conserving coalescence, gravity, airflow and local wiper removal.
+
+The velocity/exposure and lighting treatment is inspired by [Garg and Nayar's rain-streak work](https://www1.cs.columbia.edu/CAVE/publications/pdfs/Garg_TOG06.pdf); this implementation uses inexpensive analytic streaks rather than their measured texture database. Z31's [windshield water](./windshield-rain.md) refracts current beauty/weather targets in a separate reduced-resolution pass.
+
+Verification: `npm test`, `npm run build`, `node tests/atmosphere.mjs`, and `node tests/cinematic-browser.mjs`. With Vite running at `http://127.0.0.1:5199`, `node tests/rain-gpu-browser.mjs` exercises native WebGPU and WebGL2 on a roof-and-ramp fixture. Override that fixture server using `RAIN_TEST_URL`.
 
 Tuning guide:
 

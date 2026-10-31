@@ -1,0 +1,3859 @@
+{
+  "testedAt": "2026-10-31T01:51:17.620Z",
+  "url": "http://127.0.0.1:5196/?drive=nsane",
+  "samples": [
+    {
+      "at": 39455.60000002384,
+      "speed": 6.34213110446193,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 0,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 0.72,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.0634213110446193,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.704238983229592,
+          "wet": 0.8762111368277632,
+          "rpm": 1027.3431130740153,
+          "running": true,
+          "coast": false,
+          "firingHz": 51.36715565370076,
+          "engine": 0.030847922924280315,
+          "engineCutoff": 265.55700895759054,
+          "intake": 0.00047243509745471487,
+          "transmission": 0,
+          "tire": 0.004584032358609563,
+          "tireCutoff": 2335.554245062117,
+          "wind": 0.00010433382244376307,
+          "windCutoff": 658.8385088879292,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.02394412542980613,
+          "roofRain": 0.0176059745807398,
+          "exteriorRain": 0.004225433899377552,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 1.4248100000000163,
+          "events": {
+            "puddles": 0,
+            "wiperSwishes": 0,
+            "switches": 2,
+            "roofTaps": 2,
+            "exteriorEvents": 0
+          }
+        },
+        "vibe": {
+          "status": "analyzing",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": null,
+          "confidence": 0,
+          "time": 0.688924,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0,
+          "beatIndex": -1,
+          "beatElapsed": null,
+          "analysisStatus": "analyzing",
+          "requested": true,
+          "error": null,
+          "beatCount": 0,
+          "analysisDuration": 0
+        }
+      },
+      "energy": 0.7568627450980392,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 1,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 33.299999999995634,
+        "p95": 9699.8,
+        "sampleCount": 24,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.028640141372900635
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 41484.299999952316,
+      "speed": 29.586650343146882,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 0,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 2.749333,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.2958665034314688,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.5403124800937317,
+          "wet": 0.8660510069652906,
+          "rpm": 1933.8793633827283,
+          "running": true,
+          "coast": false,
+          "firingHz": 96.69396816913641,
+          "engine": 0.03253149024628221,
+          "engineCutoff": 297.2857777183955,
+          "intake": 0.000607439265192997,
+          "transmission": 0,
+          "tire": 0.016851113400192762,
+          "tireCutoff": 2947.916069712902,
+          "wind": 0.0014778386591942367,
+          "windCutoff": 785.9428877455839,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.01837062432318688,
+          "roofRain": 0.013507812002343293,
+          "exteriorRain": 0.00324187488056239,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 5.382890000000017,
+          "events": {
+            "puddles": 0,
+            "wiperSwishes": 2,
+            "switches": 2,
+            "roofTaps": 8,
+            "exteriorEvents": 0
+          }
+        },
+        "vibe": {
+          "status": "analyzing",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": null,
+          "confidence": 0,
+          "time": 2.73734,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0,
+          "beatIndex": -1,
+          "beatElapsed": null,
+          "analysisStatus": "analyzing",
+          "requested": true,
+          "error": null,
+          "beatCount": 0,
+          "analysisDuration": 0
+        }
+      },
+      "energy": 0.7843137254901961,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 26,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "sampleCount": 144,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.07656902451144398
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 44139.89999997616,
+      "speed": 34.20642874009968,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 0,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 5.4,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3420642874009968,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.4144640347807509,
+          "wet": 0.8549990606803656,
+          "rpm": 2114.0507208638874,
+          "running": true,
+          "coast": false,
+          "firingHz": 105.70253604319437,
+          "engine": 0.032866094195890073,
+          "engineCutoff": 303.59177523023607,
+          "intake": 0.0006342709381224989,
+          "transmission": 0,
+          "tire": 0.018911913736383276,
+          "tireCutoff": 3056.07216700324,
+          "wind": 0.001937682811499344,
+          "windCutoff": 825.1557612544916,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.01409177718254553,
+          "roofRain": 0.010361600869518773,
+          "exteriorRain": 0.0024867842086845056,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 9.943080000000013,
+          "events": {
+            "puddles": 0,
+            "wiperSwishes": 3,
+            "switches": 2,
+            "roofTaps": 15,
+            "exteriorEvents": 0
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 5.378667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.2136946022759992,
+          "energy": 0.5719073511952162,
+          "beatIndex": 9,
+          "beatElapsed": 0.20061695880126962,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.861764705882353,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 55,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 33.400000000001455,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.09481509389925283
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 46628.89999997616,
+      "speed": 34.88365692835206,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 0,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 7.890667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3488365692835206,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.3360715038722978,
+          "wet": 0.8446994229064296,
+          "rpm": 2140.4626202057307,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.02313101028653,
+          "engine": 0.032915144866096355,
+          "engineCutoff": 304.51619170720056,
+          "intake": 0.0006382042794398687,
+          "transmission": 0,
+          "tire": 0.01908664070489841,
+          "tireCutoff": 3058.90787142515,
+          "wind": 0.0019674395547270578,
+          "windCutoff": 803.7146268719472,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.011426431131658126,
+          "roofRain": 0.008401787596807445,
+          "exteriorRain": 0.0020164290232337866,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 14.50308000000004,
+          "events": {
+            "puddles": 2,
+            "wiperSwishes": 5,
+            "switches": 2,
+            "roofTaps": 20,
+            "exteriorEvents": 0
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 7.789333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.6445913657023651,
+          "energy": 0.637733997969389,
+          "beatIndex": 13,
+          "beatElapsed": 0.05708803158569342,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9225490196078432,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 84,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 33.400000000001455,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.13638158249738913
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 48661.89999997616,
+      "speed": 34.97802680414154,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 0,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 9.929678,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.34978026804141543,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2932949987610632,
+          "wet": 0.8363314121559976,
+          "rpm": 2144.1430453615203,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.20715226807602,
+          "engine": 0.03292197994138568,
+          "engineCutoff": 304.6450065876532,
+          "intake": 0.000638752379678454,
+          "transmission": 0,
+          "tire": 0.019014020894677075,
+          "tireCutoff": 3048.903841945818,
+          "wind": 0.0018766626865033714,
+          "windCutoff": 741.109608684855,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.009972029957876149,
+          "roofRain": 0.00733237496902658,
+          "exteriorRain": 0.0017597699925663791,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 18.461540000000046,
+          "events": {
+            "puddles": 3,
+            "wiperSwishes": 6,
+            "switches": 2,
+            "roofTaps": 24,
+            "exteriorEvents": 0
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 9.909333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.10238492850813913,
+          "energy": 0.6833903143053055,
+          "beatIndex": 16,
+          "beatElapsed": 0.29627204876709,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9362745098039216,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 109,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 33.400000000001455,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.08316194935958955
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 50715.89999997616,
+      "speed": 34.995793532000974,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 11.970667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.34995793532000974,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2660988777104048,
+          "wet": 0.8285162594968037,
+          "rpm": 2144.835947748038,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.2417973874019,
+          "engine": 0.0329232667601035,
+          "engineCutoff": 304.66925817118135,
+          "intake": 0.0006388555688338615,
+          "transmission": 0,
+          "tire": 0.018913379505919155,
+          "tireCutoff": 3037.660814609232,
+          "wind": 0.0017456339289193981,
+          "windCutoff": 657.8027179572532,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.009047361842153764,
+          "roofRain": 0.00665247194276012,
+          "exteriorRain": 0.0015965932662624289,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 22.38789000000004,
+          "events": {
+            "puddles": 4,
+            "wiperSwishes": 7,
+            "switches": 2,
+            "roofTaps": 28,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 11.959664,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.02779292568602101,
+          "energy": 0.6953222369384766,
+          "beatIndex": 19,
+          "beatElapsed": 0.4657865891113282,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9450980392156862,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 133,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 33.39999999999418,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.0654653680493398
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 52738.89999997616,
+      "speed": 34.99916193252237,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 13.989333,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3499916193252237,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.24934277768790553,
+          "wet": 0.8213218625596109,
+          "rpm": 2144.9673153683725,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.24836576841862,
+          "engine": 0.032923510728541265,
+          "engineCutoff": 304.6738560378931,
+          "intake": 0.00063887513250409,
+          "transmission": 0,
+          "tire": 0.018814714275453264,
+          "tireCutoff": 3026.9601660175204,
+          "wind": 0.0016232698642890484,
+          "windCutoff": 580.7657566337646,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.008477654441388788,
+          "roofRain": 0.006233569442197638,
+          "exteriorRain": 0.0014960566661274331,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 26.219430000000017,
+          "events": {
+            "puddles": 5,
+            "wiperSwishes": 8,
+            "switches": 2,
+            "roofTaps": 32,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 13.977453,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0.7143877724736929,
+          "beatIndex": 22,
+          "beatElapsed": 0.5795390671997076,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9294117647058824,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 158,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.900000000001455,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.14390670629310262
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 54775.10000002384,
+      "speed": 34.999833042611776,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 16.029333,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3499983304261178,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.23905032738430795,
+          "wet": 0.8145250852565065,
+          "rpm": 2144.9934886618594,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.24967443309296,
+          "engine": 0.03292355933608631,
+          "engineCutoff": 304.6747721031651,
+          "intake": 0.0006388790303114892,
+          "transmission": 0,
+          "tire": 0.018720345338806527,
+          "tireCutoff": 3016.7831200352775,
+          "wind": 0.0015434198837124872,
+          "windCutoff": 530.5774324973388,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.008127711131066471,
+          "roofRain": 0.005976258184607699,
+          "exteriorRain": 0.0014343019643058477,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 30.05116,
+          "events": {
+            "puddles": 5,
+            "wiperSwishes": 10,
+            "switches": 2,
+            "roofTaps": 35,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 16,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.9888967754475636,
+          "energy": 0.872642457485199,
+          "beatIndex": 26,
+          "beatElapsed": 0.0014514923095703125,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.953921568627451,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 182,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.0966311199696834
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 56807.700000047684,
+      "speed": 34.99996760841655,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 18.058667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3499996760841655,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.23297171424205027,
+          "wet": 0.8079973894637321,
+          "rpm": 2144.9987367282456,
+          "running": true,
+          "coast": false,
+          "firingHz": 107.24993683641227,
+          "engine": 0.032923569082495316,
+          "engineCutoff": 304.6749557854886,
+          "intake": 0.0006388798118696833,
+          "transmission": 0,
+          "tire": 0.018629478793745075,
+          "tireCutoff": 3006.995209622845,
+          "wind": 0.0015280329528784464,
+          "windCutoff": 520.9063708710225,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.00792103828422971,
+          "roofRain": 0.005824292856051257,
+          "exteriorRain": 0.0013978302854523016,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 33.9457800000001,
+          "events": {
+            "puddles": 5,
+            "wiperSwishes": 11,
+            "switches": 2,
+            "roofTaps": 38,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 18.04,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.17007864148937868,
+          "energy": 0.8684834349155426,
+          "beatIndex": 29,
+          "beatElapsed": 0.23029426574706946,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9627450980392157,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 206,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 33.200000000004366,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.12248920361898183
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 58831.200000047684,
+      "speed": 36.69260832990881,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 20.089002,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3669260832990881,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.229803206333249,
+          "wet": 0.8019254778397888,
+          "rpm": 2211.0117248664437,
+          "running": true,
+          "coast": false,
+          "firingHz": 110.55058624332219,
+          "engine": 0.033046164631894824,
+          "engineCutoff": 306.98541037032555,
+          "intake": 0.0006487106691801102,
+          "transmission": 0,
+          "tire": 0.019304510572045405,
+          "tireCutoff": 3043.588641667221,
+          "wind": 0.0017052055595786551,
+          "windCutoff": 551.8964353369076,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007813309015330467,
+          "roofRain": 0.005745080158331225,
+          "exteriorRain": 0.001378819237999494,
+          "ambience": 0.016,
+          "sea": 0.00791806332106801,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 37.77732000000034,
+          "events": {
+            "puddles": 5,
+            "wiperSwishes": 12,
+            "switches": 2,
+            "roofTaps": 42,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 20.058667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.0704202372472293,
+          "energy": 0.725476406069994,
+          "beatIndex": 32,
+          "beatElapsed": 0.3449256975097654,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9647058823529412,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 231,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.10047197106863359
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 60853.299999952316,
+      "speed": 39.34980316336092,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 22.109333,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3934980316336092,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22813703723971654,
+          "wet": 0.7961238767761148,
+          "rpm": 2314.6423233710757,
+          "running": true,
+          "coast": false,
+          "firingHz": 115.73211616855379,
+          "engine": 0.03323862145768914,
+          "engineCutoff": 310.61248131798766,
+          "intake": 0.0006641436567728003,
+          "transmission": 0,
+          "tire": 0.020397244715208453,
+          "tireCutoff": 3106.6305005749173,
+          "wind": 0.002026082183800139,
+          "windCutoff": 610.0720521380799,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007756659266150363,
+          "roofRain": 0.005703425930992914,
+          "exteriorRain": 0.0013688222234382993,
+          "ambience": 0.016,
+          "sea": 0.009329253469363193,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 41.64059000000058,
+          "events": {
+            "puddles": 6,
+            "wiperSwishes": 13,
+            "switches": 2,
+            "roofTaps": 46,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 22.090667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.02631499424115935,
+          "energy": 0.4318489302834869,
+          "beatIndex": 35,
+          "beatElapsed": 0.47289012927246077,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9656862745098039,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 255,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.06820086532640242
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 62874.10000002384,
+      "speed": 39.870469659581296,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 24.130667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.398704696595813,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2272555236913559,
+          "wet": 0.7906623468279464,
+          "rpm": 2334.9483167236704,
+          "running": true,
+          "coast": false,
+          "firingHz": 116.74741583618352,
+          "engine": 0.033276332588201105,
+          "engineCutoff": 311.32319108532846,
+          "intake": 0.0006671676877828481,
+          "transmission": 0,
+          "tire": 0.020541439741830952,
+          "tireCutoff": 3112.4962010506147,
+          "wind": 0.002192805966424771,
+          "windCutoff": 672.0315696852534,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007726687805506101,
+          "roofRain": 0.005681388092283898,
+          "exteriorRain": 0.0013635331421481354,
+          "ambience": 0.016,
+          "sea": 0.009985817426638902,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 45.47232000000081,
+          "events": {
+            "puddles": 6,
+            "wiperSwishes": 14,
+            "switches": 2,
+            "roofTaps": 50,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 24.109333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0.49633020200967787,
+          "beatIndex": 38,
+          "beatElapsed": 0.6107387159423823,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9656862745098039,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 279,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.07151549993816309
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 64888.89999997616,
+      "speed": 39.974193274334965,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 26.138667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.3997419327433496,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2268664948112416,
+          "wet": 0.7854768694747978,
+          "rpm": 2338.9935376990634,
+          "running": true,
+          "coast": false,
+          "firingHz": 116.94967688495316,
+          "engine": 0.033283845141441115,
+          "engineCutoff": 311.4647738194672,
+          "intake": 0.0006677701145373374,
+          "transmission": 0,
+          "tire": 0.02050598522714137,
+          "tireCutoff": 3107.5185226192407,
+          "wind": 0.002286805876332482,
+          "windCutoff": 714.6978952774389,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007713460823582215,
+          "roofRain": 0.00567166237028104,
+          "exteriorRain": 0.0013611989688674497,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 49.30386000000105,
+          "events": {
+            "puddles": 7,
+            "wiperSwishes": 16,
+            "switches": 2,
+            "roofTaps": 53,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 26.130667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.5493298241350086,
+          "energy": 0.6202575452928544,
+          "beatIndex": 42,
+          "beatElapsed": 0.07787731188964742,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9558823529411765,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 303,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.09635803834891601
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 66930.20000004768,
+      "speed": 43.915725889251426,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 28.186814,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4391572588925143,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2267853125011753,
+          "wet": 0.7805522450764245,
+          "rpm": 2492.7133096808057,
+          "running": true,
+          "coast": false,
+          "firingHz": 124.63566548404029,
+          "engine": 0.03356932471797864,
+          "engineCutoff": 316.8449658388282,
+          "intake": 0.0006906625359647722,
+          "transmission": 0,
+          "tire": 0.022129180784705597,
+          "tireCutoff": 3206.5529666244256,
+          "wind": 0.0026857643279713135,
+          "windCutoff": 721.2294270759495,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007710700625039961,
+          "roofRain": 0.005669632812529383,
+          "exteriorRain": 0.001360711875007052,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 53.13559000000128,
+          "events": {
+            "puddles": 9,
+            "wiperSwishes": 17,
+            "switches": 2,
+            "roofTaps": 57,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 28.16,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.17525757903962128,
+          "energy": 0.5292468333244323,
+          "beatIndex": 45,
+          "beatElapsed": 0.22639480590820327,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.95,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 328,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.05992313265120206
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 68947.79999995232,
+      "speed": 44.77812680616651,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 30.2,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4477812680616651,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22688623559510993,
+          "wet": 0.775950695505285,
+          "rpm": 2526.346945440494,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.3173472720247,
+          "engine": 0.033631787184389486,
+          "engineCutoff": 318.0221430904173,
+          "intake": 0.0006956713604902151,
+          "transmission": 0,
+          "tire": 0.022418991363714613,
+          "tireCutoff": 3222.935467024424,
+          "wind": 0.00269391949360412,
+          "windCutoff": 688.0058008790106,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007714132010233738,
+          "roofRain": 0.005672155889877749,
+          "exteriorRain": 0.0013613174135706596,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 56.90367000000148,
+          "events": {
+            "puddles": 10,
+            "wiperSwishes": 18,
+            "switches": 2,
+            "roofTaps": 61,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 30.189333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.06684958166644156,
+          "energy": 0.5736518108879328,
+          "beatIndex": 48,
+          "beatElapsed": 0.35169033032226693,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9598039215686275,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 351,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.14411738555110878
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 70951.89999997616,
+      "speed": 44.95520457472867,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 32.210266,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4495520457472867,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22709044443357942,
+          "wet": 0.7715398623730428,
+          "rpm": 2533.252978414418,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.6626489207209,
+          "engine": 0.0336446126741982,
+          "engineCutoff": 318.2638542445046,
+          "intake": 0.000696699828170024,
+          "transmission": 0,
+          "tire": 0.022418319133666743,
+          "tireCutoff": 3221.1003170772383,
+          "wind": 0.002556743534433667,
+          "windCutoff": 623.6814599400691,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007721075110741701,
+          "roofRain": 0.005677261110839486,
+          "exteriorRain": 0.0013625426666014765,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 60.70367000000172,
+          "events": {
+            "puddles": 11,
+            "wiperSwishes": 19,
+            "switches": 3,
+            "roofTaps": 64,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 32.189333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.026726116825811382,
+          "energy": 0.5100371948283912,
+          "beatIndex": 51,
+          "beatElapsed": 0.47087482434081807,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9568627450980393,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 375,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 139,
+        "completed": 139,
+        "lastCompletedAt": 39421.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.07717908421025056
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 72991.60000002384,
+      "speed": 44.99119371192995,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 34.249775,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4499119371192995,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2273505969962608,
+          "wet": 0.7672798052527127,
+          "rpm": 2534.656554765268,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.73282773826341,
+          "engine": 0.03364721931599264,
+          "engineCutoff": 318.3129794167844,
+          "intake": 0.0006969088530788891,
+          "transmission": 0,
+          "tire": 0.02236011295563757,
+          "tireCutoff": 3215.681938101178,
+          "wind": 0.0023744334587612655,
+          "windCutoff": 546.6121636174203,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007729920297872868,
+          "roofRain": 0.00568376492490652,
+          "exteriorRain": 0.0013641035819775649,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 64.56694000000192,
+          "events": {
+            "puddles": 12,
+            "wiperSwishes": 21,
+            "switches": 3,
+            "roofTaps": 69,
+            "exteriorEvents": 1
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 34.228758,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0.5499333705291748,
+          "beatIndex": 54,
+          "beatElapsed": 0.6062642561035148,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9705882352941176,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 400,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.09762503285229779
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 75007.5,
+      "speed": 44.99824549630908,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 36.258667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4499824549630908,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2276271373207263,
+          "wet": 0.7632664692422827,
+          "rpm": 2534.931574356054,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.7465787178027,
+          "engine": 0.03364773006666125,
+          "engineCutoff": 318.3226051024619,
+          "intake": 0.0006969498098425631,
+          "transmission": 0,
+          "tire": 0.022293876805736582,
+          "tireCutoff": 3209.8523322637693,
+          "wind": 0.0022218326905375373,
+          "windCutoff": 483.03726325124217,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007739322668904695,
+          "roofRain": 0.005690678433018158,
+          "exteriorRain": 0.001365762823924358,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 68.39848000000175,
+          "events": {
+            "puddles": 13,
+            "wiperSwishes": 22,
+            "switches": 3,
+            "roofTaps": 73,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 36.248337,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.4820279461855822,
+          "energy": 0.6511698294805289,
+          "beatIndex": 58,
+          "beatElapsed": 0.09486791430663999,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9872549019607844,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 424,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.0804233954362721
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 77035,
+      "speed": 44.99965508386563,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 38.290667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4499965508386563,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22790369895585136,
+          "wet": 0.7594223360053916,
+          "rpm": 2534.9865482707596,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.74932741353798,
+          "engine": 0.03364783216107427,
+          "engineCutoff": 318.3245291894766,
+          "intake": 0.0006969579967270916,
+          "transmission": 0,
+          "tire": 0.022228171692172186,
+          "tireCutoff": 3204.12419127246,
+          "wind": 0.0021487621129026094,
+          "windCutoff": 452.6713116455348,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.0077487257644989465,
+          "roofRain": 0.005697592473896285,
+          "exteriorRain": 0.0013674221937351081,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 72.26175000000168,
+          "events": {
+            "puddles": 13,
+            "wiperSwishes": 23,
+            "switches": 3,
+            "roofTaps": 76,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 38.278406,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.1828248932535286,
+          "energy": 0.4650097657039165,
+          "beatIndex": 61,
+          "beatElapsed": 0.22089943872069995,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9813725490196078,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 448,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.07874694462792786
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 79070.79999995232,
+      "speed": 44.999931281304214,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 40.329209,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4499993128130421,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2281636962011557,
+          "wet": 0.755800240146473,
+          "rpm": 2534.9973199708643,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.74986599854321,
+          "engine": 0.03364785216566018,
+          "engineCutoff": 318.3249061989803,
+          "intake": 0.0006969596008818148,
+          "transmission": 0,
+          "tire": 0.02216581802933479,
+          "tireCutoff": 3198.6985048149227,
+          "wind": 0.0021808730426755123,
+          "windCutoff": 465.9855522621677,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007757565670839295,
+          "roofRain": 0.005704092405028893,
+          "exteriorRain": 0.0013689821772069342,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 76.09329000000152,
+          "events": {
+            "puddles": 14,
+            "wiperSwishes": 24,
+            "switches": 3,
+            "roofTaps": 80,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 40.298667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.07477416013684215,
+          "energy": 0.5948924658329487,
+          "beatIndex": 64,
+          "beatElapsed": 0.33712677783203304,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9754901960784313,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 473,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.08468125178034319
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 81081.79999995232,
+      "speed": 44.99998649065999,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 42.338667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.44999986490659993,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22840490698152702,
+          "wet": 0.7523303431268561,
+          "rpm": 2534.9994731357397,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.74997365678698,
+          "engine": 0.033647856164394946,
+          "engineCutoff": 318.3249815597509,
+          "intake": 0.0006969599215377533,
+          "transmission": 0,
+          "tire": 0.02210599639873636,
+          "tireCutoff": 3193.495149938104,
+          "wind": 0.0023084947034340986,
+          "windCutoff": 518.9356085252315,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.0077657668373719195,
+          "roofRain": 0.005710122674538176,
+          "exteriorRain": 0.001370429441889162,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 79.95656000000137,
+          "events": {
+            "puddles": 15,
+            "wiperSwishes": 25,
+            "switches": 3,
+            "roofTaps": 84,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 42.329337,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0.5909231207875013,
+          "beatIndex": 67,
+          "beatElapsed": 0.5101994267578149,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9696078431372549,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 497,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.07361842468869519
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 83100.39999997616,
+      "speed": 44.99999730827757,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 44.359024,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.44999997308277573,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.2286206156895335,
+          "wet": 0.7490605984726711,
+          "rpm": 2534.9998950228255,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.74999475114127,
+          "engine": 0.03364785694789953,
+          "engineCutoff": 318.3249963257989,
+          "intake": 0.0006969599843664762,
+          "transmission": 0,
+          "tire": 0.02204960815318112,
+          "tireCutoff": 3188.590825032501,
+          "wind": 0.0024893261997005135,
+          "windCutoff": 593.964540163003,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.00777310093344414,
+          "roofRain": 0.005715515392238338,
+          "exteriorRain": 0.001371723694137201,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 83.7879100000012,
+          "events": {
+            "puddles": 15,
+            "wiperSwishes": 27,
+            "switches": 3,
+            "roofTaps": 88,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 44.338667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0,
+          "energy": 0.6239968354694844,
+          "beatIndex": 70,
+          "beatElapsed": 0.6387120134277353,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9852941176470589,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 521,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.10954242703104657
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 85112.60000002384,
+      "speed": 44.999999463762826,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 46.370667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.44999999463762824,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22881241916244413,
+          "wet": 0.7459526575240762,
+          "rpm": 2534.9999790867505,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.74999895433753,
+          "engine": 0.03364785710401825,
+          "engineCutoff": 318.32499926803627,
+          "intake": 0.0006969599968855344,
+          "transmission": 0,
+          "tire": 0.021996006888810427,
+          "tireCutoff": 3183.9289718077107,
+          "wind": 0.0026669522066959336,
+          "windCutoff": 667.6637655719022,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007779622251523101,
+          "roofRain": 0.0057203104790611034,
+          "exteriorRain": 0.0013728745149746647,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 87.61964000000111,
+          "events": {
+            "puddles": 17,
+            "wiperSwishes": 28,
+            "switches": 3,
+            "roofTaps": 93,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 46.36,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.30991429377051993,
+          "energy": 0.6679873442649842,
+          "beatIndex": 74,
+          "beatElapsed": 0.15228973388671818,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9833333333333333,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 545,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.08292245930159828
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 87131.39999997616,
+      "speed": 44.93656602232489,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 48.389207,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4493656602232489,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22898111333437393,
+          "wet": 0.7429988143155699,
+          "rpm": 2532.5260748706705,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.62630374353353,
+          "engine": 0.0336432627104741,
+          "engineCutoff": 318.23841262047347,
+          "intake": 0.000696591575457663,
+          "transmission": 0,
+          "tire": 0.02191876535064468,
+          "tireCutoff": 3177.785504076127,
+          "wind": 0.002779907377914993,
+          "windCutoff": 717.2180627450689,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007785357853368714,
+          "roofRain": 0.005724527833359349,
+          "exteriorRain": 0.0013738866800062435,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 91.45118000000092,
+          "events": {
+            "puddles": 18,
+            "wiperSwishes": 29,
+            "switches": 3,
+            "roofTaps": 96,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 48.377613,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.15466380650217162,
+          "energy": 0.6967716064236162,
+          "beatIndex": 77,
+          "beatElapsed": 0.24264519604491852,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9745098039215686,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 570,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.09670954739717783
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 89151.39999997616,
+      "speed": 44.78470193137642,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 50.410342,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.4478470193137642,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22912828865069873,
+          "wet": 0.74019102950007,
+          "rpm": 2526.60337532368,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.33016876618402,
+          "engine": 0.03363226341131541,
+          "engineCutoff": 318.0311181363288,
+          "intake": 0.0006957095488174342,
+          "transmission": 0,
+          "tire": 0.021807557259793987,
+          "tireCutoff": 3169.4734963972687,
+          "wind": 0.002790796262444177,
+          "windCutoff": 728.2475759179705,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007790361814123757,
+          "roofRain": 0.005728207216267468,
+          "exteriorRain": 0.0013747697319041925,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 95.2829100000008,
+          "events": {
+            "puddles": 20,
+            "wiperSwishes": 30,
+            "switches": 3,
+            "roofTaps": 100,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 50.389333,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.06755197599039127,
+          "energy": 0.6391056676968336,
+          "beatIndex": 80,
+          "beatElapsed": 0.3503315351562506,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9735294117647059,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 594,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.08314973550677805
+      ],
+      "contexts": [
+        "running"
+      ]
+    },
+    {
+      "at": 91163.60000002384,
+      "speed": 44.64408384112804,
+      "audio": {
+        "context": "running",
+        "recovery": {
+          "attempts": 1,
+          "pending": false,
+          "error": null
+        },
+        "source": "local file",
+        "title": "NSANE (REDUX)",
+        "mediaPaused": false,
+        "mediaTime": 52.418667,
+        "mediaDuration": 237.816,
+        "volume": 0.27,
+        "routedThroughHeadUnit": true,
+        "radioStations": 0,
+        "synthTapePlaying": false,
+        "error": false,
+        "decodeError": false,
+        "pending": false,
+        "soundscape": {
+          "synthesized": true,
+          "musicBusIsolated": true,
+          "layers": 12,
+          "speed": 0.44644083841128035,
+          "load": 0.22,
+          "open": 0,
+          "covered": false,
+          "rain": 0.22925586353369723,
+          "wet": 0.737522372893839,
+          "rpm": 2521.119269803993,
+          "running": true,
+          "coast": false,
+          "firingHz": 126.05596349019966,
+          "engine": 0.0336220786439217,
+          "engineCutoff": 317.83917444313977,
+          "intake": 0.0006948928389492715,
+          "transmission": 0,
+          "tire": 0.02170362531237957,
+          "tireCutoff": 3161.6738230512155,
+          "wind": 0.002708027889689075,
+          "windCutoff": 699.5249420737528,
+          "exteriorCutoff": 1450,
+          "glassRain": 0.007794699360145706,
+          "roofRain": 0.005731396588342431,
+          "exteriorRain": 0.0013755351812021835,
+          "ambience": 0.005,
+          "sea": 0,
+          "reverb": 0.005,
+          "pan": 0,
+          "wiperPhase": 99.11426000000064,
+          "events": {
+            "puddles": 21,
+            "wiperSwishes": 32,
+            "switches": 3,
+            "roofTaps": 103,
+            "exteriorEvents": 2
+          }
+        },
+        "vibe": {
+          "status": "ready",
+          "title": "NSANE (REDUX)",
+          "trackId": 0,
+          "bpm": 94.88,
+          "confidence": 0.72,
+          "time": 52.410667,
+          "duration": 237.816,
+          "playing": true,
+          "beat": 0.02291978464142291,
+          "energy": 0.5944053280172348,
+          "beatIndex": 83,
+          "beatElapsed": 0.49084812182616844,
+          "analysisStatus": "ready",
+          "requested": true,
+          "error": null,
+          "beatCount": 376,
+          "analysisDuration": 237.81596371882085
+        }
+      },
+      "energy": 0.9676470588235294,
+      "milkdrop": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Aderrasi - Kevlar Tunnel",
+        "presetKey": "tunnel",
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 618,
+        "resolution": [
+          256,
+          144
+        ],
+        "updateHz": 12,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "frame": {
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "sampleCount": 240,
+        "windowFrames": 240
+      },
+      "startup": {
+        "ready": true,
+        "readyMs": 38292,
+        "failed": false
+      },
+      "asyncCompile": {
+        "supported": true,
+        "enabled": true,
+        "pending": 0,
+        "linked": 143,
+        "completed": 143,
+        "lastCompletedAt": 72422.10000002384
+      },
+      "media": {
+        "readyState": 4,
+        "networkState": 1,
+        "buffered": [
+          [
+            0,
+            211.251
+          ]
+        ],
+        "error": null
+      },
+      "outputRms": [
+        0.10226907209920467
+      ],
+      "contexts": [
+        "running"
+      ]
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "limits": [
+    "Browser media clock and analyser verify playback; physical headset audibility is not measured."
+  ],
+  "readyMs": 38322,
+  "startup": {
+    "ready": true,
+    "readyMs": 38292,
+    "failed": false,
+    "stages": [
+      {
+        "message": "Loading cockpit and scene…",
+        "atMs": 0
+      },
+      {
+        "message": "Starting graphics…",
+        "atMs": 148
+      },
+      {
+        "message": "Preparing the cockpit…",
+        "atMs": 1292
+      },
+      {
+        "message": "Loading the road and scenery…",
+        "atMs": 1874
+      },
+      {
+        "message": "Preparing rain and wet roads…",
+        "atMs": 2157
+      },
+      {
+        "message": "Preparing the scene shaders…",
+        "atMs": 2198
+      }
+    ]
+  },
+  "interruptionRecovered": true,
+  "events": [
+    {
+      "type": "playing",
+      "time": 0,
+      "at": 38734.89999997616
+    }
+  ],
+  "continuity": {
+    "wallSeconds": 51.708,
+    "mediaSeconds": 51.698667,
+    "lagSeconds": 0.009332999999998037,
+    "maxSampleGapSeconds": 2.655600000023842,
+    "maxIntervalLagSeconds": 0.01301099999999833,
+    "presetKeys": [
+      "aurora",
+      "tunnel"
+    ],
+    "topSpeed": 44.999999463762826
+  }
+}

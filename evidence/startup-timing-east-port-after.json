@@ -1,0 +1,242 @@
+{
+  "scene": "east-port",
+  "readyMs": 23318,
+  "failure": null,
+  "errors": [],
+  "failedRequests": [],
+  "observation": {
+    "time": 23442.100000023842,
+    "long": [
+      {
+        "start": 133,
+        "ms": 1618
+      },
+      {
+        "start": 1850,
+        "ms": 284
+      },
+      {
+        "start": 2134,
+        "ms": 5203
+      },
+      {
+        "start": 7392,
+        "ms": 1183
+      }
+    ],
+    "gl": [
+      {
+        "name": "getProgramParameter",
+        "ms": 137,
+        "at": 228,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:340)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/main-BL0bJ4k2.js:1:168533)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 552,
+        "at": 631,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:340)\n    at ty._completeCompile (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:251:171)\n    at ty.createRenderPipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:241:59004)\n    at t.createRenderPipeline (http://127.0.0.1:5196/assets/main-BL0bJ4k2.js:1:168533)\n    at gP._getRenderPipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:98151)\n    at gP.getForRender (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:96939)\n    at gP.updateForRender (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:97774)\n    at UQ._renderObjectDirect (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:23136)\n    at UQ.renderObject (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:22073)\n    at UQ._renderObjects (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:19097)"
+      },
+      {
+        "name": "getProgramParameter",
+        "ms": 104,
+        "at": 1962,
+        "stack": "Error\n    at proto.<computed> [as getProgramParameter] (<anonymous>:5:340)\n    at ty.createComputePipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:253:357)\n    at gP._getComputePipeline (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:97947)\n    at gP.getForCompute (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:41:95920)\n    at UQ.compute (http://127.0.0.1:5196/assets/three-B_UJi9wt.js:52:14366)\n    at Nc (http://127.0.0.1:5196/assets/main-BL0bJ4k2.js:1:146685)\n    at Yc (http://127.0.0.1:5196/assets/main-BL0bJ4k2.js:1:159827)\n    at http://127.0.0.1:5196/assets/main-BL0bJ4k2.js:2:35500"
+      }
+    ],
+    "ready": true,
+    "calls": 174,
+    "compile": {
+      "supported": true,
+      "enabled": true,
+      "pending": 0,
+      "linked": 109,
+      "completed": 109,
+      "lastCompletedAt": 23288
+    },
+    "startup": {
+      "ready": true,
+      "readyMs": 23276,
+      "failed": false,
+      "stages": [
+        {
+          "message": "Loading cockpit and scene…",
+          "atMs": 0
+        },
+        {
+          "message": "Starting graphics…",
+          "atMs": 123
+        },
+        {
+          "message": "Preparing the cockpit…",
+          "atMs": 1170
+        },
+        {
+          "message": "Loading the road and scenery…",
+          "atMs": 1719
+        },
+        {
+          "message": "Preparing rain and wet roads…",
+          "atMs": 1915
+        },
+        {
+          "message": "Preparing the scene shaders…",
+          "atMs": 2092
+        }
+      ]
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "hot": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": -1,
+      "ms": 14711.79200000003
+    },
+    {
+      "function": "proto.<computed>",
+      "url": "",
+      "line": 4,
+      "ms": 1078.004999999998
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 1047.1850000000004
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": -1,
+      "ms": 926.7879999999998
+    },
+    {
+      "function": "updateTexture",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 240,
+      "ms": 373.33200000000005
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 40,
+      "ms": 358.72099999999995
+    },
+    {
+      "function": "P1",
+      "url": "http://127.0.0.1:5196/assets/cockpit-Dr7z0LnF.js",
+      "line": 1,
+      "ms": 228.87399999999988
+    },
+    {
+      "function": "setup",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 220.88299999999998
+    },
+    {
+      "function": "generate",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 202.38499999999996
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": -1,
+      "ms": 198.2849999999999
+    },
+    {
+      "function": "analyze",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 181.48499999999999
+    },
+    {
+      "function": "getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 179.80500000000004
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 47,
+      "ms": 167.362
+    },
+    {
+      "function": "_getChildren",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 163.85899999999998
+    },
+    {
+      "function": "build",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 28,
+      "ms": 153.49900000000005
+    },
+    {
+      "function": "getDataFromNode",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 147.616
+    },
+    {
+      "function": "getNodeType",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 119.97399999999999
+    },
+    {
+      "function": "setHashNode",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 103.67499999999998
+    },
+    {
+      "function": "generateNodeType",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 98.205
+    },
+    {
+      "function": "getNodeFromHash",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 95.81
+    },
+    {
+      "function": "_1",
+      "url": "http://127.0.0.1:5196/assets/cockpit-Dr7z0LnF.js",
+      "line": 1,
+      "ms": 85.638
+    },
+    {
+      "function": "getData",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 83.14099999999999
+    },
+    {
+      "function": "removeChain",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 42,
+      "ms": 80.294
+    },
+    {
+      "function": "n",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 60.03200000000001
+    },
+    {
+      "function": "pu",
+      "url": "http://127.0.0.1:5196/assets/three-B_UJi9wt.js",
+      "line": 15,
+      "ms": 58.851
+    }
+  ]
+}

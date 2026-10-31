@@ -13,7 +13,7 @@ export function createVibeDrive({onChange = () => {}} = {}) {
   let status = 'off', message = 'Tempo cruise off', lastState = null, previous = null;
   let savedTarget = null, target = null, desired = null, phrase = null, previousMediaTime = null;
   let source = null, trackId = null;
-  let frame = {}, published = '';
+  let frame = {}, published = '', authored = null;
 
   function diagnostics() {
     return {
@@ -23,6 +23,7 @@ export function createVibeDrive({onChange = () => {}} = {}) {
       beat: beatVisuals && frame.playing ? clamp(finite(frame.beat), 0, 1) : 0,
       energy: beatVisuals && frame.playing ? clamp(finite(frame.energy), 0, 1) : 0,
       trackId,
+      authoredProfile:active?authored?.profile??null:null,
     };
   }
   function publish() {
@@ -82,6 +83,9 @@ export function createVibeDrive({onChange = () => {}} = {}) {
   }
 
   function musicReady() {
+    // The authored cassette has a measured cue sheet, so it can direct pace
+    // while the generic beat analysis is still loading. Playback is required.
+    if(authored&&frame.playing)return null;
     if(frame.status === 'analyzing') return ['analyzing', 'Analyzing the song · ordinary cruise available'];
     if(!frame.playing) return ['paused', 'Play the loaded tape to follow the song'];
     if(frame.status !== 'ready') return ['unavailable', 'Song analysis unavailable · ordinary cruise available'];
@@ -97,6 +101,8 @@ export function createVibeDrive({onChange = () => {}} = {}) {
   function update(state, dt, input = {}, nextFrame = {}) {
     lastState = state;
     frame = nextFrame || {};
+    authored=state.songDrive?.active&&state.songDrive.profile==='nsane-redux'&&
+      state.source==='tape'&&frame.trackId===0&&Number.isFinite(state.songDrive.targetSpeed)?state.songDrive:null;
     const nextSource = `${state.source}:${state.tapeIndex}`;
     const nextTrack = frame.trackId ?? null;
     const changedSource = source !== null && source !== nextSource;
@@ -133,30 +139,31 @@ export function createVibeDrive({onChange = () => {}} = {}) {
       release(state);
       setStatus('waiting-for-cruise', 'Engage Cruise to follow the song');
     } else {
-      const seconds = clamp(finite(dt), 0, .05), limit = Math.min(MAX_SPEED, GEAR_TOP[state.gear]);
+      const seconds = clamp(finite(dt), 0, .05), limit = Math.min(authored?95:MAX_SPEED, GEAR_TOP[state.gear]);
       const energy = clamp(finite(frame.energy), 0, 1);
       // Eight bars at 4/4. Use media time so pauses and seeks do not drift away
       // from the song; target interpolation remains tied to the physics clock.
-      const phraseLength = clamp(32 * 60 / frame.bpm, 8, 32);
+      const phraseLength = clamp(32 * 60 / finite(frame.bpm,95), 8, 32);
       const mediaTime = Math.max(0, finite(frame.time)),nextPhrase = Math.floor(mediaTime / phraseLength);
       const mediaDelta = previousMediaTime === null ? 0 : mediaTime - previousMediaTime;
       const seekOrRepeat = mediaDelta < -.05 || mediaDelta > Math.max(.35, seconds * 4 + .05);
       if(!active) {
         savedTarget = finite(state.targetSpeed, 55);
         target = clamp(savedTarget, MIN_SPEED, limit);
-        desired = phraseSpeed(energy, frame.bpm, limit);
+        desired = authored?clamp(authored.targetSpeed,MIN_SPEED,limit):phraseSpeed(energy, frame.bpm, limit);
         phrase = nextPhrase; active = true;
-      } else if(nextPhrase !== phrase || seekOrRepeat) {
+      } else if(authored||nextPhrase !== phrase || seekOrRepeat) {
         // The audio envelope is already smoothed. Read this section's energy,
         // including after a seek/repeat, rather than delaying it by a phrase.
-        desired = phraseSpeed(energy, frame.bpm, limit);
+        desired = authored?clamp(authored.targetSpeed,MIN_SPEED,limit):phraseSpeed(energy, frame.bpm, limit);
         phrase = nextPhrase;
       }
       previousMediaTime = mediaTime;
-      const change = (desired - target) * (1 - Math.exp(-seconds / 8));
-      target = clamp(target + clamp(change, -seconds, seconds), MIN_SPEED, limit);
+      const change = (desired - target) * (1 - Math.exp(-seconds / (authored?3.5:8)));
+      const step=seconds*(authored?2.5:1);
+      target = clamp(target + clamp(change, -step, step), MIN_SPEED, limit);
       state.targetSpeed = target;
-      setStatus('active', 'Tempo cruise following the song · pedals override');
+      setStatus('active', authored?'NSANE passage pace · route limits and pedals override':'Tempo cruise following the song · pedals override');
     }
     snapshot(state);
     publish();

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08151d">
+    <meta name="description" content="A small, seated Midnight Coast drive for Meta Quest 3. Open in Quest Browser and enter VR.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308151d'/%3E%3Cpath d='M12 42L20 24h24l8 18M16 34h32M18 42h8m12 0h8' stroke='%239fe2cb' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+    <title>Midnight Coast / XR Lite</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <main class="panel" aria-label="Midnight Coast XR Lite controls">
+      <p class="eyebrow">MIDNIGHT / Z31 <span>QUEST 3 EDITION</span></p>
+      <h1>The long way home.</h1>
+      <p class="intro">A quiet drive through East Port, over the bay and back along the coast.</p>
+      <div class="actions">
+        <button id="enter-vr" disabled>Loading VR…</button>
+        <button id="start-drive" disabled>Start drive</button>
+        <button id="park" disabled>Park</button>
+      </div>
+      <p id="xr-status" role="status">Building the coast…</p>
+      <div class="options">
+        <label>Next junction
+          <select id="route"><option value="highway">Expressway &amp; coast</option><option value="city">Harbor streets</option><option value="mixed">Alternate each lap</option></select>
+        </label>
+        <label>Headset detail
+          <select id="detail"><option value="comfort">Comfort</option><option value="clear">Clearer</option></select>
+        </label>
+        <button id="share">Copy link</button>
+      </div>
+      <details>
+        <summary>How to drive</summary>
+        <p>Open this link in <strong>Quest Browser</strong>. Sit facing forward, enter VR, then point a controller at <strong>IGNITION</strong> and <strong>CRUISE</strong> and pull the trigger.</p>
+        <p>Either thumbstick drives and steers. Grip the steering wheel to turn it by hand; the right trigger accelerates and the left trigger brakes. Manual input takes over from cruise. A / X centers your seat. B / Y parks.</p>
+        <p>On desktop: Start drive follows the route. I starts the engine; W / S and A / D drive, C toggles cruise, Space parks, R centers the view. Drag the scene to look around.</p>
+        <p>Each person gets their own drive. Quest 3 performance still needs a headset check.</p>
+      </details>
+      <p class="readout"><span id="drive-status">Parked · East Port</span><span id="perf">XR Lite</span></p>
+      <p class="credit">An independent lightweight edition. <a href="./LICENSE.txt" target="_blank" rel="noopener">Credits &amp; license</a></p>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/xr-lite/main.js"></script>
+  </body>
+</html>

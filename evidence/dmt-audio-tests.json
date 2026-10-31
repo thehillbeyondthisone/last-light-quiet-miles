@@ -1,0 +1,230 @@
+{
+  "errors": [],
+  "checks": [
+    "offline rendering: ear separation, amplitude, fades, headroom, mute and hidden cleanup",
+    "DMT checkbox starts audible ambience with ignition and tape off; no autoplay before gesture",
+    "volume slider, global mute/unmute and independent stereo volume",
+    "independent audio switch releases sources; G fades with vision; repeated toggles share one context",
+    "emulated VR controller rays toggle ambience and adjust volume on the cabin accessory",
+    "saved preferences survive reload and desktop/settings controls stay synchronized"
+  ],
+  "render": {
+    "lazy": {
+      "active": false,
+      "built": false,
+      "volume": 0.5,
+      "targetGain": 0,
+      "carrierHz": [
+        250,
+        256
+      ],
+      "beatHz": 6,
+      "earSeparated": true,
+      "musicBusIsolated": true,
+      "sources": 0,
+      "fadingOut": false
+    },
+    "started": {
+      "active": false,
+      "built": true,
+      "volume": 0.5,
+      "targetGain": 0.5,
+      "carrierHz": [
+        250,
+        256
+      ],
+      "beatHz": 6,
+      "earSeparated": true,
+      "musicBusIsolated": true,
+      "sources": 12,
+      "fadingOut": false
+    },
+    "left250": 0.0157540323517253,
+    "left256": 0.0001184417674584194,
+    "right250": 0.0003585907296165911,
+    "right256": 0.015853041885949958,
+    "quieter250": 0.004306189429270358,
+    "on": {
+      "rms": 0.01751342963731372,
+      "peak": 0.05786551907658577
+    },
+    "tail": {
+      "rms": 0.000004431679448720649,
+      "peak": 0.000021666442989953794
+    },
+    "whole": {
+      "rms": 0.009872234519059279,
+      "peak": 0.06259280443191528
+    },
+    "muted": {
+      "active": false,
+      "built": false,
+      "volume": 0.4,
+      "targetGain": 0,
+      "carrierHz": [
+        250,
+        256
+      ],
+      "beatHz": 6,
+      "earSeparated": true,
+      "musicBusIsolated": true,
+      "sources": 0,
+      "fadingOut": false
+    },
+    "hidden": {
+      "active": false,
+      "built": false,
+      "volume": 0.4,
+      "targetGain": 0,
+      "carrierHz": [
+        250,
+        256
+      ],
+      "beatHz": 6,
+      "earSeparated": true,
+      "musicBusIsolated": true,
+      "sources": 0,
+      "fadingOut": false
+    }
+  },
+  "controllerRays": [
+    {
+      "expected": "dmtAudio",
+      "hits": [
+        {
+          "action": "dmtAudio",
+          "distance": 0.23591867561517565
+        }
+      ]
+    },
+    {
+      "expected": "dmtAudio",
+      "hits": [
+        {
+          "action": "dmtAudio",
+          "distance": 0.23591867561517565
+        }
+      ]
+    },
+    {
+      "expected": "dmtQuieter",
+      "hits": [
+        {
+          "action": "dmtQuieter",
+          "distance": 0.23591867561517565
+        }
+      ]
+    },
+    {
+      "expected": "dmtLouder",
+      "hits": [
+        {
+          "action": "dmtLouder",
+          "distance": 0.23591867022077728
+        }
+      ]
+    },
+    {
+      "expected": "journeyRoute",
+      "hits": [
+        {
+          "action": "journeyRoute",
+          "distance": 0.23387793469236118
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "context": "running",
+    "recovery": {
+      "attempts": 0,
+      "pending": false,
+      "error": null
+    },
+    "source": "local file",
+    "title": "NSANE (REDUX)",
+    "mediaPaused": true,
+    "mediaTime": 0,
+    "mediaDuration": 237.816,
+    "volume": 0.27,
+    "routedThroughHeadUnit": true,
+    "radioStations": 0,
+    "synthTapePlaying": false,
+    "error": false,
+    "decodeError": false,
+    "pending": false,
+    "soundscape": {
+      "synthesized": true,
+      "musicBusIsolated": true,
+      "layers": 12,
+      "speed": 0,
+      "load": 0,
+      "open": 0,
+      "covered": false,
+      "rain": 0.8208735778352996,
+      "wet": 0.8805182179788805,
+      "rpm": 0,
+      "running": false,
+      "coast": false,
+      "firingHz": 0,
+      "engine": 0,
+      "engineCutoff": 135,
+      "intake": 0,
+      "transmission": 0,
+      "tire": 0,
+      "tireCutoff": 2170.7773269683207,
+      "wind": 0,
+      "windCutoff": 695.6444631077176,
+      "exteriorCutoff": 1450,
+      "glassRain": 0.02790970164640019,
+      "roofRain": 0.02052183944588249,
+      "exteriorRain": 0.004925241467011798,
+      "ambience": 0.005,
+      "sea": 0,
+      "reverb": 0.005,
+      "pan": 0,
+      "wiperPhase": 0,
+      "events": {
+        "puddles": 0,
+        "wiperSwishes": 0,
+        "switches": 0,
+        "roofTaps": 2,
+        "exteriorEvents": 0
+      }
+    },
+    "dmtSoundscape": {
+      "active": true,
+      "built": true,
+      "volume": 0.99,
+      "targetGain": 0.99,
+      "carrierHz": [
+        250,
+        256
+      ],
+      "beatHz": 6,
+      "earSeparated": true,
+      "musicBusIsolated": true,
+      "sources": 12,
+      "fadingOut": false
+    },
+    "vibe": {
+      "status": "idle",
+      "title": "NSANE (REDUX)",
+      "trackId": 0,
+      "bpm": null,
+      "confidence": 0,
+      "time": 0,
+      "duration": 237.816,
+      "playing": false,
+      "beat": 0,
+      "energy": 0,
+      "beatIndex": -1,
+      "beatElapsed": null,
+      "analysisStatus": "idle",
+      "requested": false,
+      "error": null,
+      "beatCount": 0,
+      "analysisDuration": 0
+    }
+  }
+}

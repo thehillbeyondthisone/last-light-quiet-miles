@@ -1,12 +1,15 @@
 import * as THREE from "three/webgpu";
 import {
   Fn,
+  attribute,
   cameraIndex,
   float,
   mix,
+  sin,
   normalMap,
   positionWorld,
   rangeFogFactor,
+  saturation,
   screenUV,
   texture,
   uniform,
@@ -56,6 +59,10 @@ export function createGround(scene, {
   textures = {},
   projectiveReflection = false,
   stereoReflection = null,
+  roadDetail = false,
+  roadSurfaceAttributes = false,
+  fadeSurface = true,
+  roadSaturation = 1,
 } = {}) {
   const textureLoader = new THREE.TextureLoader();
 
@@ -98,6 +105,7 @@ export function createGround(scene, {
   const uRippleNormalStrength = uniform(rippleNormalStrength);
   const uReflectionProjection = uniform(new THREE.Matrix4());
   const uStereoReflection = uniform(0);
+  const uWetness = uniform(0.88);
 
   const getRipples = createRainRipples({ uTime, uRippleSpeed });
 
@@ -106,12 +114,31 @@ export function createGround(scene, {
   const roughness = texture(roughnessMap, tiledUV).r;
   const albedo = texture(albedoMap, tiledUV);
   const normalSample = texture(normalMapTex, tiledUV);
+  // Broad standing water, repaired patches and drained tire tracks modulate the
+  // existing PBR/planar surface. This is a material graph, not another pass.
+  const surface = roadSurfaceAttributes ? attribute('surfaceUV', 'vec2') : tiledUV.mul(2.05);
+  const broad = sin(surface.x.mul(.7).add(sin(surface.y.mul(.09)).mul(2.1)))
+    .mul(sin(surface.y.mul(.31).add(surface.x.mul(.19)))).mul(.5).add(.5);
+  const patchCell = surface.mul(.12).fract();
+  const patch = patchCell.x.smoothstep(.06,.13).mul(patchCell.x.oneMinus().smoothstep(.06,.13))
+    .mul(patchCell.y.smoothstep(.06,.12)).mul(patchCell.y.oneMinus().smoothstep(.10,.17));
+  const wheelTrack = surface.x.abs().sub(.76).abs().smoothstep(.18,.48).oneMinus();
+  const covered = roadSurfaceAttributes ? attribute('surfaceProfile','vec2').y : float(0);
+  const localWet = uWetness.mul(mix(1,.32,covered));
+  const pool = broad.smoothstep(.41,.8).mul(localWet).mul(wheelTrack.mul(.62).oneMinus());
+  const roadRoughness = mix(.66,.09,pool).add(roughness.mul(.12)).add(patch.mul(.07)).min(.9);
+  const surfaceRoughness = roadDetail ? roadRoughness : roughness.mul(uRoughnessScale);
   const rippleSample = getRipples(positionWorld.xz.mul(uRippleScale));
+  // Capillary waves show in standing water. Rough drained asphalt and covered
+  // road keep their texture instead of wobbling like a continuous swimming pool.
+  const rippleSurface = roadDetail ? pool.smoothstep(.10, .62).mul(localWet).mul(mix(1, .08, covered)) : float(1);
   const rippleReflectionOffset = rippleSample.xy
     .mul(uRippleAmount)
+    .mul(rippleSurface)
     .mul(uRippleStrength);
   const rippleNormalOffset = rippleSample.xy
     .mul(uRippleAmount)
+    .mul(rippleSurface)
     .mul(uRippleNormalStrength);
   const perturbedNormalSample = vec4(
     normalSample.xy.add(rippleNormalOffset),
@@ -136,17 +163,20 @@ export function createGround(scene, {
   }
 
   const material = new THREE.MeshStandardNodeMaterial();
-  material.transparent = true;
+  // Long drivable roads remain solid up to the scene fog. The original alley
+  // ground still fades at its perimeter; reflection attenuation stays separate.
+  material.transparent = fadeSurface;
   material.depthWrite = true;
   material.metalness = 0;
-  material.roughnessNode = roughness.mul(uRoughnessScale);
+  material.roughnessNode = surfaceRoughness;
   material.normalNode = normalMap(perturbedNormalSample.xyz);
   material.colorNode = Fn(() => {
-    const opacity = rangeFogFactor(uFogNear, uFogFar).oneMinus();
-    return vec4(albedo.rgb, opacity);
+    const opacity = fadeSurface ? rangeFogFactor(uFogNear, uFogFar).oneMinus() : float(1);
+    const pigment = roadDetail ? saturation(albedo.rgb, roadSaturation).mul(mix(.82,.48,pool)).mul(patch.mul(.12).oneMinus()) : albedo.rgb;
+    return vec4(pigment, opacity);
   })();
   material.emissiveNode = Fn(() => {
-    const wetness = roughness.oneMinus();
+    const wetness = roadDetail ? pool.mul(.78).add(localWet.mul(.10)) : roughness.oneMinus();
     const opacity = rangeFogFactor(uFogNear, uFogFar).oneMinus();
     return reflectionTex.rgb
       .mul(wetness)
@@ -326,6 +356,7 @@ export function createGround(scene, {
       rippleNormalStrength: uRippleNormalStrength,
       reflectionProjection: uReflectionProjection,
       stereoReflection: uStereoReflection,
+      roadWetness: uWetness,
     },
     update,
     setRippleAmount,

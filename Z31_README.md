@@ -4,13 +4,276 @@ Relocated on 7 October 2026 to C:\Users\fillt\source\repos\threejs-conference-z3
 
 # Z31 in the original Threejs-Punk city
 
+## Spatial atmosphere and NSANE pace · 31 October 2026
+
+**Settings → Light and architecture** controls local illuminated mist and solid,
+bevelled facade layers that open into nested chambers. The layers have physical
+lighting, depth and stereo parallax; **G** develops them with the shared DMT
+journey. Original building batches remain intact behind the added layers.
+Satin materials and distance-faded relief keep small highlights calmer at speed.
+The mist approximates local scattering with two bounded instanced draws; it does
+not add volumetric shadows. Both systems retain distance/Reduced-effects budgets
+and stay outside the rain collision height texture.
+
+NSANE uses authored 74–95 km/h passage targets instead of the generic tempo
+mapping, with a faster route pace that retains curvature/braking/collision
+preview. The real local playback check reached about 90 km/h over a continuous
+60-second segment. Desktop starts with restrained peripheral speed blur; the
+dashboard remains sharp and blur switches off in XR. The song's settings are
+session-only. **Follow this song's direction** controls its authored treatment.
+
+See [spatial atmosphere](docs/techniques/spatial-atmosphere.md) for the design,
+budgets, tests and approach to further recursive 3D forms. Physical-headset frame
+time and subjective comfort still need a native check.
+
+## MilkDrop library and road speed · 30 October 2026
+
+MilkDrop now offers **102 presets**: the Butterchurn standard pack and the
+original Tunnel and Kaleidoscope choices. Settings lists the credited names;
+Previous / Next, **[ / ]**, and the cabin switches cycle the entire library.
+The display shows the current position in the library. Auto continues its
+32-second crossfades. Preset shader data still loads only when music starts;
+the existing shared canvas and quality budgets are unchanged.
+
+Driving now preserves elapsed time down to 4 fps, with collision and route
+guidance checked in steps of at most 50 ms. Previously, frames longer than
+50 ms slowed the car's movement while the dashboard continued to show its
+ordinary speed. Returning from a hidden tab resets the clock rather than
+catching up suspended time.
+
+Midnight Coast has metre-spaced road studs and roadside delineators to make
+nearby scenery pass visibly on the expressway. They remain fixed to the road,
+including curves and elevation, and use one bounded instanced draw with a
+distance fade. Reduced effects shortens their range. The seated camera and
+headset tracking remain unchanged. Curb mist now approaches the car with the
+road instead of flowing away from a forward-moving car.
+
+Checks: `npm test`, `npm run test:speed`, `npm run build`, then
+`node tests/speed-browser.mjs` and `npm run test:milkdrop` against the local
+launcher server. The speed browser check compares actual distance with dashboard
+speed while throttling app frames to about 12 fps.
+Long stalls retain a 250 ms catch-up cap. Normal rainy stereo rendering and
+tracked seat calibration pass. Entering XR after disabling rain exposed a
+windshield-pass render-list error; that rain-off path remains an open issue.
+
+## Music-driven Echo pulses · 30 October 2026
+
+**Settings → Echo City → Music pulses** toggles automatic traveling echoes from
+musical hits and changes on tape, synth or radio. **Music pulse intensity** scales
+their strength (0–2×); **Music pulse threshold** sets the minimum music energy
+(0–1). Higher thresholds reserve pulses for louder passages. These controls save
+per browser and are also available through the cabin's TUNE / − / + controls.
+Send / E still sends a manual pulse with automatic pulses off or intensity at zero.
+Echo music brightness adjusts the continuous window weave independently.
+
+## Radial Echo and DMT vision · 30 October 2026
+
+**E** sends a spherical light pulse from the car's current route position and
+road elevation. It travels across wet pavement, climbs architecture, and reaches
+the auroras and celestial canopy. Driving away leaves the pulse at its emission
+point. Settings → Echo City adjusts its physical speed (24–180 m/s), reach,
+duration and optional reflection lead. Musical cues leave enough time for the
+three retained waves to reach distant scenery. Earlier saved tuning is migrated.
+
+The open sky now has broader folded auroras, flowing filaments, braided nebulae
+and sparse stars. **G** or the **DMT vision** checkbox enables slowly flowing
+geometric lattices and iridescent contours on the sky, road and buildings.
+Settings → DMT vision adjusts intensity; the mode starts off. It works without
+music and independently of Echo. All patterns stay in the environment frame.
+
+Balanced adds one canopy draw to the existing aurora draw, with no extra render
+target or post pass. Reduced effects omits the canopy and shortens pulse reach.
+Tunnel cover fades the sky, and all sky geometry remains outside the rain height
+pass. Checks: `npm run test:vision` against a local preview (override
+`NIGHT_DRIVE_URL` as needed), `npm test`, and `npm run build`.
+
+## Living sky and skyline · 30 October 2026
+
+Midnight Coast's open stretches now have four narrow sky ribbons. Bass bends
+their shape, melody carries slow currents, Echo phrases travel along them, and
+MilkDrop supplies color from its existing retained canvas. Settings → Open sky
+controls their visibility and brightness. Tunnel cover smoothly fades them away.
+The journey's city and cabin beat surges are softer, with less bloom and exposure
+lift, so musical motion retains contrast through the bright streets.
+
+The authored background buildings also respond: nearby windows keep more musical
+detail, while distant towers follow slower, softer washes. Spectrum buildings,
+Echo City and MilkDrop retain their own switches. The ribbons use one draw;
+skyline reactions reuse the existing meshes. Neither adds a render target or post
+pass. Low effects reduces range and spectrum updates. The sky is excluded from
+the rain collision height texture, and all motion stays in the world frame.
+
+Focused checks: `node --test tests/sky-ribbons.test.mjs tests/skyline-reactions.test.mjs`
+and `node tests/living-sky-browser.mjs` against the local production preview.
+
+## Loading and playback
+
+Vivaldi's audio cutoff was traced to the sea layer's fixed 420 Hz lowpass:
+it emitted nonfinite samples while the cassette and context continued running.
+Fading that layer in contaminated the shared music/engine/rain output. The sea
+loop is now filtered once during generation, removing that live filter from
+the graph. `node tests/audio-filter-stability.mjs` checks continuous finite
+output without filter warnings or context recovery.
+
+MilkDrop has **Previous / Next** buttons in the desktop controls and **◀ MILK /
+MILK ▶** switches in the cabin. **[ / ]** cycles backward / forward while driving,
+including with the controls hidden. Selection wraps across the full
+presets and saves per browser; **Settings → MilkDrop → Auto** resumes timed
+crossfades. A preset can be selected before starting the tape.
+
+The shared audio graph now retries browser suspension/interruption while the
+page is visible and recovers on focus or a fresh input gesture. This restores
+the music, engine and rain together without restarting the cassette. Recovery
+attempts are visible in the audio diagnostics.
+
+Desktop shaders now link in parallel, as the stereo variants already do. The
+loading status stays visible until the initial shaders finish; a startup failure
+shows its error instead of leaving an inert Start button. The original alley
+uses its HDR environment directly, and Midnight Coast loads its scenery alongside
+East Port. Facade placement indexes nearby triangles once, preserving the same
+window positions without repeatedly decoding the whole city. The local server
+streams requested audio/model/video byte ranges and reuses unchanged assets
+through HTTP cache validators.
+
+`node tests/audio-continuity.mjs` checks 50 seconds of actual cassette playback
+while driving, including manual and automatic MilkDrop preset changes, final
+speaker-mix signal, and recovery from a deliberate browser audio suspension.
+`node --test tests/local-server.test.mjs` checks ranges, cache reuse and the local
+asset routes.
+These browser checks measure playback and graphics behavior; headset output
+routing still needs a physical listening check.
+
 Local project: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31` (previously `C:\Users\fillt\source\repos\threejs-conference-z31`). Work is committed on the local `z31` branch.
 
 Open **http://127.0.0.1:5196/** on Toast in Chrome, or double-click **Play Z31 Upstream.cmd**. With Steam Link connected and SteamVR ready, sit facing forward and click **Enter VR**. A/X recenters; B/Y parks; trigger rays operate the cockpit; thumbsticks control throttle and steering. Entry starts parked. One unit is one meter. The earlier procedural prototype remains at **http://127.0.0.1:5195/**.
 
 Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **V** for wipers, **C** for cruise and **Space** to park; **W/S** or the arrows drive, **A/D** steer, or left-drag the wheel rim. In VR, squeeze grip on the rim to steer with your hands. Every switch, knob, vent, door, visor, T-top and display in the cabin works; see the 16 October entry in HISTORY.md. Use **Reduced effects** if needed. `?post=0` bypasses the cinematic pipeline; `?scene=procedural` selects the earlier procedural street. `?pipeline=1` is the minimal stereo diagnostic. `?xrtest=1` installs the explicitly gated IWER emulator and framebuffer adapter and must not be used for a native headset session.
 
-## Actual upstream scene and effects
+## Dashboard, hands and effect tuning · 26 October 2026
+
+The MilkDrop screen and compact music controls now share a passenger-fascia
+mount, clear of the factory gauges and center/right vents. The driver's vent
+and switch pod sit within the dash edge. MilkDrop uses opaque depth-tested
+surfaces and copies completed visualizer frames to a retained canvas, preventing
+bezel sorting and cleared WebGL backbuffers from blanking it at oblique angles.
+
+**Settings → Echo City** exposes Balanced, Slow dream and Electric presets,
+brightness, music brightness, reflection lead, wave speed, persistence, reach,
+color, automatic musical cues and cue sensitivity. All values save per browser.
+**Reset Echo City** restores just that section; double-click resets a slider.
+In the cabin, **TUNE →** selects a parameter and **− / +** adjusts it. The first
+parameter cycles presets. These switches use the same mouse/controller/hand
+targets as the rest of the cockpit.
+
+WebXR sessions request optional `hand-tracking`. In a runtime that supplies hand
+joints, open the hand first, then pinch to select a ray target or nearby switch.
+Pinch the wheel rim and move the hand around it to steer; open to release.
+Use Cruise and the selector's Park position for hand-only driving; free hands
+do not provide analog throttle/brake or controller haptics. Losing tracking
+releases a held wheel and parks if no other hand is holding it. Native support
+depends on the browser/runtime, especially when using a PC streaming path.
+
+**Settings → Bloom and look → Speed motion blur** is optional and starts off.
+Its strength follows vehicle speed, with depth masking to keep nearby cockpit
+surfaces sharp. Five current-frame TSL taps reuse the city color/depth pass;
+scenes without that post stack lazily create a reduced-resolution pass (scale in
+`performanceProfile`, 0.75 normally / 0.5 mobile and Low). It switches off in VR
+and resumes the saved preference on exit; no head-pose history is used.
+
+Focused checks: `node --test tests/cockpit-refinement.test.mjs` and
+`node tests/cockpit-refinement-browser.mjs`. Browser evidence is in
+`evidence/cockpit-refinement-tests.json`. Emulation checks gestures and stereo;
+physical headset hand reach, tracking quality and comfort still need a native run.
+
+## Midnight Coast journey · 26 October 2026
+
+Open **http://127.0.0.1:5196/?scene=journey**, choose **Midnight Coast journey**
+in the City selector, or double-click **Play Midnight Coast.cmd**. Start night
+drive engages the existing cruise controls. The expressway tour is 4.51 km;
+the local harbor loop is 2.58 km. Both return continuously to East Port without
+an end-of-alley fade or reposition.
+
+Choose **Expressway and coast**, **Local harbor streets**, or **Alternate each
+lap** below the cockpit controls. **J** and the physical **ROUTE** switch on the
+passenger dash cycle the same saved preference. A change is applied at the next
+fork; choosing while on a branch does not move the car. Manual steering can
+choose either road and takes over from cruise immediately. Re-engaging cruise
+on a branch follows that road to the shared return. Manual W/S, A/D, controller
+steering, ignition, Space parking and headset recentering retain their behavior.
+
+The longer drive has real ramps to a 12 m deck, an amber enclosed tunnel,
+layered inland skyline, a coastal return, harbor cranes/ships and **Bay Rest**,
+a connected overlook apron where you can pull over. Overhead signs mark the
+harbor/expressway fork. Road limits and curvature preview govern cruise (up to
+75 km/h on the expressway, lower on ramps and local streets). Highway traffic
+is not enabled in this scene; the earlier experimental alley traffic controller
+assumes a single alley lane. The original scenes remain in the selector.
+
+The route authority is `src/z31/journeyLayout.js`: sampled road elevation,
+width, cover, route choices and spatial collision buckets. `journeyGuide.js`
+follows that route with the real bicycle model and collision gate. The moving
+world includes the current road height/pitch while the seated camera and tracked
+headset transform remain unchanged. Wet road reflections reuse one local tangent
+plane and the existing staggered eye targets; this is an approximation across
+long curved or graded surfaces, not a separate reflection pass per road segment.
+Tunnel roofs join the existing collision height texture; rain audio softens under
+cover. The journey starts with automatic climate control for a clear windshield.
+
+Blender authoring: `authoring/author_midnight_journey.py` creates a separate
+**Midnight Coast / journey** scene and exports `public/journey/` in spatial
+material batches. Editable project: `authoring/journey/Midnight-Coast.blend`.
+The original open Blender file is preserved; export saves a separate copy.
+`authoring/journey/route-layout.json` is generated from the same runtime layout.
+See `authoring/journey/README.txt` for reproduction and preview cameras.
+Scenery adds 176,992 triangles in 94 authored material/spatial batches before
+visibility culling. Distant scenery updates at 5 Hz; Low effects reduces its
+radius and keeps the existing rain/reflection/bloom budget. No new full-screen
+post pass or per-rain-drop CPU raycast was introduced. New scenery geometry is
+original; East Port retains its attributed CC0 materials.
+
+Validation: `npm test`, `npm run build`, and `npm run test:journey`. Browser
+captures and GPU/controller results are in `evidence/journey-*`. Full physics
+laps and route changes have deterministic coverage. IWER checks stereo and
+controller actions; native headset frame time and comfort still require a
+physical headset run.
+## East Port driving scene · 24 October 2026
+
+Open **http://127.0.0.1:5196/?scene=east-port**, double-click **Play East Port.cmd**,
+or choose **City → East Port** in the cockpit overlay. **Start night drive** follows
+the street; **I** starts the ignition for manual **W/S, A/D** or arrow-key driving.
+**Space** parks. The existing controller and VR entry controls are retained.
+The original alley remains the default and is available in the same City selector.
+
+East Port uses the actual Blender street-corner kit: East Port mart, After Hours
+noodle bar, Kasette Electronics, apartments, balconies, service props and skyline.
+Three blocks on each side make a 170 m street with six service-alley entrances.
+The original 873 exported objects are reduced to 22 material batches and 81,141
+triangles per kit (about 5.7 MB). Six placements use instancing, totaling 486,846
+city triangles. Original/CC0 assets are under `public/east-port/`; exact Poly Haven
+sources, authors and resolutions are in its `asset-manifest.json`.
+
+`src/z31/eastPortLayout.js` is the common placement/collision plan. It rasterizes
+the street, alleys and 245 authored low-obstacle bounds per kit once at startup,
+then uses the existing footprint collision and cruise controller. Optional traffic
+uses the main-street-only version so it does not veer into side alleys. The moving
+city frame preserves the seated cockpit and headset transforms.
+
+Rain reuses the 256² height texture, 750 GPU drops and frame-skipping policy.
+Wet pavement reuses projective planar reflections, including the existing
+staggered per-eye targets in XR. Explicit neon-source positions support cabin
+light from instanced signs; material semantic tags support Echo City and music.
+Three unshadowed nearby sign lights update at 10 Hz. No additional full-screen
+pass or per-frame mesh collision work was added.
+
+Export from the open Blender preview with `authoring/export_east_port_runtime.py`.
+The script evaluates copies, simplifies small geometry and lettering, resizes
+runtime texture copies and exports only the temporary runtime scene; it preserves
+the original editable preview. Rebuild with `npm run build` after export.
+Run `npm test` and `npm run test:east-port`; browser evidence is recorded in
+`evidence/east-port-tests.json`. Physical-headset frame rate and comfort remain
+unverified; browser emulator results are not a native headset measurement.
+
+## Original alley scene and effects
 
 Cruise now follows a clearance-constrained, smoothed route using continuous
 distance targets, speed-dependent preview and bounded steering corrections.
@@ -69,7 +332,45 @@ Planar reflection is adapted to separate left/right render targets and world-pro
 
 The original bloom/grade pipeline also renders in emulated stereo. A small r185 adapter binds an existing XR framebuffer before configuring draw buffers, resolving the observed entry warning. XR camera updates resolve through the seated application camera so the rig parent is retained. Chromatic aberration, depth of field, film grain, GTAO and lens flare stay off. Cloud sky, smoke, planes, original Quadra car, BVH walk mode and upstream ambient audio are deferred.
 
-## Echo City prototype · 23 October 2026
+## Echo City and MilkDrop · 24 October 2026
+
+Echo City and MilkDrop start enabled and remember their switches in this browser.
+Play the tape or radio with the ignition on. Echo City's lower facades now weave
+the stereo's sixteen real FFT bands: bass broadens the glow, mids move ribbons,
+and treble sharpens fine threads. Energy rises, spectral changes and live onsets
+send recorded phrases without waiting for BPM analysis. A sustained tone does
+not invent recurring cues. The light stays within 76 m (51 m in Low effects),
+with a tiny spectrum texture uploaded at most 30/15 times per second.
+
+Recorded phrases forecast the car's travel during their delayed arrival, so a
+cruising driver no longer overtakes the old fixed 14 m cue. **E** still sends a
+silent manual demonstration. Its wet reflection leads the recorded facade wave
+by 1.2 seconds; the continuous spectral weave responds immediately. Phrase
+history remains bounded to three events. Echo adds no geometry or render pass.
+
+The passenger dash now has a labeled **MILKDROP** display, with two suspended
+street screens sharing its texture. This is the real **Butterchurn 2.6.7**
+MilkDrop preset engine, connected to the existing head-unit music bus; engine,
+rain and fan audio do not enter its analysis. Settings offers the full standard
+pack alongside Aurora, Tunnel and Kaleidoscope, or Auto with a 2.4-second crossfade every 32 seconds. The cabin's
+**MILK** controller switch and desktop MilkDrop switch toggle the same saved
+setting. Settings also controls Echo music brightness and MilkDrop brightness. Pausing, muting, zero volume, or
+disabling music visuals stops feedback rendering.
+
+The engine and preset data load when music first becomes audible.
+Its private WebGL2 feedback canvas runs at 384×216 / 24 Hz, or 256×144 / 12 Hz
+in Low effects and on mobile. It adds no full-screen pass to Three's post stack;
+Butterchurn does own internal feedback render targets. The complete display
+group is excluded from the rain height pass. Existing wet-ground reflections
+include the street displays. MIT notices are in `public/notices/`.
+
+Code: `src/z31/echoCity.js`, `echoTimeline.js`, `milkdrop.js`, and `audio.js`.
+Validation: `npm test`, `npm run build`, `npm run test:echo`, and
+`npm run test:echo:drive`, and `npm run test:milkdrop`. The driving check uses the actual seated camera with
+the cockpit visible, reads GPU pixels at 55 km/h, reads genuine MilkDrop output,
+and compares rain height textures. Physical headset performance remains untested.
+
+### Original Echo City prototype · 23 October 2026
 
 Click **Send echo · E** below Vibe mode, or press **E** while parked. In Balanced
 effects, a cyan/violet phrase appears in the wet road reflection before the
@@ -77,10 +378,10 @@ matching facade light reaches the real buildings **1.2 seconds later**. The
 cue is projected 14 m beyond the bonnet so both layers are visible from the
 seat. It remembers that cue's route position, heading and steering bend as the
 city moves past. This first slice records cues, rather than a full driving-trail
-replay. **Echo City** turns it off; it defaults off on reload. `?echo=1` starts
+replay. **Echo City** turns it off; the original prototype defaulted off. `?echo=1` starts
 with a manual cue. Echo does not start the engine or music.
 
-With Echo City enabled, the playing local tape also sends phrases at eight-beat
+In the original prototype, the playing local tape sent phrases at eight-beat
 intervals using the existing estimated BPM, media clock and musical energy.
 This is an interval grid, not authored bar/downbeat detection. Pausing or muting
 the tape stops new musical cues; existing phrases finish. Source changes and
@@ -168,3 +469,44 @@ Locally authored 512-square maps separate fine-grain dash vinyl, soft leather an
 The display refresh now skips unchanged visible values. The full-resolution 1536x640 dash uses a CPU-backed canvas to avoid repeated accelerated-canvas uploads; tape and ancillary displays also refresh on changed content. Speed, RPM, trip, warning lamps and hazards still update. Frame readouts now keep 240 recent frames, include long stalls and reset across XR/profile transitions.
 
 Preserved checkpoint: checkpoints/working-before-materials-pass, including source, build, tests, notices and previous visual evidence. Material/guide evidence: evidence/material-guide-tests.json, display-materials-tests.json, material-provenance.json, material-guide-*.png and materials-final-*.png. Performance investigation and final conditions are documented in evidence/MATERIALS_HANDOFF.md. No native Quest test has been performed on this pass.
+
+## Cinematic night drive · 26 October 2026
+
+Double-click **Play Midnight Coast.cmd**, or open
+**http://127.0.0.1:5196/?scene=journey** after starting the existing local launcher.
+The same ignition, cassette, wiper, window, climate and route controls remain
+available. The experimental Gaussian dashboard workflow is reserved for a later
+phase.
+
+Rain has a separate half-resolution pass that samples scene depth for occlusion.
+Reduced-resolution stereo rendering scales each eye's viewport and restores it
+after the pass; GPU rain continues to use the collision-height texture for roofs,
+the car and road surfaces. The windshield now retains actual swept wiper regions,
+trails and rewetting, with an explicit condensation/fog channel and local defrost
+clearing. Refined cabin finishes and moving window-light cookies give passing
+practical lights more shape across the interior.
+
+A shared weather state connects gusts, rainfall, local mist and wet-road response.
+Drained wheel tracks and pooled areas break up the road sheen while reusing the
+existing planar reflection budget. Suspension response belongs to the vehicle
+body; the seated camera and tracked headset transform remain unchanged. Reduced
+effects and distance fades limit the additional work.
+
+The locally synthesized soundscape layers engine load and coast, tire hiss and
+puddle transients, wiper and switch sounds, roof/glass rain impacts, passing
+exterior events and tunnel acoustics. Existing cassette/radio routing is retained.
+The personal cassette remains outside `dist` and Git: the existing `serve.mjs`
+loopback route serves `/local-tape.mp3` from the local sidecar directory.
+
+Midnight Coast adds a few scripted scenic encounters: opposing delivery vehicles
+with lights and rain-gated spray, a warm-window elevated train, a moving harbor
+ferry with navigation lights, a breakwater beacon and a late-shift silhouette at
+Bay Rest. They do not participate in traffic collision or change the drivable
+route. Harbor water gains animated normal and roughness detail without a new
+render target. New scenic/weather layers are excluded from rain-height capture;
+visibility and Reduced-effects budgets keep their cost local.
+
+Validate with `npm test`, `npm run build`, `npm run test:cinematic`, and
+`npm run test:journey` (the journey browser check). Browser/emulated stereo
+results and captures are retained under `evidence/`; native headset frame time,
+comfort and audio still require a physical headset run.
