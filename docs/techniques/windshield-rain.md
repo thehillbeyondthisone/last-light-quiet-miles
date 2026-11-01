@@ -6,6 +6,8 @@
 
 `src/tsl/windshieldRefraction.js` samples the completed beauty colour/depth targets and the falling-rain target. Sphere normals act as bead lenses; trail-height gradients act as thin rivulets. Both are transformed into the current eye's view space.
 
+Bead optics adapt Flannan's `src/post/LensDroplets.js`: a curved, inverted lens offset, soft interior, dark rim and scene-coloured highlight. Local sphere normals define the lens profile while view-space normals orient the displacement. Three depth-checked colour taps soften each bead inside the existing reduced-resolution water pass; there is no extra blur target. Trails keep their thin-film shading. The bead pool, geometry, motion, coalescence and blade transport are unchanged; Flannan's screen-overlay placement and underwater drying lifecycle are not used.
+
 `createPostProcessing(..., {windshield})` binds those sources and puts refractive beads/trails on layer 5. Beauty, AO, and falling rain exclude that layer. A transparent water pass renders only those two water draws, at 0.75 resolution on desktop and 0.5 on mobile, then composites its premultiplied colour over beauty/weather before grading. It never samples its own render attachment.
 
 UV offsets stay inside the active eye's normalized `cameraViewport`, with a source half-texel inset. Scene depth at the undistorted UV hides water behind wipers, pillars, mirrors and dashboard. A second depth check rejects displaced samples that would pull foreground trim into a lens. This is screen-space refraction: rays that need unseen geometry fall back to the undistorted scene.

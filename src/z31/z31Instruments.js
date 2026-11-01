@@ -1,6 +1,7 @@
 // Original artwork measured visually against the 1984 Anniversary reference.
 // No reference photograph is used as a runtime texture.
 import {canvasTexture} from './visuals.js';
+import {speedReading} from './state.js';
 
 function segment(c,text,x,y,h,color){
   const w=h*.53,t=h*.095;
@@ -31,7 +32,9 @@ export function createZ31Instruments(){
     const bars=[fuel,temp,oil,volt].map(v=>Math.round(v*16));
     const miles=s.odometer/1609.344,tripMiles=(s.tripMode==='B'?s.tripB:s.trip)/1609.344,range=Math.round(s.fuel*.2642*s.avgMpg);
     const belt=s.ignition&&!s.beltL,door=s.doorL||s.doorR,bulbCheck=s.ignition&&s.driveTime<2;
-    const visible=[s.ignition,s.parked,s.lights===2,s.cruise,Math.round(Math.abs(s.speed)),Math.round(s.rpm/100),Math.ceil(Math.min(60,s.rpm/7000*60)),tripMiles.toFixed(1),s.tripMode,Math.floor(miles),range,bars,belt,door,bulbCheck,s.gear,s.hazards&&Math.sin(time*8)>0].join('|');
+    const limited=s.cruise&&Number.isFinite(s.cruiseSpeedLimit)&&s.cruiseSpeedLimit<s.targetSpeed-.5;
+    const cruiseLabel=`SET ${speedReading(s.targetSpeed)}${limited?` / LIM ${speedReading(s.cruiseSpeedLimit)}`:' km/h'}`;
+    const visible=[cruiseLabel,s.ignition,s.parked,s.lights===2,s.cruise,speedReading(s.speed),speedReading(s.targetSpeed),Math.round(s.rpm/100),Math.ceil(Math.min(60,s.rpm/7000*60)),tripMiles.toFixed(1),s.tripMode,Math.floor(miles),range,bars,belt,door,bulbCheck,s.gear,s.hazards&&Math.sin(time*8)>0].join('|');
     if(visible===lastVisible)return false;lastVisible=visible;
     const green=s.ignition?'#22ce78':'#113f2b',dim='#12372b';
     c.fillStyle='#080b0c';c.fillRect(0,0,1536,640);
@@ -41,9 +44,10 @@ export function createZ31Instruments(){
     for(const a of warnings){c.fillStyle=a.on?(a.x<700?'#b53e32':'#c4712c'):'#251e19';c.fillRect(a.x,60,65,31);if(a.icon)icon(a.icon,a.x+32,76,a.on?'#181816':'#46332c');else text(a.t,a.x+5,82,a.t==='SENSOR'?13:16,a.on?'#171b15':'#46332c');}
     arrow(310,171,false,s.hazards&&Math.sin(time*8)>0);arrow(1075,171,true,s.hazards&&Math.sin(time*8)>0);
     c.strokeStyle='#a0a79f';c.lineWidth=2;c.strokeRect(445,134,377,119);
-    const speed=String(Math.round(Math.abs(s.speed)));segment(c,speed,654-(speed.length-1)*56,143,84,green);text('km/h',723,213,25,green,true);
+    const speed=String(speedReading(s.speed));segment(c,speed,654-(speed.length-1)*56,143,84,green);text('km/h',723,213,25,green,true);
     for(let i=0;i<5;i++){c.fillStyle=green;c.fillRect(490+i*68,237,4,5);}text('SPEED',329,245,28,'#b4bcb7',true);
     text('CRUISE CONT.',914,231,18,'#c0c8bd',true);c.strokeStyle=s.cruise?green:'#a6b0a8';c.lineWidth=3;c.beginPath();c.arc(1066,225,13,0,Math.PI*2);c.stroke();
+    if(s.ignition)text(cruiseLabel,914,258,limited?15:18,s.cruise?green:'#7d9588');
     line(285,274,1078,274,'#a4ada5');
     text('FUEL',139,284,24,'#a9b1aa',true);icon('fuel',260,273);c.fillStyle=s.ignition&&(fuel<.12||bulbCheck)?'#d0522e':'#251e1b';c.fillRect(249,233,13,13);
     const gx=169,gy=338,gh=180;c.strokeStyle=green;c.lineWidth=2;c.strokeRect(gx-9,gy-12,84,gh+20);

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Spatial vision shader check</title>
+<style>body{margin:0;background:#07101b}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {uniform,vec3} from 'three/tsl';
+import {createVisionPhaseMaterial} from '../src/tsl/visionPhase.js';
+import {createVisionArchitecture} from '../src/z31/visionArchitecture.js';
+import {createDmtJourney} from '../src/z31/dmtJourney.js';
+const renderer=new THREE.WebGPURenderer({forceWebGL:new URLSearchParams(location.search).has('webgl')});
+await renderer.init();renderer.setSize(640,400);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x030810);
+const camera=new THREE.PerspectiveCamera(69,1.6,.1,250);camera.position.set(0,1.15,0);camera.lookAt(0,5,-40);
+const frame=new THREE.Group();scene.add(frame);
+const settings={values:{dmtMode:true,dmtEvolution:'hold',dmtIntensity:1,unfoldingIntensity:1}};
+const journey=createDmtJourney({settings});
+const samples=Array.from({length:24},(_,i)=>({x:0,y:0,z:-i*5,heading:0,distance:i*5,covered:false}));
+const road={frame,layout:{segments:[{id:'open',length:120,width:12,samples}]}};
+const texture=new THREE.DataTexture(new Uint8Array([255,40,80,255,30,240,160,255,80,40,250,255,250,140,10,255]),2,2);
+texture.needsUpdate=true;
+const milkdrop={texture,uniforms:{gate:uniform(0)}};
+const effect=createVisionArchitecture({road,settings,journey,milkdrop,profile:{visionArchitectureCount:4}});
+for(let i=0;i<160;i++){journey.update(.05);effect.update({},.05);}
+const target=new THREE.RenderTarget(320,200,{type:THREE.HalfFloatType});
+const materials=[...new Set(effect.meshes.map(m=>m.material))];
+const original=materials.map(material=>({color:material.colorNode,position:material.positionNode}));
+let opacityMode=false;
+async function sample({time=8,visible=true,low=false,head=0,feedback=0,opacityOnly=false,car=[0,0,0]}={}){
+  if(opacityMode!==opacityOnly){
+    materials.forEach((m,i)=>{m.colorNode=opacityOnly?vec3(1):original[i].color;
+      m.positionNode=opacityOnly?null:original[i].position;m.needsUpdate=true;});opacityMode=opacityOnly;
+  }
+  effect.setQuality(low);journey.uniforms.clock.value=8;effect.update({},0); // fixed poses
+  journey.uniforms.clock.value=time;effect.root.visible=visible;camera.position.x=head;milkdrop.uniforms.gate.value=feedback;
+  effect.carPosition.value.fromArray(car);
+  scene.updateMatrixWorld(true);renderer.setRenderTarget(target);renderer.render(scene,camera);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,320,200);
+  renderer.setRenderTarget(null);renderer.render(scene,camera);
+  return Float32Array.from(data,v=>data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v);
+}
+// Test the actual material's opacity against a black background at all four
+// finite sheet borders. This catches a missing lateral feather in GPU pixels.
+const edgeScene=new THREE.Scene();edgeScene.background=new THREE.Color(0);
+const edgeCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,20);edgeCamera.position.set(0,0,5);
+const edgeGeometry=new THREE.PlaneGeometry(2,2,36,24),n=edgeGeometry.attributes.position.count;
+edgeGeometry.setAttribute('visionRoot',new THREE.Float32BufferAttribute(new Float32Array(n).fill(1),1));
+edgeGeometry.setAttribute('visionSeed',new THREE.InstancedBufferAttribute(new Float32Array([0]),1));
+const edgeMaterial=createVisionPhaseMaterial({clock:journey.uniforms.clock,amount:uniform(1.5),energy:uniform(0),
+  reach:uniform(100),carPosition:uniform(new THREE.Vector3(1000,1000,1000))});
+edgeMaterial.positionNode=null;edgeMaterial.colorNode=vec3(1);
+const edgeMesh=new THREE.InstancedMesh(edgeGeometry,edgeMaterial,1);edgeScene.add(edgeMesh);
+async function borders(time=8){
+  journey.uniforms.clock.value=time;renderer.info.reset();renderer.setRenderTarget(target);renderer.render(edgeScene,edgeCamera);
+  const draws=renderer.info.render.drawCalls,data=await renderer.readRenderTargetPixelsAsync(target,0,0,320,200);
+  renderer.setRenderTarget(null);
+  let max=0,edgeMax=0,coreSum=0;
+  for(let y=0;y<200;y++)for(let x=0;x<320;x++){
+    const raw=data[(y*320+x)*4],value=data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(raw):raw;
+    max=Math.max(max,value);
+    if(x===0||x===319||y===0||y===199)edgeMax=Math.max(edgeMax,value);
+    if(x>100&&x<220&&y>60&&y<140)coreSum+=value;
+  }
+  return{max,edgeMax,coreSum,draws};
+}
+window.phasingScene={sample,borders,info:()=>effect.diagnostics(),backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2'};
+await sample();
+</script></html>

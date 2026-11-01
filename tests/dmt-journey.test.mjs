@@ -4,6 +4,9 @@ import {createDmtJourney} from '../src/z31/dmtJourney.js';
 import {Group} from 'three/webgpu';
 import {createEchoCity} from '../src/z31/echoCity.js';
 import {createSkyRibbons} from '../src/z31/skyRibbons.js';
+import {sampleDmtSenses} from '../src/z31/dmtSenses.js';
+import {sampleSkyArtwork} from '../src/z31/skyArtwork.js';
+import {sampleVisionPassage} from '../src/z31/visionPace.js';
 
 function harness(values={}){
   const settings={values:{dmtMode:true,dmtIntensity:.75,dmtEvolution:'journey',dmtJourneyDuration:90,...values}};
@@ -13,6 +16,40 @@ function advance(journey,seconds,step=1/60){
   const frames=Math.round(seconds/step);for(let i=0;i<frames;i++)journey.update(seconds/frames);
   return journey.diagnostics();
 }
+
+test('a fresh activation reveals finished forms in the first half second',()=>{
+  const {journey,settings}=harness({dmtMode:false});journey.update(.1);
+  assert.equal(journey.uniforms.amount.value,0);
+  settings.values.dmtMode=true;
+  const first=advance(journey,.5);
+  assert.equal(first.stage,'onset');assert.ok(first.amount>.45,'opening must not spend seconds in a nearly invisible state');
+  assert.ok(first.morph>.5&&first.finish>.7&&first.detail>.65,'the first light reveals complete forms');
+  assert.ok(first.progress<.01,'a vivid opening must not skip the experience timeline');
+});
+
+test('pipe session runs a single 20 second arc even with Hold and a longer saved duration',()=>{
+  const {journey,settings}=harness({dmtMode:false,dmtEvolution:'hold',dmtJourneyDuration:180});
+  const saved={...settings.values};journey.startSession(20);
+  const onset=advance(journey,2);assert.equal(onset.session,true);assert.equal(onset.stage,'onset');
+  assert.equal(onset.duration,20);assert.equal(onset.evolution,'journey');assert.ok(onset.amount>.1);
+  const chamber=advance(journey,10);assert.equal(chamber.stage,'chamber');assert.equal(chamber.cycles,0);
+  assert.equal(sampleSkyArtwork(11,journey.duration).clarity,1);
+  assert.ok(sampleVisionPassage(10,journey.duration)[1]>.9);
+  assert.ok(advance(journey,7.9).remaining>0);
+  const ended=advance(journey,.1);assert.equal(ended.session,false);assert.equal(ended.amount,0);
+  assert.equal(ended.stage,'idle');assert.deepEqual(journey.uniforms.form.value.toArray(),[0,0,0,0]);
+  assert.equal(advance(journey,25).amount,0,'session must not repeat');assert.deepEqual(settings.values,saved);
+});
+
+test('pipe session pauses, restarts on another puff, and can be cancelled',()=>{
+  const {journey}=harness({dmtMode:false});journey.startSession();advance(journey,5);
+  const before=journey.diagnostics();journey.update(10,true);assert.deepEqual(journey.diagnostics(),before);
+  journey.startSession();assert.equal(journey.diagnostics().remaining,20);assert.equal(journey.diagnostics().amount,0);
+  advance(journey,3);journey.cancelSession();assert.equal(journey.diagnostics().session,false);
+  assert.equal(advance(journey,2).amount,0);
+  journey.startSession();advance(journey,19.75,.25);journey.update(.25);
+  assert.equal(journey.diagnostics().amount,0,'low frame rates still expire after 20 seconds');
+});
 
 test('city and sky share one arc and pause without advancing the clock twice',()=>{
   const frame=new Group(),city=new Group();frame.add(city);
@@ -35,10 +72,10 @@ test('city and sky share one arc and pause without advancing the clock twice',()
 
 test('journey unfolds through distinct channels and returns continuously to onset',()=>{
   const {journey}=harness(),onset=advance(journey,2);
-  assert.equal(onset.stage,'onset');assert.ok(onset.amount>.1&&onset.amount<.65,'onset should be visible while still building toward peak');
-  assert.ok(onset.fold<onset.detail&&onset.finish<.2,'onset begins with surface detail and a subdued finish');
+  assert.equal(onset.stage,'onset');assert.ok(onset.amount>.6&&onset.amount<.75,'the opening is vivid while retaining room to build');
+  assert.ok(onset.fold<onset.detail&&onset.finish>.7,'the opening already has finished jewel surfaces');
   const unfolding=advance(journey,25);
-  assert.equal(unfolding.stage,'unfolding');assert.ok(unfolding.fold>onset.fold+.25);
+  assert.equal(unfolding.stage,'unfolding');assert.ok(unfolding.fold>onset.fold+.15);
   const chamber=advance(journey,27);
   assert.equal(chamber.stage,'chamber');assert.ok(chamber.finish>.96&&chamber.detail>.96&&chamber.morph>.85);
   const returning=advance(journey,24);
@@ -98,4 +135,21 @@ test('malformed settings and long frames cannot poison or skip the sequence',()=
   d=journey.diagnostics();assert.equal(d.duration,45);assert.ok(d.amount<=1.5&&d.amount>0);
   for(const value of Object.values(d).filter(v=>typeof v==='number'))assert.ok(Number.isFinite(value));
   for(const value of journey.uniforms.form.value.toArray())assert.ok(value>=0&&value<=1);
+});
+
+test('sensory breath is shared, frame-rate independent, frozen by pause and silent at baseline',()=>{
+  const a=harness({dmtEvolution:'hold'}),b=harness({dmtEvolution:'hold'});
+  advance(a.journey,13,1/90);advance(b.journey,13,1/20);
+  const senses=a.journey.senses;
+  for(const key of ['breath','pressure','openness','resonance']){
+    assert.ok(Math.abs(senses[key]-b.journey.senses[key])<.004,key);
+    assert.ok(senses[key]>=0&&senses[key]<=1,key);
+  }
+  const before={...senses};a.journey.update(.1,true);assert.deepEqual(senses,before);
+  const peak=sampleDmtSenses({clock:2,amount:1,fold:1,finish:1});
+  const shallow=sampleDmtSenses({clock:2,amount:.2,fold:.1,finish:.1});
+  assert.ok(peak.pressure>shallow.pressure&&peak.resonance>shallow.resonance);
+  a.settings.values.dmtMode=false;advance(a.journey,12);
+  assert.equal(senses.amount,0);assert.equal(senses.pressure,0);assert.equal(senses.resonance,0);
+  for(const value of Object.values(sampleDmtSenses({clock:NaN,amount:Infinity,fold:-5,finish:NaN})))assert.ok(Number.isFinite(value));
 });

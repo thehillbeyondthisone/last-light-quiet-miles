@@ -1,0 +1,2951 @@
+{
+  "revision": "blender-cabin-completion-1",
+  "validation": "Blender MCP Python data and source checks; no browser or shell execution",
+  "assetBytes": 2509825,
+  "assetSha256": "d88b6a60852ed5c56a530bef7aeb37748a9ee9111da2c2987e46742368a07b10",
+  "sourceSha256": "697a81664697d1db3c8aa82cdcf202e47bd497cb5d84655c1ef0ed811cd02caf",
+  "measured": false,
+  "batchCount": 24,
+  "sourcePartCount": 167,
+  "uniqueSourcePartCount": 167,
+  "exportedTriangles": 26264,
+  "runtimeAuthoredTrianglesIncludingDuplicatedSeats": 48812,
+  "sourceChecks": {
+    "import_once": true,
+    "single_asset_loading_loop": true,
+    "load_after_side_glass_and_dynamic_roots": true,
+    "load_before_static_batching": true,
+    "all_parent_roots_mapped": true,
+    "glass_not_static_batched": true,
+    "carpet_and_gold_materials_mapped": true,
+    "glass_material_mapped": true,
+    "all_controls_and_targets_preserved": true,
+    "two_inboard_buckle_sides": true,
+    "diagnostics_include_new_asset": true,
+    "render_api_counts_unchanged": true
+  },
+  "diagnosticsUpdated": true,
+  "meshChecks": [
+    {
+      "name": "Cabin_car_vinyl",
+      "parent": "car",
+      "material": "vinyl",
+      "vertices": 348,
+      "triangles": 208,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.999999557294402,
+        1.0000006550682854
+      ],
+      "localBounds": [
+        [
+          -0.802,
+          0.802
+        ],
+        [
+          0.097,
+          1.62
+        ],
+        [
+          -0.62,
+          2.0
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.802,
+          0.802
+        ],
+        [
+          0.097,
+          1.62
+        ],
+        [
+          -0.62,
+          2.0
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_B_pillar_trim_-1",
+        "Cabin_B_pillar_trim_1",
+        "Cabin_C_pillar_trim_-1",
+        "Cabin_C_pillar_trim_1",
+        "Cabin_molded_sill_-1",
+        "Cabin_molded_sill_1",
+        "Cabin_rear_quarter_lower_-1",
+        "Cabin_rear_quarter_lower_1"
+      ]
+    },
+    {
+      "name": "Cabin_car_black",
+      "parent": "car",
+      "material": "black",
+      "vertices": 5760,
+      "triangles": 4048,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992128686903,
+        1.000000786282191
+      ],
+      "localBounds": [
+        [
+          -0.791499,
+          0.791499
+        ],
+        [
+          0.1095,
+          1.6595
+        ],
+        [
+          -0.962331,
+          1.9691
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.791499,
+          0.791499
+        ],
+        [
+          0.1095,
+          1.6595
+        ],
+        [
+          -0.962331,
+          1.9691
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_Ttop_end_seal_-1_-0.554",
+        "Cabin_Ttop_end_seal_-1_0.803",
+        "Cabin_Ttop_end_seal_1_-0.554",
+        "Cabin_Ttop_end_seal_1_0.803",
+        "Cabin_Ttop_long_seal_-1_0.145",
+        "Cabin_Ttop_long_seal_-1_0.67",
+        "Cabin_Ttop_long_seal_1_0.145",
+        "Cabin_Ttop_long_seal_1_0.67",
+        "Cabin_accelerator_pedal",
+        "Cabin_belt_anchor_plinth_-1",
+        "Cabin_belt_anchor_plinth_1",
+        "Cabin_bound_floor_mat_-1",
+        "Cabin_bound_floor_mat_1",
+        "Cabin_brake_pedal",
+        "Cabin_cargo_pull_recess_-1",
+        "Cabin_cargo_pull_recess_1",
+        "Cabin_dead_pedal_pedal",
+        "Cabin_door_aperture_seal_-1",
+        "Cabin_door_aperture_seal_1",
+        "Cabin_hatch_inner_weatherstrip",
+        "Cabin_hatch_latch_recess",
+        "Cabin_quarter_window_rubber_-1",
+        "Cabin_quarter_window_rubber_1",
+        "Cabin_rubber_heel_pad",
+        "Cabin_seat_release_bar_-0.36",
+        "Cabin_seat_release_bar_0.5",
+        "Cabin_seat_track_-0.36_-0.155",
+        "Cabin_seat_track_-0.36_0.155",
+        "Cabin_seat_track_0.5_-0.155",
+        "Cabin_seat_track_0.5_0.155",
+        "Cabin_sill_anniversary_inlay_-1",
+        "Cabin_sill_anniversary_inlay_1"
+      ]
+    },
+    {
+      "name": "Cabin_car_graphite",
+      "parent": "car",
+      "material": "graphite",
+      "vertices": 14080,
+      "triangles": 8928,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992135726907,
+        1.0000008617641287
+      ],
+      "localBounds": [
+        [
+          -0.7716,
+          0.7716
+        ],
+        [
+          0.127268,
+          1.6245
+        ],
+        [
+          -0.997335,
+          1.8455
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7716,
+          0.7716
+        ],
+        [
+          0.127268,
+          1.6245
+        ],
+        [
+          -0.997335,
+          1.8455
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_Ttop_fixed_locator_-1",
+        "Cabin_Ttop_fixed_locator_1",
+        "Cabin_accelerator_pedal_arm",
+        "Cabin_accelerator_tread_0",
+        "Cabin_accelerator_tread_1",
+        "Cabin_accelerator_tread_2",
+        "Cabin_accelerator_tread_3",
+        "Cabin_accelerator_tread_4",
+        "Cabin_accelerator_tread_5",
+        "Cabin_accelerator_tread_6",
+        "Cabin_belt_D_ring_-1",
+        "Cabin_belt_D_ring_1",
+        "Cabin_belt_lower_anchor_-0.36",
+        "Cabin_belt_lower_anchor_0.5",
+        "Cabin_brake_pedal_arm",
+        "Cabin_brake_tread_0",
+        "Cabin_brake_tread_1",
+        "Cabin_brake_tread_2",
+        "Cabin_brake_tread_3",
+        "Cabin_brake_tread_4",
+        "Cabin_cargo_access_panel_-1",
+        "Cabin_cargo_access_panel_1",
+        "Cabin_cargo_tiedown_-1_1.05",
+        "Cabin_cargo_tiedown_-1_1.82",
+        "Cabin_cargo_tiedown_1_1.05",
+        "Cabin_cargo_tiedown_1_1.82",
+        "Cabin_dead_pedal_tread_0",
+        "Cabin_dead_pedal_tread_1",
+        "Cabin_dead_pedal_tread_2",
+        "Cabin_dead_pedal_tread_3",
+        "Cabin_dead_pedal_tread_4",
+        "Cabin_dead_pedal_tread_5",
+        "Cabin_dead_pedal_tread_6",
+        "Cabin_heel_pad_rib_0",
+        "Cabin_heel_pad_rib_1",
+        "Cabin_heel_pad_rib_2",
+        "Cabin_heel_pad_rib_3",
+        "Cabin_heel_pad_rib_4",
+        "Cabin_heel_pad_rib_5",
+        "Cabin_heel_pad_rib_6",
+        "Cabin_heel_pad_rib_7",
+        "Cabin_heel_pad_rib_8",
+        "Cabin_mat_binding_-1",
+        "Cabin_mat_binding_1",
+        "Cabin_scuff_rib_-1_-1",
+        "Cabin_scuff_rib_-1_0",
+        "Cabin_scuff_rib_-1_1",
+        "Cabin_scuff_rib_1_-1",
+        "Cabin_scuff_rib_1_0",
+        "Cabin_scuff_rib_1_1",
+        "Cabin_seat_recline_lever_-0.36",
+        "Cabin_seat_recline_lever_0.5",
+        "Cabin_seat_track_upper_-0.36_-0.155",
+        "Cabin_seat_track_upper_-0.36_0.155",
+        "Cabin_seat_track_upper_0.5_-0.155",
+        "Cabin_seat_track_upper_0.5_0.155"
+      ]
+    },
+    {
+      "name": "Cabin_beltL_buckled_black",
+      "parent": "beltL_buckled",
+      "material": "black",
+      "vertices": 96,
+      "triangles": 48,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999994443578457,
+        1.0000004629283927
+      ],
+      "localBounds": [
+        [
+          -0.693125,
+          -0.108852
+        ],
+        [
+          0.436007,
+          1.217469
+        ],
+        [
+          0.419,
+          0.786
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.693125,
+          -0.108852
+        ],
+        [
+          0.436007,
+          1.217469
+        ],
+        [
+          0.419,
+          0.786
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_beltL_lap_webbing",
+        "Cabin_beltL_shoulder_webbing"
+      ]
+    },
+    {
+      "name": "Cabin_beltL_stowed_black",
+      "parent": "beltL_stowed",
+      "material": "black",
+      "vertices": 56,
+      "triangles": 28,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999995354498921,
+        1.0000004014524195
+      ],
+      "localBounds": [
+        [
+          -0.738997,
+          -0.653243
+        ],
+        [
+          0.393654,
+          1.208264
+        ],
+        [
+          0.747,
+          0.786
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.738997,
+          -0.653243
+        ],
+        [
+          0.393654,
+          1.208264
+        ],
+        [
+          0.747,
+          0.786
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_beltL_stowed_webbing"
+      ]
+    },
+    {
+      "name": "Cabin_beltR_buckled_black",
+      "parent": "beltR_buckled",
+      "material": "black",
+      "vertices": 96,
+      "triangles": 48,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999994443578457,
+        1.0000004629283927
+      ],
+      "localBounds": [
+        [
+          0.248852,
+          0.715102
+        ],
+        [
+          0.436007,
+          1.209688
+        ],
+        [
+          0.419,
+          0.786
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.248852,
+          0.715102
+        ],
+        [
+          0.436007,
+          1.209688
+        ],
+        [
+          0.419,
+          0.786
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_beltR_lap_webbing",
+        "Cabin_beltR_shoulder_webbing"
+      ]
+    },
+    {
+      "name": "Cabin_beltR_stowed_black",
+      "parent": "beltR_stowed",
+      "material": "black",
+      "vertices": 56,
+      "triangles": 28,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999995354498921,
+        1.0000005026738736
+      ],
+      "localBounds": [
+        [
+          0.653243,
+          0.738997
+        ],
+        [
+          0.393654,
+          1.208264
+        ],
+        [
+          0.747,
+          0.786
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.653243,
+          0.738997
+        ],
+        [
+          0.393654,
+          1.208264
+        ],
+        [
+          0.747,
+          0.786
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_beltR_stowed_webbing"
+      ]
+    },
+    {
+      "name": "Cabin_car_carpet",
+      "parent": "car",
+      "material": "carpet",
+      "vertices": 3130,
+      "triangles": 1888,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992438247142,
+        1.0000007118587466
+      ],
+      "localBounds": [
+        [
+          -0.753,
+          0.777
+        ],
+        [
+          0.065,
+          0.84
+        ],
+        [
+          -1.06,
+          2.0115
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.753,
+          0.777
+        ],
+        [
+          0.065,
+          0.84
+        ],
+        [
+          -1.06,
+          2.0115
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_cargo_access_carpet_-1",
+        "Cabin_cargo_access_carpet_1",
+        "Cabin_cargo_carpet_deck",
+        "Cabin_cargo_wheelhouse_-1",
+        "Cabin_cargo_wheelhouse_1",
+        "Cabin_carpet_mat_face_-1",
+        "Cabin_carpet_mat_face_1",
+        "Cabin_closed_carpet_pan",
+        "Cabin_full_firewall",
+        "Cabin_hatch_lower_wall",
+        "Cabin_rear_bulkhead",
+        "Cabin_toeboard_kick_-1",
+        "Cabin_toeboard_kick_1"
+      ]
+    },
+    {
+      "name": "Cabin_car_silver",
+      "parent": "car",
+      "material": "silver",
+      "vertices": 624,
+      "triangles": 376,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992386847102,
+        1.0000005795003322
+      ],
+      "localBounds": [
+        [
+          -0.7825,
+          0.7825
+        ],
+        [
+          0.3205,
+          0.3255
+        ],
+        [
+          -0.445,
+          0.715
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7825,
+          0.7825
+        ],
+        [
+          0.3205,
+          0.3255
+        ],
+        [
+          -0.445,
+          0.715
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_entry_scuff_-1",
+        "Cabin_entry_scuff_1"
+      ]
+    },
+    {
+      "name": "Cabin_car_gold",
+      "parent": "car",
+      "material": "gold",
+      "vertices": 80,
+      "triangles": 120,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999995604464034,
+        1.0000004041669184
+      ],
+      "localBounds": [
+        [
+          -0.6,
+          0.6
+        ],
+        [
+          0.99835,
+          1.51265
+        ],
+        [
+          1.045017,
+          1.790317
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.6,
+          0.6
+        ],
+        [
+          0.99835,
+          1.51265
+        ],
+        [
+          1.045017,
+          1.790317
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_hatch_demister_1",
+        "Cabin_hatch_demister_10",
+        "Cabin_hatch_demister_2",
+        "Cabin_hatch_demister_3",
+        "Cabin_hatch_demister_4",
+        "Cabin_hatch_demister_5",
+        "Cabin_hatch_demister_6",
+        "Cabin_hatch_demister_7",
+        "Cabin_hatch_demister_8",
+        "Cabin_hatch_demister_9"
+      ]
+    },
+    {
+      "name": "Cabin_car_cabinGlass",
+      "parent": "car",
+      "material": "cabinGlass",
+      "vertices": 72,
+      "triangles": 36,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999995528904001,
+        1.0000003625249343
+      ],
+      "localBounds": [
+        [
+          -0.725,
+          0.725
+        ],
+        [
+          0.845,
+          1.575
+        ],
+        [
+          0.949,
+          1.955
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.725,
+          0.725
+        ],
+        [
+          0.845,
+          1.575
+        ],
+        [
+          0.949,
+          1.955
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_hatch_glass",
+        "Cabin_quarter_window_-1",
+        "Cabin_quarter_window_1"
+      ]
+    },
+    {
+      "name": "Cabin_car_plastic",
+      "parent": "car",
+      "material": "plastic",
+      "vertices": 1560,
+      "triangles": 940,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992751777372,
+        1.0000007275022353
+      ],
+      "localBounds": [
+        [
+          -0.7,
+          0.727
+        ],
+        [
+          0.3425,
+          0.828
+        ],
+        [
+          -1.009,
+          1.966
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7,
+          0.727
+        ],
+        [
+          0.3425,
+          0.828
+        ],
+        [
+          -1.009,
+          1.966
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_hatch_latch_cover",
+        "Cabin_seat_recline_cover_-0.36",
+        "Cabin_seat_recline_cover_0.5",
+        "Cabin_under_dash_return_-1",
+        "Cabin_under_dash_return_1"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_vinyl",
+      "parent": "doorL",
+      "material": "vinyl",
+      "vertices": 120,
+      "triangles": 164,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999994858123679,
+        1.0000004392579036
+      ],
+      "localBounds": [
+        [
+          -0.002,
+          0.1145
+        ],
+        [
+          0.299,
+          0.87907
+        ],
+        [
+          -0.005,
+          1.339
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.784,
+          -0.6675
+        ],
+        [
+          0.299,
+          0.87907
+        ],
+        [
+          -0.575,
+          0.769
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_closed_door_card",
+        "Cabin_left_pocket_rolled_lip",
+        "Cabin_left_top_padded_roll"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_leather",
+      "parent": "doorL",
+      "material": "leather",
+      "vertices": 1800,
+      "triangles": 3548,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992704722339,
+        1.0000007446602226
+      ],
+      "localBounds": [
+        [
+          0.042,
+          0.125
+        ],
+        [
+          0.496,
+          0.815
+        ],
+        [
+          0.04,
+          1.304
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.74,
+          -0.657
+        ],
+        [
+          0.496,
+          0.815
+        ],
+        [
+          -0.5299999999999999,
+          0.7340000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_gathered_leather_insert",
+        "Cabin_left_rolled_armrest",
+        "Cabin_left_upper_padded_panel"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_graphite",
+      "parent": "doorL",
+      "material": "graphite",
+      "vertices": 64,
+      "triangles": 112,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999993548242918,
+        1.000000561980842
+      ],
+      "localBounds": [
+        [
+          0.071,
+          0.08
+        ],
+        [
+          0.32172,
+          0.720732
+        ],
+        [
+          0.0855,
+          1.2345
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7110000000000001,
+          -0.7020000000000001
+        ],
+        [
+          0.32172,
+          0.720732
+        ],
+        [
+          -0.48449999999999993,
+          0.6645
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_insert_stitched_binding_0.536",
+        "Cabin_left_insert_stitched_binding_0.719",
+        "Cabin_left_trim_fastener_-0.48",
+        "Cabin_left_trim_fastener_0.66"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_plastic",
+      "parent": "doorL",
+      "material": "plastic",
+      "vertices": 1248,
+      "triangles": 752,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992995802547,
+        1.0000006808097681
+      ],
+      "localBounds": [
+        [
+          0.0515,
+          0.109
+        ],
+        [
+          0.32,
+          0.4095
+        ],
+        [
+          0.279,
+          1.141
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7305,
+          -0.673
+        ],
+        [
+          0.32,
+          0.4095
+        ],
+        [
+          -0.2909999999999999,
+          0.5710000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_pocket_bottom",
+        "Cabin_left_pocket_end_-0.281",
+        "Cabin_left_pocket_end_0.561",
+        "Cabin_left_pocket_front"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_black",
+      "parent": "doorL",
+      "material": "black",
+      "vertices": 312,
+      "triangles": 188,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999994173178303,
+        1.000000688691763
+      ],
+      "localBounds": [
+        [
+          0.059,
+          0.069
+        ],
+        [
+          0.33,
+          0.44
+        ],
+        [
+          0.279,
+          1.141
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7230000000000001,
+          -0.7130000000000001
+        ],
+        [
+          0.33,
+          0.44
+        ],
+        [
+          -0.2909999999999999,
+          0.5710000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_pocket_recess"
+      ]
+    },
+    {
+      "name": "Cabin_doorL_silver",
+      "parent": "doorL",
+      "material": "silver",
+      "vertices": 12,
+      "triangles": 20,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999997597729712,
+        1.0000001462639894
+      ],
+      "localBounds": [
+        [
+          0.0749,
+          0.0791
+        ],
+        [
+          0.820181,
+          0.825819
+        ],
+        [
+          0.071997,
+          1.253003
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          -0.7071000000000001,
+          -0.7029000000000001
+        ],
+        [
+          0.820181,
+          0.825819
+        ],
+        [
+          -0.498003,
+          0.6830030000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_left_upper_bright_line"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_vinyl",
+      "parent": "doorR",
+      "material": "vinyl",
+      "vertices": 120,
+      "triangles": 164,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999994858123679,
+        1.0000005767323337
+      ],
+      "localBounds": [
+        [
+          -0.1145,
+          0.002
+        ],
+        [
+          0.299,
+          0.87907
+        ],
+        [
+          -0.005,
+          1.339
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.6675,
+          0.784
+        ],
+        [
+          0.299,
+          0.87907
+        ],
+        [
+          -0.575,
+          0.769
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_closed_door_card",
+        "Cabin_right_pocket_rolled_lip",
+        "Cabin_right_top_padded_roll"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_leather",
+      "parent": "doorR",
+      "material": "leather",
+      "vertices": 1800,
+      "triangles": 3548,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999993641167978,
+        1.0000006523247873
+      ],
+      "localBounds": [
+        [
+          -0.125,
+          -0.042
+        ],
+        [
+          0.496,
+          0.815
+        ],
+        [
+          0.04,
+          1.304
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.657,
+          0.74
+        ],
+        [
+          0.496,
+          0.815
+        ],
+        [
+          -0.5299999999999999,
+          0.7340000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_gathered_leather_insert",
+        "Cabin_right_rolled_armrest",
+        "Cabin_right_upper_padded_panel"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_graphite",
+      "parent": "doorR",
+      "material": "graphite",
+      "vertices": 64,
+      "triangles": 112,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999993548242918,
+        1.000000561980842
+      ],
+      "localBounds": [
+        [
+          -0.08,
+          -0.071
+        ],
+        [
+          0.32172,
+          0.720732
+        ],
+        [
+          0.0855,
+          1.2345
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.7020000000000001,
+          0.7110000000000001
+        ],
+        [
+          0.32172,
+          0.720732
+        ],
+        [
+          -0.48449999999999993,
+          0.6645
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_insert_stitched_binding_0.536",
+        "Cabin_right_insert_stitched_binding_0.719",
+        "Cabin_right_trim_fastener_-0.48",
+        "Cabin_right_trim_fastener_0.66"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_plastic",
+      "parent": "doorR",
+      "material": "plastic",
+      "vertices": 1248,
+      "triangles": 752,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999992995802547,
+        1.0000007275202354
+      ],
+      "localBounds": [
+        [
+          -0.109,
+          -0.0515
+        ],
+        [
+          0.32,
+          0.4095
+        ],
+        [
+          0.279,
+          1.141
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.673,
+          0.7305
+        ],
+        [
+          0.32,
+          0.4095
+        ],
+        [
+          -0.2909999999999999,
+          0.5710000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_pocket_bottom",
+        "Cabin_right_pocket_end_-0.281",
+        "Cabin_right_pocket_end_0.561",
+        "Cabin_right_pocket_front"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_black",
+      "parent": "doorR",
+      "material": "black",
+      "vertices": 312,
+      "triangles": 188,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999995074653787,
+        1.000000680926768
+      ],
+      "localBounds": [
+        [
+          -0.069,
+          -0.059
+        ],
+        [
+          0.33,
+          0.44
+        ],
+        [
+          0.279,
+          1.141
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.7130000000000001,
+          0.7230000000000001
+        ],
+        [
+          0.33,
+          0.44
+        ],
+        [
+          -0.2909999999999999,
+          0.5710000000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_pocket_recess"
+      ]
+    },
+    {
+      "name": "Cabin_doorR_silver",
+      "parent": "doorR",
+      "material": "silver",
+      "vertices": 12,
+      "triangles": 20,
+      "checks": {
+        "position_multiple_of_3": true,
+        "normal_matches_position": true,
+        "uv_matches_vertices": true,
+        "indices_are_triangles": true,
+        "all_values_finite": true,
+        "indices_in_range": true,
+        "known_material": true,
+        "known_parent": true,
+        "normal_unit_length": true
+      },
+      "normalLengthRange": [
+        0.9999997597729712,
+        1.0000001462639894
+      ],
+      "localBounds": [
+        [
+          -0.0791,
+          -0.0749
+        ],
+        [
+          0.820181,
+          0.825819
+        ],
+        [
+          0.071997,
+          1.253003
+        ]
+      ],
+      "runtimeClosedWorldBounds": [
+        [
+          0.7029000000000001,
+          0.7071000000000001
+        ],
+        [
+          0.820181,
+          0.825819
+        ],
+        [
+          -0.498003,
+          0.6830030000000001
+        ]
+      ],
+      "sourceNames": [
+        "Cabin_right_upper_bright_line"
+      ]
+    }
+  ],
+  "evaluatedSourcePositionChecks": [
+    {
+      "name": "Cabin_car_vinyl",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_graphite",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_beltL_buckled_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_beltL_stowed_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_beltR_buckled_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_beltR_stowed_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_carpet",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_silver",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_gold",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_cabinGlass",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_car_plastic",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_vinyl",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_leather",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_graphite",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_plastic",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorL_silver",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_vinyl",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_leather",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_graphite",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_plastic",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_black",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    },
+    {
+      "name": "Cabin_doorR_silver",
+      "matchesEvaluatedSourcePositions": true,
+      "missingPositions": 0,
+      "extraPositions": 0
+    }
+  ],
+  "topology": [
+    {
+      "name": "Cabin_B_pillar_trim_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.012302377412283998
+    },
+    {
+      "name": "Cabin_B_pillar_trim_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.01230237741228398
+    },
+    {
+      "name": "Cabin_C_pillar_trim_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.016831799436592756
+    },
+    {
+      "name": "Cabin_C_pillar_trim_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.016831799436592798
+    },
+    {
+      "name": "Cabin_molded_sill_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.02410505272049194
+    },
+    {
+      "name": "Cabin_molded_sill_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.02410505272049194
+    },
+    {
+      "name": "Cabin_rear_quarter_lower_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.03223540897948744
+    },
+    {
+      "name": "Cabin_rear_quarter_lower_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.03223540897948747
+    },
+    {
+      "name": "Cabin_Ttop_end_seal_-1_-0.554",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 6.321624295306751e-05
+    },
+    {
+      "name": "Cabin_Ttop_end_seal_-1_0.803",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 6.321624295306711e-05
+    },
+    {
+      "name": "Cabin_Ttop_end_seal_1_-0.554",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 6.321624295306698e-05
+    },
+    {
+      "name": "Cabin_Ttop_end_seal_1_0.803",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 6.321624295306725e-05
+    },
+    {
+      "name": "Cabin_Ttop_long_seal_-1_0.145",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.000184211961513716
+    },
+    {
+      "name": "Cabin_Ttop_long_seal_-1_0.67",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0001842123536522698
+    },
+    {
+      "name": "Cabin_Ttop_long_seal_1_0.145",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00018421196151371607
+    },
+    {
+      "name": "Cabin_Ttop_long_seal_1_0.67",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00018421235365226804
+    },
+    {
+      "name": "Cabin_accelerator_pedal",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00013774879503612811
+    },
+    {
+      "name": "Cabin_belt_anchor_plinth_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.302064114484306e-05
+    },
+    {
+      "name": "Cabin_belt_anchor_plinth_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.302064114482826e-05
+    },
+    {
+      "name": "Cabin_bound_floor_mat_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0038338929239262382
+    },
+    {
+      "name": "Cabin_bound_floor_mat_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.003833893863688645
+    },
+    {
+      "name": "Cabin_brake_pedal",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0003108004192796821
+    },
+    {
+      "name": "Cabin_cargo_pull_recess_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6158123086017077e-05
+    },
+    {
+      "name": "Cabin_cargo_pull_recess_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.61581225030671e-05
+    },
+    {
+      "name": "Cabin_dead_pedal_pedal",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0003337685156513015
+    },
+    {
+      "name": "Cabin_door_aperture_seal_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0009216912865498395
+    },
+    {
+      "name": "Cabin_door_aperture_seal_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0009330445454712112
+    },
+    {
+      "name": "Cabin_hatch_inner_weatherstrip",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0034220208080565475
+    },
+    {
+      "name": "Cabin_hatch_latch_recess",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 3.0090814136162327e-05
+    },
+    {
+      "name": "Cabin_quarter_window_rubber_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00042691018325307587
+    },
+    {
+      "name": "Cabin_quarter_window_rubber_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00042691018325307555
+    },
+    {
+      "name": "Cabin_rubber_heel_pad",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00017045216557773043
+    },
+    {
+      "name": "Cabin_seat_release_bar_-0.36",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 3.905772015142123e-05
+    },
+    {
+      "name": "Cabin_seat_release_bar_0.5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 3.9057724529804915e-05
+    },
+    {
+      "name": "Cabin_seat_track_-0.36_-0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004586458363349195
+    },
+    {
+      "name": "Cabin_seat_track_-0.36_0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004586463805402342
+    },
+    {
+      "name": "Cabin_seat_track_0.5_-0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00045864568447470503
+    },
+    {
+      "name": "Cabin_seat_track_0.5_0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004586458380366553
+    },
+    {
+      "name": "Cabin_sill_anniversary_inlay_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.59583486634971e-06
+    },
+    {
+      "name": "Cabin_sill_anniversary_inlay_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.5958372316623e-06
+    },
+    {
+      "name": "Cabin_Ttop_fixed_locator_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.839636626060659e-05
+    },
+    {
+      "name": "Cabin_Ttop_fixed_locator_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.839636607027891e-05
+    },
+    {
+      "name": "Cabin_accelerator_pedal_arm",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 6.546211812145285e-05
+    },
+    {
+      "name": "Cabin_accelerator_tread_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110659336966152e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.11066388835546e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_2",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110662438960555e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_3",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110659800938071e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_4",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110625864414978e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110616046954616e-07
+    },
+    {
+      "name": "Cabin_accelerator_tread_6",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.110603617655557e-07
+    },
+    {
+      "name": "Cabin_belt_D_ring_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.384348037752292e-06
+    },
+    {
+      "name": "Cabin_belt_D_ring_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.384348037752061e-06
+    },
+    {
+      "name": "Cabin_belt_lower_anchor_-0.36",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00010201770938151234
+    },
+    {
+      "name": "Cabin_belt_lower_anchor_0.5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00010201772434779874
+    },
+    {
+      "name": "Cabin_brake_pedal_arm",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.800981094615312e-05
+    },
+    {
+      "name": "Cabin_brake_tread_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.854198919634846e-06
+    },
+    {
+      "name": "Cabin_brake_tread_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.8541953848102863e-06
+    },
+    {
+      "name": "Cabin_brake_tread_2",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.8541989005209716e-06
+    },
+    {
+      "name": "Cabin_brake_tread_3",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.8541988926631893e-06
+    },
+    {
+      "name": "Cabin_brake_tread_4",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.854198877414238e-06
+    },
+    {
+      "name": "Cabin_cargo_access_panel_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.002484347075539178
+    },
+    {
+      "name": "Cabin_cargo_access_panel_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.002484350079363952
+    },
+    {
+      "name": "Cabin_cargo_tiedown_-1_1.05",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.0124468374586624e-06
+    },
+    {
+      "name": "Cabin_cargo_tiedown_-1_1.82",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.012446837459229e-06
+    },
+    {
+      "name": "Cabin_cargo_tiedown_1_1.05",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.012446837459046e-06
+    },
+    {
+      "name": "Cabin_cargo_tiedown_1_1.82",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.012446837459102e-06
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.702628869702823e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.702629014077962e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_2",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.70262881062966e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_3",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.702628374427276e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_4",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.70263078510859e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.7025471995065e-07
+    },
+    {
+      "name": "Cabin_dead_pedal_tread_6",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.702547789840692e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574788962962365e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574721809116934e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_2",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574769881589183e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_3",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574764619778695e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_4",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574747990579168e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.57474808868741e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_6",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574747938798952e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_7",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574747346237629e-07
+    },
+    {
+      "name": "Cabin_heel_pad_rib_8",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.574747248107255e-07
+    },
+    {
+      "name": "Cabin_mat_binding_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6792526867696272e-05
+    },
+    {
+      "name": "Cabin_mat_binding_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6792527550668245e-05
+    },
+    {
+      "name": "Cabin_scuff_rib_-1_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6843558528156958e-06
+    },
+    {
+      "name": "Cabin_scuff_rib_-1_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.684407414426471e-06
+    },
+    {
+      "name": "Cabin_scuff_rib_-1_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6843558507240167e-06
+    },
+    {
+      "name": "Cabin_scuff_rib_1_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.684355851811681e-06
+    },
+    {
+      "name": "Cabin_scuff_rib_1_0",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.6843938390253103e-06
+    },
+    {
+      "name": "Cabin_scuff_rib_1_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.684355852790737e-06
+    },
+    {
+      "name": "Cabin_seat_recline_lever_-0.36",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.0691752664982845e-05
+    },
+    {
+      "name": "Cabin_seat_recline_lever_0.5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 2.069175266498212e-05
+    },
+    {
+      "name": "Cabin_seat_track_upper_-0.36_-0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00021485055639771462
+    },
+    {
+      "name": "Cabin_seat_track_upper_-0.36_0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00021485087660981812
+    },
+    {
+      "name": "Cabin_seat_track_upper_0.5_-0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0002148506522143192
+    },
+    {
+      "name": "Cabin_seat_track_upper_0.5_0.155",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00021485055666833064
+    },
+    {
+      "name": "Cabin_beltL_lap_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 3.93043017882892e-05
+    },
+    {
+      "name": "Cabin_beltL_shoulder_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 5.925496565994449e-05
+    },
+    {
+      "name": "Cabin_beltL_stowed_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 7.103911524368292e-05
+    },
+    {
+      "name": "Cabin_beltR_lap_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 3.9024270653605076e-05
+    },
+    {
+      "name": "Cabin_beltR_shoulder_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0001225714171107604
+    },
+    {
+      "name": "Cabin_beltR_stowed_webbing",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 7.194488453072125e-05
+    },
+    {
+      "name": "Cabin_cargo_access_carpet_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0014601311079629478
+    },
+    {
+      "name": "Cabin_cargo_access_carpet_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0014601339602530506
+    },
+    {
+      "name": "Cabin_cargo_carpet_deck",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0550308425832462
+    },
+    {
+      "name": "Cabin_cargo_wheelhouse_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.026609225437151673
+    },
+    {
+      "name": "Cabin_cargo_wheelhouse_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.026609226723010193
+    },
+    {
+      "name": "Cabin_carpet_mat_face_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.001937140134701751
+    },
+    {
+      "name": "Cabin_carpet_mat_face_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0019371400394461993
+    },
+    {
+      "name": "Cabin_closed_carpet_pan",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.2202887398306263
+    },
+    {
+      "name": "Cabin_full_firewall",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.028264162852285973
+    },
+    {
+      "name": "Cabin_hatch_lower_wall",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.03486942774076979
+    },
+    {
+      "name": "Cabin_rear_bulkhead",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.03160018496775338
+    },
+    {
+      "name": "Cabin_toeboard_kick_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.007321003642856908
+    },
+    {
+      "name": "Cabin_toeboard_kick_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.007321003642856903
+    },
+    {
+      "name": "Cabin_entry_scuff_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00023775558426395693
+    },
+    {
+      "name": "Cabin_entry_scuff_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00023775558431155745
+    },
+    {
+      "name": "Cabin_hatch_demister_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043591982e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_10",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0140576142064384e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_2",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043592162e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_3",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043591078e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_4",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043593246e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043593426e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_6",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043590807e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_7",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043592071e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_8",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043589903e-06
+    },
+    {
+      "name": "Cabin_hatch_demister_9",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.0141506043588639e-06
+    },
+    {
+      "name": "Cabin_hatch_glass",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.004960010308106666
+    },
+    {
+      "name": "Cabin_quarter_window_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00048366817300771507
+    },
+    {
+      "name": "Cabin_quarter_window_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004836681730076887
+    },
+    {
+      "name": "Cabin_hatch_latch_cover",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0005777747139921099
+    },
+    {
+      "name": "Cabin_seat_recline_cover_-0.36",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00041043429234526285
+    },
+    {
+      "name": "Cabin_seat_recline_cover_0.5",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004104341815356025
+    },
+    {
+      "name": "Cabin_under_dash_return_-1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.004176440366128402
+    },
+    {
+      "name": "Cabin_under_dash_return_1",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.004176440408095559
+    },
+    {
+      "name": "Cabin_left_closed_door_card",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.04286868790121853
+    },
+    {
+      "name": "Cabin_left_pocket_rolled_lip",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 7.042874609836696e-05
+    },
+    {
+      "name": "Cabin_left_top_padded_roll",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0013517112917583727
+    },
+    {
+      "name": "Cabin_left_gathered_leather_insert",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004931401250247587
+    },
+    {
+      "name": "Cabin_left_rolled_armrest",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0026427532521999357
+    },
+    {
+      "name": "Cabin_left_upper_padded_panel",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.003554585454356978
+    },
+    {
+      "name": "Cabin_left_insert_stitched_binding_0.536",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.33217266543539e-06
+    },
+    {
+      "name": "Cabin_left_insert_stitched_binding_0.719",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.33217266543539e-06
+    },
+    {
+      "name": "Cabin_left_trim_fastener_-0.48",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.165948320254284e-07
+    },
+    {
+      "name": "Cabin_left_trim_fastener_0.66",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.1659687820516585e-07
+    },
+    {
+      "name": "Cabin_left_pocket_bottom",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0005723228856023605
+    },
+    {
+      "name": "Cabin_left_pocket_end_-0.281",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.092759914681149e-05
+    },
+    {
+      "name": "Cabin_left_pocket_end_0.561",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.092730741685451e-05
+    },
+    {
+      "name": "Cabin_left_pocket_front",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00103663446780222
+    },
+    {
+      "name": "Cabin_left_pocket_recess",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0009476954255217205
+    },
+    {
+      "name": "Cabin_left_upper_bright_line",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.3531333240614278e-05
+    },
+    {
+      "name": "Cabin_right_closed_door_card",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.04286868790121853
+    },
+    {
+      "name": "Cabin_right_pocket_rolled_lip",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 7.042874609836686e-05
+    },
+    {
+      "name": "Cabin_right_top_padded_roll",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0013514386569646905
+    },
+    {
+      "name": "Cabin_right_gathered_leather_insert",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0004931400097107568
+    },
+    {
+      "name": "Cabin_right_rolled_armrest",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0026427532521999353
+    },
+    {
+      "name": "Cabin_right_upper_padded_panel",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.00355458545435698
+    },
+    {
+      "name": "Cabin_right_insert_stitched_binding_0.536",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.33217266543546e-06
+    },
+    {
+      "name": "Cabin_right_insert_stitched_binding_0.719",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 9.332172665435504e-06
+    },
+    {
+      "name": "Cabin_right_trim_fastener_-0.48",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.165948320254261e-07
+    },
+    {
+      "name": "Cabin_right_trim_fastener_0.66",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 4.1659687820516606e-07
+    },
+    {
+      "name": "Cabin_right_pocket_bottom",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0005723228856184548
+    },
+    {
+      "name": "Cabin_right_pocket_end_-0.281",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.092759914681057e-05
+    },
+    {
+      "name": "Cabin_right_pocket_end_0.561",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 8.0927307364841e-05
+    },
+    {
+      "name": "Cabin_right_pocket_front",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0010366344678022195
+    },
+    {
+      "name": "Cabin_right_pocket_recess",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 0.0009476954258785934
+    },
+    {
+      "name": "Cabin_right_upper_bright_line",
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "zeroAreaFaces": 0,
+      "signedVolume": 1.3531333240613899e-05
+    }
+  ],
+  "zeroAreaExportTriangles": [],
+  "scriptChecks": {
+    "authoring/complete_z31_cabin.py": {
+      "pythonSyntax": "passed",
+      "sha256": "4a313f6232d599a3f639fd4e3ffd8580e5ff2fda8a4bc604474cbd52168a3407"
+    },
+    "authoring/assemble_runtime_review.py": {
+      "pythonSyntax": "passed",
+      "sha256": "02227f67802ec0771ec97cb39e5c893fe4418d749918e4ba5ffabe6ee8fa8dc0"
+    }
+  },
+  "issues": [],
+  "notRun": [
+    "npm run build",
+    "JavaScript parser/runtime execution",
+    "browser visual/interaction tests",
+    "WebGPU or stereo/headset performance checks"
+  ],
+  "accuracyLimit": "Photo-based dimensions; rear hidden surfaces estimated; no factory-dimensional certification.",
+  "nativeScene": "authoring/Z31-interior-complete.blend",
+  "nativeScenePreview": "evidence/cabin-completion-reference.png",
+  "reviewOnlySeatCrests": true
+}

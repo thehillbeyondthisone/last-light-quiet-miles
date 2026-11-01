@@ -1,0 +1,284 @@
+{
+  "errors": [],
+  "start": {
+    "status": "ready",
+    "active": false,
+    "reveal": 0,
+    "clarity": 0,
+    "phase": 0,
+    "heading": 0,
+    "atlasSize": [
+      1024,
+      512
+    ]
+  },
+  "backend": "WebGL2 / upstream WebGPURenderer",
+  "hints": {
+    "enabled": true,
+    "active": true,
+    "low": false,
+    "musicActive": false,
+    "echoActive": true,
+    "milkdropActive": false,
+    "energy": [
+      0,
+      0,
+      0
+    ],
+    "intensity": 0.7,
+    "cover": 1,
+    "ribbons": 4,
+    "draws": 2,
+    "triangles": 4032,
+    "distance": 1400,
+    "heightExcluded": true,
+    "dmtMode": true,
+    "dmtAmount": 0.9501907991282252,
+    "canopy": true,
+    "pace": 1,
+    "artwork": {
+      "status": "ready",
+      "active": true,
+      "reveal": 0.6253424041287604,
+      "clarity": 0,
+      "phase": 0.2777777777777778,
+      "heading": -1.0343331433011635,
+      "atlasSize": [
+        1024,
+        512
+      ]
+    },
+    "passage": "filigree",
+    "dmtFineDetail": false,
+    "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+    "dmtJourney": {
+      "stage": "hold",
+      "progress": 0,
+      "elapsed": 1.3498000000000026,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "hold",
+      "senses": {
+        "clock": 1.3498000000000026,
+        "amount": 0.9501907991282252,
+        "breath": 0.922712373319039,
+        "pressure": 0.6899102262076694,
+        "openness": 0.605264512275996,
+        "resonance": 0.7058764983516016
+      },
+      "active": true,
+      "amount": 0.9501907991282252,
+      "clock": 25,
+      "morph": 0.5347913883100882,
+      "fold": 0.6369926048866291,
+      "detail": 0.6680654148810987,
+      "finish": 0.6991382248755685
+    },
+    "additionalRenderTargets": 0,
+    "additionalPostPasses": 0,
+    "sharedMilkdropTexture": true,
+    "routeAnchored": true
+  },
+  "elusive": {
+    "enabled": true,
+    "active": true,
+    "low": false,
+    "musicActive": false,
+    "echoActive": true,
+    "milkdropActive": false,
+    "energy": [
+      0,
+      0,
+      0
+    ],
+    "intensity": 0.7,
+    "cover": 1,
+    "ribbons": 4,
+    "draws": 2,
+    "triangles": 4032,
+    "distance": 1400,
+    "heightExcluded": true,
+    "dmtMode": true,
+    "dmtAmount": 0.9501907991282252,
+    "canopy": true,
+    "pace": 1,
+    "artwork": {
+      "status": "ready",
+      "active": true,
+      "reveal": 1,
+      "clarity": 0,
+      "phase": 0.4,
+      "heading": -1.0343331433011635,
+      "atlasSize": [
+        1024,
+        512
+      ]
+    },
+    "passage": "filigree",
+    "dmtFineDetail": false,
+    "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+    "dmtJourney": {
+      "stage": "hold",
+      "progress": 0,
+      "elapsed": 1.3498000000000026,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "hold",
+      "senses": {
+        "clock": 1.3498000000000026,
+        "amount": 0.9501907991282252,
+        "breath": 0.922712373319039,
+        "pressure": 0.6899102262076694,
+        "openness": 0.605264512275996,
+        "resonance": 0.7058764983516016
+      },
+      "active": true,
+      "amount": 0.9501907991282252,
+      "clock": 36,
+      "morph": 0.5347913883100882,
+      "fold": 0.6369926048866291,
+      "detail": 0.6680654148810987,
+      "finish": 0.6991382248755685
+    },
+    "additionalRenderTargets": 0,
+    "additionalPostPasses": 0,
+    "sharedMilkdropTexture": true,
+    "routeAnchored": true
+  },
+  "clear": {
+    "enabled": true,
+    "active": true,
+    "low": false,
+    "musicActive": false,
+    "echoActive": true,
+    "milkdropActive": false,
+    "energy": [
+      0,
+      0,
+      0
+    ],
+    "intensity": 0.7,
+    "cover": 1,
+    "ribbons": 4,
+    "draws": 2,
+    "triangles": 4032,
+    "distance": 1400,
+    "heightExcluded": true,
+    "dmtMode": true,
+    "dmtAmount": 0.9501907991282252,
+    "canopy": true,
+    "pace": 1,
+    "artwork": {
+      "status": "ready",
+      "active": true,
+      "reveal": 1,
+      "clarity": 1,
+      "phase": 0.5555555555555556,
+      "heading": -1.0343331433011635,
+      "atlasSize": [
+        1024,
+        512
+      ]
+    },
+    "passage": "filigree",
+    "dmtFineDetail": false,
+    "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+    "dmtJourney": {
+      "stage": "hold",
+      "progress": 0,
+      "elapsed": 1.3498000000000026,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "hold",
+      "senses": {
+        "clock": 1.3498000000000026,
+        "amount": 0.9501907991282252,
+        "breath": 0.922712373319039,
+        "pressure": 0.6899102262076694,
+        "openness": 0.605264512275996,
+        "resonance": 0.7058764983516016
+      },
+      "active": true,
+      "amount": 0.9501907991282252,
+      "clock": 50,
+      "morph": 0.5347913883100882,
+      "fold": 0.6369926048866291,
+      "detail": 0.6680654148810987,
+      "finish": 0.6991382248755685
+    },
+    "additionalRenderTargets": 0,
+    "additionalPostPasses": 0,
+    "sharedMilkdropTexture": true,
+    "routeAnchored": true
+  },
+  "dissolved": {
+    "enabled": true,
+    "active": true,
+    "low": false,
+    "musicActive": false,
+    "echoActive": true,
+    "milkdropActive": false,
+    "energy": [
+      0,
+      0,
+      0
+    ],
+    "intensity": 0.7,
+    "cover": 1,
+    "ribbons": 4,
+    "draws": 2,
+    "triangles": 4032,
+    "distance": 1400,
+    "heightExcluded": true,
+    "dmtMode": true,
+    "dmtAmount": 0.9501907991282252,
+    "canopy": true,
+    "pace": 1,
+    "artwork": {
+      "status": "ready",
+      "active": false,
+      "reveal": 0,
+      "clarity": 0,
+      "phase": 0.8888888888888888,
+      "heading": -1.0343331433011635,
+      "atlasSize": [
+        1024,
+        512
+      ]
+    },
+    "passage": "neon chamber",
+    "dmtFineDetail": false,
+    "dmtGeometry": "folding lattice, angular corridors and nested chambers",
+    "dmtJourney": {
+      "stage": "hold",
+      "progress": 0,
+      "elapsed": 1.3498000000000026,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "hold",
+      "senses": {
+        "clock": 1.3498000000000026,
+        "amount": 0.9501907991282252,
+        "breath": 0.922712373319039,
+        "pressure": 0.6899102262076694,
+        "openness": 0.605264512275996,
+        "resonance": 0.7058764983516016
+      },
+      "active": true,
+      "amount": 0.9501907991282252,
+      "clock": 80,
+      "morph": 0.5347913883100882,
+      "fold": 0.6369926048866291,
+      "detail": 0.6680654148810987,
+      "finish": 0.6991382248755685
+    },
+    "additionalRenderTargets": 0,
+    "additionalPostPasses": 0,
+    "sharedMilkdropTexture": true,
+    "routeAnchored": true
+  },
+  "height": {
+    "identical": true,
+    "pixels": 262144
+  }
+}

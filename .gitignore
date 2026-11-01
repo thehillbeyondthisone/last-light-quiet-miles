@@ -152,8 +152,12 @@ evidence/quest3-sessions/*.ndjson
 # Local USB tools, headset identifiers, raw captures and system traces.
 .runtime/
 evidence/quest3-usb/
+evidence/quest-full/
 *.blend1
 
 # Python authoring caches.
 __pycache__/
 *.pyc
+
+# Derived runtime geometry/textures for native Blender inspection (packed in .blend).
+authoring/runtime-cabin-review/

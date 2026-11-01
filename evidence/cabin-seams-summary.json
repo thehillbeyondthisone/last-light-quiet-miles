@@ -1,0 +1,18 @@
+{
+  "revision": "blender-cabin-sealed-2",
+  "nativeScene": "authoring/Z31-interior-complete.blend",
+  "export": "src/z31/authored/cabinGeometry.json",
+  "addedParts": 14,
+  "beforeTriangles": 26264,
+  "afterTriangles": 26834,
+  "addedTriangles": 570,
+  "beforeBatches": 24,
+  "afterBatches": 24,
+  "topologyPassed": true,
+  "build": "npm run build passed (existing large-chunk warnings)",
+  "browserEvidence": "evidence/cabin-seams-after.json",
+  "limits": [
+    "Separate overlapping closed trim solids; articulated doors remain separate, not a single welded car mesh.",
+    "Desktop browser verification uses the app existing WebGL2 backend; physical headset not tested."
+  ]
+}

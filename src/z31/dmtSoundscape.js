@@ -5,6 +5,7 @@ const clamp=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 
 export function createDmtSoundscape(ctx,destination){
   let graph=null,releaseTimer=null,active=false,volume=0,target=0;
+  let sensory={linked:false,breath:.5,openness:0,pressure:0,resonance:0,texture:0};
   function release(){
     clearTimeout(releaseTimer);releaseTimer=null;
     if(!graph)return;
@@ -35,13 +36,10 @@ export function createDmtSoundscape(ctx,destination){
     [110,164.8138,220,293.6648].forEach((hz,i)=>{
       const voice=oscillator(hz,bed,.025);voice.detune.value=[-2,1,2,-1][i];
     });
-    oscillator(.055,bed.gain,.22);
-    oscillator(.019,pan.pan,.48);
 
-    // A quiet upper halo opens and recedes on a different, unhurried clock.
+    // A quiet upper halo opens with the shared visual expansion.
     const halo=gain(.5);halo.connect(bed);
     oscillator(659.255,halo,.007);oscillator(880,halo,.004);
-    oscillator(.037,halo.gain,.35);
 
     let seed=0xd617;
     const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*2-1;};
@@ -59,6 +57,13 @@ export function createDmtSoundscape(ctx,destination){
     const rain=keep(ctx.createBufferSource()),rainGain=gain(.09);
     rain.buffer=noise;rain.loop=true;rain.connect(rainGain);rainGain.connect(bed);rain.start();sources.push(rain);
 
+    // A soft, nonverbal resonant texture: filtered air and two quiet partials.
+    // Its expansion follows the same visual breath, rather than an audio LFO.
+    const texture=gain(0),air=keep(ctx.createBiquadFilter()),airGain=gain(.055);
+    air.type='bandpass';air.frequency.value=900;air.Q.value=1.1;
+    rain.connect(air);air.connect(airGain);airGain.connect(texture);texture.connect(bed);
+    const partials=[oscillator(740,texture,.012),oscillator(1112,texture,.007)];
+
     // One bounded stereo reverb for the bed; the clean carrier pair bypasses it.
     const reverb=keep(ctx.createConvolver()),wet=gain(.34);
     const impulse=ctx.createBuffer(2,Math.floor(ctx.sampleRate*3.6),ctx.sampleRate);
@@ -70,26 +75,45 @@ export function createDmtSoundscape(ctx,destination){
       }
     }
     reverb.buffer=impulse;tone.connect(reverb);reverb.connect(wet);wet.connect(output);
-    graph={nodes,sources,output};
+    graph={nodes,sources,output,bed,tone,pan,halo,texture,air,partials};
   }
-  function update({enabled=false,volume:level=0,muted=false,hidden=false}={}){
+  function update({enabled=false,volume:level=0,muted=false,hidden=false,experience=null,texture:depth=.6}={}){
     volume=clamp(level);active=!!enabled&&volume>0&&!muted&&!hidden;
-    const next=active?volume:0;
+    const linked=!!experience;
+    const breath=linked?clamp(experience.breath):.5,openness=linked?clamp(experience.openness):.4;
+    const pressure=linked?clamp(experience.pressure):.4,resonance=linked?clamp(experience.resonance):.4;
+    const texture=clamp(depth);
+    sensory={linked,breath,openness,pressure,resonance,texture};
+    const next=active?volume*(linked?clamp(experience.amount):1):0;
     // Background tabs may stop animation frames, so silence and free the graph
     // synchronously on visibility changes instead of relying on the next frame.
     if(hidden||muted){target=0;release();return;}
     if(active){clearTimeout(releaseTimer);releaseTimer=null;if(!graph)build();}
-    if(next===target)return;
-    target=next;
-    graph?.output.gain.setTargetAtTime(target,ctx.currentTime,.65);
+    if(graph&&active){
+      const set=(param,value)=>param.setTargetAtTime(value,ctx.currentTime,.22);
+      set(graph.bed.gain,.54+breath*.24);
+      set(graph.tone.frequency,1100+openness*1500+breath*450);
+      set(graph.halo.gain,.22+resonance*.50);
+      const clock=Number.isFinite(experience?.clock)?experience.clock:0;
+      set(graph.pan.pan,Math.sin(clock*.13)*pressure*.32);
+      set(graph.texture.gain,texture*(.25+pressure*.75));
+      set(graph.air.frequency,550+openness*1150+breath*220);
+      const pitch=660+openness*170+breath*24;
+      graph.partials.forEach((voice,i)=>set(voice.frequency,pitch*(i?1.502:1)));
+    }
+    if(next!==target){
+      target=next;
+      graph?.output.gain.setTargetAtTime(target,ctx.currentTime,.65);
+    }
     // Keep tails inside the master fade, then stop every oscillator/noise loop.
     // Re-entering during the fade reuses the graph and cancels this cleanup.
     if(!active&&graph&&!releaseTimer)releaseTimer=setTimeout(release,5000);
   }
   function dispose(){active=false;target=0;release();}
   return{update,dispose,
-    musicDuck:()=>active?1-volume*.65:1,
+    musicDuck:()=>active?1-target*.65:1,
     diagnostics:()=>({active:active&&ctx.state==='running',built:!!graph,volume,targetGain:target,
       carrierHz:[...CARRIERS],beatHz:6,earSeparated:true,musicBusIsolated:true,
+      sensory:{...sensory},
       sources:graph?.sources.length||0,fadingOut:!!releaseTimer})};
 }

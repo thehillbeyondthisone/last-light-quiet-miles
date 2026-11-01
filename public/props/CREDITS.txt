@@ -1,0 +1,9 @@
+Historic Smoking Pipe
+Author: MSU Campus Archaeology Program (https://sketchfab.com/capmsu)
+Source: https://sketchfab.com/3d-models/historic-smoking-pipe-d22900b7791d4f48be366dc4266f11af
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Supplied by the user as historic_smoking_pipe.glb. Prepared for this demo by
+reducing the scan from 178,265 to 21,391 triangles (12%). Original vertex colors
+are retained. Runtime placement aligns and scales it to the glovebox pipe pivot.

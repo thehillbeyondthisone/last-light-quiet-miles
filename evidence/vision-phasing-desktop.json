@@ -1,0 +1,77 @@
+{
+  "url": "http://127.0.0.1:5201/?drive=nsane&debug=1&quest=0",
+  "device": {
+    "width": 1440,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "touch": 0,
+    "coarse": false
+  },
+  "quest": {
+    "optimized": false,
+    "framebufferScale": 1,
+    "foveation": 0.5,
+    "targetHz": 72
+  },
+  "architecture": {
+    "anchors": 109,
+    "fractals": 12,
+    "flowers": 12,
+    "membranes": 12,
+    "vaults": 0,
+    "faces": 0,
+    "jewels": 0,
+    "amount": 0.42174546895404746,
+    "pace": 1.0092428629102497,
+    "low": false,
+    "distance": 190,
+    "capacity": 6,
+    "layers": 3,
+    "draws": 3,
+    "recursionDepth": 2,
+    "phasing": true,
+    "solidGeometry": false,
+    "sharedMilkdrop": true,
+    "liveFeedback": true,
+    "heightExcluded": true,
+    "worldAnchored": true,
+    "trackedCameraMotion": false,
+    "extraPasses": 0,
+    "extraRenderTargets": 0
+  },
+  "milkdrop": {
+    "engine": "Butterchurn 2.6.7 / MilkDrop",
+    "status": "ready",
+    "ready": true,
+    "error": null,
+    "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+    "presetKey": "aurora",
+    "presetLabel": "Aurora",
+    "presetIndex": 0,
+    "presetCount": 102,
+    "active": true,
+    "enabled": true,
+    "low": false,
+    "frames": 9,
+    "resolution": [
+      384,
+      216
+    ],
+    "updateHz": 24,
+    "screens": 3,
+    "draws": 4,
+    "extraPasses": 0,
+    "extraRenderTargets": 0,
+    "separateVisualizer": true,
+    "internalFeedback": true,
+    "audio": "existing head-unit music bus",
+    "heightExcluded": true,
+    "retainedFrames": true,
+    "opaqueScreens": true
+  },
+  "seat": [
+    -0.36,
+    1.15,
+    0.36
+  ],
+  "errors": []
+}

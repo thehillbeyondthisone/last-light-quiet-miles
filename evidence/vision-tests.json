@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:5196/?scene=journey&debug=1",
+  "url": "http://127.0.0.1:5200/?scene=journey&debug=1",
   "errors": [],
   "dmt": {
     "enabled": true,
@@ -21,24 +21,32 @@
     "distance": 1400,
     "heightExcluded": true,
     "dmtMode": true,
-    "dmtAmount": 0.6646240281673895,
+    "dmtAmount": 0.6672984120837121,
     "canopy": true,
     "dmtFineDetail": false,
     "dmtGeometry": "folding lattice, angular corridors and nested chambers",
     "dmtJourney": {
       "stage": "onset",
-      "progress": 0.057035555555555596,
-      "elapsed": 5.133200000000003,
+      "progress": 0.057776666666666594,
+      "elapsed": 5.199900000000019,
       "cycles": 0,
       "duration": 90,
       "evolution": "journey",
+      "senses": {
+        "clock": 5.199900000000019,
+        "amount": 0.6672984120837121,
+        "breath": 0.16572819999048227,
+        "pressure": 0.16952573053107353,
+        "openness": 0.02887703375548325,
+        "resonance": 0.1577598683718899
+      },
       "active": true,
-      "amount": 0.6646240281673895,
-      "clock": 5.133200000000003,
-      "morph": 0.06433639065502425,
-      "fold": 0.04265523286222816,
-      "detail": 0.14232182388061193,
-      "finish": 0.13462338280077052
+      "amount": 0.6672984120837121,
+      "clock": 5.199900000000019,
+      "morph": 0.06500773669922537,
+      "fold": 0.04327454289200473,
+      "detail": 0.14296494980944777,
+      "finish": 0.13559265539208332
     },
     "additionalRenderTargets": 0,
     "additionalPostPasses": 0,
@@ -47,50 +55,50 @@
   },
   "gpu": {
     "dmt": {
-      "count": 120299,
-      "sum": 4286.571067810059
+      "count": 144478,
+      "sum": 4341.703237533569
     },
     "skyMotion": {
-      "count": 113226,
-      "sum": 5419.330997467041
+      "count": 112635,
+      "sum": 2709.790481567383
     },
     "pulseSamples": [
       {
         "seconds": 0.5,
-        "count": 53115,
-        "sum": 25466.78770828247
+        "count": 53001,
+        "sum": 25414.48969268799
       },
       {
         "seconds": 1.5,
-        "count": 1829,
-        "sum": 226.44967460632324
+        "count": 1790,
+        "sum": 222.32306289672852
       },
       {
         "seconds": 3,
-        "count": 4466,
-        "sum": 1105.4138793945312
+        "count": 4379,
+        "sum": 1091.7420063018799
       },
       {
         "seconds": 5,
-        "count": 14512,
-        "sum": 745.7729415893555
+        "count": 13402,
+        "sum": 681.6259002685547
       },
       {
         "seconds": 8,
-        "count": 2521,
-        "sum": 89.69282341003418
+        "count": 2508,
+        "sum": 88.98426818847656
       },
       {
         "seconds": 11,
-        "count": 4174,
-        "sum": 304.6869411468506
+        "count": 3754,
+        "sum": 118.14952087402344
       }
     ],
     "origin": {
       "x": 114.45561884089327,
       "y": 12.7,
       "z": -1011.277451535224,
-      "born": 7.449800000000026,
+      "born": 7.416400000000038,
       "strength": 1,
       "bend": 0,
       "heading": -0.9437209021125692
@@ -119,24 +127,32 @@
       "distance": 950,
       "heightExcluded": true,
       "dmtMode": true,
-      "dmtAmount": 0.7124067611145994,
+      "dmtAmount": 0.7124142126915542,
       "canopy": false,
       "dmtFineDetail": false,
       "dmtGeometry": "folding lattice, angular corridors and nested chambers",
       "dmtJourney": {
         "stage": "unfolding",
-        "progress": 0.1822211111111111,
-        "elapsed": 16.399899999999953,
+        "progress": 0.1825899999999999,
+        "elapsed": 16.433099999999985,
         "cycles": 0,
         "duration": 90,
         "evolution": "journey",
+        "senses": {
+          "clock": 21.433100000000074,
+          "amount": 0.7124142126915542,
+          "breath": 0.553234557942268,
+          "pressure": 0.24853417926894905,
+          "openness": 0.10576240326798952,
+          "resonance": 0.2730585134948982
+        },
         "active": true,
-        "amount": 0.7124067611145994,
-        "clock": 21.39990000000004,
-        "morph": 0.1782614648737099,
-        "fold": 0.1483891958322292,
-        "detail": 0.2483869694469392,
-        "finish": 0.2975136229013298
+        "amount": 0.7124142126915542,
+        "clock": 21.433100000000074,
+        "morph": 0.1783308775131145,
+        "fold": 0.1484563353507663,
+        "detail": 0.24845242591771083,
+        "finish": 0.29761070000558254
       },
       "additionalRenderTargets": 0,
       "additionalPostPasses": 0,
@@ -148,69 +164,101 @@
   "journey": [
     {
       "stage": "unfolding",
-      "progress": 0.30000000000000143,
-      "elapsed": 27.000000000000142,
+      "progress": 0.30000000000000077,
+      "elapsed": 27.00000000000015,
       "cycles": 0,
       "duration": 90,
       "evolution": "journey",
+      "senses": {
+        "clock": 32.00000000000024,
+        "amount": 0.7263875922358063,
+        "breath": 0.09035100173459876,
+        "pressure": 0.3338228680075418,
+        "openness": 0.2971584870075769,
+        "resonance": 0.32797503570510267
+      },
       "active": true,
-      "amount": 0.7263894350470129,
-      "clock": 32.00000000000023,
-      "morph": 0.3700141228851311,
-      "fold": 0.40911017340104056,
-      "detail": 0.4572881362320233,
-      "finish": 0.5072881295314117
+      "amount": 0.7263875922358063,
+      "clock": 32.00000000000024,
+      "morph": 0.36999992156944045,
+      "fold": 0.40909080797061675,
+      "detail": 0.45727264388765726,
+      "finish": 0.5072726371869726
     },
     {
       "stage": "chamber",
-      "progress": 0.5999999999999979,
-      "elapsed": 54.00000000000036,
+      "progress": 0.5999999999999961,
+      "elapsed": 54.00000000000038,
       "cycles": 0,
       "duration": 90,
       "evolution": "journey",
+      "senses": {
+        "clock": 59.000000000000526,
+        "amount": 0.7499999999999998,
+        "breath": 0.003464120113250535,
+        "pressure": 0.5811901306101676,
+        "openness": 0.7422058895112017,
+        "resonance": 0.5362320100045124
+      },
       "active": true,
       "amount": 0.7499999999999998,
-      "clock": 59.00000000000056,
-      "morph": 0.8912996754034541,
-      "fold": 0.9896109282940688,
-      "detail": 0.9844163953772512,
-      "finish": 0.9896109291329683
+      "clock": 59.000000000000526,
+      "morph": 0.8912941393010698,
+      "fold": 0.9896078526816026,
+      "detail": 0.9844117819585878,
+      "finish": 0.9896078535205123
     },
     {
       "stage": "return",
-      "progress": 0.8999999999999809,
-      "elapsed": 80.99999999999915,
+      "progress": 0.8999999999999786,
+      "elapsed": 80.99999999999918,
       "cycles": 0,
       "duration": 90,
       "evolution": "journey",
+      "senses": {
+        "clock": 85.99999999999898,
+        "amount": 0.30279994541511146,
+        "breath": 0.10210693794810222,
+        "pressure": 0.13843033811894923,
+        "openness": 0.1218371103038551,
+        "resonance": 0.12650303864723883
+      },
       "active": true,
-      "amount": 0.3027935733667019,
-      "clock": 85.999999999999,
-      "morph": 0.3398097897687306,
-      "fold": 0.4023661084844663,
-      "detail": 0.4371900673721668,
-      "finish": 0.4476055531821568
+      "amount": 0.30279994541511146,
+      "clock": 85.99999999999898,
+      "morph": 0.33981153667042363,
+      "fold": 0.40236833641706043,
+      "detail": 0.43719191554352327,
+      "finish": 0.4476075785754242
     }
   ],
   "hold": {
     "stage": "hold",
-    "progress": 0.9098155555555368,
-    "elapsed": 82.05009999999915,
+    "progress": 0.9046288888888677,
+    "elapsed": 81.46669999999929,
     "cycles": 0,
     "duration": 90,
     "evolution": "hold",
+    "senses": {
+      "clock": 86.4666999999991,
+      "amount": 0.3319892525611895,
+      "breath": 0.2190928484809016,
+      "pressure": 0.15660219355131144,
+      "openness": 0.1335143369192431,
+      "resonance": 0.14554542489048866
+    },
     "active": true,
-    "amount": 0.4114947957605497,
-    "clock": 87.050099999999,
-    "morph": 0.33351682571804914,
-    "fold": 0.4303110416321424,
-    "detail": 0.47328325264115045,
-    "finish": 0.4853067931587527
+    "amount": 0.3319892525611895,
+    "clock": 86.4666999999991,
+    "morph": 0.33060348015058727,
+    "fold": 0.40216463602126656,
+    "detail": 0.44115769410513145,
+    "finish": 0.4513602605269867
   },
   "tunnel": true,
   "final": {
     "enabled": true,
-    "time": 25.149599999999893,
+    "time": 21.999499999999983,
     "leadSeconds": 1.2,
     "waveSpeed": 72,
     "persistence": 1,
@@ -225,7 +273,7 @@
     "materialCount": 36,
     "extraDrawCalls": 0,
     "extraRenderTargets": 0,
-    "reflectionSamples": 765,
+    "reflectionSamples": 622,
     "reading": "facade",
     "low": false,
     "stereo": "existing per-eye planar targets",
@@ -243,22 +291,30 @@
     "radius": 900,
     "cueOrigin": "car at emission",
     "sphericalWave": true,
-    "dmtAmount": 0.03283681942426768,
+    "dmtAmount": 0.02972020671200395,
     "dmtFineDetail": false,
     "dmtJourney": {
       "stage": "return",
-      "progress": 0.9099999999999813,
-      "elapsed": 82.08349999999915,
+      "progress": 0.9046288888888677,
+      "elapsed": 81.48339999999929,
       "cycles": 0,
       "duration": 90,
       "evolution": "journey",
+      "senses": {
+        "clock": 88.44989999999946,
+        "amount": 0.02972020671200395,
+        "breath": 0.8516648462700165,
+        "pressure": 0.009004342611572973,
+        "openness": 0.0013700594618994096,
+        "resonance": 0.006875237565584509
+      },
       "active": true,
-      "amount": 0.03283681942426768,
-      "clock": 89.11699999999891,
-      "morph": 0.03499507655621721,
-      "fold": 0.045415181977105076,
-      "detail": 0.0499144653821637,
-      "finish": 0.05120401413596541
+      "amount": 0.02972020671200395,
+      "clock": 88.44989999999946,
+      "morph": 0.03753617900427577,
+      "fold": 0.04609858454806926,
+      "detail": 0.050486517546903066,
+      "finish": 0.0516956954956661
     },
     "dmtSurfaceRelief": false,
     "dmtReliefDistance": 65

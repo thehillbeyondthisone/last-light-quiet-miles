@@ -42,7 +42,7 @@ test('real street-facing upper facades are registered, including every original 
   }
 });
 
-test('opaque nested geometry changes its silhouette without mutating authored batches or the seated pose',()=>{
+test('dissolving nested geometry changes its silhouette without mutating authored batches or the seated pose',()=>{
   const road=fixture({instanced:true}),settings={values:{unfoldingCity:true,unfoldingIntensity:.9,dmtSpatial:true}};
   const authored=road.city.children[0],instanceMatrix=authored.instanceMatrix.array.slice();
   const effect=createUnfoldingCity({road,settings}),state={x:0,z:0,heading:0,roadHeight:0,ignition:true,speed:70};
@@ -51,7 +51,7 @@ test('opaque nested geometry changes its silhouette without mutating authored ba
   const info=effect.diagnostics();assert.ok(info.ribs>=16);assert.ok(info.amount>.5);
   assert.ok(info.peakHeight>15);assert.equal(info.extraPasses,0);assert.equal(info.extraRenderTargets,0);
   assert.equal(effect.root.userData.collisionHeightIgnore,true);
-  assert.ok(effect.meshes.every(mesh=>mesh.material.depthWrite&&!mesh.material.transparent&&mesh.userData.collisionHeightIgnore));
+  assert.ok(effect.meshes.every(mesh=>!mesh.material.depthWrite&&mesh.material.transparent&&mesh.userData.collisionHeightIgnore));
   assert.equal(authored.geometry,road.geometry);assert.equal(authored.material,road.material);
   assert.deepEqual(authored.instanceMatrix.array,instanceMatrix);assert.deepEqual(state,before);
   const first=effect.meshes[0].instanceMatrix.array.slice();

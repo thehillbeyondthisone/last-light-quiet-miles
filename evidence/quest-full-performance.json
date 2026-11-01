@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-31",
+  "device": "Physical Meta Quest 3 / Adreno 740 / Quest Browser 154",
+  "edition": "Full Z31, Midnight Coast journey",
+  "baseline": {
+    "profile": "quest=0, existing mobile defaults, full cinema post stack",
+    "condition": "Parked, rain enabled, DMT off, music off, visible immersive stereo",
+    "sampleSeconds": 6,
+    "frameIntervals": 57,
+    "callbackFps": 9.664833739425935,
+    "medianIntervalMs": 98.631,
+    "p95IntervalMs": 100.354,
+    "medianJavascriptLoopMs": 21.5,
+    "reportedSessionHz": 72,
+    "drawCallsAtSnapshot": 472,
+    "trianglesAtSnapshot": 1541312
+  },
+  "optimized": {
+    "profile": "quest=1, also selected automatically by Quest Browser",
+    "xrScale": 0.7,
+    "foveation": 1,
+    "requestedHz": 72,
+    "rainDrops": 1200,
+    "heightMapResolution": 256,
+    "heightMapFrameSkip": 3,
+    "eyeReflectionScale": 0.25,
+    "eyeReflectionFrameSkip": 8,
+    "cinemaPostStack": false,
+    "windshieldWater": "reflective fallback, 192 beads",
+    "dmtCanopy": true,
+    "dmtFineEngraving": false,
+    "measuredHeadsetCallbackFps": 64.25729553362254,
+    "sampleSeconds": 6.0071,
+    "renderedCallbacks": 386,
+    "medianIntervalMs": 15.54,
+    "p95IntervalMs": 20.647,
+    "medianJavascriptLoopMs": 9,
+    "hiddenFrames": 0,
+    "reportedSessionHz": 72,
+    "condition": "Visible physical immersive stereo, rain enabled, DMT off, music off. Head pose was not held identical to the earlier baseline.",
+    "status": "Measured after applying the camera-layout cache fix to the running headset session; the same fix is included in the production build."
+  },
+  "cameraCacheFix": {
+    "cause": "Three r185 reuses a render-object cache entry across mono mirror and stereo scene cameras when their target attachment formats match. The camera-layout change invalidates and relinks those shaders repeatedly.",
+    "change": "Separate perspective, orthographic and stereo render-object pass namespaces; retain the original pass ID and normal renderer disposal.",
+    "before": {"captureSeconds": 12.3634, "shaderLinks": 45, "mirrorRenderMs": 6611.5},
+    "after": {"captureSeconds": 6.0051, "shaderLinks": 0, "sceneRenders": 598, "maximumMirrorRenderMs": 5.3, "maximumSceneRenderMs": 9.2},
+    "liveSessionReloadRequired": false
+  },
+  "verification": {
+    "productionBuild": "passed",
+    "existingUnitTests": 198,
+    "newProfileAndCacheTests": 5,
+    "usbToolTests": 14,
+    "stereoBrowserTest": "passed; evidence/quest-full-browser.json",
+    "checked": ["two eyes", "meter scale", "both planar reflections", "populated collision-height map", "finite GPU rain positions", "DMT canopy and surfaces", "40 warmed stereo frames with mirror updates and zero new shader programs", "parking on exit", "no browser errors or failed requests"]
+  },
+  "limitations": "Short headset samples at differing head poses. Browser callback cadence and JavaScript CPU are not GPU/compositor timings. No fixed-condition speedup ratio, sustained 72 FPS, thermal, music-plus-DMT performance or full-lap claim."
+}

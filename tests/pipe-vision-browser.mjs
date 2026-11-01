@@ -1,0 +1,40 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+
+const url=process.env.NIGHT_DRIVE_URL||'http://127.0.0.1:5197/?scene=journey';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,chromiumSandbox:true});
+const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[],checks=[];
+page.on('pageerror',error=>errors.push(error.message));
+const kit=()=>page.evaluate(()=>window.__nightDrive.cockpit.glovebox.diagnostics());
+const journey=()=>page.evaluate(()=>(window.__nightDrive.echoCity?.visionJourney??window.__nightDrive.skyRibbons?.visionJourney).diagnostics());
+try{
+  await page.goto(url);await page.waitForFunction(()=>window.__nightDrive?.ready,null,{timeout:120000});
+  await page.waitForFunction(()=>window.__nightDrive.cockpit.glovebox.diagnostics().pipeAsset!=='loading');
+  assert.equal((await kit()).pipeAsset,'ready');checks.push('supplied pipe model loads');
+  await page.evaluate(()=>{const a=window.__nightDrive;a.activate('glovebox');a.activate('mapLight');a.camera.rotation.set(-.4,-.7,0,'YXZ');});
+  await page.waitForFunction(()=>window.__nightDrive.cockpit.glovebox.diagnostics().door>1.8);
+  await page.screenshot({path:'evidence/pipe-glovebox.png'});
+  await page.evaluate(()=>{const a=window.__nightDrive;a.activate('gb.lighter');a.activate('gb.lighter');a.activate('gb.pipe');});
+  await page.waitForTimeout(400);
+  assert.equal((await journey()).session,false);checks.push('taking the pipe does not start a session');
+  await page.evaluate(()=>window.__nightDrive.activate('gb.pipe'));
+  await page.waitForFunction(()=>window.__nightDrive.cockpit.glovebox.diagnostics().pipeLit);
+  await page.waitForTimeout(1000);
+  assert.equal((await journey()).session,false);checks.push('lighting alone does not start a session');
+  await page.evaluate(()=>{const a=window.__nightDrive;a.camera.rotation.set(-.1,0,0,'YXZ');a.activate('gb.pipe');});
+  await page.waitForFunction(()=>window.__nightDrive.skyRibbons.visionJourney.diagnostics().session);
+  const start=Date.now();assert.equal((await journey()).duration,20);checks.push('puff starts a 20 second session');
+  await page.waitForTimeout(10000);const peak=await journey();assert.ok(peak.amount>.2);assert.equal(peak.session,true);
+  await page.screenshot({path:'evidence/pipe-vision-peak.png'});
+  checks.push('existing spatial vision is visible during the session');
+  await page.waitForFunction(()=>!window.__nightDrive.skyRibbons.visionJourney.diagnostics().session,null,{timeout:18000});
+  const duration=Date.now()-start;assert.ok(duration>=19000&&duration<26000,`duration ${duration} ms`);
+  assert.equal((await journey()).amount,0);assert.equal((await journey()).cycles,0);checks.push(`session ends automatically (${duration} ms), without looping`);
+  await page.waitForTimeout(1200);await page.screenshot({path:'evidence/pipe-vision-return.png'});
+  await page.evaluate(()=>{const a=window.__nightDrive;a.activate('gb.pipe');a.activate('dmtMode');});
+  assert.equal((await journey()).session,false);assert.equal((await journey()).amount,0);checks.push('G / Vision control ends a pipe session early');
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({checks,errors},null,2));
+  await fs.writeFile('evidence/pipe-vision-tests.json',JSON.stringify({checks,errors},null,2));
+}finally{await browser.close();}

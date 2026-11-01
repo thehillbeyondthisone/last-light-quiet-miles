@@ -5,12 +5,24 @@
 import {
   isAppleMobile,
   isMobileDevice,
+  isMobileLayout,
   isSafari,
 } from "./deviceLayout.js";
 
 export const performanceProfile = {
   adaptiveDpr: true,
   maxPixelRatio: 1.5,
+  standaloneXR: false,
+  xrFramebufferScale: 1,
+  xrFoveation: 0.5,
+  xrTargetHz: 72,
+  xrReflectionResolutionScale: 0.35,
+  xrReflectionFrameSkip: 4,
+  rearViewWidth: 256,
+  rearViewHeight: 64,
+  xrRearViewFrameSkip: 6,
+  // The original cloud dome shares the beauty draw; mobile keeps the flat sky.
+  cloudSky: true,
 
   carSurfaceRain: true,
   carSurfaceRainFadeStart: 20,
@@ -51,6 +63,17 @@ export const performanceProfile = {
   unfoldingCityCount: 12,
   unfoldingCityDistance: 210,
   unfoldingCityLowDistance: 95,
+  // Three filled instanced fields rooted in pavement, sky and road shoulders.
+  // Distance fade; reduced quality lowers tessellation and drops side sheets.
+  visionArchitectureCount: 4,
+  visionArchitectureDistance: 190,
+  visionArchitectureLowDistance: 95,
+  visionFieldHalfLength: 30,
+  visionFieldColumns: 36,
+  visionFieldRows: 24,
+  visionFieldLowColumns: 20,
+  visionFieldLowRows: 14,
+  visionFieldOpacity: .28,
   // Existing skyline materials, folded aurora and canopy; no new passes.
   echoPulseLowDistance: 420,
   skylineReactionDistance: 1250,
@@ -60,6 +83,9 @@ export const performanceProfile = {
   skyRibbonDistance: 1400,
   skyRibbonLowDistance: 950,
   skyCanopyRadius: 850,
+  // Two bounded samples in the existing canopy; no extra draw or sky pass.
+  // Small/touch-primary devices below skip the artwork entirely.
+  skyArtwork: true,
   // Fine DMT engraving shares the existing surface/sky draws. Mobile keeps
   // the broad geometry; reduced quality also removes the canopy entirely.
   dmtFineDetail: true,
@@ -132,13 +158,20 @@ export function applyDevicePerformanceDefaults() {
   }
 
   performanceProfile.lensflare = false;
+  performanceProfile.cloudSky = false;
   performanceProfile.motionBlurResolutionScale = 0.5;
   performanceProfile.billboardsEnabled = false;
   performanceProfile.ao = false;
   performanceProfile.dmtFineDetail = false;
+  // A Windows desktop with a touch screen can enter this coarse budget too.
+  // Keep the broad painted sky there; omit it for small/touch-primary devices.
+  performanceProfile.skyArtwork = !isMobileLayout() && !isAppleMobile() &&
+    !window.matchMedia?.('(pointer: coarse)').matches;
   performanceProfile.dmtSurfaceRelief = false;
   performanceProfile.lightMistCount = performanceProfile.lightMistLowCount;
   performanceProfile.unfoldingCityCount = 5;
+  performanceProfile.visionArchitectureCount = 3;
+  performanceProfile.visionArchitectureDistance = 100;
   performanceProfile.driveRainCount = 1600;
   performanceProfile.rainLightCount = 2;
   performanceProfile.windshieldBeadCount = 280;

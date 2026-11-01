@@ -4,12 +4,91 @@ Relocated on 7 October 2026 to C:\Users\fillt\source\repos\threejs-conference-z3
 
 # Z31 in the original Threejs-Punk city
 
+## Full Z31 on standalone Quest · 31 October 2026
+
+Quest Browser automatically selects a standalone performance profile for the
+full game. Rain, collision splashes, wet pavement, both eye reflections, the
+cockpit, music, MilkDrop, DMT canopy and unfolding architecture remain available.
+It renders at 0.70 XR scale with maximum fixed foveation and requests 72 Hz when
+supported. This request is a target, not a measured frame rate.
+
+The profile bypasses cinema post-processing and uses the windshield water's
+reflective fallback. It budgets 1,200 rain drops, 192 windshield beads, a
+192×108 MilkDrop canvas at 10 Hz, quarter-resolution alternating eye reflections
+every eighth frame and a 128×32 rear mirror every twelfth XR frame. Rain keeps
+the existing 256×256 collision-height map and hide list. Coarse DMT shapes remain;
+fine engraving and surface relief stay off. PC browsers and Quest Link retain
+their desktop profile. Budget definitions live in `src/platform/questProfile.js`.
+
+With USB debugging authorized, double-click **Connect Quest Full Z31.cmd**, or:
+
+```sh
+npm run build
+npm run quest:full
+# If this tab was already open from an earlier build:
+node tools/quest/full.mjs reload
+# On the Quest: http://localhost:5196/?scene=journey&quest=1
+# Keep Quest Browser foregrounded, sit facing forward, then Enter VR.
+node tools/quest/full.mjs sample
+```
+
+The full connector uses port 5196; XR Lite continues to use 5197. It starts/reuses
+the built full-game server, restores USB forwarding, and only debugs the matching
+full-game localhost page. The launcher rebuilds before connecting. Re-enter VR
+after a rebuild/reload. USB carries files and debugging; the standalone GPU
+renders the experience. `?quest=0` provides a baseline and `?post=1` explicitly
+restores the post stack for comparisons. These switches survive scene selection.
+
+`npm run test:quest:profile` checks profile routing; `npm run test:quest:full`
+checks the built full scene in desktop stereo emulation, including both
+reflections, a populated rain height map and DMT transitions. Results are in
+`evidence/quest-full-browser.json`. Raw physical captures stay local in ignored
+`evidence/quest-full/`. Browser callback cadence is not GPU or compositor timing.
+The initial physical headset baseline was about 9.7 rendered callbacks/s in a
+six-second parked VR sample. A subsequent live run exposed repeated shader
+linking when the mono mirrors and stereo beauty draw shared a Three r185 render
+context. `cameraPipelineCache.js` separates their camera-layout pass caches. The
+fix was applied live without requiring a reload, then included in the build.
+The headset measured **64.3 callbacks/s** over six seconds afterward (rain on,
+music/DMT off). A separate six-second trace recorded **zero shader links** and
+mirror draws no longer than 5.3 ms, compared with a 6.6-second mirror stall before
+the fix. The stereo regression test also requires zero links across 40 warmed
+frames containing mirror updates. These are short samples at differing head
+poses, not a fixed-condition speedup ratio, compositor timing or sustained 72 FPS
+claim. See `evidence/quest-full-performance.json`.
+
+XR scale and fixed foveation use the [Three.js XRManager API](https://threejs.org/docs/pages/XRManager.html).
+
+## Recorded engine audio · 31 October 2026
+
+Ignition plays a recorded starter, then fades into an idle loop. Engine RPM
+changes playback pitch and blends into a second recorded rev loop; load and
+open windows change level and cabin filtering. The three local WAVs total
+405 KB and load with the first audio gesture. Weather, tape and music analysis
+keep their existing routing. If a sample fails to load, the synthesized engine
+continues; a cancelled ignition cannot trigger a late starter.
+
+The source is **Bruh DoIt's modified 300ZX Z32**, licensed **CC BY 3.0** and
+verified against the creator's original YouTube description. It is an
+approximation for this Z31. **Settings → Engine audio credits & previews**
+links to the attribution and individual playback controls. Provenance and
+excerpt timestamps are in `public/audio/engine/sources.json`.
+
+Checks: `npm run test:engine-audio` renders actual Web Audio and exercises
+ignition, restart, mute, async loading and fallback in the app. The rendered
+listening sample is `evidence/engine-audio-preview.wav`; subjective speaker
+and headset balance still needs a listening check. To rebuild the excerpts,
+download the licensed source separately and run
+`node tools/prepare-engine-audio.mjs path/to/source.opus`.
+
 ## Spatial atmosphere and NSANE pace · 31 October 2026
 
-**Settings → Light and architecture** controls local illuminated mist and solid,
-bevelled facade layers that open into nested chambers. The layers have physical
-lighting, depth and stereo parallax; **G** develops them with the shared DMT
-journey. Original building batches remain intact behind the added layers.
+**Settings → Light and architecture** controls local illuminated mist and
+facade layers. **G** unfolds filled fractal surfaces from the pavement and sky,
+surrounding the car with nested folds and interlocking life circles. Driving
+through dissolves the material around the cabin and leaves a fading wake.
+The surfaces reuse live MilkDrop; driving and head movement reveal stereo depth.
+Original building batches remain intact behind the layers.
 Satin materials and distance-faded relief keep small highlights calmer at speed.
 The mist approximates local scattering with two bounded instanced draws; it does
 not add volumetric shadows. Both systems retain distance/Reduced-effects budgets
@@ -23,7 +102,7 @@ dashboard remains sharp and blur switches off in XR. The song's settings are
 session-only. **Follow this song's direction** controls its authored treatment.
 
 See [spatial atmosphere](docs/techniques/spatial-atmosphere.md) for the design,
-budgets, tests and approach to further recursive 3D forms. Physical-headset frame
+budgets, tests and phasing 3D forms. Physical-headset frame
 time and subjective comfort still need a native check.
 
 ## MilkDrop library and road speed · 30 October 2026

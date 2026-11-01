@@ -10,6 +10,9 @@ export const SETTINGS_SCHEMA=[
       note:'Cruise never runs out of city: a quick fade, then the car turns or restarts the alley.'},
     {key:'cutFade',label:'Cut fade',type:'range',min:.15,max:1.5,step:.05,default:.45,unit:'s'},
   ]},
+  {section:'Weather',open:true,items:[
+    {key:'rainAmount',label:'Rain amount',type:'range',min:0,max:100,step:5,default:100,unit:'%',note:'Drizzle through heavy rain. Controls falling drops, splashes, windshield buildup and rain sound. Zero stops new rain; existing water dries naturally. The Rain switch pauses the weather without changing this amount.'},
+  ]},
   {section:'Music reactivity',open:true,items:[
     {key:'reactive',label:'Music-reactive lights',type:'checkbox',default:true,note:'Same switch as Music visuals in the vibe panel. Bass, melody and treble react independently on tape, synth and radio.'},
     {key:'beatSource',label:'Beat source',type:'select',default:'auto',options:[['auto','Auto (song grid, else live)'],['analysis','Song analysis only'],['live','Live audio only']]},
@@ -54,7 +57,7 @@ export const SETTINGS_SCHEMA=[
   {section:'Light and architecture',open:true,items:[
     {key:'lightMist',label:'Light in the mist',type:'checkbox',default:true,note:'Local pools of illuminated mist and soft light shafts around lamps and neon.'},
     {key:'lightMistIntensity',label:'Mist and light strength',type:'range',min:0,max:2,step:.05,default:.85},
-    {key:'unfoldingCity',label:'Unfolding architecture',type:'checkbox',default:true,note:'Solid upper-facade forms open into nested bands. Music shapes their movement; DMT vision develops them further.'},
+    {key:'unfoldingCity',label:'Unfolding architecture',type:'checkbox',default:true,note:'DMT unfolds filled fractal surfaces from the pavement and sky, surrounding the car and dissolving as you drive through.'},
     {key:'unfoldingIntensity',label:'Architectural movement',type:'range',min:0,max:1.5,step:.05,default:.75},
   ]},
   {section:'DMT vision',open:true,items:[
@@ -62,9 +65,10 @@ export const SETTINGS_SCHEMA=[
     {key:'dmtEvolution',label:'Experience',type:'select',default:'journey',options:[['journey','Journey · onset, unfolding, chamber, return'],['hold','Hold · continuous morphing']],note:'Journey repeats a smooth visual arc. Hold keeps your selected intensity while the forms evolve.'},
     {key:'dmtJourneyDuration',label:'Journey length',type:'range',min:45,max:240,step:5,default:90,unit:'s'},
     {key:'dmtIntensity',label:'Vision intensity',type:'range',min:0,max:1.5,step:.05,default:.75,note:'Low: surface patterns. Medium: layered geometric sky. High: denser, more immersive detail. An artistic interpretation; reports vary.'},
-    {key:'dmtSpatial',label:'Spatial geometric forms',type:'checkbox',default:true,note:'Nested solid architecture develops with the vision, with shaded surfaces and real depth.'},
-    {key:'dmtAudio',label:'Ambient sound · 6 Hz',type:'checkbox',default:true,note:'Fades in with DMT vision: warm drones, soft rain and a binaural layer. Use stereo headphones.'},
+    {key:'dmtSpatial',label:'Spatial geometric forms',type:'checkbox',default:true,note:'Road and sky become continuous fractal folds with sacred geometry and live MilkDrop. Passing through clears a dissolving wake around the car.'},
+    {key:'dmtAudio',label:'Ambient sound · 6 Hz',type:'checkbox',default:true,note:'Drones, filtered air and soft resonances expand with the visual forms. The binaural layer stays separated between ears. Use stereo headphones.'},
     {key:'dmtAudioVolume',label:'Ambient volume',type:'range',min:0,max:100,step:1,default:40,unit:'%',note:'Independent of the stereo volume. Global Mute silences everything.'},
+    {key:'dmtResonance',label:'Sensory sound texture',type:'range',min:0,max:1,step:.05,default:.6,note:'Soft electrical partials and air resonance follow the unfolding forms. Zero removes this layer while keeping the drone and binaural pair.'},
   ]},
   {section:'What reacts',open:false,items:[
     {key:'signs',label:'Signs and neon',type:'range',min:0,max:2,step:.05,default:1},

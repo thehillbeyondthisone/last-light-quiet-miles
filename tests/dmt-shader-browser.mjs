@@ -41,16 +41,23 @@ try{
       // normal perturbation changes; roughness/metalness shifts cannot pass it.
       await compare('embossedNormals',{part:'surface',emissive:false,normals:false,form:[.5,.55,.7,1]},
         {part:'surface',emissive:false,normals:true,form:[.5,.55,.7,1]});
+      await compare('litPigment',{part:'surface',emissive:false,normals:false,pigment:false,form:[.5,.55,.7,1]},
+        {part:'surface',emissive:false,normals:false,pigment:true,form:[.5,.55,.7,1]});
       // Turning off gates every material channel, even after time/form changes.
       const restored=await sample({amount:0,time:19,form:[1,1,1,1]});finite.push(restored.every(Number.isFinite));
       pairs.restored=difference(night,restored);
+      await compare('nightComposite',{amount:0,part:'sky',additiveSky:true},{amount:0,part:'sky'});
+      await compare('chamberDepth',{amount:1.5,part:'sky',form:[1,1,1,1],additiveSky:true},
+        {amount:1.5,part:'sky',form:[1,1,1,1]});
       return{...pairs,finite:finite.every(Boolean)};
     });
     const result={backend,errors,...pixels};
     assert.equal(result.finite,true,'No NaN/Infinity at the vault center, seams or PBR normals');
-    for(const key of ['enabled','intensity','detail','motion','surfaces','morphStructure','foldStructure','fineDetail','materialFinish','embossedNormals'])
+    for(const key of ['enabled','intensity','detail','motion','surfaces','morphStructure','foldStructure','fineDetail','materialFinish','embossedNormals','litPigment'])
       assert.ok(result[key].count>500,`${backend}: ${key} must change actual GPU pixels`);
     assert.equal(result.restored.sum,0,'Off must restore the exact baseline despite time and form changes');
+    assert.equal(result.nightComposite.count,0,'Off must match the previous additive night sky');
+    assert.ok(result.chamberDepth.count>500,'Chamber recesses must attenuate the background in GPU pixels');
     assert.deepEqual(errors,[]);
     const capture=async(name,form)=>{
       await page.evaluate(async form=>{await window.dmtScene.sample({form});},form);

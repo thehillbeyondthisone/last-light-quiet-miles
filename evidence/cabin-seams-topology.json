@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Cabin_left_continuous_hinge_jamb",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.01815355641564922
+  },
+  {
+    "name": "Cabin_left_dash_end_cheek",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.005671571054503962
+  },
+  {
+    "name": "Cabin_left_kick_to_jamb_return",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.011055338120405454
+  },
+  {
+    "name": "Cabin_left_door_leading_return",
+    "parent": "doorL",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.004146056500325735
+  },
+  {
+    "name": "Cabin_left_front_door_compression_seal",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.00015400586004764668
+  },
+  {
+    "name": "Cabin_left_A_pillar_foot_gusset",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.0005108319788322214
+  },
+  {
+    "name": "Cabin_right_continuous_hinge_jamb",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.018153556415649166
+  },
+  {
+    "name": "Cabin_right_dash_end_cheek",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.005671571054503978
+  },
+  {
+    "name": "Cabin_right_kick_to_jamb_return",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.011055338120405446
+  },
+  {
+    "name": "Cabin_right_door_leading_return",
+    "parent": "doorR",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.004146056500325735
+  },
+  {
+    "name": "Cabin_right_front_door_compression_seal",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.000178394068634923
+  },
+  {
+    "name": "Cabin_right_A_pillar_foot_gusset",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.000510831978832219
+  },
+  {
+    "name": "Cabin_upper_firewall_return",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.02550584636029407
+  },
+  {
+    "name": "Cabin_windshield_lower_cowl",
+    "parent": "car",
+    "boundary": 0,
+    "nonManifold": 0,
+    "degenerate": 0,
+    "volume": 0.006814621274423225
+  }
+]

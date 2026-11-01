@@ -3,15 +3,19 @@ import {getGltfLoader} from '../world/loaders/createGltfLoaders.js';
 import {applyBillboardMaterials} from '../world/billboards/applyBillboardMaterials.js';
 import {loadEnvironmentMap,applyEnvironmentMap} from '../world/envMap.js';
 import {createScene} from '../world/scene.js';
+import {createCloudSky} from '../clouds/createCloudSky.js';
+import {FEATURES} from '../world/features.js';
+import {performanceProfile} from '../platform/performanceProfile.js';
 import {createDriveMap} from './driveMap.js';
 
 // Original city/billboard GLBs, meter scale 1. Only a rigid transform places the
 // author's starting alley at the seated cockpit. No replacement building model.
 export async function createUpstreamCity({scene,renderer,camera}) {
   const loader=getGltfLoader(renderer);
-  const [cityGltf,billboardGltf,hdr]=await Promise.all([
+  const [cityGltf,billboardGltf,hdr,sky]=await Promise.all([
     loader.loadAsync('/models/cyberpunk_compressed.glb'),
     loader.loadAsync('/models/billboards.glb'),loadEnvironmentMap(),
+    FEATURES.sky&&performanceProfile.cloudSky?createCloudSky(scene,{radius:400,verticalOffset:0}):null,
   ]);
   const frame=new THREE.Group();frame.name='Original Threejs-Punk alley (local evaluation)';
   const yaw=1.349,anchor=new THREE.Vector3(-138.564,-5.4,34.181);
@@ -29,6 +33,7 @@ export async function createUpstreamCity({scene,renderer,camera}) {
   frame.add(moon,moon.target,fill,fill.target);renderer.shadowMap.enabled=true;
   scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=.35;});
   scene.background=new THREE.Color(0x080610);scene.fog=new THREE.Fog(0x161323,30,145);
+  sky?.updateFromSun({night:1,skyTop:scene.background,skyBottom:scene.fog.color});
   // The city GLB has no street surface; this plane is the road. It covers the whole city
   // footprint (the alley runs past 200 m) and rides in the city frame so pavement moves with
   // the world. UVs scale with size to keep the original 400 m tiling density.
@@ -39,12 +44,12 @@ export async function createUpstreamCity({scene,renderer,camera}) {
   ground.rotation.x=-Math.PI/2;ground.position.set(cityCenter.x,.025,cityCenter.z);ground.name='Original wet-ground footprint';scene.add(ground);
   ground.receiveShadow=true;frame.attach(ground);
   const textures=new THREE.TextureLoader();
-  const maps={albedo:textures.load('/textures/wet-puddles-albedo.jpg'),roughness:textures.load('/textures/wet-puddles-roughness.jpg'),normal:textures.load('/textures/wet-puddles-normal.jpg')};
-  const sky={mesh:null};
+  const maps={albedo:textures.load('/textures/wet-puddles-albedo.jpg'),roughness:textures.load('/textures/wet-puddles-roughness.jpg'),normal:textures.load('/textures/wet-puddles-normal.jpg'),splash:textures.load('/textures/water-splash.webp')};
   const originalRain=new THREE.Group();originalRain.visible=false;
   const lights=[];
   for(const x of [-.47,.47]) {const light=new THREE.SpotLight(0xd7ddc6,38,70,.30,.65,1.4);light.position.set(x,.75,-1.72);light.target.position.set(x,.05,-24);scene.add(light,light.target);lights.push(light);}
-  let low=false,meshCount=0,triangleCount=0;
+  let low=false,meshCount=0,triangleCount=0,skyTime=0;
+  const skyPosition=new THREE.Vector3();
   city.traverse(o=>{if(o.isMesh){meshCount++;triangleCount+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.castShadow=true;o.receiveShadow=true;}});
   const t0=performance.now(),driveMap=await createDriveMap({renderer,scene,root:frame,center:new THREE.Vector3(cityCenter.x,0,cityCenter.z),size:groundSize,resolution:1024,debug:new URLSearchParams(location.search).has('debug')}),driveMapMs=performance.now()-t0;
   // The cockpit and XR rig stay at the origin; the city frame takes the inverse of the car's
@@ -55,8 +60,9 @@ export async function createUpstreamCity({scene,renderer,camera}) {
     carInverse.makeTranslation(-s.x,0,-s.z).premultiply(turn.makeRotationY(-s.heading));
     frame.matrix.multiplyMatrices(carInverse,base).decompose(frame.position,frame.quaternion,frame.scale);
     frame.updateMatrixWorld(true);moon.shadow.updateMatrices(moon);billboardSystem.billboard?.update(camera);
+    if(sky&&!low){skyTime+=dt;camera.getWorldPosition(skyPosition);sky.update({position:skyPosition},skyTime);}
     lights.forEach(l=>l.intensity=s.lights===2?55:s.lights===1?38:0);
   }
   return {update,mesh:ground,maps,sky,originalRain,isUpstreamCity:true,city,frame,billboards,billboardSystem,loopLength:80,driveMap,driveMapMs,cityBox,
-    setQuality(value){low=value;},diagnostics:()=>({actualCity:true,originalScale:1,cityMeshCount:meshCount,cityTriangles:triangleCount,publicAssetsLocalEvaluation:true,route:'full alley, kinematic steering, drive-map collision',driveMap:{cell:driveMap.cell,drivableCells:driveMap.reachable,corridorEnds:driveMap.corridorEnds,buildMs:Math.round(driveMapMs)},videoBillboards:true,low})};
+    setQuality(value){low=!!value;sky?.setEnabled(!low);},diagnostics:()=>({actualCity:true,originalScale:1,cityMeshCount:meshCount,cityTriangles:triangleCount,publicAssetsLocalEvaluation:true,route:'full alley, kinematic steering, drive-map collision',driveMap:{cell:driveMap.cell,drivableCells:driveMap.reachable,corridorEnds:driveMap.corridorEnds,buildMs:Math.round(driveMapMs)},videoBillboards:true,cloudSky:!!sky?.mesh.visible,upstreamSplashTexture:true,low})};
 }

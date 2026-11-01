@@ -1,9 +1,9 @@
 import * as THREE from 'three/webgpu';
-import {Fn,uniform,positionWorld,normalWorld,normalWorldGeometry,materialEmissive,vec2,vec3,vec4,float,sin,smoothstep,mix,texture,fract,hue} from 'three/tsl';
+import {Fn,uniform,positionWorld,normalWorld,materialEmissive,vec2,vec3,float,sin,smoothstep,mix,texture,fract,hue} from 'three/tsl';
 import {createEchoTimeline,projectEchoCue,echoOptions} from './echoTimeline.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
 import {createEchoPulse} from './echoPulse.js';
-import {visionPattern} from '../tsl/visionPattern.js';
+import {visionPattern,visionPavement} from '../tsl/visionPattern.js';
 import {applyVisionSurface} from '../tsl/visionSurface.js';
 import {createDmtJourney} from './dmtJourney.js';
 
@@ -51,10 +51,11 @@ export function createEchoCity({road,settings={values:{}}}) {
     return hue(sum,tuning.hue).mul(facade).mul(height).mul(gain).min(vec3(2.8));
   })();
   const wave=pulse.sample().mul(1.3);
-  // Route-space normals keep the engraving attached when the car turns.
-  const routeNormal=pulse.uniforms.route.mul(vec4(normalWorldGeometry,0)).xyz.abs();
-  const facadeUV=vec2(mix(pulse.routePosition.x,pulse.routePosition.z,routeNormal.x),pulse.routePosition.y);
-  const surfaceUV=mix(facadeUV,pulse.routePosition.xz,smoothstep(.5,.85,routeNormal.y));
+  // One oblique route projection remains continuous across sharp corners,
+  // ledges and separate meshes. Choosing x/z from each face normal made the
+  // pattern jump abruptly at 90-degree building edges.
+  const route=pulse.routePosition;
+  const surfaceUV=vec2(route.x.add(route.z),route.y.add(route.x.sub(route.z).mul(.18)));
   const pattern=visionPattern(surfaceUV,visionClock,{amount:vision,detail:visionDetail,form:visionForm});
   const surfaceLight=hue(wave,tuning.hue).add(pattern.mul(vision).mul(visionFade).mul(.6));
   road.city?.traverse(mesh=>{
@@ -122,10 +123,16 @@ export function createEchoCity({road,settings={values:{}}}) {
     return timeline.trigger(state,strength);
   }
   function bindGround(material){
-    material.emissiveNode=(material.emissiveNode||materialEmissive).add(hue(pulse.sample(),tuning.hue).mul(.85))
-      .add(visionPattern(pulse.routePosition.xz,visionClock,{amount:vision,detail:visionDetail,form:visionForm,scale:.45}).mul(vision).mul(visionFade).mul(.22));
+    const tiles=visionPavement(pulse.routePosition.xz,visionClock,vision,visionForm);
+    const weight=vision.clamp().mul(visionFade).mul(visionForm.w);
+    // Preserve the wet-road capture at zero; during vision, reduce its wash so
+    // the broad inlaid triangles remain legible beneath the reflected sky.
+    material.emissiveNode=(material.emissiveNode||materialEmissive).mul(float(1).sub(weight.mul(.88)))
+      .add(hue(pulse.sample(),tuning.hue).mul(.85))
+      .add(tiles.rgb.mul(vision).mul(visionFade).mul(.55));
     applyVisionSurface(material,{point:pulse.routePosition.xz,clock:visionClock,amount:vision,detail:visionDetail,form:visionForm,
-      fade:reliefFade,reliefDetail:visionReliefDetail,scale:.45,strength:.06});
+      fade:reliefFade,reliefDetail:visionReliefDetail,strength:.18,
+      surface:vec3(tiles.w,.42,.14),pigment:tiles.rgb.mul(1.5).add(.015)});
     material.needsUpdate=true;
   }
   return {timeline,pulse,vision,visionClock,visionForm,visionJourney,visionDetail,bindGround,update,beginReflection,endReflection,setEnabled:timeline.setEnabled,trigger,

@@ -1,0 +1,22 @@
+{
+  "testedAt": "2026-11-01T04:15:22.798Z",
+  "browser": "Installed Chrome, normal sandbox; IWER Quest 3 simulation",
+  "checks": [
+    "in VR the accessory stack flips up and the glove box door opens",
+    "grip near the fortune ball picks it up",
+    "shaking the controller shakes the ball: \"Fog. Try again.\"",
+    "letting go puts it back in the tray",
+    "trigger flips the held lighter open and lit",
+    "holding the lit lighter to the bowl lights the pipe",
+    "raising the pipe to the mouth puffs smoke (32 wisps)",
+    "mouthpiece to lips starts a 20 second vision",
+    "holding the pipe at the lips does not restart the timer",
+    "letting go of the freshener by the mirror hangs it",
+    "haptic pulses requested (13 sent, 0 without an actuator in the emulator)",
+    "no page errors"
+  ],
+  "errors": [],
+  "limitations": [
+    "Emulated controllers verify grab, gesture and haptic logic, not how the items feel in a headset."
+  ]
+}

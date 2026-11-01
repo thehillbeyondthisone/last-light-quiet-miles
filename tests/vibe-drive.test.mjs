@@ -50,10 +50,10 @@ test('tempo speed changes only across phrases, smooths targets and obeys bounds'
   for(let i=0;i<600;i++){
     step(v,s,{},song({bpm:120,energy:i%2,time:1+i/60}));
     assert.equal(v.diagnostics().desiredSpeed,initial,'individual beats must not change the speed target');
-    assert.ok(Math.abs(s.targetSpeed-prior)<=1/60+1e-8);assert.ok(s.targetSpeed>=30&&s.targetSpeed<=65&&s.targetSpeed<=GEAR_TOP[s.gear]);prior=s.targetSpeed;
+    assert.ok(Math.abs(s.targetSpeed-prior)<=2.5/60+1e-8);assert.ok(s.targetSpeed>=30&&s.targetSpeed<=90&&s.targetSpeed<=GEAR_TOP[s.gear]);prior=s.targetSpeed;
   }
   step(v,s,{},song({bpm:120,energy:1,time:17}));assert.ok(v.diagnostics().desiredSpeed>initial);
-  const g=driving(),w=createVibeDrive();g.targetSpeed=95;w.setTempoCruise(true,g);w.update(g,1/60,{},song({bpm:240,energy:1}));assert.ok(g.targetSpeed<=65);
+  const g=driving(),w=createVibeDrive();g.targetSpeed=95;w.setTempoCruise(true,g);w.update(g,1/60,{},song({bpm:240,energy:1}));assert.ok(g.targetSpeed<=90);
 });
 test('lower gears and neutral never receive tempo control or an automatic shift',()=>{
   for(const gear of ['1','2','N','R']){
@@ -61,17 +61,24 @@ test('lower gears and neutral never receive tempo control or an automatic shift'
     assert.equal(v.diagnostics().active,false);assert.equal(s.gear,gear);assert.equal(s.targetSpeed,55);
   }
 });
+
+test('faster songs receive a stronger phrase pace while the vehicle limit remains authoritative',()=>{
+  const desired=bpm=>{const s=driving(),v=createVibeDrive();v.setTempoCruise(true,s);
+    v.update(s,1/60,{},song({bpm,energy:.8}));return v.diagnostics().desiredSpeed;};
+  assert.ok(desired(170)>desired(80)+35);
+  assert.ok(desired(240)<=90);
+});
 test('new phrases, seeks and repeat use current musical energy while keeping speed changes smooth',()=>{
   const s=driving(),v=createVibeDrive();v.setTempoCruise(true,s);
   for(let i=0;i<120;i++)step(v,s,{},song({bpm:120,energy:0,time:2+i/60}));
   const quiet=v.diagnostics().desiredSpeed,prior=s.targetSpeed;
   step(v,s,{},song({bpm:120,energy:1,time:17}));
-  assert.equal(v.diagnostics().desiredSpeed,quiet+15,'new section follows its current energy');
-  assert.ok(Math.abs(s.targetSpeed-prior)<=1/60+1e-8,'phrase changes still ease the cruise target');
+  assert.equal(v.diagnostics().desiredSpeed,quiet+10,'new section follows its current energy');
+  assert.ok(Math.abs(s.targetSpeed-prior)<=2.5/60+1e-8,'phrase changes still ease the cruise target');
   step(v,s,{},song({bpm:120,energy:0,time:81}));assert.equal(v.diagnostics().desiredSpeed,quiet,'forward seek uses the destination energy');
-  step(v,s,{},song({bpm:120,energy:1,time:.225}));assert.equal(v.diagnostics().desiredSpeed,quiet+15,'loop/rewind uses the repeated section energy');
+  step(v,s,{},song({bpm:120,energy:1,time:.225}));assert.equal(v.diagnostics().desiredSpeed,quiet+10,'loop/rewind uses the repeated section energy');
   step(v,s,{},song({bpm:120,energy:0,time:6}));assert.equal(v.diagnostics().desiredSpeed,quiet,'seek within the same phrase refreshes its energy');
-  step(v,s,{},song({bpm:120,energy:1,time:.225}));assert.equal(v.diagnostics().desiredSpeed,quiet+15,'a short track loop within one phrase refreshes its energy');
+  step(v,s,{},song({bpm:120,energy:1,time:.225}));assert.equal(v.diagnostics().desiredSpeed,quiet+10,'a short track loop within one phrase refreshes its energy');
 });
 test('collision stops tempo ownership and it stays cancelled after the road clears',()=>{
   const s=driving(),v=createVibeDrive();v.setTempoCruise(true,s);step(v,s,{},song(),{footprintFree:()=>false});
@@ -95,6 +102,13 @@ test('manual cancel, park, ignition and a successful shift disarm tempo cruise',
   for(const id of ['cruiseCancel','cruise','park','ignition','gearN','gear2']){
     const s=driving(),v=createVibeDrive();v.setTempoCruise(true,s);step(v,s);action(s,id);v.manualControl(id,s);step(v,s);
     assert.equal(v.diagnostics().tempoCruise,false,id);assert.equal(v.diagnostics().active,false,id);assert.equal(s.targetSpeed,55,id);
+  }
+});
+test('manual cruise adjustments take ownership from tempo without restoring its old target',()=>{
+  for(const id of ['cruiseUp','cruiseDown']){
+    const s=driving(),v=createVibeDrive();v.setTempoCruise(true,s);step(v,s);
+    action(s,id);const selected=s.targetSpeed;v.manualControl(id,s);step(v,s);
+    assert.equal(v.diagnostics().tempoCruise,false);assert.equal(s.targetSpeed,selected);assert.equal(s.cruise,true);
   }
 });
 test('successful manual SET preserves the selected speed, refused controls do not disarm',()=>{

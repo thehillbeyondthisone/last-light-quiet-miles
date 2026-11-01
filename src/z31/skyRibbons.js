@@ -2,6 +2,9 @@ import * as THREE from 'three/webgpu';
 import {attribute,uniform,positionLocal,positionWorld,vec2,vec3,float,sin,cos,fract,mix,smoothstep,texture} from 'three/tsl';
 import {visionPattern,visionVault} from '../tsl/visionPattern.js';
 import {createDmtJourney} from './dmtJourney.js';
+import {sampleVisionPassage,tempoMotionGain} from './visionPace.js';
+import {sampleSkyArtwork} from './skyArtwork.js';
+import {skyArtwork} from '../tsl/skyArtwork.js';
 
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,Number.isFinite(v)?v:0));
 const follow=(value,target,dt,seconds)=>value+(target-value)*(1-Math.exp(-dt/seconds));
@@ -39,7 +42,7 @@ export function createSkyRibbonGeometry({segments=96,count=4}={}){
 /** One transparent draw, using the retained MilkDrop texture and Echo history.
  * No sky render target, feedback engine or additional post-processing pass.
  */
-export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdrop=null,profile={}}){
+export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdrop=null,profile={},artworkTexture=null}){
   const root=new THREE.Group();root.name='Journey / living sky';root.userData.collisionHeightIgnore=true;
   road.frame.add(root);
   const ownVisionJourney=!echoCity?.visionJourney;
@@ -47,7 +50,26 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
   const u={clock:uniform(0),energy:uniform(new THREE.Vector3()),gain:uniform(0),cover:uniform(1),
     milk:uniform(0),echoGain:uniform(0),echoTime:uniform(0),echoSpeed:uniform(9),
     distance:uniform(profile.skyRibbonDistance??1400),vision:visionJourney.uniforms.amount,visionClock:visionJourney.uniforms.clock,
-    visionForm:visionJourney.uniforms.form,visionDetail:uniform(profile.dmtFineDetail===false?0:1),center:uniform(new THREE.Vector3())};
+    visionForm:visionJourney.uniforms.form,visionDetail:uniform(profile.dmtFineDetail===false?0:1),center:uniform(new THREE.Vector3()),
+    passage:uniform(new THREE.Vector3(1,0,0)),spatial:uniform(0),
+    artworkReady:uniform(0),artworkReveal:uniform(0),artworkClarity:uniform(0),artworkHeading:uniform(0)};
+  let disposed=false,artworkStatus='disabled';
+  const ownArtwork=!artworkTexture;
+  let artwork=artworkTexture;
+  let ready=Promise.resolve();
+  if(artwork&&profile.skyArtwork!==false){u.artworkReady.value=1;artworkStatus='ready';}
+  else if(profile.skyArtwork!==false&&typeof document!=='undefined'){
+    artworkStatus='loading';
+    ready=new Promise(resolve=>{
+      artwork=new THREE.TextureLoader().load(`${import.meta.env?.BASE_URL??'/'}artwork/sky-vault-atlas.jpg`,async()=>{
+        try{await artwork.image?.decode?.();}catch{/* A loaded image remains usable when decode is unsupported. */}
+        if(disposed){artwork.dispose();resolve();return;}
+        u.artworkReady.value=1;artworkStatus='ready';resolve();
+      },undefined,()=>{if(!disposed)artworkStatus='unavailable';resolve();});
+    });
+    artwork.colorSpace=THREE.SRGBColorSpace;
+    artwork.name='Sky / user painting arch and face atlas';
+  }
   const coord=attribute('ribbonCoord','vec3'),along=coord.x,across=coord.y,id=coord.z;
   const flow=along.mul(18).add(id.mul(1.9)).sub(u.clock.mul(.17));
   const drift=vec3(sin(flow).mul(u.energy.x.mul(10).add(8)),
@@ -80,7 +102,8 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
   material.colorNode=skyColor.mul(light).mul(float(1).sub(visionBlend.mul(.7)))
     .add(wave.mul(u.echoGain).mul(.9)).add(geometryLight.mul(u.vision).mul(1.1)).mul(u.gain).mul(1.5);
   material.emissiveNode=material.colorNode.mul(.2);
-  material.opacityNode=edge.mul(ends).mul(distanceFade).mul(filaments.mul(.62).add(.19)).mul(u.cover);
+  material.opacityNode=edge.mul(ends).mul(distanceFade).mul(filaments.mul(.62).add(.19)).mul(u.cover)
+    .mul(float(1).sub(visionBlend.mul(.78)));
   const geometry=createSkyRibbonGeometry(),mesh=new THREE.Mesh(geometry,material);
   mesh.name='Journey / Echo and MilkDrop sky ribbons';mesh.userData.collisionHeightIgnore=true;root.add(mesh);
   // A low-frequency celestial canopy fills the gaps, with sparse stars and
@@ -94,22 +117,39 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
   const hash=fract(sin(cell.dot(vec3(127.1,311.7,74.7))).mul(43758.5453));
   const stars=smoothstep(.996,1,hash).mul(float(1).sub(smoothstep(.08,.34,fract(starCell).sub(.5).length())));
   const canopyPalette=mix(vec3(.025,.13,.19),vec3(.16,.035,.24),skyFlow.mul(.3).add(.5).clamp());
-  const dream=visionVault(direction,u.visionClock,u.vision,u.visionDetail,u.visionForm);
+  const dream=visionVault(direction,u.visionClock,u.vision,u.visionDetail,u.visionForm,u.passage);
   const canopyWave=echoCity?.pulse?.sample(positionLocal.add(u.center),{delay:float(0)})??vec3(0);
   const canopyMaterial=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,
-    blending:THREE.AdditiveBlending,fog:false,toneMapped:false});
+    blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+    fog:false,toneMapped:false});
   canopyMaterial.name='Journey / breathing celestial canopy';
-  canopyMaterial.colorNode=canopyPalette.mul(cloud.mul(.8).add(veins.mul(.15))).add(vec3(.38,.62,.75).mul(stars))
-    .mul(float(1).sub(visionBlend.mul(.85))).add(dream.mul(smoothstep(.18,.95,u.vision)).mul(u.vision).mul(1.9))
-    .add(canopyWave.mul(u.echoGain).mul(.13)).mul(u.gain);
-  canopyMaterial.opacityNode=smoothstep(-.015,.18,direction.y).mul(u.cover);
+  const skyMask=smoothstep(-.015,.18,direction.y).mul(u.cover);
+  // Premultiplied color with an independent extinction alpha: at zero vision
+  // this is the original additive sky. The chamber can then obscure the sky
+  // behind it, retaining deep recesses instead of adding a pale luminous veil.
+  let canopyColor=canopyPalette.mul(cloud.mul(.8).add(veins.mul(.15))).add(vec3(.38,.62,.75).mul(stars))
+    .mul(float(1).sub(visionBlend.mul(.85))).add(dream.mul(smoothstep(.18,.95,u.vision)).mul(u.vision)
+      .mul(mix(float(1.9),float(.85),u.spatial)))
+    .add(canopyWave.mul(u.echoGain).mul(.13));
+  let canopyAlpha=visionBlend.mul(.97);
+  if(artwork&&profile.skyArtwork!==false){
+    const painting=skyArtwork({atlas:artwork,direction,heading:u.artworkHeading,clock:u.visionClock,amount:u.vision,ready:u.artworkReady,
+      reveal:u.artworkReveal,clarity:u.artworkClarity,flow:skyFlow});
+    canopyColor=canopyColor.mul(float(1).sub(painting.a)).add(painting.rgb);
+    canopyAlpha=canopyAlpha.add(painting.a.mul(float(1).sub(canopyAlpha)));
+  }
+  canopyMaterial.colorNode=canopyColor.mul(u.gain).mul(skyMask);
+  canopyMaterial.opacityNode=skyMask.mul(canopyAlpha);
   const canopyGeometry=new THREE.SphereGeometry(profile.skyCanopyRadius??850,32,16);
   const canopy=new THREE.Mesh(canopyGeometry,canopyMaterial);canopy.name='Journey / celestial geometry';
   canopy.userData.collisionHeightIgnore=true;root.add(canopy);
-  let low=false,disposed=false,clock=0,musicActive=false,echoActive=false;
+  let low=false,clock=0,musicActive=false,echoActive=false,pace=1;
+  const passageWeights=[1,0,0];
+  const artworkPhase={};
   function update(state={},delta=0,levels={},paused=false){
     if(disposed)return;
     const dt=paused?0:clamp(delta,0,.1),values=settings.values||{},enabled=values.skyRibbons!==false;
+    u.spatial.value=values.dmtSpatial!==false&&values.unfoldingCity!==false&&(values.unfoldingIntensity??.75)>0?1:0;
     const master=clamp(values.intensity??1.5,0,3)/1.5;
     root.visible=enabled&&master>0&&clamp(values.skyRibbonIntensity??.7,0,2)>0;
     const transport=state.ignition!==false&&!state.muted&&(state.volume??1)>0&&(state.source==='radio'||state.tape!==false);
@@ -117,8 +157,17 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
     musicActive=enabled&&values.reactive!==false&&transport&&clamp(levels.gate)>.002&&audible;
     const channels=['bass','mid','high'];
     channels.forEach((channel,i)=>{const key=['x','y','z'][i];u.energy.value[key]=follow(u.energy.value[key],musicActive?clamp(levels[channel]):0,dt,i===2?.7:1.1);});
-    clock+=dt;u.clock.value=clock;
-    if(ownVisionJourney)visionJourney.update(dt,paused);
+    pace=follow(pace,tempoMotionGain(levels,musicActive),dt,2);
+    clock+=dt*pace;u.clock.value=clock;
+    if(ownVisionJourney)visionJourney.update(delta,paused);
+    sampleSkyArtwork(u.visionClock.value,visionJourney.duration,artworkPhase);
+    // Choose a place ahead of the road once per arrival. Subsequent steering
+    // and head turns reveal its fixed sky position instead of dragging it along.
+    if(u.artworkReveal.value<=.001&&artworkPhase.reveal>.001&&u.vision.value>.001)
+      u.artworkHeading.value=Number.isFinite(state.heading)?state.heading:0;
+    u.artworkReveal.value=artworkPhase.reveal;u.artworkClarity.value=artworkPhase.clarity;
+    sampleVisionPassage(u.visionClock.value,visionJourney.duration,passageWeights);
+    u.passage.value.fromArray(passageWeights);
     u.center.value.set(state.x??0,0,state.z??0);canopy.position.copy(u.center.value);
     u.gain.value=clamp(values.skyRibbonIntensity??.7,0,2)*master*(low?.72:1);
     u.cover.value=follow(u.cover.value,state.roadCovered?0:1,dt,.5);
@@ -129,13 +178,18 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
     u.milk.value=musicActive&&values.milkdrop!==false?clamp(milkdrop?.uniforms.gate.value??0)*clamp(values.milkdropIntensity??1,0,2):0;
     root.visible&&=u.cover.value>.002;
   }
-  return {root,mesh,canopy,uniforms:u,visionJourney,update,setQuality(value){low=!!value;canopy.visible=!low;u.visionDetail.value=!low&&profile.dmtFineDetail!==false?1:0;},
+  return {root,mesh,canopy,uniforms:u,visionJourney,ready,
+    async prepareTextures(renderer){await ready;if(!disposed&&u.artworkReady.value>0)renderer.initTexture(artwork);},
+    update,setQuality(value){low=!!value;canopy.visible=!low;u.visionDetail.value=!low&&profile.dmtFineDetail!==false?1:0;},
     diagnostics:()=>({enabled:settings.values.skyRibbons!==false,active:root.visible,low,musicActive,echoActive,
       milkdropActive:u.milk.value>0,energy:u.energy.value.toArray(),intensity:u.gain.value,cover:u.cover.value,
       ribbons:4,draws:low?1:2,triangles:(geometry.index.count+(low?0:canopyGeometry.index.count))/3,distance:u.distance.value,heightExcluded:true,
-      dmtMode:!!settings.values.dmtMode,dmtAmount:u.vision.value,canopy:canopy.visible,
+      dmtMode:!!settings.values.dmtMode,dmtAmount:u.vision.value,canopy:canopy.visible,pace,
+      artwork:{status:artworkStatus,active:root.visible&&canopy.visible&&u.artworkReady.value>0&&u.vision.value>.001&&u.artworkReveal.value>.001,
+        reveal:u.artworkReveal.value,clarity:u.artworkClarity.value,phase:artworkPhase.phase??0,heading:u.artworkHeading.value,atlasSize:[1024,512]},
+      passage:['cathedral','filigree','neon chamber'][passageWeights.indexOf(Math.max(...passageWeights))],
       dmtFineDetail:u.visionDetail.value>0,dmtGeometry:'folding lattice, angular corridors and nested chambers',dmtJourney:visionJourney.diagnostics(),
       additionalRenderTargets:0,additionalPostPasses:0,sharedMilkdropTexture:!!milkdrop?.texture,routeAnchored:true}),
-    dispose(){if(disposed)return;disposed=true;root.visible=false;root.removeFromParent();geometry.dispose();material.dispose();canopyGeometry.dispose();canopyMaterial.dispose();},
+    dispose(){if(disposed)return;disposed=true;root.visible=false;root.removeFromParent();geometry.dispose();material.dispose();canopyGeometry.dispose();canopyMaterial.dispose();if(ownArtwork)artwork?.dispose();},
   };
 }

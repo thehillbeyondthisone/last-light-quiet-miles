@@ -52,6 +52,8 @@ try{
     sound.dispose();
     sound.update({enabled:true,volume:.4});sound.update({enabled:true,volume:.4,muted:true});output.muted=sound.diagnostics();
     sound.update({enabled:true,volume:.4});sound.update({enabled:true,volume:.4,hidden:true});output.hidden=sound.diagnostics();
+    sound.update({enabled:true,volume:.4,experience:{amount:0}});sound.update({enabled:false,volume:.4,experience:{amount:0}});
+    output.zeroExit=sound.diagnostics();
     sound.dispose();return output;
   });
   const r=result.render;
@@ -62,8 +64,34 @@ try{
   assert.ok(r.tail.rms<r.on.rms*.01,'leaving DMT must fade the entire ambient/reverb output');
   assert.ok(r.whole.peak<.5&&Number.isFinite(r.whole.rms),'bounded finite audio without clipping');
   assert.equal(r.muted.built,false);assert.equal(r.hidden.built,false);
+  assert.equal(r.zeroExit.fadingOut,true,'a zero-gain onset still releases its sources when disabled');
   result.checks.push('offline rendering: ear separation, amplitude, fades, headroom, mute and hidden cleanup');
   console.log('Rendered audio: 250 Hz left / 256 Hz right, volume and fade verified.');
+
+  // Hold the visual state constant during each real audio render. A timbre
+  // comparison, with matching output gain, detects broken sensory routing.
+  result.sensory=await page.evaluate(async()=>{
+    const {createDmtSoundscape}=await import('/sound.js');
+    async function render(experience,texture=.6){
+      const sr=16000,ctx=new OfflineAudioContext(2,sr*4,sr),sound=createDmtSoundscape(ctx,ctx.destination);
+      sound.update({enabled:true,volume:.5,experience,texture});
+      const diagnostics=sound.diagnostics(),buffer=await ctx.startRendering();
+      const data=buffer.getChannelData(0).slice(sr*2,sr*3);sound.dispose();return{diagnostics,data};
+    }
+    const shallow={clock:2,amount:.75,breath:.1,openness:.1,pressure:.1,resonance:.1};
+    const open={...shallow,breath:.9,openness:.9,pressure:.9,resonance:.9};
+    const a=await render(shallow),b=await render(open),dry=await render(open,0),zero=await render({...open,amount:0});
+    const rms=data=>Math.sqrt(data.reduce((sum,value)=>sum+value*value,0)/data.length);
+    const difference=(a,b)=>rms(a.map((value,i)=>value-b[i]));
+    return{shallow:a.diagnostics,open:b.diagnostics,shapeDifference:difference(a.data,b.data),
+      textureDifference:difference(b.data,dry.data),zero:rms(zero.data),finite:[a,b,dry,zero].every(r=>r.data.every(Number.isFinite))};
+  });
+  assert.ok(result.sensory.shapeDifference>1e-4,'visual expansion must change actual audio timbre');
+  assert.ok(result.sensory.textureDifference>1e-5,'texture control must change rendered audio');
+  assert.equal(result.sensory.zero,0,'zero visual envelope silences the complete soundscape');
+  assert.equal(result.sensory.finite,true);
+  assert.equal(result.sensory.open.sensory.linked,true);
+  result.checks.push('actual audio timbre follows visual expansion; texture-off and exact zero envelope verified');
 
   await page.addInitScript(()=>{
     const NativeAudioContext=window.AudioContext,connect=AudioNode.prototype.connect;
@@ -168,6 +196,14 @@ try{
   await page.screenshot({path:'evidence/dmt-audio-desktop.png'});
   result.checks.push('saved preferences survive reload and desktop/settings controls stay synchronized');
   result.audio=await diagnostic();
+  result.link=await page.evaluate(()=>{
+    const a=window.__nightDrive,experience=a.echoCity.visionJourney.senses;
+    // One synchronous update isolates the wiring from the next animation tick.
+    a.audio.update(a.state);return{experience:{...experience},sound:a.audio.diagnostics().dmtSoundscape};
+  });
+  assert.equal(result.link.sound.sensory.linked,true);
+  for(const key of ['breath','openness','pressure','resonance'])assert.equal(result.link.sound.sensory[key],result.link.experience[key]);
+  assert.ok(Math.abs(result.link.sound.targetGain-result.link.experience.amount*.99)<1e-8);
   assert.deepEqual(errors,[]);console.log(JSON.stringify(result.checks,null,2));
 }catch(error){result.failure=error.stack;throw error;}
 finally{

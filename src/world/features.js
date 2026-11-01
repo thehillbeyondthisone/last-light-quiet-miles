@@ -20,7 +20,7 @@ export const FEATURES = {
   rain: true,
   smoke: false,
   planes: false,
-  sky: false,
+  sky: true,
   ground: true,
   // Z31's optional facade/light memory; enabled by its own Echo City switch.
   echoCity: true,

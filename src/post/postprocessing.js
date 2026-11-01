@@ -482,6 +482,31 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
     windshieldPass?.setSize(width, height);
   }
 
+  // Hidden optional geometry must compile against the actual beauty MRT, not
+  // only the canvas. Match PassNode.setup's output type/sample selection in
+  // three r185 so the first live frame reuses these exact programs.
+  async function prepareSceneMaterials(object) {
+    const target=renderer.getRenderTarget(),mrt=renderer.getMRT();
+    const contexts=renderer._renderContexts,getContext=contexts.get;
+    try {
+      scenePass.renderTarget.texture.type=renderer.getOutputBufferType();
+      scenePass.renderTarget.samples=scenePass.options.samples??renderer.samples;
+      renderer.setRenderTarget(scenePass.renderTarget);
+      renderer.setMRT(scenePass.getMRT());
+      // r185 compileAsync always requests call depth 0. The beauty pass renders
+      // inside the post quad at depth 1; depth is part of RenderContexts' key.
+      // Select that exact context for this MRT only, or the live pass rebuilds
+      // all instanced vertex buffers/programs despite a successful warmup.
+      contexts.get=function(attachment,outputs,depth){
+        return getContext.call(this,attachment,outputs,depth??(attachment===scenePass.renderTarget&&outputs===scenePass.getMRT()?1:0));
+      };
+      await renderer.compileAsync(object,sceneCamera,scene);
+    } finally {
+      contexts.get=getContext;
+      renderer.setMRT(mrt);renderer.setRenderTarget(target);
+    }
+  }
+
   return {
     post,
     beautyCamera: sceneCamera,
@@ -505,6 +530,7 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
     applyLookPreset,
     restoreCombinedOutput,
     resizePostProcessing,
+    prepareSceneMaterials,
     scenePassColor,
     scenePassEmissive,
     get composedOutput() {

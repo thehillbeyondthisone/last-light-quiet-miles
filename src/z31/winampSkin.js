@@ -1,10 +1,8 @@
-// Classic Winamp 2.x skins (.wsz = zip of BMPs + txt) for the Alpine deck's display.
-// The Alpine VFD shows the skin's main window, cropped to the display strip (y 14-88:
-// clock, analyzer, marquee, kbps/kHz, mono/stereo, volume, balance, EQ/PL and seek bar).
+// Classic Winamp 2.x skins (.wsz = zip of BMPs + txt) replace the complete head unit.
+// Keep the title bar and transport row as well as the live main-window readouts.
 // Coordinates follow Winamp's own main-window layout. Modern .wal skins are not supported.
 
-const CROP_Y = 14;
-export const WINAMP_VIEW = { width: 275, height: 74 };
+export const WINAMP_VIEW = { width: 275, height: 116 };
 
 // ---- zip ---------------------------------------------------------------------------------------
 async function inflate(bytes) {
@@ -84,7 +82,7 @@ function parsePledit(source) {
 
 export async function loadWinampSkin(buffer, name = 'skin') {
   const files = await unzip(buffer);
-  const names = ['main', 'numbers', 'nums_ex', 'text', 'playpaus', 'monoster', 'posbar', 'volume', 'balance', 'shufrep'];
+  const names = ['main', 'cbuttons', 'titlebar', 'numbers', 'nums_ex', 'text', 'playpaus', 'monoster', 'posbar', 'volume', 'balance', 'shufrep'];
   const images = Object.fromEntries(await Promise.all(names.map(async n => [n, await image(files, n + '.bmp')])));
   if (!images.main) throw new Error('No main.bmp — not a classic Winamp skin');
   return {
@@ -138,10 +136,16 @@ function digits(c, skin, seconds, y) {
 // info: {seconds, play:'play'|'pause'|'stop', title, scroll (px), kbps, khz, stereo, mono,
 // volume 0..1, balance -1..1, position 0..1|null, spectrum Float32Array, peaks Float32Array, eq, pl}
 export function drawWinampMain(c, skin, info) {
-  const I = skin.images, Y = -CROP_Y;
+  const I = skin.images, Y = 0;
   c.imageSmoothingEnabled = false;
   c.clearRect(0, 0, WINAMP_VIEW.width, WINAMP_VIEW.height);
-  c.drawImage(I.main, 0, CROP_Y, 275, 74, 0, 0, 275, 74);
+  c.drawImage(I.main, 0, 0, 275, 116, 0, 0, 275, 116);
+  // The titlebar and transport are separate sprites in classic .wsz skins.
+  if (I.titlebar) c.drawImage(I.titlebar, 27, 0, 275, 14, 0, 0, 275, 14);
+  if (I.cbuttons) {
+    c.drawImage(I.cbuttons, 0, 0, 114, 18, 16, 88, 114, 18);
+    c.drawImage(I.cbuttons, 114, 0, 22, 16, 136, 89, 22, 16);
+  }
   if (I.playpaus) {
     const sx = info.play === 'play' ? 0 : info.play === 'pause' ? 9 : 18;
     c.drawImage(I.playpaus, sx, 0, 9, 9, 26, 28 + Y, 9, 9);

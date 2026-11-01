@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Head unit and mirror verification</title>
+<style>body{margin:0;background:#111}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {createAlpineDeck} from '../src/z31/alpineDeck.js';
+import {createRearView} from '../src/z31/rearView.js';
+import {createState,action} from '../src/z31/state.js';
+const renderer=new THREE.WebGPURenderer({forceWebGL:!new URLSearchParams(location.search).has('webgpu')});await renderer.init();renderer.setSize(825,348);renderer.toneMapping=THREE.NoToneMapping;document.body.append(renderer.domElement);
+const scene=new THREE.Scene(),parent=new THREE.Group();scene.add(parent);scene.background=new THREE.Color(0x111111);scene.add(new THREE.HemisphereLight(0xffffff,0xffffff,2));
+const camera=new THREE.OrthographicCamera(-.105,.105,.105*348/825,-.105*348/825,.01,2);camera.position.set(0,-.06,.5);camera.lookAt(0,-.06,0);
+const targets=[],deck=createAlpineDeck({parent,targets,hitMaterial:new THREE.MeshBasicMaterial({visible:false})});deck.setVisible(true);
+const canvas=document.createElement('canvas');canvas.width=275;canvas.height=116;const c=canvas.getContext('2d');
+c.fillStyle='#263646';c.fillRect(0,0,275,116);c.fillStyle='#f04c40';c.fillRect(0,0,275,14);c.fillStyle='#f4cd4f';c.fillRect(0,88,275,28);c.fillStyle='#12151d';c.fillRect(16,23,248,60);c.fillStyle='#e3efff';c.font='9px monospace';c.fillText('WINAMP — FULL HEAD UNIT',22,10);c.fillStyle='#111';c.fillText('|<    >    ||    []    >|    ^',20,106);
+const skin={name:'QA complete skin',images:{main:canvas},pledit:{normal:'#53eeaa'},viscolor:Array.from({length:24},(_,i)=>i<2?'#080a0c':'#41da89')};deck.setSkin(skin);
+const state=createState();Object.assign(state,{ignition:true,deckView:1});
+function draw(){deck.update(state,.1,2);renderer.setRenderTarget(null);renderer.render(scene,camera);}
+for(let i=0;i<20;i++)draw();
+async function mirror(){
+ const rearScene=new THREE.Scene(),car=new THREE.Group();rearScene.add(car);rearScene.background=new THREE.Color(0x000000);
+ for(const [y,color] of [[2,0xff0000],[.5,0x0000ff]]){const object=new THREE.Mesh(new THREE.PlaneGeometry(6,1.5),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false}));object.position.set(0,y,6);rearScene.add(object);}
+ const mirrorFace=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({toneMapped:false}));
+ const uv=mirrorFace.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));
+ const cockpit={car,mirrorFace,setMirrorTexture(texture){mirrorFace.material.map=texture;mirrorFace.material.needsUpdate=true;}};
+ const rear=createRearView({renderer,scene:rearScene,cockpit,width:128,height:32});rearScene.updateMatrixWorld(true);rear.update();
+ const displayScene=new THREE.Scene();displayScene.add(mirrorFace);const view=new THREE.OrthographicCamera(-2,2,.5,-.5,.01,4);view.position.z=2;
+ const target=new THREE.RenderTarget(128,32,{type:THREE.UnsignedByteType});renderer.setRenderTarget(target);renderer.render(displayScene,view);
+ const pixels=await renderer.readRenderTargetPixelsAsync(target,0,0,128,32);renderer.setRenderTarget(null);draw();
+ const sample=y=>Array.from(pixels.slice((y*128+64)*4,(y*128+64)*4+4)),webgpu=renderer.backend.isWebGPUBackend;
+ // GPU copy readback starts at the top; WebGL readPixels starts at the bottom.
+ return{top:sample(webgpu?4:27),bottom:sample(webgpu?27:4),camera:rear.camera.quaternion.toArray()};
+}
+window.deckMirror={deck,targets,renderer,scene,camera,state,draw,mirror,THREE,action};
+</script>

@@ -1,0 +1,39 @@
+{
+  "on": {
+    "median": 16.69999999999709,
+    "p95": 16.700000000004366,
+    "mean": 16.664999999999964
+  },
+  "off": {
+    "median": 16.69999999999709,
+    "p95": 16.700000000004366,
+    "mean": 16.665833333333346
+  },
+  "architecture": {
+    "anchors": 109,
+    "fractals": 12,
+    "flowers": 12,
+    "membranes": 12,
+    "vaults": 0,
+    "faces": 0,
+    "jewels": 0,
+    "amount": 0.7499999175559877,
+    "pace": 1,
+    "low": false,
+    "distance": 190,
+    "capacity": 6,
+    "layers": 3,
+    "draws": 3,
+    "recursionDepth": 2,
+    "phasing": true,
+    "solidGeometry": false,
+    "sharedMilkdrop": true,
+    "liveFeedback": false,
+    "heightExcluded": true,
+    "worldAnchored": true,
+    "trackedCameraMotion": false,
+    "extraPasses": 0,
+    "extraRenderTargets": 0
+  },
+  "fps": "60 FPS16.7 ms · 224 calls"
+}

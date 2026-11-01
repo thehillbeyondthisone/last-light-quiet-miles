@@ -1,0 +1,96 @@
+[
+  {
+    "backend": "WebGPU",
+    "pixels": {
+      "night": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "clear": {
+        "count": 123085,
+        "sum": 14895.34095954895,
+        "max": 0.6031227111816406
+      },
+      "elusive": {
+        "count": 88781,
+        "sum": 1811.1465244293213,
+        "max": 0.1160125732421875
+      },
+      "dissolved": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "low": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "covered": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "lookAround": {
+        "count": 373408,
+        "sum": 30872.475499868393,
+        "max": 0.6162872314453125
+      },
+      "restored": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "finite": true
+    },
+    "errors": []
+  },
+  {
+    "backend": "WebGL2",
+    "pixels": {
+      "night": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "clear": {
+        "count": 123125,
+        "sum": 14897.783905029297,
+        "max": 0.6028327941894531
+      },
+      "elusive": {
+        "count": 88762,
+        "sum": 1811.1295986175537,
+        "max": 0.11604690551757812
+      },
+      "dissolved": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "low": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "covered": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "lookAround": {
+        "count": 373571,
+        "sum": 30876.45548439026,
+        "max": 0.6167755126953125
+      },
+      "restored": {
+        "count": 0,
+        "sum": 0,
+        "max": 0
+      },
+      "finite": true
+    },
+    "errors": []
+  }
+]

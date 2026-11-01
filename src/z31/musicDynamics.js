@@ -21,7 +21,7 @@ export function readLogSpectrum(bytes,sampleRate,fftSize,out=new Float32Array(SP
 export function createMusicDynamics(){
   const raw=new Float32Array(SPECTRUM_BANDS),envelopes=new Float32Array(SPECTRUM_BANDS),holds=new Float32Array(SPECTRUM_BANDS);
   const out={spectrum:new Float32Array(SPECTRUM_BANDS),peaks:new Float32Array(SPECTRUM_BANDS),bass:0,mid:0,high:0,energy:0,
-    beat:0,ring:0,drop:0,gate:0,hue:0,beatAge:10,accent:0,source:'off',spectrumSource:'none',beats:0,liveBpm:0};
+    beat:0,ring:0,drop:0,gate:0,hue:0,beatAge:10,accent:0,source:'off',spectrumSource:'none',beats:0,liveBpm:0,bpm:0};
   let time=0,gate=0,bass=0,mid=0,high=0,energy=0,slowEnergy=0,slowBass=0,lastBass=0;
   let age=10,accent=0,drop=0,lastDrop=-10,lastBeat=-10,lastIndex=-1,lastClock=null,lastIdentity=null;
   let hueTarget=0,hueValue=0,bpm=0;
@@ -92,6 +92,7 @@ export function createMusicDynamics(){
     out.gate=gate;out.bass=bass*gate;out.mid=mid*gate;out.high=high*gate;out.energy=energy*gate;
     out.beat=env*gate;out.ring=Math.exp(-age*1.1)*accent*gate;out.drop=drop*gate;out.hue=hueValue*gate;
     out.beatAge=age;out.accent=accent*gate;out.liveBpm=bpm;
+    out.bpm=on?(grid&&frame.bpm>0?frame.bpm:bpm):0;
     return out;
   }
   return {update,levels:out};

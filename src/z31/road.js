@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
 import {canvasTexture,seeded,glowTexture,glow,label} from './visuals.js';
+import {rainIntensity} from './driveWeather.js';
 const LOOP=384;
 export function roadCurve(u){return 2.5*Math.sin(u/LOOP*Math.PI*2)+1.2*Math.sin(u/LOOP*Math.PI*4);}
 export function wrapRoad(z){return ((z+LOOP-18)%LOOP+LOOP)%LOOP-LOOP+18;}
@@ -53,7 +54,7 @@ export function createRoad(scene){
       const gz=wrapRoad(-96+s.travel%LOOP);gantry.position.set(xAt(gz,s),0,gz);
       [road,sidewalk,edge,dashes,curb,poles,arms,lamps,lampGlows,reflections,buildings,storefronts].forEach(m=>m.instanceMatrix.needsUpdate=true);reflections.instanceColor.needsUpdate=true;
     }
-    rain.visible=s.rain&&!low;if(rain.visible){rainData.forEach((r,i)=>{r.y-=dt*12;r.z+=s.speed/3.6*dt*.35;if(r.y<.15){r.y=18;r.z=-2-random()*55;}rainPositions.set([r.x,r.y,r.z,r.x+.02,r.y-r.len,r.z+.01],i*6);});rainGeo.attributes.position.needsUpdate=true;}
+    const storm=rainIntensity(s);rain.visible=storm>0&&!low;rainGeo.setDrawRange(0,Math.round(rainData.length*storm)*2);if(rain.visible){rainData.forEach((r,i)=>{r.y-=dt*12;r.z+=s.speed/3.6*dt*.35;if(r.y<.15){r.y=18;r.z=-2-random()*55;}rainPositions.set([r.x,r.y,r.z,r.x+.02,r.y-r.len,r.z+.01],i*6);});rainGeo.attributes.position.needsUpdate=true;}
     lights.forEach(l=>{l.intensity=s.lights===2?48:s.lights===1?27:0;l.distance=s.lights===2?100:70;});pools.forEach(p=>{p.visible=s.lights>0;p.material.opacity=s.lights===2?.26:.14;});
     streetLight.intensity=4+Math.sin(time*.7)*.7;cyanLight.intensity=low?1.2:3.1;
   }

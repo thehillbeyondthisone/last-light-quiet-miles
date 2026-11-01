@@ -1,0 +1,280 @@
+[
+  {
+    "backend": "WebGPU",
+    "sky": [
+      {
+        "organic": 0,
+        "max": 0.0001220703125,
+        "mean": 0.0000035365422566731772,
+        "finite": true
+      },
+      {
+        "organic": 0.25,
+        "max": 0.0001220703125,
+        "mean": 0.0000020166238149007163,
+        "finite": true
+      },
+      {
+        "organic": 0.5,
+        "max": 0.000244140625,
+        "mean": 0.0000037948290506998697,
+        "finite": true
+      },
+      {
+        "organic": 0.75,
+        "max": 0.0001220703125,
+        "mean": 0.0000025232632954915366,
+        "finite": true
+      },
+      {
+        "organic": 1,
+        "max": 0.0001220703125,
+        "mean": 0.000004589557647705078,
+        "finite": true
+      }
+    ],
+    "surfaces": [
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 0,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 0.5,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.0003662109375,
+          "mean": 0.000002086162567138672,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 1,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000152587890625,
+          "mean": 0.0000026623407999674478,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 0,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000274658203125,
+          "mean": 0.0000018278757731119792,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 0.5,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.0003662109375,
+          "mean": 0.000003978610038757324,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 1,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000244140625,
+          "mean": 0.000003596146901448568,
+          "finite": true
+        }
+      }
+    ]
+  },
+  {
+    "backend": "WebGL2",
+    "sky": [
+      {
+        "organic": 0,
+        "max": 0.0001220703125,
+        "mean": 0.0000031391779581705728,
+        "finite": true
+      },
+      {
+        "organic": 0.25,
+        "max": 0.0001220703125,
+        "mean": 0.0000021358331044514975,
+        "finite": true
+      },
+      {
+        "organic": 0.5,
+        "max": 0.000244140625,
+        "mean": 0.000004390875498453776,
+        "finite": true
+      },
+      {
+        "organic": 0.75,
+        "max": 0.0001220703125,
+        "mean": 0.000002284844716389974,
+        "finite": true
+      },
+      {
+        "organic": 1,
+        "max": 0.0001220703125,
+        "mean": 0.000004827976226806641,
+        "finite": true
+      }
+    ],
+    "surfaces": [
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 0,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 0.5,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.0003662109375,
+          "mean": 0.000002562999725341797,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.5,
+          0
+        ],
+        "morph": 1,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000152587890625,
+          "mean": 0.0000026623407999674478,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 0,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000274658203125,
+          "mean": 0.0000018278757731119792,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 0.5,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.0003662109375,
+          "mean": 0.000003978610038757324,
+          "finite": true
+        }
+      },
+      {
+        "edge": [
+          0.25,
+          0.4330127
+        ],
+        "morph": 1,
+        "relief": {
+          "max": 0,
+          "mean": 0,
+          "finite": true
+        },
+        "pigment": {
+          "max": 0.000244140625,
+          "mean": 0.0000035762786865234375,
+          "finite": true
+        }
+      }
+    ]
+  }
+]

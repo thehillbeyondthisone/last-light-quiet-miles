@@ -1,4 +1,4 @@
-// Head unit, cabin and engine sound. All synthesized locally except the user's cassette file.
+// Head unit and cabin synthesis, plus local licensed engine samples and the user's cassette file.
 // Signal path: tape/radio -> tone (bass, treble, METAL) -> balance -> fader -> volume -> master.
 // DMT ambience joins the master directly with its own headphone-stereo volume.
 import {reception,STATIONS} from './state.js';
@@ -6,7 +6,7 @@ import {MUSIC_SAMPLE_RATE,sampleMusicAnalysis} from './musicAnalysis.js';
 import {createDriveSoundscape} from './driveSoundscape.js';
 import {createDmtSoundscape} from './dmtSoundscape.js';
 const SYNTH_TAPE='Night Demo (synth)';
-export function createTapeAudio(notify,{initialTape=null,settings=null}={}){
+export function createTapeAudio(notify,{initialTape=null,settings=null,getDmtExperience=()=>null}={}){
   let ctx,master,music,volumeGain,bass,treble,metal,balance,front,rear,hissGain,radioBus,radioTone,staticGain,fanGain,analyser,freq,tapeOut,bandAnalyser,bandFreq,soundscape;
   let loaded=null,loadedSource=null,objectURL=null,playError=false,decodeError=false,pendingMedia=null,lastEvents=0,volumeLevel=0;
   let resumePending=null,resumeAfter=0,resumeAttempts=0,resumeError=null;
@@ -201,7 +201,8 @@ export function createTapeAudio(notify,{initialTape=null,settings=null}={}){
   let chimeAt=0,lastHazard=false,lastIgnition=false,ignitionAt=-10;
   function syncDmt(s){
     const values=settings?.values;
-    dmtSoundscape?.update({enabled:!!(values?.dmtMode&&values.dmtAudio),volume:(values?.dmtAudioVolume??0)/100,muted:!!s?.muted,hidden:document.hidden});
+    dmtSoundscape?.update({enabled:!!(values?.dmtMode&&values.dmtAudio),volume:(values?.dmtAudioVolume??0)/100,muted:!!s?.muted,hidden:document.hidden,
+      experience:getDmtExperience(),texture:values?.dmtResonance??.6});
   }
   function update(s){lastState=s;volumeLevel=s.muted?0:s.volume*.6;syncDmt(s);if(!ctx)return;recover();if(ctx.state!=='running')return;const now=ctx.currentTime,set=(param,value,tc=.06)=>param.setTargetAtTime(value,now,tc);
     transport(s);

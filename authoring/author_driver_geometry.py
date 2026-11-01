@@ -128,6 +128,8 @@ loft('stack_molded_surround',[
 ],'plastic','stack')
 
 # Sculpted tunnel tapers into the dash and has curved sidewalls/rolled top edges.
+# For the completed cabin, follow this base export with refine_cabin_clearances.py
+# in the assembled scene; it tapers the rear around the passenger cushion.
 section=curve([(-.119,-.017),(.119,-.017),(.143,-.033),(.149,-.086),(.132,-.254),(-.132,-.254),(-.149,-.086),(-.143,-.033)],6)
 rings=[]
 for z,width,height in [(-.405,.90,.474),(-.355,.98,.484),(-.23,1,.491),(.0,1,.493),(.29,.985,.498),(.45,.98,.496),(.51,.94,.481)]:

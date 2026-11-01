@@ -1,8 +1,22 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createState,action,tick,reception,MAX_YAW_RATE,MAX_REVERSE} from '../src/z31/state.js';
+import {createState,action,tick,reception,MAX_YAW_RATE,MAX_REVERSE,speedReading,cruiseReadout} from '../src/z31/state.js';
 import {recenterTransform} from '../src/z31/xr.js';import {roadCurve,wrapRoad} from '../src/z31/road.js';import * as THREE from 'three';
 test('ignition interlock, cruise acceleration and immediate parking',()=>{const s=createState();action(s,'cruise');assert.equal(s.cruise,false);action(s,'ignition');action(s,'cruise');for(let i=0;i<600;i++)tick(s,1/90);assert.ok(s.speed>54&&s.speed<=55);assert.ok(s.travel>60);action(s,'park');assert.equal(s.speed,0);const t=s.travel;tick(s,1/90);assert.equal(s.travel,t);});
 test('power off disables cruise and decelerates',()=>{const s=createState();s.speed=55;s.ignition=true;s.cruise=true;action(s,'ignition');assert.equal(s.cruise,false);for(let i=0;i<200;i++)tick(s,1/90);assert.equal(s.speed,0);assert.equal(s.rpm,0);});
+test('adjustable cruise is bounded, does not start a parked car and holds dashboard km/h',()=>{
+  const s=createState();action(s,'cruiseUp');assert.equal(s.targetSpeed,60);
+  assert.equal(s.ignition,false);assert.equal(s.gear,'P');assert.equal(s.cruise,false);assert.equal(s.speed,0);
+  action(s,'ignition');action(s,'cruise');
+  for(let i=0;i<900;i++)tick(s,1/60);
+  assert.equal(speedReading(s.speed),60);assert.match(cruiseReadout(s),/target 60 km\/h · holding/);
+  action(s,'cruiseDown');for(let i=0;i<900;i++)tick(s,1/60);
+  assert.equal(speedReading(s.speed),55);assert.equal(s.cruise,true);
+  assert.match(cruiseReadout(s,{active:true,speedLimit:40}),/target 55 km\/h · route limit 40 km\/h/);
+  for(let i=0;i<30;i++)action(s,'cruiseDown');assert.equal(s.targetSpeed,30);
+  for(let i=0;i<30;i++)action(s,'cruiseUp');assert.equal(s.targetSpeed,95);
+  action(s,'cruiseCancel');action(s,'cruiseDown');assert.equal(s.cruise,false);
+  action(s,'cruise');assert.equal(s.targetSpeed,90);
+});
 test('cruise guide slows for corners without replacing the selected target or taking pedal control',()=>{
   const s=createState();action(s,'ignition');action(s,'cruise');s.speed=55;
   for(let i=0;i<120;i++)tick(s,1/60,{cruiseSpeedLimit:18});
@@ -32,3 +46,5 @@ test('radio tuning, seek and DX reception',()=>{const s=createState();action(s,'
 test('doors: locks and speed interlock',()=>{const s=createState();action(s,'locked');assert.match(action(s,'doorL'),/locked/);action(s,'locked');s.speed=30;assert.match(action(s,'doorR'),/Slow/);s.speed=0;action(s,'doorR');assert.equal(s.doorR,true);});
 test('recenter cancels yaw and places arbitrary tracked head at seat in meters',()=>{const seat=new THREE.Vector3(-.36,1.15,.36),head={x:.3,y:1.6,z:-.2};const t=recenterTransform(head,.9,seat);const placed=new THREE.Vector3(head.x,head.y,head.z).applyQuaternion(t.rotation).add(t.position);assert.ok(placed.distanceTo(seat)<1e-10);const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),.9);q.premultiply(t.rotation);assert.ok(q.angleTo(new THREE.Quaternion())<1e-7);});
 test('384 meter route and wrap are periodic at repeated segments',()=>{for(let z=-900;z<900;z+=17){assert.ok(wrapRoad(z)>=-366&&wrapRoad(z)<18);assert.ok(Math.abs(wrapRoad(z)-wrapRoad(z+384))<1e-8);assert.ok(Math.abs(roadCurve(z)-roadCurve(z+384))<1e-8);}});
+
+test('cruise readout explains the applied route limit and clears it on manual control',()=>{const s=createState();action(s,'ignition');action(s,'cruise');s.targetSpeed=95;s.speed=44;tick(s,1/60,{cruiseSpeedLimit:44});assert.match(cruiseReadout(s),/target 95.*route limit 44/);assert.equal(speedReading(s.speed),44);tick(s,1/60,{throttle:1});assert.equal(s.cruiseSpeedLimit,null);assert.match(cruiseReadout(s),/Cruise off/);});

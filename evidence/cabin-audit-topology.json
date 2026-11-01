@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Cabin_left_Ttop_inner_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0013147084013930936
+  },
+  {
+    "name": "Cabin_left_Ttop_outer_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.002206832346797092
+  },
+  {
+    "name": "Cabin_left_Ttop_front_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0009593775809977447
+  },
+  {
+    "name": "Cabin_left_Ttop_rear_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0009593778420740034
+  },
+  {
+    "name": "Cabin_left_side_window_upper_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.003830205516434598
+  },
+  {
+    "name": "Cabin_left_A_pillar_glazing_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0009971553706550752
+  },
+  {
+    "name": "Cabin_left_quarter_glass_upper_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0020560151565545692
+  },
+  {
+    "name": "Cabin_left_rear_sill_riser",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.00588337311937151
+  },
+  {
+    "name": "Cabin_right_Ttop_inner_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.001314708401393048
+  },
+  {
+    "name": "Cabin_right_Ttop_outer_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.002206832346797108
+  },
+  {
+    "name": "Cabin_right_Ttop_front_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0009593785344797724
+  },
+  {
+    "name": "Cabin_right_Ttop_rear_frame_lip",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0009593761966864567
+  },
+  {
+    "name": "Cabin_right_side_window_upper_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.003830205516434588
+  },
+  {
+    "name": "Cabin_right_A_pillar_glazing_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.000997155370655051
+  },
+  {
+    "name": "Cabin_right_quarter_glass_upper_reveal",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0020560151565545692
+  },
+  {
+    "name": "Cabin_right_rear_sill_riser",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.0058833731193715
+  },
+  {
+    "name": "Cabin_front_header_roof_return",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.00921251200281498
+  },
+  {
+    "name": "Cabin_rear_header_hatch_return",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.005023863383763632
+  },
+  {
+    "name": "Cabin_hatch_lower_sill_return",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.008432437411616964
+  },
+  {
+    "name": "Cabin_tapered_console_deck_edge",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.002767502857997858
+  },
+  {
+    "name": "Cabin_tapered_console_deck_top",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateFaces": 0,
+    "volume": 0.001509001495573203
+  }
+]

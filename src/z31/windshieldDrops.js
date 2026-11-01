@@ -1,5 +1,6 @@
 import {WINDSHIELD, windshieldAirflow} from './windshieldModel.js';
 import {wiperSweepPoint} from './wiperSweep.js';
+import {rainIntensity} from './driveWeather.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const finite = (v, fallback = 0) => Number.isFinite(v) ? v : fallback;
@@ -22,7 +23,7 @@ export function createWindshieldDrops({count = 360, random = Math.random} = {}) 
   const key = (x, y) => x + y * 256;
   function update(s, dt, history, onRun = null) {
     const delta = clamp(finite(dt), 0, .1), flow = windshieldAirflow(s);
-    const exposure = s.rain === false ? 0 : clamp(finite(s.weatherIntensity, 1)) * (s.roadCovered ? .025 : 1);
+    const exposure = rainIntensity(s) * (s.roadCovered ? .025 : 1);
     lastExposure = exposure; clock += delta;
     buckets.clear();
     for (let i = 0; i < drops.length; i++) {

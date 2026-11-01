@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createDriveWeather,createBodyDynamics} from '../src/z31/driveWeather.js';
 import {createSongTreatment} from '../src/z31/songTreatment.js';
+import {createVibeSettings} from '../src/z31/vibeSettings.js';
+import {createWindshieldModel} from '../src/z31/windshieldModel.js';
+import {createWindshieldDrops} from '../src/z31/windshieldDrops.js';
+import {driveSoundMix} from '../src/z31/driveSoundscape.js';
 
 test('shelter softens exposure and drains local wetness while the outside storm persists',()=>{
   const weather=createDriveWeather(),s={rain:true};
@@ -18,6 +22,52 @@ test('rain off stops new storm input without instantly drying the road',()=>{
   const weather=createDriveWeather(),s={rain:true};weather.update(s,1/60,0);
   const wet=s.roadWetness;s.rain=false;weather.update(s,1/60,1);
   assert.equal(s.weatherIntensity,0);assert.equal(s.weatherWindX,0);assert.ok(s.roadWetness>wet*.99);
+});
+
+test('rain amount persists across reloads, accepts zero and clamps to the available range',t=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),saved=new Map();
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)}});
+  t.after(()=>{if(previous)Object.defineProperty(globalThis,'localStorage',previous);else delete globalThis.localStorage;});
+  const settings=createVibeSettings();assert.equal(settings.values.rainAmount,100);
+  settings.set('rainAmount',25);assert.equal(createVibeSettings().values.rainAmount,25);
+  settings.set('rainAmount',0);assert.equal(createVibeSettings().values.rainAmount,0);
+  settings.set('rainAmount',180);assert.equal(settings.values.rainAmount,100);
+  settings.set('rainAmount',-20);assert.equal(settings.values.rainAmount,0);
+  settings.set('rainAmount',NaN);assert.equal(settings.values.rainAmount,100);
+});
+
+test('manual rain amount scales ordinary and song-directed weather, and zero stops input immediately',()=>{
+  for(const songDrive of [null,{active:true,rain:1}]){
+    const heavy={rain:true,rainAmount:1,songDrive},light={rain:true,rainAmount:.25,songDrive};
+    const heavyWeather=createDriveWeather(),lightWeather=createDriveWeather();
+    for(let i=0;i<240;i++){heavyWeather.update(heavy,1/60,i/60);lightWeather.update(light,1/60,i/60);}
+    assert.ok(heavy.weatherIntensity>.5);
+    assert.ok(Math.abs(light.weatherIntensity-heavy.weatherIntensity*.25)<1e-10);
+    assert.ok(light.roadWetness<heavy.roadWetness,'drizzle adds less new water to the road');
+    const wet=heavy.roadWetness;heavy.rainAmount=0;heavyWeather.update(heavy,1/60,4);
+    assert.equal(heavy.weatherIntensity,0);assert.equal(heavy.weatherWindX,0);assert.equal(heavy.weatherWindZ,0);
+    assert.ok(heavy.roadWetness>wet*.99,'amount zero does not erase existing wet pavement');
+    heavy.rainAmount=.4;heavyWeather.update(heavy,1/60,4);assert.ok(heavy.weatherIntensity>0&&heavy.weatherIntensity<=.4);
+    heavy.rain=false;heavyWeather.update(heavy,1/60,4);assert.equal(heavy.weatherIntensity,0);
+    assert.equal(heavy.rainAmount,.4,'the on/off switch preserves the selected amount');
+  }
+});
+
+test('zero, drizzle and heavy rain reach glass deposition and sound, including partial scenes',()=>{
+  const amounts=[0,.25,1],wetness=[];
+  for(const rainAmount of amounts){
+    const state={rain:true,rainAmount},model=createWindshieldModel();
+    for(let i=0;i<600;i++)model.update(state,1/60);
+    wetness.push(model.diagnostics().meanWetness);
+    assert.equal(model.diagnostics().rainExposure,rainAmount);
+    const water=createWindshieldDrops({count:1,random:()=>.5});water.drops[0].r=0;
+    water.update(state,.1,{wetnessAt:()=>.6});
+    assert.equal(water.diagnostics().respawns,rainAmount===0?0:1);
+    const mix=driveSoundMix(state);assert.equal(mix.rain,rainAmount);
+    assert.equal(mix.glassRain,rainAmount*.034);
+  }
+  assert.equal(wetness[0],0);assert.ok(wetness[1]<wetness[2]);
+  assert.equal(driveSoundMix({rain:true,rainAmount:0,weatherIntensity:1}).glassRain,0,'zero also overrides a stale weather frame');
 });
 
 test('song weather takes several seconds to change and retains manual rain and shelter controls',()=>{

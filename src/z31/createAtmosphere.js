@@ -6,8 +6,10 @@ import {createGround} from '../world/ground/createGround.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
 import {createOriginalAtmosphereMaps} from './originalAtmosphereMaps.js';
 import {createRoadWeather} from './roadWeather.js';
+import {rainIntensity} from './driveWeather.js';
 export async function createAtmosphere({scene,renderer,camera,road,reflectionEffect=null}){
-  Object.assign(performanceProfile,{collisionRainResolution:256,collisionRainFrameSkip:3,groundResolutionScale:.5,groundReflectionFrameSkip:3,bloom:false,ao:false,dof:false,lensflare:false,smaa:false});
+  Object.assign(performanceProfile,{collisionRainResolution:256,collisionRainFrameSkip:3,bloom:false,ao:false,dof:false,lensflare:false,smaa:false});
+  if(!performanceProfile.standaloneXR)Object.assign(performanceProfile,{groundResolutionScale:.5,groundReflectionFrameSkip:3});
   const maps={...createOriginalAtmosphereMaps(),...road.maps};
   const projectiveReflection=road.projectiveReflection??!!road.isUpstreamCity;
   const groundOptions={size:400,y:.03,uvRepeat:road.isUpstreamCity?14.9:18,textures:maps,fogNear:40,fogFar:180,reflectionStrength:.38,rippleScale:3,rippleNormalStrength:.007,rippleStrength:.016,projectiveReflection,...road.groundOptions,roadDetail:true,roadSurfaceAttributes:road.mesh.geometry.hasAttribute('surfaceUV')};
@@ -18,36 +20,43 @@ export async function createAtmosphere({scene,renderer,camera,road,reflectionEff
   ground.mesh.visible=false;road.mesh.material.dispose();road.mesh.material=ground.material;
   reflectionEffect?.bindGround?.(ground.material);
   const height=createCollisionHeight({scene,renderer,width:64,height:96,resolution:256,cameraHeight:projectiveReflection?120:50,depth:projectiveReflection?160:80});
-  const rain=await createCollisionRain({scene,renderer,camera,collisionHeight:height,count:performanceProfile.driveRainCount,rainArea:{width:24,height:48},splashTexture:maps.splash,useDedicatedPass:true});
+  const rain=await createCollisionRain({scene,renderer,camera,collisionHeight:height,count:performanceProfile.driveRainCount,rainArea:{width:24,height:48},splashTexture:maps.splash,useDedicatedPass:!performanceProfile.standaloneXR});
+  const rainCapacity=rain.params.count;
   rain.setFallSpeed(.13);rain.setOpacity(.56);rain.setSplashOpacity(.26);rain.setSplashSize(.85);
   const roadWeather=createRoadWeather(scene);
   road.originalRain.visible=false;
-  const proxy=new THREE.PerspectiveCamera(),rotation=new THREE.Quaternion();let low=false,heightUpdates=0,frames=0,reflectionEye=0,weatherTime=0;const reflectionUpdates=[0,0];
+  const proxy=new THREE.PerspectiveCamera(),rotation=new THREE.Quaternion(),rightEyePosition=new THREE.Vector3();let low=false,heightUpdates=0,frames=0,reflectionEye=0,weatherTime=0;const reflectionUpdates=[0,0];
   const hide=collectCollisionHideObjects({rain,sky:road.sky});
   scene.traverse(o=>{if(o.userData?.collisionHeightIgnore||o.isSprite||o.isLine||(o.material?.transparent&&o.material!==ground.material))hide.push(o);});
   function update(s,dt){
-    frames++;ground.update(dt);ground.setRippleAmount(s.rain&&!low?(s.weatherIntensity??1):0);rain.setEnabled(s.rain&&!low);road.originalRain.visible=false;
+    const storm=rainIntensity(s),raining=storm>0&&!low;
+    frames++;ground.update(dt);ground.setRippleAmount(raining?storm:0);rain.setEnabled(raining);road.originalRain.visible=false;
+    // Reuse the preallocated GPU pool; the amount changes real draw density
+    // without rebuilding buffers or introducing work when the slider moves.
+    rain.setDropCount(raining?Math.round(rainCapacity*storm):0);
     ground.uniforms.roadWetness.value=s.roadWetness??.88;
     if(rightGround)rightGround.uniforms.roadWetness.value=ground.uniforms.roadWetness.value;
-    rain.setIntensity(.22+(s.weatherIntensity??1)*.78);
-    rain.setSplashOpacity(.26*(s.weatherIntensity??1));
+    // Density is already controlled by the draw count; avoid applying the
+    // shader's stochastic presence mask a second time (quadratic drizzle).
+    rain.setIntensity(1);
+    rain.setSplashOpacity(.26*storm);
     const cos=Math.cos(s.heading||0),sin=Math.sin(s.heading||0),wx=s.weatherWindX||0,wz=s.weatherWindZ||0;
     rain.setWind(wx*cos-wz*sin,wx*sin+wz*cos+(s.speed||0)/3.6);
     rain.setSurfaceVelocity(0,(s.speed||0)/3.6);
     weatherTime+=dt;roadWeather.update(s,dt,weatherTime);
-    if(renderer.xr.isPresenting){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){proxy.position.setFromMatrixPosition(eyes[0].matrixWorld);proxy.position.add(new THREE.Vector3().setFromMatrixPosition(eyes[1].matrixWorld)).multiplyScalar(.5);rotation.setFromRotationMatrix(eyes[0].matrixWorld);proxy.quaternion.copy(rotation);}}
+    if(renderer.xr.isPresenting){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){proxy.position.setFromMatrixPosition(eyes[0].matrixWorld);proxy.position.add(rightEyePosition.setFromMatrixPosition(eyes[1].matrixWorld)).multiplyScalar(.5);rotation.setFromRotationMatrix(eyes[0].matrixWorld);proxy.quaternion.copy(rotation);}}
     else{camera.getWorldPosition(proxy.position);camera.getWorldQuaternion(proxy.quaternion);}
     proxy.updateMatrixWorld(true);
-    if(s.rain&&!low){height.update({camera:proxy,hideObjects:hide});if(frames%3===0)heightUpdates++;rain.update(dt,proxy);}
+    if(raining){height.update({camera:proxy,hideObjects:hide});if(frames%3===0)heightUpdates++;rain.update(dt,proxy);}
     const stereo=renderer.xr.isPresenting&&!!rightGround;
     ground.setReflectionEnabled(!low&&(!renderer.xr.isPresenting||stereo));rightGround?.setReflectionEnabled(!low);
     ground.uniforms.stereoReflection.value=stereo?1:0;
-    if(!low&&(!renderer.xr.isPresenting||(stereo&&frames%4===1))){
+    if(!low&&(!renderer.xr.isPresenting||(stereo&&frames%performanceProfile.xrReflectionFrameSkip===1))){
       scene.updateMatrixWorld(true);const wasVisible=road.mesh.visible,wasXR=renderer.xr.enabled;road.mesh.visible=false;
       try{
         renderer.xr.enabled=false;
         reflectionEffect?.beginReflection();
-        if(stereo){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){const eye=reflectionEye++%2;(eye?rightGround:ground).updateReflection(renderer,eyes[eye],{allowXR:true,force:true,resolutionScale:.35});reflectionUpdates[eye]++;}}
+        if(stereo){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){const eye=reflectionEye++%2;(eye?rightGround:ground).updateReflection(renderer,eyes[eye],{allowXR:true,force:true,resolutionScale:performanceProfile.xrReflectionResolutionScale});reflectionUpdates[eye]++;}}
         else ground.updateReflection(renderer,camera);
       }finally{reflectionEffect?.endReflection();renderer.xr.enabled=wasXR;road.mesh.visible=wasVisible;ground.mesh.visible=false;if(rightGround)rightGround.mesh.visible=false;}
     }
@@ -63,5 +72,5 @@ export async function createAtmosphere({scene,renderer,camera,road,reflectionEff
     for(const g of targets){const rt=g.renderTarget,pixels=await renderer.readRenderTargetPixelsAsync(rt,0,0,rt.width,rt.height);captures.push({width:rt.width,height:rt.height,projection:g.uniforms.reflectionProjection.value.toArray(),pixels:Array.from(pixels).map(v=>pixels instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v)});}
     return captures;
   }
-  return {update,excludeFromHeight:(...objects)=>hide.push(...objects),setQuality:value=>{low=value;roadWeather.setQuality(value);},readRainSnapshot,readReflectionSnapshot,rain,height,ground,rightGround,roadWeather,diagnostics:()=>({upstreamRain:true,upstreamRippleGraph:true,dropCount:rain.params.count,rain:rain.diagnostics(),heightResolution:256,heightFrameSkip:3,heightUpdates,reflectionResolutionScale:renderer.xr.isPresenting?.35:.5,reflectionFrameSkip:renderer.xr.isPresenting?4:3,reflectionActive:!low&&(!renderer.xr.isPresenting||!!rightGround),reflectionInXR:!!rightGround,reflectionMode:rightGround?'per-eye world-projected planar':'desktop screen UV',reflectionUpdates:[...reflectionUpdates],roadWeather:roadWeather.diagnostics(),wetRoadDetail:true,rainPassResolutionScale:performanceProfile.rainPassResolutionScale,publicAssetsUsed:road.isUpstreamCity?{models:2,pavementMaps:3,hdri:1,videoPool:6,scope:'local evaluation only'}:0,useDedicatedPass:rain.useDedicatedPass,simulationFramebufferAdapter:!!window.__xrDevice})};
+  return {update,excludeFromHeight:(...objects)=>hide.push(...objects),setQuality:value=>{low=value;roadWeather.setQuality(value);},readRainSnapshot,readReflectionSnapshot,rain,height,ground,rightGround,roadWeather,diagnostics:()=>({upstreamRain:true,upstreamRippleGraph:true,dropCount:rain.params.count,rain:rain.diagnostics(),heightResolution:256,heightFrameSkip:performanceProfile.collisionRainFrameSkip,heightUpdates,reflectionResolutionScale:renderer.xr.isPresenting?performanceProfile.xrReflectionResolutionScale:performanceProfile.groundResolutionScale,reflectionFrameSkip:renderer.xr.isPresenting?performanceProfile.xrReflectionFrameSkip:performanceProfile.groundReflectionFrameSkip,reflectionActive:!low&&(!renderer.xr.isPresenting||!!rightGround),reflectionInXR:!!rightGround,reflectionMode:rightGround?'per-eye world-projected planar':'desktop screen UV',reflectionUpdates:[...reflectionUpdates],roadWeather:roadWeather.diagnostics(),wetRoadDetail:true,rainPassResolutionScale:performanceProfile.rainPassResolutionScale,publicAssetsUsed:road.isUpstreamCity?{models:2,pavementMaps:3,hdri:1,videoPool:6,scope:'local evaluation only'}:0,useDedicatedPass:rain.useDedicatedPass,simulationFramebufferAdapter:!!window.__xrDevice})};
 }

@@ -5,14 +5,16 @@ import {canvasTexture,beam,glowTexture,glow} from './visuals.js';
 import {createZ31Instruments} from './z31Instruments.js';
 import {createCockpitMaterials,applyMetricUV} from './cockpitMaterials.js';
 import {createWindshield} from './windshield.js';
+import {createGloveboxKit} from './gloveboxKit.js';
 import driverGeometry from './authored/driverGeometry.json';
+import cabinGeometry from './authored/cabinGeometry.json';
 import {WHEEL_LOCK,GEARS,reception,createState} from './state.js';
 
 export function createCockpit(scene,targets){
   const car=new THREE.Group();car.name='1984 Z31 Anniversary automatic - reference refined';scene.add(car);
   const staticParts=new Map();
   const {vinyl,leather,plastic,graphite,silver,gold,black,carpet,buttonCap,quiltMat,gaugeGlass}=createCockpitMaterials();
-  const authoredMaterials={vinyl,leather,plastic,graphite,black,quiltMat,silver};
+  const authoredMaterials={vinyl,leather,plastic,graphite,black,quiltMat,silver,carpet,gold};
   function authored(name,parent=car){
     const data=driverGeometry.meshes[name],g=new THREE.BufferGeometry();
     for(const [attribute,size] of [['position',3],['normal',3],['uv',2]])g.setAttribute(attribute,new THREE.Float32BufferAttribute(data[attribute],size));
@@ -72,12 +74,8 @@ export function createCockpit(scene,targets){
     return m;
   }
   const indicatorMaterial=new THREE.MeshBasicMaterial({color:0xe8e4d4,toneMapped:false});
-  // Broad, low passenger shelf and closed carpeted firewall/footwells.
+  // The Blender-authored cabin completion supplies the floor and closed footwells.
   authored('continuous_padded_dash');
-  box(1.47,.54,.075,0,.357,-.886,carpet,car,.012);
-  box(1.49,.038,1.88,0,.076,-.065,carpet,car,.007);
-  box(.55,.010,.59,-.38,.101,-.195,carpet,car,.006);
-  box(.55,.010,.59,.46,.101,-.195,carpet,car,.006);
   // Long narrow demister grille, visibly recessed into the top shelf.
   box(.91,.004,.045,.07,1.005,-.878,black,car,.003);
   for(let n=0;n<5;n++)box(.905,.002,.002,.07,1.009,-.896+n*.009,graphite);
@@ -122,7 +120,7 @@ export function createCockpit(scene,targets){
     const edge=beam([side*.091,.075,.049],[side*.110,-.070,.049],.0011,silver,wheel);edge.name='Narrow switch wing trim';
   }
 
-  // Three factory switch assemblies on each wing. Volume rocker has two hits.
+  // Three switch assemblies on each wing. Volume and cruise-speed rockers have two hits.
   control('tape','',-.126,.030,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
   control('seek','',-.138,-.024,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
   control('volDown','',-.155,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.018,minH:.028});
@@ -131,8 +129,9 @@ export function createCockpit(scene,targets){
   plate('FM/AM SCAN',-.136,-.005,.058,.039,.007,'#bfc3ba',null,wheel);plate('VOLUME',-.148,-.059,.058,.033,.007,'#bfc3ba',null,wheel);
   control('cruise','',.126,.030,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
   control('cruiseCancel','',.138,-.024,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
-  control('cruiseSet','',.148,-.077,.050,.024,.016,wheel,{face:buttonCap,minW:.032,minH:.028});
-  plate('RESUME',.126,.048,.058,.034,.008,'#bfc3ba',null,wheel);plate('CANCEL',.138,-.005,.058,.034,.008,'#bfc3ba',null,wheel);plate('SET',.148,-.058,.058,.027,.008,'#bfc3ba',null,wheel);
+  control('cruiseDown','',.139,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.018,minH:.028});
+  control('cruiseUp','',.157,-.077,.050,.011,.017,wheel,{face:buttonCap,minW:.018,minH:.028});
+  plate('RESUME',.126,.048,.058,.034,.008,'#bfc3ba',null,wheel);plate('CANCEL',.138,-.005,.058,.034,.008,'#bfc3ba',null,wheel);plate('SET - / +',.148,-.058,.058,.039,.008,'#bfc3ba',null,wheel);
   box(.030,.034,.002,0,-.024,.088,silver,wheel,.001,false);
   box(.026,.030,.002,0,-.024,.090,new THREE.MeshStandardMaterial({color:0x362016,roughness:.29,metalness:.3}),wheel,.001,false);
   plate('Z',0,-.024,.092,.021,.024,'#c3aa72',null,wheel);
@@ -206,7 +205,8 @@ export function createCockpit(scene,targets){
   }
   const climateFace=new THREE.Mesh(new THREE.PlaneGeometry(.098,.073),new THREE.MeshBasicMaterial({map:climate.texture,toneMapped:false}));climateFace.position.set(.010,.099,.023);stack.add(climateFace);
   box(.008,.074,.007,-.047,.099,.023,black,stack,.001,false);plate('SET',-.047,.110,.028,.019,.006,'#b3b7ae',null,stack);plate('TEMP',-.047,.097,.028,.022,.006,'#b3b7ae',null,stack);
-  control('tempUp','',-.047,.136,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.018});control('tempDown','',-.047,.064,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.018});
+  // Separate the temperature arrows from DEMIST and REC, including their hit areas.
+  control('tempUp','',-.047,.148,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.016});control('tempDown','',-.047,.029,.026,.009,.011,stack,{face:buttonCap,minW:.018,minH:.016});
   // Clock: real local time (12/24 h), or elapsed driving time after SELECT.
   const clock=canvasTexture(256,96);
   function drawClock(text){const c=clock.ctx;c.fillStyle='#a79e75';c.fillRect(0,0,256,96);c.fillStyle='#202923';c.font=`${text.length>5?50:62}px monospace`;c.textAlign='center';c.fillText(text,128,72);clock.texture.needsUpdate=true;}
@@ -238,24 +238,12 @@ export function createCockpit(scene,targets){
   const stockTargets=targets.slice(stockFirstTarget);
 
   const spools=[]; // Factory tape slot is closed; no exposed cassette reels.
-  // Glove-box seam, latch and passenger rectangular vent.
-  // Tilt-out glove bin hinged at its lower edge; the spare cassette inside swaps tapes.
-  box(.389,.209,.015,.551,.761,-.665,black,car,.008);
-  const glovebox=new THREE.Group();glovebox.position.set(.551,.666,-.646);glovebox.name='Glove bin';car.add(glovebox);
-  box(.374,.194,.016,0,.097,-.008,vinyl,glovebox,.006);
-  box(.061,.012,.017,.001,.175,.006,graphite,glovebox,.003);
-  const binLining=new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.9});
-  box(.35,.008,.13,0,.012,-.08,binLining,glovebox);box(.35,.10,.008,0,.06,-.145,binLining,glovebox);for(const x of [-.172,.172])box(.006,.12,.13,x,.07,-.08,binLining,glovebox);
-  const cassette=new THREE.Group();cassette.position.set(-.06,.03,-.055);cassette.rotation.x=-1.25;glovebox.add(cassette);
-  box(.102,.064,.012,0,0,0,new THREE.MeshStandardMaterial({color:0x2f3a40,roughness:.35,transparent:false}),cassette,.002);
-  const cassetteLabel=canvasTexture(256,128);const cassetteFace=new THREE.Mesh(new THREE.PlaneGeometry(.088,.038),new THREE.MeshBasicMaterial({map:cassetteLabel.texture,toneMapped:false}));cassetteFace.position.set(0,.006,.0065);cassette.add(cassetteFace);
-  function drawCassette(name){const c=cassetteLabel.ctx;c.fillStyle='#d9d1b8';c.fillRect(0,0,256,128);c.fillStyle='#b8452f';c.fillRect(0,0,256,18);c.fillStyle='#2a2622';c.font='22px Arial';c.textAlign='center';c.fillText(name,128,64,236);c.font='14px Arial';c.fillText('SIDE A',128,100);cassetteLabel.texture.needsUpdate=true;}
-  hitBox('swapTape',.11,.075,.03,0,0,.004,cassette);hitBox('glovebox',.10,.03,.03,.001,.175,.012,glovebox);
+  // Glove box: the Blender-authored door, tray and contents (gloveboxKit.js) join after the
+  // static merge below. Passenger rectangular vent follows.
   box(.067,.125,.018,.704,.951,-.611,black,car,.003);for(let n=0;n<8;n++)slat('ventR',.059,.003,.011,.704,.899+n*.014,-.595);hitBox('ventR',.068,.125,.02,.704,.951,-.594);
   // Narrow automatic tunnel and lever; dark trim replaces decorative gold strips.
   authored('curved_console_tunnel');
-  box(.262,.014,.840,.188,.476,.071,graphite,car,.010);
-  box(.250,.008,.819,.188,.486,.075,plastic,car,.006);
+  // Blender-authored tapered deck clears the passenger cushion and buckle.
   authored('console_waterfall');
   box(.231,.009,.076,.188,.510,-.389,black,car,.004);
   box(.165,.023,.220,.183,.509,-.141,graphite,car,.004);
@@ -274,7 +262,7 @@ export function createCockpit(scene,targets){
   // Hits lie flat like the legend (face up), so a ray from above picks one position.
   GEARS.forEach((g,i)=>{hitBox(g==='P'?'park':'gear'+g,.053,.0262,.020,.225,.541,gearZ(i)).rotation.x=-Math.PI/2;});
   // Bodysonic: left knob switches the seat transducer on/off, right knob sets its intensity.
-  const consolePlate=new THREE.Group();consolePlate.position.set(.188,.509,.186);consolePlate.rotation.x=-Math.PI/2;car.add(consolePlate);
+  const consolePlate=new THREE.Group();consolePlate.position.set(.100,.509,.186);consolePlate.rotation.x=-Math.PI/2;car.add(consolePlate);
   box(.214,.191,.010,0,0,-.004,graphite,consolePlate,.006,false);
   knob(-.064,.035,.015,.020,silver,consolePlate,'bodysonic',s=>s.bodysonic?.6:-.6);plate('BODYSONIC',-.064,-.002,.017,.071,.010,'#acada7',null,consolePlate);
   knob(.060,.035,.015,.020,silver,consolePlate,['bodyDown','bodyUp'],s=>s.bodyLevel*2-1);plate('INTENSITY',.060,-.002,.017,.061,.010,'#acada7',null,consolePlate);
@@ -282,9 +270,9 @@ export function createCockpit(scene,targets){
 
   control('recenter','SELECT',.044,-.018,.011,.050,.017,consolePlate);
   control('mapLight','LAMP',.044,-.064,.011,.050,.017,consolePlate);
-  box(.250,.068,.265,.188,.490,.410,leather,car,.016);
-  beam([.355,.495,.268],[.355,.531,.018],.017,black,car);
-  box(.044,.030,.105,.355,.532,.079,leather,car,.013);
+  box(.230,.068,.265,.100,.490,.410,leather,car,.016);
+  beam([.245,.495,.268],[.285,.531,.018],.017,black,car);
+  box(.044,.030,.105,.275,.532,.079,leather,car,.013);
   // Seats (RM Sotheby's Anniversary cabin photos), Blender-authored in seat-local coordinates:
   // rolled cushion with puffed 2x2 stitched panels, wrap-around backrest bolsters with a
   // horizontal seam, large separate headrest on two stalks, gold 50th crest.
@@ -292,7 +280,7 @@ export function createCockpit(scene,targets){
   const crestMaterial=new THREE.MeshBasicMaterial({map:crest,transparent:true,toneMapped:false,alphaTest:.1});
 
   const {position:crestAt,normal:crestNormal}=driverGeometry.anchors.seatCrest;
-  const belts=[],strapMaterial=new THREE.MeshStandardMaterial({color:0x26282a,roughness:.75});
+  const belts=[];
   for(const x of [-.36,.50]){
     const seat=new THREE.Group();seat.position.x=x;seat.name='Anniversary leather seat';car.add(seat);
     for(const name of ['seat_cushion_shell','seat_cushion_panels','seat_back_shell','seat_back_panels','seat_headrest','seat_headrest_stalks'])authored(name,seat);
@@ -301,12 +289,11 @@ export function createCockpit(scene,targets){
     // Inboard buckle (red release button) toggles the belt: buckled lap/shoulder strap, or
     // the stowed strap hanging on the B-pillar.
     const id=x<0?'beltL':'beltR',out=x<0?-1:1;
-    box(.024,.028,.043,x+.230,.438,.503,graphite,car,.005);
-    box(.016,.014,.025,x+.230,.454,.503,new THREE.MeshStandardMaterial({color:0x812726,roughness:.6}),car,.002);
-    hitBox(id,.04,.05,.06,x+.230,.445,.503);
+    const buckleX=x<0?-.130:.246;
+    box(.024,.028,.043,buckleX,.438,.503,graphite,car,.005);
+    box(.016,.014,.025,buckleX,.454,.503,new THREE.MeshStandardMaterial({color:0x812726,roughness:.6}),car,.002);
+    hitBox(id,.036,.05,.06,buckleX,.445,.503);
     const buckled=new THREE.Group(),stowed=new THREE.Group();buckled.userData.dynamic=stowed.userData.dynamic=true;car.add(buckled,stowed);
-    beam([x+out*.30,1.12,.66],[x+.15,.74,.42],.004,strapMaterial,buckled);beam([x+.15,.74,.42],[x+.22,.46,.50],.004,strapMaterial,buckled);beam([x+out*.26,.47,.45],[x+.22,.46,.50],.004,strapMaterial,buckled);
-    beam([x+out*.31,1.14,.66],[x+out*.33,.55,.62],.004,strapMaterial,stowed);
     belts.push({id,buckled,stowed});
   }
   // Doors hinge at the front of the opening. Pull handle opens/closes (parked or slow, and
@@ -316,24 +303,17 @@ export function createCockpit(scene,targets){
   for(let side of [-1,1]){
     const hx=side*.782,hz=-.57,door=new THREE.Group();door.position.set(hx,0,hz);door.name=side<0?'Driver door':'Passenger door';car.add(door);doors[side<0?'doorL':'doorR']=door;
     const dbox=(w,h,d,x,y,z,mat,round)=>box(w,h,d,x-hx,y,z-hz,mat,door,round);
-    dbox(.044,.474,1.35,side*.760,.606,.103,vinyl,.017);
-    dbox(.026,.187,.757,side*.731,.617,.128,graphite,.013);
-    for(let n=0;n<22;n++)dbox(.007,.164,.012,side*.714,.617,-.231+n*.033,leather,.003);
-    dbox(.075,.070,.601,side*.715,.520,.182,leather,.016);
-    dbox(.045,.013,.761,side*.742,.826,.091,graphite,.004);
     dbox(.047,.073,.122,side*.729,.754,-.235,black,.003);
     dbox(.029,.013,.089,side*.702,.758,-.235,silver,.003);
     hitBox(side<0?'doorL':'doorR',.05,.06,.11,side*.705-hx,.756,-.235-hz,door);
     beam([side*.704-hx,.517,.400-hz],[side*.704-hx,.696,-.055-hz],.018,graphite,door);
-    dbox(.022,.117,.821,side*.730,.351,.143,black,.008);
     dbox(.012,.007,.173,side*.713,.505,.129,silver,0);
     if(side===-1){
       control('windowDriver','',side*.697-hx,.565,.033-hz,.036,.040,door,{minH:.045}).rotation.x=-Math.PI/2;
       control('window','',side*.697-hx,.565,.083-hz,.036,.040,door,{minH:.045}).rotation.x=-Math.PI/2;
     }
     const courtesy=new THREE.Mesh(new THREE.BoxGeometry(.018,.034,.072),courtesyMaterial);courtesy.position.set(side*.706-hx,.419,.327-hz);door.add(courtesy);courtesyLights.push(courtesy);
-    // Padded top roll under the glass and a chrome lock knob at the rear of the sill.
-    dbox(.062,.036,1.30,side*.742,.851,.098,vinyl,.016);
+    // Chrome lock knob at the rear of the Blender-authored padded sill.
     const lock=new THREE.Mesh(new THREE.CylinderGeometry(.0065,.0075,.034,12),silver);lock.position.set(side*.726-hx,.884,.585-hz);lock.userData.dynamic=true;door.add(lock);lockKnobs.push(lock);
     hitBox('locked',.03,.05,.03,side*.726-hx,.89,.585-hz,door);
   }
@@ -381,6 +361,21 @@ export function createCockpit(scene,targets){
   const sideGlassMaterial=new THREE.MeshBasicMaterial({color:0x93b9c7,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false});
   const sideGlassGeometry=new THREE.ShapeGeometry(sideGlassShape).rotateY(-Math.PI/2);
   for(const [side,id] of [[1,'window'],[-1,'windowDriver']]){const door=doors[side<0?'doorL':'doorR'],pane=new THREE.Mesh(side<0?sideGlassGeometry.clone():sideGlassGeometry,sideGlassMaterial);pane.position.set(side*.742-door.position.x,0,-door.position.z);door.add(pane);glassPanes[id]=pane;}
+  // Completion meshes share the existing materials and moving cabin roots.
+  // Glass remains separate; opaque static pieces enter the usual material batches.
+  authoredMaterials.cabinGlass=sideGlassMaterial;
+  const cabinParents={car,...doors};
+  for(const {id,buckled,stowed} of belts){
+    cabinParents[id+'_buckled']=buckled;cabinParents[id+'_stowed']=stowed;
+  }
+  for(const [name,data] of Object.entries(cabinGeometry.meshes)){
+    const parent=cabinParents[data.parent],material=authoredMaterials[data.material];
+    if(!parent||!material)throw new Error('Unknown cabin mesh parent/material: '+name);
+    const g=new THREE.BufferGeometry();
+    for(const [attribute,size] of [['position',3],['normal',3],['uv',2]])g.setAttribute(attribute,new THREE.Float32BufferAttribute(data[attribute],size));
+    g.setIndex(data.index);g.computeBoundingSphere();
+    const mesh=new THREE.Mesh(g,material);mesh.name=name;add(mesh,parent,data.material!=='cabinGlass');
+  }
   const mapLight=new THREE.PointLight(0xffd19b,0,1.8,2);mapLight.position.set(.21,1.51,.015);scene.add(mapLight);
   glow(glowTexture(),0xf0b576,.08,car,[-.08,.770,-.38]).material.opacity=.10;
   // All vent louvres in one draw call; `placeSlats` repositions them as vents open/close.
@@ -393,10 +388,10 @@ export function createCockpit(scene,targets){
   for(const [material,geometries] of staticParts){car.add(new THREE.Mesh(mergeGeometries(geometries,false),material));geometries.forEach(g=>g.dispose());}
   // Moving parts merge only within themselves; `userData.dynamic` parts stay separate meshes.
   const visorRoots=Object.values(visors),doorRoots=Object.values(doors);
-  const movingRoots=[wheel,key,accelerationPointer,compassPointer,glass,...wipers,dashScreen,tapePlane,auxPlane,mapLight,shifter,glovebox,stockDeck,...doorRoots,...visorRoots];
+  const movingRoots=[wheel,key,accelerationPointer,compassPointer,glass,...wipers,dashScreen,tapePlane,auxPlane,mapLight,shifter,stockDeck,...doorRoots,...visorRoots];
   const frozenUnder=(mesh,root)=>{for(let n=mesh;n&&n!==root;n=n.parent)if(n.userData.dynamic||movingRoots.includes(n))return true;return false;};
   car.updateMatrixWorld(true);
-  for(const root of [wheel,car,shifter,glovebox,stockDeck,...doorRoots,...visorRoots]){
+  for(const root of [wheel,car,shifter,stockDeck,...doorRoots,...visorRoots]){
     const groups=new Map(),remove=[],inverse=root.matrixWorld.clone().invert();
     root.traverse(mesh=>{
       if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.action||mesh.userData.wheelGrip||mesh.material===hitMaterial||mesh.material.transparent&&!mesh.userData.factoryPrint)return;
@@ -407,11 +402,11 @@ export function createCockpit(scene,targets){
     for(const [material,parts] of groups){root.add(new THREE.Mesh(mergeGeometries(parts,false),material));parts.forEach(g=>g.dispose());}remove.forEach(m=>{m.removeFromParent();m.geometry.dispose();});
   }
   atlas.texture.needsUpdate=true;
-  const cassetteHit=targets.find(t=>t.userData.action==='swapTape'&&t.parent===cassette);cassetteHit.userData.requires={glovebox:true};
+  const glovebox=createGloveboxKit({car,targets,hitMaterial,materials:{vinyl,graphite,black,plastic,silver}});
   lockKnobs.forEach(k=>k.userData.y=k.position.y);
   {const uv=mirrorFace.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));}// a mirror reverses left/right
   const defaults=createState(),glowMaterials=[dashMaterial,tapePlane.material,climateFace.material,clockFace.material];
-  let displayTimer=1,auxTimer=1,low=false,lastTape='',lastAux='',lastClimate='',lastClock='',lastGear='',lastCassette='',lastAuxIgnition=null,mirrorTexture=null;
+  let displayTimer=1,auxTimer=1,low=false,lastTape='',lastAux='',lastClimate='',lastClock='',lastGear='',lastAuxIgnition=null,mirrorTexture=null;
   const ease=(object,key,target,rate,dt)=>{object[key]+=(target-object[key])*Math.min(1,dt*rate);};
   const two=n=>String(n).padStart(2,'0');
   function update(s,dt,time){
@@ -424,7 +419,7 @@ export function createCockpit(scene,targets){
     ease(doors.doorL.rotation,'y',s.doorL?-1.05:0,3,dt);ease(doors.doorR.rotation,'y',s.doorR?1.05:0,3,dt);
     courtesyMaterial.emissiveIntensity=doorOpen?2.5:0;
     lockKnobs.forEach(k=>ease(k.position,'y',k.userData.y-(s.locked?.014:0),12,dt));
-    ease(glovebox.rotation,'x',s.glovebox?.85:0,5,dt);cassetteHit.layers.set(s.glovebox?0:31);
+    glovebox.update(s,dt,time);
     ease(visors.visorL.rotation,'x',s.visorL?1.4:0,5,dt);ease(visors.visorR.rotation,'x',s.visorR?1.4:0,5,dt);
     for(const [id,t] of Object.entries(tTops)){t.glass.visible=t.roof.visible=s[id]!==false;}
     for(const b of belts){b.buckled.visible=!!s[b.id];b.stowed.visible=!s[b.id];}
@@ -445,12 +440,11 @@ export function createCockpit(scene,targets){
       const clockText=s.clockMode===1?(t>=3600?`${Math.floor(t/3600)}h${two(Math.floor(t/60)%60)}`:`${two(Math.floor(t/60))}:${two(Math.floor(t%60))}`):`${s.clock24?two(h):h%12||12}:${two(now.getMinutes())}`;
       if(clockText+s.clockMode!==lastClock){lastClock=clockText+s.clockMode;drawClock(clockText);}
       if(s.gear!==lastGear){lastGear=s.gear;drawGear(s.gear);}
-      const spare=s.tapeNames?.[1-s.tapeIndex]||'Spare tape';if(spare!==lastCassette){lastCassette=spare;drawCassette(spare);}
       // Dial faces repaint on ignition change, and at most twice a second for the MPG readout.
       const auxKey=[s.ignition,Math.round(s.mpg)].join('|');if(auxKey!==lastAux&&(auxTimer>.5||s.ignition!==lastAuxIgnition)){auxTimer=0;lastAux=auxKey;lastAuxIgnition=s.ignition;drawRoundGauges(s);accelerationPointer.material.color.set(s.ignition?0x71d49b:0x244535);compassPointer.material.color.set(s.ignition?0xd0573f:0x5a2a22);}
     }
   }
-  instruments.draw(defaults,0);drawClimate(defaults);drawClock('12:00');drawCassette('Spare tape');
+  instruments.draw(defaults,0);drawClimate(defaults);drawClock('12:00');
   // Head unit: factory stereo, or the Alpine CDA-7894 in a dash kit. The Alpine module and its
   // authored geometry load on first use.
   let alpine=null,alpineLoad=null,deck='stock',skin=null,spectrumSource=null;
@@ -463,20 +457,31 @@ export function createCockpit(scene,targets){
     return alpineLoad.then(()=>{alpine.setVisible(deck==='alpine');return deck;});
   }
   const updateStock=update;
-  function updateAll(s,dt,time){updateStock(s,dt,time);alpine?.update(s,dt,time);}
+  function updateAll(s,dt,time){
+    updateStock(s,dt,time);alpine?.update(s,dt,time);
+    // The accessory stack covers the glove box: its bracket flips up first and drops back only
+    // once the glove box door has closed (the kit waits on `clearance`).
+    const up=s.glovebox||glovebox.doorAmount()>.02?1:0;accessoryLift+=(up-accessoryLift)*Math.min(1,dt*(up?5:7));
+    accessoryHinge.rotation.x=1.35*accessoryLift;accessoryHinge.position.set(.52,1.08+.05*accessoryLift,-.579+.029*accessoryLift);
+  }
   // All aftermarket controls share a passenger-fascia mount, below the sightline
   // and clear of the factory gauges, center vents and right vent.
   const accessoryMount=new THREE.Group();accessoryMount.name='Passenger fascia accessory mount';
   accessoryMount.userData.collisionHeightIgnore=true;
-  accessoryMount.position.set(.51,.91,-.53);accessoryMount.rotation.y=-.20;car.add(accessoryMount);
-  return{update:updateAll,setQuality(value){low=!!value;windshield.setQuality(low);},car,accessoryMount,wheel,wheelGrip,instruments,mirrorFace,setDeck,windshield,
+  // The mount hangs from a hinge along its top-back edge (yawed with the mount) so it can flip
+  // up onto the dash top while the glove box is open; at rest it sits at (.51,.91,-.53).
+  const accessoryHinge=new THREE.Group();accessoryHinge.name='Accessory mount hinge';accessoryHinge.rotation.order='YXZ';accessoryHinge.rotation.y=-.20;
+  accessoryHinge.position.set(.52,1.08,-.579);car.add(accessoryHinge);let accessoryLift=0;
+  accessoryMount.position.set(0,-.17,.05);accessoryHinge.add(accessoryMount);
+  glovebox.setClearance(()=>accessoryLift);
+  return{update:updateAll,setQuality(value){low=!!value;windshield.setQuality(low);},car,accessoryMount,glovebox,wheel,wheelGrip,instruments,mirrorFace,setDeck,windshield,
     get deck(){return deck;},
     setSkin(next){skin=next;alpine?.setSkin(next);},
     setSpectrumSource(fn){spectrumSource=fn;alpine?.setSpectrumSource(fn);},
     alpineDiagnostics:()=>alpine?.diagnostics()||null,
     windshieldDiagnostics:()=>windshield.diagnostics(),
     setMirrorTexture(texture){mirrorTexture=texture;mirrorMaterial.map=texture;mirrorMaterial.color.set(0xffffff);mirrorMaterial.needsUpdate=true;},
-    diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-2',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:Object.values(driverGeometry.meshes).reduce((total,m)=>total+m.index.length/3*(m.parent==='seat'?2:1),0),materials:'authored fine grain, directional trim, woven carpet and seat-seam AO; no displacement',windshield:windshield.diagnostics(),factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
+    diagnostics:()=>({referenceTrim:'1984 Z31 Turbo 50th Anniversary automatic',revision:'interactive-2',authoring:'Blender 5.2.1 original curved meshes',authoredMeshTriangles:[driverGeometry,cabinGeometry].reduce((total,asset)=>total+Object.values(asset.meshes).reduce((sum,m)=>sum+m.index.length/3*(m.parent==='seat'?2:1),0),0),materials:'authored fine grain, directional trim, woven carpet and seat-seam AO; no displacement',windshield:windshield.diagnostics(),factoryMeasured:false,labelAtlasCount:atlasIndex,controlTargets:targets.length,clusterSizeMeters:[.740,.271],wheelDiameterMeters:.410})};
 }
 
 

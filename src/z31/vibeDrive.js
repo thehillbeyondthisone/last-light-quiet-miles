@@ -2,7 +2,7 @@ import {clamp, GEAR_TOP} from './state.js';
 
 export const VIBE_PEDAL_DEADZONE = .02;
 export const VIBE_MIN_CONFIDENCE = .25;
-const MIN_SPEED = 30, MAX_SPEED = 65;
+const MIN_SPEED = 30, MAX_SPEED = 90;
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 
 // Owns only the ordinary cruise target. It never starts the engine, selects a gear,
@@ -68,7 +68,7 @@ export function createVibeDrive({onChange = () => {}} = {}) {
   function manualControl(id, state) {
     lastState = state;
     if(!tempoCruise) return;
-    if(id === 'cruiseSet' && state.ignition && state.speed >= 30 && state.cruise) {
+    if(id === 'cruiseUp' || id === 'cruiseDown' || (id === 'cruiseSet' && state.ignition && state.speed >= 30 && state.cruise)) {
       cancel(state, 'manual-control', 'Manual cruise set · re-enable Tempo cruise to follow music', {restoreTarget: false});
     } else if(id === 'cruiseCancel' || (id === 'cruise' && state.ignition && !state.cruise)) {
       cancel(state, 'manual-control', 'Cruise cancelled · re-enable Tempo cruise when ready');
@@ -96,7 +96,7 @@ export function createVibeDrive({onChange = () => {}} = {}) {
   }
   function phraseSpeed(energy, bpm, limit) {
     // Tempo supplies the overall pace; phrase energy supplies a smaller lift.
-    return clamp(MIN_SPEED + clamp((bpm - 70) / 100, 0, 1) * 20 + energy * 15, MIN_SPEED, limit);
+    return clamp(34 + clamp((bpm - 70) / 100, 0, 1) * 46 + energy * 10, MIN_SPEED, limit);
   }
   function update(state, dt, input = {}, nextFrame = {}) {
     lastState = state;
@@ -159,8 +159,8 @@ export function createVibeDrive({onChange = () => {}} = {}) {
         phrase = nextPhrase;
       }
       previousMediaTime = mediaTime;
-      const change = (desired - target) * (1 - Math.exp(-seconds / (authored?3.5:8)));
-      const step=seconds*(authored?2.5:1);
+      const change = (desired - target) * (1 - Math.exp(-seconds / (authored?3.5:4.5)));
+      const step=seconds*2.5;
       target = clamp(target + clamp(change, -step, step), MIN_SPEED, limit);
       state.targetSpeed = target;
       setStatus('active', authored?'NSANE passage pace · route limits and pedals override':'Tempo cruise following the song · pedals override');

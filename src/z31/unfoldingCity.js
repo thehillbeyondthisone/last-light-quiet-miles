@@ -1,7 +1,9 @@
 import * as THREE from 'three/webgpu';
-import {uniform,positionLocal,positionWorld,vec2,vec3,float,sin,mix,smoothstep} from 'three/tsl';
+import {uniform,attribute,positionLocal,positionWorld,vec2,vec3,float,sin,mix,smoothstep} from 'three/tsl';
 import {applyVisionSurface} from '../tsl/visionSurface.js';
+import {visionPhase} from '../tsl/visionPhase.js';
 import {createDmtJourney} from './dmtJourney.js';
+import {createVisionArchitecture} from './visionArchitecture.js';
 
 const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,Number.isFinite(value)?value:min));
 const smooth=(min,max,value)=>{const t=clamp((value-min)/(max-min));return t*t*(3-2*t);};
@@ -97,11 +99,10 @@ export function collectUnfoldingAnchors(road,{limit=96,spacing=19}={}){
     .map((anchor,index)=>({...anchor,phase:Math.abs(anchor.phase)*Math.PI*2,index}));
 }
 
-/** Upper facade layers peel into physically lit, nested spatial chambers. Each
- * layer is a closed opaque mesh with a real bevel; there is no new image pass,
- * transparent additive shell, geometry displacement on shared city batches, or
- * camera motion. Rain and collision keep using the original solid buildings. */
-export function createUnfoldingCity({road,settings={values:{}},profile={},echoCity=null,visionJourney=null}={}){
+/** Upper facade layers peel into nested chambers, then dissolve during DMT
+ * into the phasing spatial field. Shared city batches, rain and collision keep
+ * their authored geometry. No image pass or camera motion is introduced. */
+export function createUnfoldingCity({road,settings={values:{}},profile={},echoCity=null,visionJourney=null,milkdrop=null}={}){
   const root=new THREE.Group();root.name='City / unfolding architectural chambers';
   root.userData.collisionHeightIgnore=true;road?.frame?.add(root);
   const anchors=collectUnfoldingAnchors(road);
@@ -109,12 +110,18 @@ export function createUnfoldingCity({road,settings={values:{}},profile={},echoCi
   const sharedJourney=visionJourney??echoCity?.visionJourney;
   const ownJourney=!sharedJourney;
   const journey=sharedJourney??createDmtJourney({settings});
+  const architecture=createVisionArchitecture({road,settings,journey,profile,facades:anchors,milkdrop});
   const vision=uniform(0),detail=uniform(profile.dmtFineDetail===false?0:1),glow=uniform(.02);
   const clock=journey.uniforms.clock,form=journey.uniforms.form;
   const geometries=[createUnfoldingRibGeometry(),createUnfoldingRibGeometry({angular:true})];
   const materials=geometries.map((_,i)=>{
     const material=new THREE.MeshPhysicalNodeMaterial({name:i?'Unfolding / pearlescent enamel':'Unfolding / brushed bronze',
-      color:i?0x95a5a8:0x987458,roughness:i?.42:.48,metalness:i?.25:.42,clearcoat:.18,clearcoatRoughness:.4});
+      color:i?0x95a5a8:0x987458,roughness:i?.42:.48,metalness:i?.25:.42,clearcoat:.18,clearcoatRoughness:.4,
+      transparent:true,depthWrite:false});
+    // As the vision arrives the old facade chambers lose their mass, revealing
+    // the free-standing fractals. Keep only intermittent traces of their shape.
+    const dissolve=visionPhase(attribute('position','vec3'),clock,float(i*2));
+    material.opacityNode=mix(float(1),dissolve.mul(.12),smoothstep(0,.7,vision));
     // Actual bevels supply the small edge shape. Only a broad satin variation
     // remains in the finish: subpixel brushed noise sparkles while driving.
     const satin=sin(positionLocal.x.mul(2.4).add(positionLocal.y.mul(3.1))).mul(.018);
@@ -140,6 +147,7 @@ export function createUnfoldingCity({road,settings={values:{}},profile={},echoCi
     const dt=clamp(delta,0,.1),values=settings.values||{};
     elapsed+=dt;
     if(ownJourney)journey.update(dt,false);
+    architecture.update(state,dt,levels);
     spatial=values.dmtSpatial===false?0:clamp(journey.uniforms.amount.value,0,1.5);
     vision.value=spatial;
     const gate=state.ignition!==false&&!state.muted&&values.reactive!==false?clamp(levels.gate):0;
@@ -176,11 +184,12 @@ export function createUnfoldingCity({road,settings={values:{}},profile={},echoCi
       const yaw=Math.atan2(anchor.nx,anchor.nz),phase=anchor.phase+elapsed*.17;
       const fold=clamp(form.value.y),morph=clamp(form.value.x);
       const spread=weight*(.7+fold*.45),layerCount=low?2:layers;
+      const breathing=(journey.senses.breath-.5)*journey.senses.pressure*clamp(spatial);
       for(let layer=0;layer<layerCount;layer++){
         const type=layer%2,index=counts[type]++,depth=layer/(layers-1);
         const unfold=clamp(spread*(1-depth*.12),0,1.4);
-        const size=anchor.width*(1-depth*.16)*(low?.9:1);
-        const outward=.20+unfold*(1.2+layer*.65);
+        const size=anchor.width*(1-depth*.16)*(low?.9:1)*(1+breathing*.045);
+        const outward=.20+unfold*(1.2+layer*.65)+breathing*(.15+depth*.35);
         const lift=unfold*(.5+layer*.73);
         const side=Math.sin(phase+layer*.85)*unfold*(.24+morph*.55);
         pose.position.set(anchor.x+anchor.nx*outward+Math.cos(yaw)*side,
@@ -201,13 +210,17 @@ export function createUnfoldingCity({road,settings={values:{}},profile={},echoCi
       mesh.count=counts[i];mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     });
   }
-  function setQuality(value){low=!!value;detail.value=!low&&profile.dmtFineDetail!==false?1:0;selectionTimer=1;}
-  return {root,meshes,anchors,materials,visionJourney:journey,update,setQuality,
+  function setQuality(value){low=!!value;detail.value=!low&&profile.dmtFineDetail!==false?1:0;selectionTimer=1;architecture.setQuality(low);}
+  // Keep the entire geometric effect under the existing root so reflection,
+  // visibility and rain-height isolation apply to it as one feature.
+  root.add(architecture.root);
+  return {root,meshes,anchors,materials,architecture,visionJourney:journey,update,setQuality,
     diagnostics:()=>({anchors:anchors.length,visibleFacades:visible,ribs:meshes.reduce((sum,mesh)=>sum+mesh.count,0),
       capacity,layers:low?2:layers,amount,music,spatial,nearestDistance:Number.isFinite(nearestDistance)?nearestDistance:null,peakHeight,
       selectedFacades:selected.map(({anchor,depth,side,worldY})=>({x:anchor.x,y:anchor.y,z:anchor.z,depth,side,worldY})),
-      low,solidGeometry:true,worldAnchored:true,sharedDmtClock:!ownJourney,originalCityUnmodified:true,
-      trackedCameraMotion:false,heightExcluded:true,extraPasses:0,extraRenderTargets:0,draws:2}),
-    dispose(){if(disposed)return;disposed=true;root.removeFromParent();geometries.forEach(geometry=>geometry.dispose());materials.forEach(material=>material.dispose());},
+      low,solidGeometry:false,phasing:true,worldAnchored:true,sharedDmtClock:!ownJourney,originalCityUnmodified:true,
+      architecture:architecture.diagnostics(),
+      trackedCameraMotion:false,heightExcluded:true,extraPasses:0,extraRenderTargets:0,draws:2+architecture.diagnostics().draws}),
+    dispose(){if(disposed)return;disposed=true;architecture.dispose();root.removeFromParent();geometries.forEach(geometry=>geometry.dispose());materials.forEach(material=>material.dispose());},
   };
 }

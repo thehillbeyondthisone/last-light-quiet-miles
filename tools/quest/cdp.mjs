@@ -48,8 +48,8 @@ export class CDP{
     await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{socket.close();reject(new Error('Quest debugger connection timed out.'));},6000);socket.addEventListener('open',()=>{clearTimeout(timer);resolve();},{once:true});socket.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('Cannot connect to Quest Browser debugger.'));},{once:true});});
     return new CDP(socket);
   }
-  send(method,params={}){return new Promise((resolve,reject)=>{const id=++this.sequence;const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error(`Quest debugger ${method} timed out.`));},15000);this.pending.set(id,{resolve,reject,timer});this.socket.send(JSON.stringify({id,method,params}));});}
-  async evaluate(expression){const result=await this.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw new Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result?.value;}
+  send(method,params={},timeoutMs=15000){return new Promise((resolve,reject)=>{const id=++this.sequence;const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error(`Quest debugger ${method} timed out.`));},timeoutMs);this.pending.set(id,{resolve,reject,timer});this.socket.send(JSON.stringify({id,method,params}));});}
+  async evaluate(expression,{timeoutMs=15000}={}){const result=await this.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},timeoutMs);if(result.exceptionDetails)throw new Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result?.value;}
   close(){this.socket.close();}
 }
 

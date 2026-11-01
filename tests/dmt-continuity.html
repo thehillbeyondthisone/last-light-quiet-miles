@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>DMT field continuity</title>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {uniform,uv,vec2,vec3,vec4,float} from 'three/tsl';
+import {visionVault,visionPattern,visionRelief} from '../src/tsl/visionPattern.js';
+
+const renderer=new THREE.WebGPURenderer({forceWebGL:new URLSearchParams(location.search).has('webgl')});
+await renderer.init();renderer.setSize(128,32);document.body.append(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);
+camera.position.z=2;
+const offset=uniform(0),form=uniform(new THREE.Vector4(.55,.7,.7,.75));
+const passage=uniform(new THREE.Vector3(1,0,0));
+const along=uv().x.sub(.5),clock=float(0),amount=float(.85),detail=float(1);
+// Cross atan's +/- pi line while retaining the same depth range. The old
+// fractional angular harmonics exposed a visible jump during passage blends.
+const height=along.mul(.4).add(.42);
+const direction=vec3(-.6,height.add(offset.mul(.8660254)),height.mul(-1.7320508).add(offset.mul(.5)));
+const skyMaterial=new THREE.MeshBasicNodeMaterial({toneMapped:false});
+skyMaterial.colorNode=visionVault(direction,float(8),amount,detail,form,passage);
+const boundary=uniform(new THREE.Vector4(.5,0,1,0));
+const normal=boundary.zw,tangent=vec2(normal.y.negate(),normal.x);
+const point=boundary.xy.add(tangent.mul(along.mul(.4))).add(normal.mul(offset)).div(.32);
+const reliefMaterial=new THREE.MeshBasicNodeMaterial({toneMapped:false});
+reliefMaterial.colorNode=vec3(visionRelief(point,clock,{amount,detail,form}).x);
+const patternMaterial=new THREE.MeshBasicNodeMaterial({toneMapped:false});
+patternMaterial.colorNode=visionPattern(point,clock,{amount,detail,form});
+const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),skyMaterial);scene.add(mesh);
+const target=new THREE.RenderTarget(128,32,{type:THREE.HalfFloatType});
+async function read(material,sign){
+  mesh.material=material;offset.value=sign*.000001;
+  renderer.setRenderTarget(target);renderer.render(scene,camera);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,128,32);
+  renderer.setRenderTarget(null);
+  return Array.from(data,v=>data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v);
+}
+function difference(a,b){
+  let max=0,sum=0;
+  for(let i=0;i<a.length;i++)if(i%4!==3){const d=Math.abs(a[i]-b[i]);max=Math.max(max,d);sum+=d;}
+  return {max,mean:sum/(a.length*.75),finite:a.every(Number.isFinite)&&b.every(Number.isFinite)};
+}
+window.dmtContinuity={backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2',async sample(){
+  const sky=[],surfaces=[];
+  for(const organic of [0,.25,.5,.75,1]){
+    passage.value.set(1-organic,organic,0);
+    sky.push({organic,...difference(await read(skyMaterial,-1),await read(skyMaterial,1))});
+  }
+  // Keep fold zero to isolate the actual nearest-cell boundary, checking both
+  // vertical and diagonal hex edges through the full shape morph.
+  for(const edge of [[.5,0,1,0],[.25,.4330127,.5,.8660254]])for(const morph of [0,.5,1]){
+    boundary.value.fromArray(edge);form.value.set(morph,0,.7,.75);
+    const relief=difference(await read(reliefMaterial,-1),await read(reliefMaterial,1));
+    const pigment=difference(await read(patternMaterial,-1),await read(patternMaterial,1));
+    surfaces.push({edge:edge.slice(0,2),morph,relief,pigment});
+  }
+  return {sky,surfaces};
+}};
+</script></html>

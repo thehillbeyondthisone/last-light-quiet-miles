@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "supplied pipe model loads",
+    "taking the pipe does not start a session",
+    "lighting alone does not start a session",
+    "puff starts a 20 second session",
+    "existing spatial vision is visible during the session",
+    "session ends automatically (20018 ms), without looping",
+    "G / Vision control ends a pipe session early"
+  ],
+  "errors": []
+}

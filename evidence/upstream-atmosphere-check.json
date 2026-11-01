@@ -1,0 +1,225 @@
+{
+  "checks": [
+    "Upstream TSL cloud sky renders finite pixels and moves over time",
+    "Rain height texture contains real roofs and is identical with the cloud dome shown or hidden",
+    "Original pavement maps, splash atlas, city GLBs, video billboards and lit planar reflection load",
+    "Low effects disables the cloud dome; Balanced restores it",
+    "Mobile skips cloud allocation and noise downloads and retains the reduced rain budget"
+  ],
+  "errors": [],
+  "failedVisualRequests": [],
+  "preflight": {
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 52512,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 986
+      },
+      "videoBillboards": true,
+      "cloudSky": true,
+      "upstreamSplashTexture": true,
+      "low": false
+    },
+    "coarse": false,
+    "mobile": false,
+    "touch": 0,
+    "profile": true,
+    "features": true
+  },
+  "desktop": {
+    "world": {
+      "actualCity": true,
+      "originalScale": 1,
+      "cityMeshCount": 78,
+      "cityTriangles": 587824,
+      "publicAssetsLocalEvaluation": true,
+      "route": "full alley, kinematic steering, drive-map collision",
+      "driveMap": {
+        "cell": 0.447265625,
+        "drivableCells": 52512,
+        "corridorEnds": [
+          {
+            "direction": "forward",
+            "reason": "left the set",
+            "x": 42.2,
+            "z": -295
+          },
+          {
+            "direction": "back",
+            "reason": "left the set",
+            "x": 2.4,
+            "z": 44.9
+          }
+        ],
+        "buildMs": 986
+      },
+      "videoBillboards": true,
+      "cloudSky": true,
+      "upstreamSplashTexture": true,
+      "low": false
+    },
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 3600,
+      "rain": {
+        "model": "perspective exposure / light sheets / impact-driven",
+        "capacity": 3600,
+        "dropCount": 3600,
+        "fallSpeedMetersPerSecond": [
+          5.07,
+          9.438
+        ],
+        "shutterSeconds": 0.020833333333333332,
+        "lightSlots": 4,
+        "impactDriven": true,
+        "surfaceRings": true,
+        "computePasses": 1,
+        "drawCalls": 3,
+        "distanceFade": [
+          20,
+          48
+        ],
+        "projectedMotion": true,
+        "coherentSheets": true,
+        "lightDependentVisibility": true,
+        "frameVelocity": [
+          0,
+          0
+        ]
+      },
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 17,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "roadWeather": {
+        "pool": 32,
+        "visible": 32,
+        "updateHz": 15,
+        "passes": 0,
+        "heightPassExcluded": true
+      },
+      "wetRoadDetail": true,
+      "rainPassResolutionScale": 0.5,
+      "publicAssetsUsed": {
+        "models": 2,
+        "pavementMaps": 3,
+        "hdri": 1,
+        "videoPool": 6,
+        "scope": "local evaluation only"
+      },
+      "useDedicatedPass": true,
+      "simulationFramebufferAdapter": false
+    },
+    "textures": {
+      "albedo": {
+        "source": "http://127.0.0.1:5203/textures/wet-puddles-albedo.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "roughness": {
+        "source": "http://127.0.0.1:5203/textures/wet-puddles-roughness.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "normal": {
+        "source": "http://127.0.0.1:5203/textures/wet-puddles-normal.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "splash": {
+        "source": "http://127.0.0.1:5203/textures/water-splash.webp",
+        "width": 500,
+        "height": 100
+      }
+    },
+    "cloudPixels": {
+      "visible": {
+        "changed": 72623,
+        "max": 0.05860137939453125
+      },
+      "animated": {
+        "changed": 30422,
+        "max": 0.05384063720703125
+      },
+      "finite": true,
+      "sample": {
+        "off": [
+          0.0024280548095703125,
+          0.0018205642700195312,
+          0.00518035888671875,
+          1,
+          0.0024280548095703125,
+          0.0018205642700195312,
+          0.00518035888671875,
+          1
+        ],
+        "on": [
+          0.005504608154296875,
+          0.004405975341796875,
+          0.01155853271484375,
+          1,
+          0.0055084228515625,
+          0.0044097900390625,
+          0.01155853271484375,
+          1
+        ]
+      }
+    },
+    "rain": {
+      "count": 3600,
+      "finite": true,
+      "roofMax": 38.6875,
+      "floorMin": 0.024993896484375
+    },
+    "skyHeightDifference": 0,
+    "reflections": [
+      {
+        "width": 720,
+        "height": 450,
+        "finite": true,
+        "lit": 765288
+      },
+      {
+        "width": 1,
+        "height": 1,
+        "finite": true,
+        "lit": 0
+      }
+    ]
+  },
+  "mobile": {
+    "cloudSky": false,
+    "cloudAllocated": false,
+    "drops": 1600,
+    "noiseRequests": 0
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Painted sky prototype</title>
+<style>body{margin:0;background:#07101b}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {createSkyRibbons} from '../src/z31/skyRibbons.js';
+const params=new URLSearchParams(location.search);
+const renderer=new THREE.WebGPURenderer({forceWebGL:params.has('webgl'),antialias:true});
+await renderer.init();renderer.setSize(960,640);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07101b);
+const camera=new THREE.PerspectiveCamera(90,1.5,.1,2000);camera.position.set(0,0,0);camera.lookAt(0,560,-800);
+const frame=new THREE.Group();scene.add(frame);
+const settings={values:{dmtMode:true,dmtEvolution:'hold',dmtIntensity:1,dmtJourneyDuration:90,skyRibbonIntensity:1,dmtSpatial:true}};
+const sky=createSkyRibbons({road:{frame},settings});
+const target=new THREE.RenderTarget(480,320,{type:THREE.HalfFloatType});
+async function sample({time=50,amount=1,artwork=true,low=false,cover=1,yaw=0}={}){
+  sky.uniforms.vision.value=amount;sky.uniforms.visionClock.value=time;sky.uniforms.visionForm.value.set(.8,.9,.9,1);
+  sky.uniforms.cover.value=cover;sky.setQuality(low);sky.update({},0);sky.uniforms.clock.value=4;
+  sky.uniforms.artworkReady.value=artwork?1:0;
+  camera.lookAt(Math.sin(yaw)*800,560,-Math.cos(yaw)*800);
+  scene.updateMatrixWorld(true);renderer.setRenderTarget(target);renderer.render(scene,camera);
+  const data=await renderer.readRenderTargetPixelsAsync(target,0,0,target.width,target.height);
+  renderer.setRenderTarget(null);renderer.render(scene,camera);
+  return Array.from(data,v=>data instanceof Uint16Array?THREE.DataUtils.fromHalfFloat(v):v);
+}
+window.artworkScene={sky,sample,backend:renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2'};
+await new Promise((resolve,reject)=>{const poll=()=>{
+  const status=sky.diagnostics().artwork.status;
+  if(status==='ready')resolve();else if(status==='unavailable')reject(new Error('Artwork atlas unavailable'));else setTimeout(poll,20);
+};poll();});
+await sample();window.artworkScene.ready=true;
+</script></html>

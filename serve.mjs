@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const projectRoot=path.dirname(fileURLToPath(import.meta.url));
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wasm':'application/wasm','.mp4':'video/mp4','.mp3':'audio/mpeg','.hdr':'application/octet-stream','.ico':'image/x-icon','.json':'application/json; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wasm':'application/wasm','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.hdr':'application/octet-stream','.ico':'image/x-icon','.json':'application/json; charset=utf-8'};
 
 // Stream only the requested bytes. Reading a whole model/video/MP3 for every
 // range request delays its first byte and needlessly duplicates large buffers.

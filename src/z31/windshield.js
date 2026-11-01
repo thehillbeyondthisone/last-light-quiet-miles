@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import {normalView,texture,transformNormalToView,uniform,uv,vec3} from 'three/tsl';
+import {normalLocal,normalView,texture,transformNormalToView,uniform,uv,vec3} from 'three/tsl';
 import {seeded} from './visuals.js';
 import {createWindshieldModel,WINDSHIELD} from './windshieldModel.js';
 import {createWindshieldDrops} from './windshieldDrops.js';
@@ -47,7 +47,7 @@ export function createWindshield({glass,wipers}){
   let low=false,beadClock=1,refracting=false;
   function bindScene({sceneColor,sceneDepth,rainColor,rainEnabled}){
     if(refracting)return;
-    beads.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:normalView,coverage:uniform(.88),strength:refractionStrength});
+    beads.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:normalView,coverage:uniform(.88),strength:refractionStrength,lensShape:normalLocal});
     // Height gradients are in glass-local XY, then transformed for the current
     // camera/eye. Unlike a scrolling noise mask this follows the bead's path.
     const gradient=trailState.rg.mul(255).sub(128).div(127);

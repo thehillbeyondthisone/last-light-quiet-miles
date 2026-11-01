@@ -1,13 +1,15 @@
 // Vehicle acoustics live beside the head unit, never inside its analysis bus.
-// All buffers are generated once after a user gesture; there are no network assets.
+// Weather is generated once; engine recordings load locally after a user gesture.
 import {lowpassNoiseBuffer} from './audioFilters.js';
+import {createEngineAudio} from './engineAudio.js';
+import {rainIntensity} from './driveWeather.js';
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const finite=(n,fallback=0)=>Number.isFinite(n)?n:fallback;
 
 export function driveSoundMix(s={},time=0){
   const speed=clamp(Math.abs(finite(s.speed))/100),load=clamp(finite(s.throttle)+(s.cruise?.22:0));
   const open=clamp(((s.window?1:0)+(s.windowDriver?1:0)+(s.doorL?1.5:0)+(s.doorR?1.5:0)+(s.ttopL===false?1.4:0)+(s.ttopR===false?1.4:0))/3);
-  const covered=!!s.roadCovered,rain=s.rain===false?0:clamp(finite(s.weatherIntensity,1)),wet=clamp(finite(s.roadWetness,s.rain===false?.22:.85));
+  const covered=!!s.roadCovered,rain=rainIntensity(s),wet=clamp(finite(s.roadWetness,rain===0?.22:.85));
   const gust=clamp(finite(s.weatherGust,.2)),running=!!s.ignition&&finite(s.fuel,1)>0;
   const rpm=running?clamp(finite(s.rpm,780),600,7000):0;
   const coast=running&&speed>.08&&load<.08;
@@ -52,6 +54,7 @@ export function createDriveSoundscape(ctx,master){
   const set=(parameter,value,tc=.12)=>parameter.setTargetAtTime(value,ctx.currentTime,tc);
   const vehicle=gain(1),exterior=gain(1),exteriorTone=filter('lowpass',1450),exteriorPan=ctx.createStereoPanner();
   vehicle.connect(master);exterior.connect(exteriorTone);exteriorTone.connect(exteriorPan);exteriorPan.connect(master);
+  const recordedEngine=createEngineAudio(ctx,vehicle);
   // A short, decorrelated tunnel impulse: early wall returns and a soft tail.
   const impulse=ctx.createBuffer(2,Math.floor(ctx.sampleRate*1.45),ctx.sampleRate);
   for(let c=0;c<2;c++){
@@ -98,8 +101,9 @@ export function createDriveSoundscape(ctx,master){
   }
   function update(s){
     const now=ctx.currentTime,dt=clamp(now-lastTime,0,.1);lastTime=now;mix=driveSoundMix(s,now);
+    const engineFallback=recordedEngine.update(mix);
     set(engine.frequency,Math.max(1,mix.firingHz),.1);set(exhaust.frequency,Math.max(1,mix.firingHz*2.01),.1);set(crank.frequency,Math.max(1,mix.rpm/60),.1);
-    set(engineLevel.gain,mix.engine,.09);set(engineTone.frequency,mix.engineCutoff,.15);set(intakeLevel.gain,mix.intake);set(intakeTone.frequency,800+mix.load*1100+mix.rpm*.12);
+    set(engineLevel.gain,mix.engine*engineFallback,.09);set(engineTone.frequency,mix.engineCutoff,.15);set(intakeLevel.gain,mix.intake);set(intakeTone.frequency,800+mix.load*1100+mix.rpm*.12);
     set(gearLevel.gain,mix.transmission);set(gear.frequency,180+mix.speed*1200);
     set(tireLevel.gain,mix.tire);set(tireTone.frequency,mix.tireCutoff);
     set(windLevel.gain,mix.wind,.3);set(windTone.frequency,mix.windCutoff,.3);set(exteriorTone.frequency,mix.exteriorCutoff,.35);set(exteriorPan.pan,mix.pan,.2);
@@ -109,7 +113,7 @@ export function createDriveSoundscape(ctx,master){
     const switches=[s.lights,s.wipers,s.fan,s.window,s.windowDriver,s.doorL,s.doorR,s.ttopL,s.ttopR,s.defrost,s.recirc,s.mapLight,s.gear].join('|');
     if(lastSwitches!==null&&switches!==lastSwitches){transient(tapBuffer,.043,1600,.045,-.2);counters.switches++;}
     lastSwitches=switches;
-    if(lastIgnition!==null&&s.ignition&&!lastIgnition){transient(wipeBuffer,.045,150,.2);note(96,.02,.32,0,.08,'triangle');}
+    if(lastIgnition!==null&&s.ignition&&!lastIgnition&&engineFallback){transient(wipeBuffer,.045,150,.2);note(96,.02,.32,0,.08,'triangle');}
     if(lastGear!==null&&s.gear!==lastGear){transient(tapBuffer,.052,240,.07,.2);}
     lastIgnition=!!s.ignition;lastGear=s.gear;
     // Half-cycle swishes follow the same angular rates as the physical wipers.
@@ -140,5 +144,5 @@ export function createDriveSoundscape(ctx,master){
     }
     initialized=true;
   }
-  return {update,diagnostics:()=>({synthesized:true,musicBusIsolated:true,layers:12,...mix,wiperPhase,events:{...counters}})};
+  return {update,diagnostics:()=>({synthesized:true,recordedEngine:recordedEngine.diagnostics(),musicBusIsolated:true,layers:12,...mix,wiperPhase,events:{...counters}})};
 }

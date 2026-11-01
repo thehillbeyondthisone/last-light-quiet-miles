@@ -50,3 +50,16 @@ test('sky stays registered to the route, respects cover and quality, and release
   let disposed=0;sky.mesh.geometry.addEventListener('dispose',()=>disposed++);
   sky.dispose();sky.dispose();assert.equal(disposed,1);assert.equal(sky.root.parent,null);
 });
+
+test('sky uploads its loaded optional painting before presentation and ignores uploads after disposal',async()=>{
+  const frame=new THREE.Group(),texture=new THREE.Texture();
+  const sky=createSkyRibbons({road:{frame},artworkTexture:texture});
+  const uploaded=[];
+  await sky.ready;
+  await sky.prepareTextures({initTexture:value=>uploaded.push(value)});
+  assert.deepEqual(uploaded,[texture]);
+  sky.dispose();
+  await sky.prepareTextures({initTexture:value=>uploaded.push(value)});
+  assert.equal(uploaded.length,1);
+  texture.dispose();
+});

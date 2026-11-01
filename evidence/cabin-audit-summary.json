@@ -1,0 +1,52 @@
+{
+  "revision": "blender-cabin-audited-3",
+  "nativeScene": "authoring/Z31-interior-complete.blend",
+  "inspectionViews": 12,
+  "addedParts": 21,
+  "addedAuthoredTriangles": 1326,
+  "materialParentBatchesBefore": 24,
+  "materialParentBatchesAfter": 24,
+  "enclosureSamples": 464,
+  "remainingProbeMisses": [],
+  "controlOverlaps": [],
+  "controlRays": [
+    {
+      "id": "tempUp",
+      "firstHit": "tempUp"
+    },
+    {
+      "id": "tempDown",
+      "firstHit": "tempDown"
+    },
+    {
+      "id": "recirc",
+      "firstHit": "recirc"
+    },
+    {
+      "id": "defrost",
+      "firstHit": "defrost"
+    },
+    {
+      "id": "beltL",
+      "firstHit": "beltL"
+    },
+    {
+      "id": "beltR",
+      "firstHit": "beltR"
+    }
+  ],
+  "topologyPassed": true,
+  "consoleClearance": {
+    "tunnelPassengerSeatSurfaceIntersections": 0,
+    "originalTriangles": 668,
+    "newTriangles": 668
+  },
+  "animations": "both doors open and both windows lower through the runtime controls; both return closed; visors deploy/retract and removed T-tops leave clear apertures",
+  "pageErrors": [],
+  "build": "npm run build passed; existing large chunk warnings",
+  "limits": [
+    "Articulated cabin assemblies retain separate geometry; no claim of a single watertight welded car.",
+    "Desktop browser WebGL2 and Blender visual verification; no physical headset test.",
+    "Native runtime review uses packed canvas maps and geometry; procedural runtime shader effects remain in the app."
+  ]
+}

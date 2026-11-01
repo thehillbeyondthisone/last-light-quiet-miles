@@ -5,6 +5,16 @@ export const WHEELBASE = 2.32, MAX_STEER_ANGLE = .45, MAX_YAW_RATE = .6, MAX_REV
 export const WHEEL_LOCK = 2;
 // Top speed per automatic selector position (km/h); 2 and 1 hold the lower gears.
 export const GEAR_TOP = { D:95, 2:60, 1:30 }, GEARS = ['P','R','N','D','2','1'];
+export const CRUISE_MIN = 30, CRUISE_STEP = 5;
+// Shared by the auxiliary HUD and the in-car speedometer (physics uses km/h).
+export const speedReading = speed => Math.round(Math.abs(speed));
+export function cruiseReadout(s, guide=null) {
+  const target=speedReading(s.targetSpeed);
+  if(!s.cruise)return `Cruise off · target ${target} km/h`;
+  const limit=guide ? (guide.active&&Number.isFinite(guide.speedLimit)?guide.speedLimit:Infinity) : (Number.isFinite(s.cruiseSpeedLimit)?s.cruiseSpeedLimit:Infinity);
+  const pace=s.tempoCruise?'Tempo cruise':'Cruise';
+  return `${pace} target ${target} km/h · ${limit<s.targetSpeed-.5?`route limit ${speedReading(limit)} km/h`:Math.abs(s.speed-s.targetSpeed)>.5?s.speed<s.targetSpeed?'accelerating':'slowing':'holding'}`;
+}
 export const TANK_LITERS = 72, ODOMETER_START_MILES = 23239;
 // Procedural stations (see audio.js). Weak ones are only audible with DX (distant) reception.
 export const STATIONS = {
@@ -13,7 +23,7 @@ export const STATIONS = {
 };
 const BAND = { FM:{min:87.9,max:107.9,step:.2,width:.16}, AM:{min:530,max:1710,step:10,width:14} };
 export function createState() {
-  return { ignition:false, lights:1, wipers:0, cruise:false, speed:0, targetSpeed:55, steer:0, lane:0, travel:0, rpm:0, hazards:false, rain:true, tape:false, volume:.45, fan:0, mapLight:false, window:false, windowDriver:false, muted:false, trip:0, tripB:0, tripMode:'A', odometer:ODOMETER_START_MILES*1609.344, dimmer:1, hornAt:-10, parked:true, gear:'P', x:0, z:0, heading:0, bumped:false,
+  return { ignition:false, lights:1, wipers:0, cruise:false, speed:0, targetSpeed:55, steer:0, lane:0, travel:0, rpm:0, hazards:false, rain:true, rainAmount:1, tape:false, volume:.45, fan:0, mapLight:false, window:false, windowDriver:false, muted:false, trip:0, tripB:0, tripMode:'A', odometer:ODOMETER_START_MILES*1609.344, dimmer:1, hornAt:-10, parked:true, gear:'P', x:0, z:0, heading:0, bumped:false,
     // Climate: Fahrenheit like the factory panel. fog is interior windshield condensation 0..1.
     climateAuto:false, recirc:false, defrost:false, setTemp:75, ambient:57, cabinTemp:60, fog:.15, ventL:true, ventC:true, ventR:true,
     // Engine and fuel. coolant is warm-up fraction; mpg is the instantaneous economy readout.
@@ -68,6 +78,8 @@ export function action(s, id) {
     case 'wipers': s.wipers=(s.wipers+1)%3; break;
     case 'cruise': if(!s.ignition)return 'Turn the ignition on first'; s.cruise=!s.cruise; if(s.cruise&&!['D','2','1'].includes(s.gear))s.gear='D'; s.parked=s.gear==='P'; break;
     case 'cruiseSet': if(!s.ignition)return 'Turn the ignition on first'; if(s.speed<30)return 'Cruise sets above 30 km/h'; s.targetSpeed=Math.round(s.speed); s.cruise=true; break;
+    case 'cruiseUp': case 'cruiseDown':
+      s.targetSpeed=clamp(Math.round(s.targetSpeed)+(id==='cruiseUp'?CRUISE_STEP:-CRUISE_STEP),CRUISE_MIN,GEAR_TOP.D);break;
     case 'cruiseCancel': s.cruise=false; break;
     case 'park': s.cruise=false;s.parked=true;s.gear='P';s.speed=0;break;
     case 'gearR': if(s.speed>2)return 'Stop before selecting R'; s.gear='R';s.parked=false;s.cruise=false;break;
@@ -131,6 +143,7 @@ export function tick(s, dt, input={}, world=null) {
     s.cruise=false;
   }
   s.parked=s.gear==='P';
+  s.cruiseSpeedLimit=s.cruise&&s.gear==='D'&&Number.isFinite(input.cruiseSpeedLimit)?Math.max(0,input.cruiseSpeedLimit):null;
   const top=GEAR_TOP[s.gear]||0;
   if(!s.ignition||s.gear==='P')s.speed=decay(s.speed,35*dt);
   else if(s.gear==='N')s.speed=decay(s.speed,1.5*dt);
@@ -198,7 +211,8 @@ function climateTick(s,dt){
   s.cabinTemp+=((s.setTemp-s.cabinTemp)*heat+(s.ambient-s.cabinTemp)*(.002+windows*.01+roofOpen*.01))*dt;
   // Interior condensation: rain and recirculation add humidity; fresh airflow, defrost,
   // open glass and warm cabin air remove it. Wipers clear the outside only.
-  const humid=(s.rain?1:.25)*(s.recirc?1.8:1)*(air<.01?1.5:1);
+  const rain=s.rain?clamp(Number.isFinite(s.rainAmount)?s.rainAmount:1,0,1):0;
+  const humid=(.25+.75*rain)*(s.recirc?1.8:1)*(air<.01?1.5:1);
   const gain=.010*humid*(1+roofOpen*.3),
     clear=air*vents*.022*fresh+(s.defrost&&s.ignition?.08*(.35+.65*s.coolant)*Math.max(air,.34):0)+windows*.012+roofOpen*.008+Math.max(0,s.cabinTemp-s.ambient)*.0004*air;
   s.fog=clamp(s.fog+(gain*(1-s.fog)-clear*s.fog)*dt,0,1);

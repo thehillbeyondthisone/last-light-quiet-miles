@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import {canvasTexture} from './visuals.js';
 import {WHEEL_LOCK} from './state.js';
+import {performanceProfile} from '../platform/performanceProfile.js';
 const X_AXIS=new THREE.Vector3(1,0,0);
 // Hand position in the steering wheel's own plane (before its steering rotation): x right, y up,
 // z out of the rim plane. Shared by VR grip steering and its tests.
@@ -22,11 +23,13 @@ export function recenterTransform(position, yaw, seat) {
   return { rotation, position:seat.clone().sub(new THREE.Vector3(position.x,position.y,position.z).applyQuaternion(rotation)) };
 }
 // onEvent(type,detail) and onPulse(intensity) feed the optional session log (sessionLog.js).
-export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,wheel=null,getSteer=()=>0,onGesture=()=>{},onEvent=()=>{},onPulse=()=>{}}) {
+// items (optional, the glove box kit's xrItems): grip or pinch near an item to hold it, trigger
+// to use it, let go to put it back.
+export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,wheel=null,getSteer=()=>0,onGesture=()=>{},onEvent=()=>{},onPulse=()=>{},items=null}) {
   renderer.xr.enabled=true;
   renderer.xr.setReferenceSpaceType('local');
-  renderer.xr.setFramebufferScaleFactor(1);
-  renderer.xr.setFoveation(.5);
+  renderer.xr.setFramebufferScaleFactor(performanceProfile.xrFramebufferScale);
+  renderer.xr.setFoveation(performanceProfile.xrFoveation);
   const controllers=[],raycaster=new THREE.Raycaster(),q=new THREE.Quaternion(),origin=new THREE.Vector3(),direction=new THREE.Vector3(),tipTextures=new Map();
   const jointDummy=new THREE.Object3D(),nearBounds=new THREE.Box3(),handTip=new THREE.Vector3(),handThumb=new THREE.Vector3();
   let pending=false,rawPose=null,frames=0,views=0,lastInput={},visible=true;
@@ -42,21 +45,24 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
     joints.name='Tracked hand joints';joints.visible=false;joints.frustumCulled=false;joints.userData.collisionHeightIgnore=true;rig.add(joints);
     c.userData.handVisual=joints;c.userData.handPoint=new THREE.Vector3();c.userData.pinch={armed:false,pinching:false};
     c.addEventListener('connected',e=>{c.userData.source=e.data;c.userData.grab=null;c.userData.pinch={armed:false,pinching:false};line.visible=true;grip.visible=!e.data.hand;handle.visible=!e.data.hand;});
-    c.addEventListener('disconnected',()=>{const heldHand=!!c.userData.source?.hand&&!!c.userData.grab;c.userData.source=null;c.userData.grab=null;c.userData.pinch={armed:false,pinching:false};line.visible=false;grip.visible=false;joints.visible=false;cursor.visible=false;tip.visible=false;grabBase();if(heldHand&&!controllers.some(other=>other.userData.grab))park();});
+    c.addEventListener('disconnected',()=>{items?.release(i);items?.lost(i);const heldHand=!!c.userData.source?.hand&&!!c.userData.grab;c.userData.source=null;c.userData.grab=null;c.userData.pinch={armed:false,pinching:false};line.visible=false;grip.visible=false;joints.visible=false;cursor.visible=false;tip.visible=false;grabBase();if(heldHand&&!controllers.some(other=>other.userData.grab))park();});
     c.addEventListener('selectstart',()=>{
       onGesture();// resume audio inside the runtime's user gesture, including hand selects
       if(c.userData.source?.hand)return;// hand pinches are handled once from tracked joints
       if(c.userData.grab)return;// that hand's trigger is the pedal while it holds the wheel
+      if(items?.holding(i)){const message=items.use(i);if(message)notify(message);return;}// trigger uses what the hand holds
       const hit=pick(c);if(hit){hit.object.userData.onPress?.();activate(hit.object.userData.action);buzz(c,.3,25);}
     });
     // Grip (squeeze) near the rim takes hold of the wheel; turning the hand turns the wheel.
     c.addEventListener('squeezestart',()=>{
-      if(!c.userData.source?.hand)startGrab(c);
+      // A glove box item within reach of the grip comes first; otherwise the rim.
+      if(!c.userData.source?.hand&&!items?.grab(i,gripPosition(c).clone()))startGrab(c);
     });
-    c.addEventListener('squeezeend',()=>{if(!c.userData.source?.hand)releaseGrab(c);});
+    c.addEventListener('squeezeend',()=>{if(!c.userData.source?.hand&&!items?.release(i))releaseGrab(c);});
     c.userData.grip=grip;
   }
   const RIM=.19,GRAB_REACH=.11,handLocal=new THREE.Vector3(),haptics={sent:0,noActuator:0,rejected:0,resolvedFalse:0};
+  items?.bindHaptics((i,intensity,ms)=>buzz(controllers[i],intensity,ms));
   // One controller pulse, counted so a headset log shows whether the runtime accepted it.
   function buzz(c,intensity,ms){
     if(c.userData.source?.hand)return;
@@ -84,6 +90,7 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
     const distance=tip&&thumb?handTip.copy(tip.transform.position).distanceTo(handThumb.copy(thumb.transform.position)):NaN;
     const event=updatePinch(c.userData.pinch,distance);
     if(!Number.isFinite(distance)){
+      items?.release(controllers.indexOf(c));items?.lost(controllers.indexOf(c));
       const held=!!c.userData.grab;releaseGrab(c);visual.visible=false;c.userData.line.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;
       if(held&&!controllers.some(other=>other.userData.grab))park();return;
     }
@@ -94,8 +101,10 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
       jointDummy.position.copy(pose.transform.position);jointDummy.scale.setScalar(Math.min(.012,pose.radius||.007));jointDummy.updateMatrix();visual.setMatrixAt(count++,jointDummy.matrix);
     }
     visual.count=count;visual.instanceMatrix.needsUpdate=true;visual.visible=count>0;
-    if(event==='end')releaseGrab(c);
+    if(event==='end'){releaseGrab(c);items?.release(controllers.indexOf(c));}
     if(event!=='start')return;
+    // A pinch on a glove box item holds it until the fingers open.
+    if(items?.grab(controllers.indexOf(c),c.userData.handPoint,.03))return;
     // Close controls use the pinch position; beyond arm's reach use the runtime's
     // standard aiming ray. A pinch on the rim holds it until the fingers open.
     let near=null,best=.025;
@@ -111,10 +120,10 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
     if(hit){c.userData.cursor.position.copy(hit.point);c.userData.tip.position.copy(hit.point);c.userData.tip.position.y+=.044;const id=hit.object.userData.action;if(!tipTextures.has(id)){tipTextures.set(id,canvasTexture(384,64,(ctx,w,h)=>{ctx.fillStyle='#152820';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#9ad5ac';ctx.strokeRect(1,1,w-2,h-2);ctx.fillStyle='#baf0ca';ctx.font='27px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(id.replace(/([A-Z])/g,' $1').toUpperCase(),w/2,h/2);}).texture);}if(c.userData.tip.material.map!==tipTextures.get(id)){c.userData.tip.material.map=tipTextures.get(id);c.userData.tip.material.needsUpdate=true;}}return hit;
   }
   function recenter(){if(renderer.xr.isPresenting){pending=true;onEvent('recenter');notify('Seat centered — look forward');}else{rig.position.set(0,0,0);rig.quaternion.identity();camera.position.copy(seat);camera.rotation.set(-.10,0,0,'YXZ');notify('View centered');}}
-  function onSessionStart(){park();pending=true;frames=0;views=0;visible=true;document.body.classList.add('xr-active');camera.position.set(0,0,0);camera.quaternion.identity();button.textContent='Exit VR';const session=renderer.xr.getSession();if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate?.(72)?.catch(()=>{});session.addEventListener('visibilitychange',()=>{visible=session.visibilityState==='visible';onEvent('visibility',{state:session.visibilityState});if(!visible)park();});}
+  function onSessionStart(){park();pending=true;frames=0;views=0;visible=true;document.body.classList.add('xr-active');camera.position.set(0,0,0);camera.quaternion.identity();button.textContent='Exit VR';const session=renderer.xr.getSession(),targetHz=performanceProfile.xrTargetHz;if(session.supportedFrameRates?.includes(targetHz))session.updateTargetFrameRate?.(targetHz)?.catch(()=>{});session.addEventListener('visibilitychange',()=>{visible=session.visibilityState==='visible';onEvent('visibility',{state:session.visibilityState});if(!visible)park();});}
   renderer.xr.addEventListener('sessionstart',onSessionStart);
-  renderer.xr.addEventListener('sessionend',()=>{park();controllers.forEach(c=>{c.userData.grab=null;c.userData.pinch={armed:false,pinching:false};c.userData.handVisual.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;});rig.position.set(0,0,0);rig.quaternion.identity();camera.position.copy(seat);camera.rotation.set(-.10,0,0,'YXZ');camera.fov=69;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();document.body.classList.remove('xr-active');button.textContent='Enter VR';rawPose=null;});
-  async function check(){try{const supported=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr');button.textContent=supported?'Enter VR':'Check VR runtime';status.textContent=supported?'VR runtime available · sit, look forward, enter VR.':'Connect Quest Link / SteamVR, then retry in Chrome or Edge.';return supported;}catch(e){status.textContent=e.message;return false;}}
+  renderer.xr.addEventListener('sessionend',()=>{park();controllers.forEach(c=>{c.userData.grab=null;c.userData.pinch={armed:false,pinching:false};c.userData.handVisual.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;});rig.position.set(0,0,0);rig.quaternion.identity();camera.position.copy(seat);camera.rotation.set(-.10,0,0,'YXZ');camera.fov=69;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();document.body.classList.remove('xr-active');button.textContent='Enter VR';rawPose=null;[0,1].forEach(i=>{items?.release(i);items?.lost(i);});});
+  async function check(){try{const supported=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr');button.textContent=supported?'Enter VR':'Check VR runtime';status.textContent=supported?(performanceProfile.standaloneXR?'Quest optimized · sit, look forward, enter VR.':'VR runtime available · sit, look forward, enter VR.'):'Open in Quest Browser, or connect Quest Link / SteamVR and retry in Chrome or Edge.';return supported;}catch(e){status.textContent=e.message;return false;}}
   button.addEventListener('click',async()=>{try{
     onGesture();
     if(renderer.xr.isPresenting){await renderer.xr.getSession().end();return;}
@@ -136,12 +145,15 @@ export function createXR({renderer,camera,rig,seat,targets,activate,notify,park,
     // Both thumbsticks drive; per axis the stick pushed furthest wins, so a resting or drifting
     // stick cannot cancel the other one.
     let grabTurn=0,grabs=0,grabSteer=0;
-    for(const c of controllers){if(!c.userData.source)continue;const g=c.userData.grab,gp=c.userData.source.gamepad;
+    for(const c of controllers){if(!c.userData.source)continue;const g=c.userData.grab,gp=c.userData.source.gamepad,index=controllers.indexOf(c);
+      if(items){if(!c.userData.source.hand){c.userData.grip.getWorldPosition(origin);c.userData.grip.getWorldQuaternion(q);items.track(index,origin,q);}
+        else if(c.userData.handVisual.visible){c.getWorldQuaternion(q);items.track(index,c.userData.handPoint,q);}}
       if(g){c.userData.line.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;
         const p=wheelPlanePoint(wheel,gripPosition(c),handLocal);grabTurn+=angleDelta(g.angle,Math.atan2(p.y,p.x));grabSteer=g.steer;grabs++;
         // Right trigger accelerates, left trigger brakes (and reverses from a stop).
         const pedal=c.userData.source.hand?0:gp?.buttons[0]?.value||0;if(pedal>.05)lastInput.throttle=(c.userData.source.handedness==='left'?-1:1)*pedal;
-      }else if(c.visible&&(!c.userData.source.hand||c.userData.handVisual.visible)){c.userData.line.visible=true;pick(c);}
+      }else if(items?.holding(index)){c.userData.line.visible=false;c.userData.cursor.visible=false;c.userData.tip.visible=false;}
+      else if(c.visible&&(!c.userData.source.hand||c.userData.handVisual.visible)){c.userData.line.visible=true;pick(c);}
       if(c.userData.source.hand)continue;
       if(!gp)continue;
       const axes=gp.axes.length>=4?gp.axes.slice(2,4):gp.axes;

@@ -1,5 +1,6 @@
 // A small local history field, not a scene render target. Coordinates are meters
 // in the actual windshield plane; the two blade pivots match cockpit.js.
+import {rainIntensity} from './driveWeather.js';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const finite=(v,fallback=0)=>Number.isFinite(v)?v:fallback;
 export const WINDSHIELD={width:1.40,height:.59,pivotY:-.277,pivots:[-.335,.365],bladeStart:.20,bladeEnd:.462,parkAngle:1.48};
@@ -26,7 +27,7 @@ export function createWindshieldModel({width=96,height=40}={}){
   let angle=WINDSHIELD.parkAngle,phase=0,timer=1,defrostCharge=0,version=0,totalWiped=0,low=false,airflow=windshieldAirflow(),lastRain=1,lastFog=0;
   const pendingSweeps=[],sweepQueue=[],cellArea=WINDSHIELD.width*WINDSHIELD.height/count;
   function update(s={},dt=0){
-    if(version===0&&s.rain===false)wetness.fill(0);
+    if(version===0&&rainIntensity(s)===0)wetness.fill(0);
     const delta=clamp(finite(dt),0,.1),mode=finite(s.wipers),before=angle;
     if(mode)phase+=delta*(mode===2?3.4:1.9);
     const target=mode?.62+Math.sin(phase)*.92:WINDSHIELD.parkAngle;
@@ -39,7 +40,7 @@ export function createWindshieldModel({width=96,height=40}={}){
     airflow=windshieldAirflow(s);timer+=delta;
     if(timer<(low?.2:1/15))return false;
     const step=Math.min(timer,.22);timer=0;
-    lastRain=s.rain===false?0:clamp(finite(s.weatherIntensity,1))*(s.roadCovered?.025:1);
+    lastRain=rainIntensity(s)*(s.roadCovered?.025:1);
     lastFog=clamp(finite(s.fog));
     const fan=s.ignition?clamp(finite(s.fan)/3):0,demist=fan*(s.defrost?1:.10),open=s.window||s.windowDriver||s.doorL||s.doorR;
     defrostCharge=clamp(defrostCharge+step*(demist>.01?demist*.32:-.09),0,3.8);

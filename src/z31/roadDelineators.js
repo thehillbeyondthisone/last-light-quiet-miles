@@ -10,13 +10,13 @@ export function createRoadDelineators({frame,layout,profile={}}){
     for(const p of segment.samples){
       if(p.zone==='East Port')continue;
       const stud=p.distance>=nextStud,post=p.distance>=nextPost;
-      if(stud)nextStud=p.distance+6;
-      if(post)nextPost=p.distance+12;
+      if(stud)nextStud=p.distance+3;
+      if(post)nextPost=p.distance+6;
       for(const side of [-1,1]){
         const add=(offset,height,scale)=>placements.push({
           x:p.x+Math.cos(p.heading)*offset*side,y:p.y+height,
           z:p.z-Math.sin(p.heading)*offset*side,heading:p.heading,scale});
-        if(stud)add(segment.width/2-.65,.065,[.14,.045,.24]);
+        if(stud)add(segment.width/2-.65,.065,[.14,.045,.45]);
         // Keep junction mouths and the coastal parking entrance clear.
         const entrance=layout.parkingBays.some(bay=>Math.abs(p.x+Math.cos(p.heading)*(segment.width/2+.2)*side-bay.x)<bay.width/2+2&&Math.abs(p.z-bay.z)<bay.length/2+5);
         if(post&&p.distance>35&&segment.length-p.distance>35&&!entrance)add(segment.width/2+.2,.35,[.10,.70,.10]);

@@ -1,6 +1,11 @@
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=(value,target,rate,dt)=>value+(target-value)*(1-Math.exp(-dt*rate));
 
+// The manual amount is applied once to the evolving storm. Consumers use the
+// shared intensity; partial/minimal scenes fall back to the selected amount.
+export const rainAmount=(s={})=>s.rain===false?0:clamp(Number.isFinite(s.rainAmount)?s.rainAmount:1);
+export const rainIntensity=(s={})=>rainAmount(s)>0?clamp(Number.isFinite(s.weatherIntensity)?s.weatherIntensity:rainAmount(s)):0;
+
 // One weather clock feeds glass, falling water, road response and sound. Shelter
 // affects exposure, not the storm outside the tunnel's mouth.
 export function createDriveWeather(){
@@ -9,17 +14,18 @@ export function createDriveWeather(){
     dt=clamp(Number.isFinite(dt)?dt:0,0,.1);
     time=Number.isFinite(time)?time:0;
     const directed=!!(s.songDrive?.active&&Number.isFinite(s.songDrive.rain));
-    const storm=s.rain?(directed?clamp(s.songDrive.rain):clamp(.76+Math.sin(time*.047)*.13+Math.sin(time*.113+.8)*.09)):0;
+    const amount=rainAmount(s),raining=amount>0;
+    const storm=raining?(directed?clamp(s.songDrive.rain):clamp(.76+Math.sin(time*.047)*.13+Math.sin(time*.113+.8)*.09)):0;
     // A song phrase can steer weather, but water takes time to arrive or ease.
     // The manual rain switch still stops new droplets immediately below.
     intensity=ease(intensity,storm,directed?.18:1.4,dt);
-    gust=ease(gust,s.rain?clamp(.5+Math.sin(time*.29)*.32+Math.sin(time*.073+2)*.18):0,1.8,dt);
+    gust=ease(gust,raining?clamp(.5+Math.sin(time*.29)*.32+Math.sin(time*.073+2)*.18):0,1.8,dt);
     exposure=ease(exposure,s.roadCovered?.035:1,4,dt);
-    const wetTarget=s.roadCovered?.24:s.rain?(directed?.64+storm*.20:.9):.12;
-    wetness=ease(wetness,wetTarget,s.roadCovered?.18:s.rain?.025:.003,dt);
-    Object.assign(s,{weatherIntensity:s.rain?intensity:0,weatherGust:gust,
-      weatherWindX:s.rain?(1.2+gust*2.8)*Math.sin(time*.061+.6):0,
-      weatherWindZ:s.rain?Math.cos(time*.043)*(.7+gust*1.4):0,
+    const wetTarget=s.roadCovered?.24:raining?.12+amount*((directed?.64+storm*.20:.9)-.12):.12;
+    wetness=ease(wetness,wetTarget,s.roadCovered?.18:raining?.025:.003,dt);
+    Object.assign(s,{weatherIntensity:raining?intensity*amount:0,weatherGust:gust*amount,
+      weatherWindX:raining?(1.2+gust*2.8)*Math.sin(time*.061+.6):0,
+      weatherWindZ:raining?Math.cos(time*.043)*(.7+gust*1.4):0,
       weatherExposure:exposure,roadWetness:wetness});
     return s;
   }
