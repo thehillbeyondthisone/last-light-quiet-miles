@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>Night memory prop review</title><link rel="icon" href="data:,"><style>body{margin:0;background:#0a1015}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {createNightMemoryProps} from '../src/z31/nightMemoryProps.js';
+const renderer=new THREE.WebGPURenderer();await renderer.init();renderer.setSize(1440,1000);renderer.setPixelRatio(1);document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#10181e');
+const camera=new THREE.PerspectiveCamera(38,1.44,.01,10);camera.position.set(.02,.54,.48);camera.lookAt(.02,.015,-.045);
+const sky=new THREE.HemisphereLight(0xe3eff0,0x423122,3);scene.add(sky);
+const key=new THREE.DirectionalLight(0xffe5be,2.8);key.position.set(-.3,.7,.4);scene.add(key);
+const printScale=Number(new URLSearchParams(location.search).get('printScale'))||1;
+const props=await createNightMemoryProps({profile:{cabinMemoryPrintScale:printScale}});
+const write=(key,title,subtitle)=>{const {ctx:c,canvas,texture}=props.textures[key],w=canvas.width,h=canvas.height;c.fillStyle=key==='walletCover'?'#322621':'#e8dfc8';c.fillRect(0,0,w,h);c.fillStyle=key==='walletCover'?'#d9c89b':'#2c3838';c.textAlign='left';c.textBaseline='top';c.font=`${Math.round(w*.07)}px monospace`;c.fillText(title,w*.07,h*.09);c.font=`${Math.round(w*.035)}px monospace`;c.fillText(subtitle,w*.07,h*.33);c.strokeStyle='#ac7955';c.lineWidth=3;c.strokeRect(w*.04,h*.06,w*.92,h*.88);c.font=`${Math.round(w*.025)}px monospace`;c.fillText('TOP / LEFT → RIGHT',w*.07,h*.68);texture.needsUpdate=true;};
+write('walletCover','NIGHT CASSETTES','MIDNIGHT / Z31');write('walletCard','THE LONG WAY HOME','Side A / your selected cassette');write('cassetteLabel','SIDE A','NSANE (REDUX)');write('receiptFront','BAY REST','RECEIPT FRONT');write('receiptBack','RECEIPT BACK','UPRIGHT AFTER FLIP');write('postcardFront','MIDNIGHT COAST','POSTCARD FRONT');write('postcardBack','A NIGHT TO REMEMBER','POSTCARD BACK');
+props.wallet.group.position.set(-.17,0,.01);props.wallet.setOpen(1);props.receipt.group.position.set(.045,0,-.045);props.postcard.group.position.set(.22,0,-.025);
+for(const name of ['wallet','receipt','postcard'])scene.add(props[name].group);
+await renderer.compileAsync(scene,camera);
+const render=()=>{scene.updateMatrixWorld(true);renderer.render(scene,camera);};render();
+window.__nightMemoryReview={props,renderer,scene,camera,render,ready:true,flip(name,value){props[name].group.rotation.x=value?Math.PI:0;render();},open(value){props.wallet.setOpen(value);render();}};
+</script></html>

@@ -216,7 +216,7 @@ From [`performanceProfile.js`](../../src/platform/performanceProfile.js):
 | `rainLightCount` | 4 / mobile 2 | Maximum sampled scene lights |
 | `rainLightUpdateHz` | 10 | Light-list update rate |
 
-Z31 uses a 24×48 m rain footprint, a 256² height map updated every third frame, and a half-resolution weather pass. Its wet-road material confines ripple distortion to standing water and suppresses it on covered road. Glass uses a separate bounded bead pool (360 / mobile 180), updated at 30 / 20 Hz, with volume-conserving coalescence, gravity, airflow and local wiper removal.
+Z31 uses a 24×48 m rain footprint with a 12 m spawn height around the seated view, a 256² height map updated every third frame, and a half-resolution weather pass. Roof respawns still clear the sampled geometry. Reduced effects retains falling rain at half density. Streaks retain a broad illumination floor and a minimum projected width so the reduced-resolution composite remains readable between lamps. Its wet-road material confines ripple distortion to standing water and suppresses it on covered road. Glass uses a separate bounded bead pool (360 / mobile 180), updated at 30 / 20 Hz, with volume-conserving coalescence, gravity, airflow and local wiper removal.
 
 The velocity/exposure and lighting treatment is inspired by [Garg and Nayar's rain-streak work](https://www1.cs.columbia.edu/CAVE/publications/pdfs/Garg_TOG06.pdf); this implementation uses inexpensive analytic streaks rather than their measured texture database. Z31's [windshield water](./windshield-rain.md) refracts current beauty/weather targets in a separate reduced-resolution pass.
 

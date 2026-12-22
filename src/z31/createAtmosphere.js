@@ -20,7 +20,9 @@ export async function createAtmosphere({scene,renderer,camera,road,reflectionEff
   ground.mesh.visible=false;road.mesh.material.dispose();road.mesh.material=ground.material;
   reflectionEffect?.bindGround?.(ground.material);
   const height=createCollisionHeight({scene,renderer,width:64,height:96,resolution:256,cameraHeight:projectiveReflection?120:50,depth:projectiveReflection?160:80});
-  const rain=await createCollisionRain({scene,renderer,camera,collisionHeight:height,count:performanceProfile.driveRainCount,rainArea:{width:24,height:48},splashTexture:maps.splash,useDedicatedPass:!performanceProfile.standaloneXR});
+  // Concentrate the bounded pool around the seated view instead of spending
+  // most drops high above the windshield. Roof respawns still clear geometry.
+  const rain=await createCollisionRain({scene,renderer,camera,collisionHeight:height,count:performanceProfile.driveRainCount,rainArea:{width:24,height:48},spawnHeight:12,splashTexture:maps.splash,useDedicatedPass:!road.isYokohama&&!performanceProfile.standaloneXR});
   const rainCapacity=rain.params.count;
   rain.setFallSpeed(.13);rain.setOpacity(.56);rain.setSplashOpacity(.26);rain.setSplashSize(.85);
   const roadWeather=createRoadWeather(scene);
@@ -29,11 +31,11 @@ export async function createAtmosphere({scene,renderer,camera,road,reflectionEff
   const hide=collectCollisionHideObjects({rain,sky:road.sky});
   scene.traverse(o=>{if(o.userData?.collisionHeightIgnore||o.isSprite||o.isLine||(o.material?.transparent&&o.material!==ground.material))hide.push(o);});
   function update(s,dt){
-    const storm=rainIntensity(s),raining=storm>0&&!low;
+    const storm=rainIntensity(s),raining=storm>0;
     frames++;ground.update(dt);ground.setRippleAmount(raining?storm:0);rain.setEnabled(raining);road.originalRain.visible=false;
     // Reuse the preallocated GPU pool; the amount changes real draw density
     // without rebuilding buffers or introducing work when the slider moves.
-    rain.setDropCount(raining?Math.round(rainCapacity*storm):0);
+    rain.setDropCount(raining?Math.round(rainCapacity*storm*(low?.5:1)):0);
     ground.uniforms.roadWetness.value=s.roadWetness??.88;
     if(rightGround)rightGround.uniforms.roadWetness.value=ground.uniforms.roadWetness.value;
     // Density is already controlled by the draw count; avoid applying the
@@ -47,17 +49,21 @@ export async function createAtmosphere({scene,renderer,camera,road,reflectionEff
     if(renderer.xr.isPresenting){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){proxy.position.setFromMatrixPosition(eyes[0].matrixWorld);proxy.position.add(rightEyePosition.setFromMatrixPosition(eyes[1].matrixWorld)).multiplyScalar(.5);rotation.setFromRotationMatrix(eyes[0].matrixWorld);proxy.quaternion.copy(rotation);}}
     else{camera.getWorldPosition(proxy.position);camera.getWorldQuaternion(proxy.quaternion);}
     proxy.updateMatrixWorld(true);
-    if(raining){height.update({camera:proxy,hideObjects:hide});if(frames%3===0)heightUpdates++;rain.update(dt,proxy);}
+    if(raining){if(height.update({camera:proxy,hideObjects:hide,frame:frames}))heightUpdates++;rain.update(dt,proxy);}
     const stereo=renderer.xr.isPresenting&&!!rightGround;
     ground.setReflectionEnabled(!low&&(!renderer.xr.isPresenting||stereo));rightGround?.setReflectionEnabled(!low);
     ground.uniforms.stereoReflection.value=stereo?1:0;
-    if(!low&&(!renderer.xr.isPresenting||(stereo&&frames%performanceProfile.xrReflectionFrameSkip===1))){
-      scene.updateMatrixWorld(true);const wasVisible=road.mesh.visible,wasXR=renderer.xr.enabled;road.mesh.visible=false;
+    // At the desktop three-frame cadence, the height map runs on frame 0,
+    // the rear mirror on 1 and the pavement mirror on 2.
+    const skip=Math.max(1,performanceProfile.groundReflectionFrameSkip);
+    const reflectionDue=renderer.xr.isPresenting?stereo&&frames%performanceProfile.xrReflectionFrameSkip===1:frames%skip===2%skip;
+    if(!low&&reflectionDue){
+      const wasVisible=road.mesh.visible,wasXR=renderer.xr.enabled;road.mesh.visible=false;
       try{
         renderer.xr.enabled=false;
         reflectionEffect?.beginReflection();
         if(stereo){const eyes=renderer.xr.getCamera().cameras;if(eyes.length===2){const eye=reflectionEye++%2;(eye?rightGround:ground).updateReflection(renderer,eyes[eye],{allowXR:true,force:true,resolutionScale:performanceProfile.xrReflectionResolutionScale});reflectionUpdates[eye]++;}}
-        else ground.updateReflection(renderer,camera);
+        else ground.updateReflection(renderer,camera,{force:true});
       }finally{reflectionEffect?.endReflection();renderer.xr.enabled=wasXR;road.mesh.visible=wasVisible;ground.mesh.visible=false;if(rightGround)rightGround.mesh.visible=false;}
     }
   }

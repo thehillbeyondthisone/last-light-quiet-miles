@@ -1,0 +1,99 @@
+{
+  "checks": [
+    "the multi-file picker saves two distinct audio payloads in the local cassette wallet",
+    "actual parked playback creates two song-specific Bay Rest receipts and one factual place postcard",
+    "reload restores the cassette choice paused; its saved audio still decodes and plays through the real head unit",
+    "removing a browser-saved tape preserves the genuine places and songs written on old receipts",
+    "removing an unselected spare preserves the currently playing synth cassette",
+    "an import finishing later cannot replace a newer cassette selection",
+    "a radio choice made during a slow import remains the active source",
+    "independent wallet connections enforce the saved-file budget atomically without hiding a promised tape"
+  ],
+  "errors": [],
+  "wallet": {
+    "status": "ready",
+    "error": null,
+    "entries": [
+      {
+        "id": "nsane-redux",
+        "title": "NSANE (REDUX)",
+        "source": "builtin",
+        "saved": true,
+        "available": true
+      },
+      {
+        "id": "night-demo",
+        "title": "Night Demo (synth)",
+        "source": "builtin",
+        "saved": true,
+        "available": true
+      },
+      {
+        "id": "local-958533b56865e2359a38a2b818bbd1f590d71240265d07d9e22a958e865ffed2",
+        "title": "After the Tunnel.wav",
+        "size": 384044,
+        "saved": true,
+        "addedAt": 1794460116102,
+        "source": "local",
+        "available": true
+      }
+    ],
+    "selectedId": "nsane-redux"
+  },
+  "receipts": [
+    {
+      "id": "receipt-visit-mwd37z8f-2-local-958533b56865e2359a38a2b818bbd1f590d71240265d07d9e22a958e865ffed2",
+      "kind": "listening",
+      "title": "Listening stop",
+      "date": "2026-11-12T05:08:42.501Z",
+      "place": "Bay Rest",
+      "song": "After the Tunnel.wav",
+      "music": {
+        "id": "local-958533b56865e2359a38a2b818bbd1f590d71240265d07d9e22a958e865ffed2",
+        "title": "After the Tunnel.wav",
+        "source": "local"
+      },
+      "coords": {
+        "x": 687.5,
+        "y": 0,
+        "z": -6.65
+      },
+      "weather": {
+        "rain": true,
+        "intensity": 0.8901853591416033,
+        "label": "Heavy rain"
+      },
+      "distanceMeters": 0,
+      "durationSeconds": 3,
+      "text": "Parked at Bay Rest. After the Tunnel.wav played for 3 seconds. Heavy rain.",
+      "preset": "aurora"
+    },
+    {
+      "id": "receipt-visit-mwd37z8f-2-local-fe49980f80e6acf2d02e183665baeba572d48b49d4b130c0514c95ff819495ca",
+      "kind": "listening",
+      "title": "Listening stop",
+      "date": "2026-11-12T05:08:39.484Z",
+      "place": "Bay Rest",
+      "song": "Harbor Tape.wav",
+      "music": {
+        "id": "local-fe49980f80e6acf2d02e183665baeba572d48b49d4b130c0514c95ff819495ca",
+        "title": "Harbor Tape.wav",
+        "source": "local"
+      },
+      "coords": {
+        "x": 687.5,
+        "y": 0,
+        "z": -6.65
+      },
+      "weather": {
+        "rain": true,
+        "intensity": 0.8666950264225555,
+        "label": "Heavy rain"
+      },
+      "distanceMeters": 0,
+      "durationSeconds": 3,
+      "text": "Parked at Bay Rest. Harbor Tape.wav played for 3 seconds. Heavy rain.",
+      "preset": "aurora"
+    }
+  ]
+}

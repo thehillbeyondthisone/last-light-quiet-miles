@@ -4,6 +4,27 @@
 
 export const WINAMP_VIEW = { width: 275, height: 116 };
 
+// A usable factory face is available before the user imports a .wsz file.
+// The custom-skin sprites below replace these controls at the same coordinates.
+export function createDefaultWinampSkin() {
+  const canvas = document.createElement('canvas'); canvas.width = 275; canvas.height = 116;
+  const c = canvas.getContext('2d');
+  c.fillStyle = '#292c40'; c.fillRect(0, 0, 275, 116);
+  c.strokeStyle = '#a5a7b2'; c.strokeRect(.5, .5, 274, 115);
+  c.strokeStyle = '#080911'; c.strokeRect(2.5, 2.5, 270, 111);
+  c.fillStyle = '#9093a3'; c.fillRect(7, 4, 261, 9);
+  c.fillStyle = '#232535'; c.fillRect(9, 5, 257, 7);
+  c.fillStyle = '#d8d9df'; c.font = 'bold 7px monospace'; c.textAlign = 'center';
+  c.fillText('W I N A M P', 137, 11);
+  for (const [x,y,w,h] of [[16,23,88,39],[108,23,160,14],[108,40,94,14]]) {
+    c.fillStyle = '#080c0b'; c.fillRect(x,y,w,h); c.strokeStyle = '#626477'; c.strokeRect(x-.5,y-.5,w+1,h+1);
+  }
+  c.fillStyle = '#9b9eac'; c.font = '6px monospace'; c.textAlign = 'left';
+  c.fillText('kbps',128,49); c.fillText('kHz',173,49);
+  c.fillText('SOURCE',9,111);
+  return {name:'Classic', images:{main:canvas}, viscolor:parseViscolor(''), pledit:parsePledit('')};
+}
+
 // ---- zip ---------------------------------------------------------------------------------------
 async function inflate(bytes) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
@@ -134,7 +155,7 @@ function digits(c, skin, seconds, y) {
 }
 
 // info: {seconds, play:'play'|'pause'|'stop', title, scroll (px), kbps, khz, stereo, mono,
-// volume 0..1, balance -1..1, position 0..1|null, spectrum Float32Array, peaks Float32Array, eq, pl}
+// volume 0..1, balance -1..1, position 0..1|null, spectrum Float32Array, peaks Float32Array, eq, pl, repeat, pressed?}
 export function drawWinampMain(c, skin, info) {
   const I = skin.images, Y = 0;
   c.imageSmoothingEnabled = false;
@@ -145,11 +166,19 @@ export function drawWinampMain(c, skin, info) {
   if (I.cbuttons) {
     c.drawImage(I.cbuttons, 0, 0, 114, 18, 16, 88, 114, 18);
     c.drawImage(I.cbuttons, 114, 0, 22, 16, 136, 89, 22, 16);
+  } else {
+    const button = (x,w,text) => {
+      c.fillStyle='#b6b8be';c.fillRect(x,88,w,18);c.strokeStyle='#e7e8eb';c.strokeRect(x+.5,88.5,w-1,17);
+      c.fillStyle='#343744';c.fillRect(x+1,104,w-1,2);c.font='bold 11px monospace';c.textAlign='center';c.fillText(text,x+w/2,101);c.textAlign='left';
+    };
+    [[16,23,'|◀'],[39,23,'▶'],[62,23,'Ⅱ'],[85,23,'■'],[108,22,'▶|'],[136,22,'▲']].forEach(args=>button(...args));
   }
   if (I.playpaus) {
     const sx = info.play === 'play' ? 0 : info.play === 'pause' ? 9 : 18;
     c.drawImage(I.playpaus, sx, 0, 9, 9, 26, 28 + Y, 9, 9);
     if (I.playpaus.width >= 42) c.drawImage(I.playpaus, info.play === 'play' ? 39 : 36, 0, 3, 9, 24, 28 + Y, 3, 9);
+  } else {
+    c.fillStyle='#00eb36';c.font='bold 9px monospace';c.fillText(info.play==='play'?'▶':info.play==='pause'?'Ⅱ':'■',26,36);
   }
   if (info.play !== 'stop') digits(c, skin, info.seconds, 26 + Y);
   // Spectrum analyzer: 19 bars of 3 px in a 76 x 16 box, colored by row from viscolor.txt.
@@ -171,23 +200,38 @@ export function drawWinampMain(c, skin, info) {
   if (I.monoster) {
     c.drawImage(I.monoster, 29, info.mono ? 0 : 12, 27, 12, 212, 41 + Y, 27, 12);
     c.drawImage(I.monoster, 0, info.stereo ? 0 : 12, 29, 12, 239, 41 + Y, 29, 12);
+  } else {
+    c.font='6px monospace';c.fillStyle=info.mono?'#42e638':'#686c79';c.fillText('mono',211,49);c.fillStyle=info.stereo?'#42e638':'#686c79';c.fillText('stereo',240,49);
   }
   if (I.volume) {
     const frame = Math.round(Math.min(1, Math.max(0, info.volume)) * 27);
     c.drawImage(I.volume, 0, frame * 15, 68, 13, 107, 57 + Y, 68, 13);
     if (I.volume.height >= 433) c.drawImage(I.volume, 0, 422, 14, 11, 107 + Math.round(info.volume * 54), 58 + Y, 14, 11);
-  }
+  } else drawSlider(c,107,57,68,info.volume,'#49c147');
   if (I.balance) {
     const frame = Math.round(Math.min(1, Math.abs(info.balance)) * 27);
     c.drawImage(I.balance, 9, frame * 15, 38, 13, 177, 57 + Y, 38, 13);
     if (I.balance.height >= 433) c.drawImage(I.balance, 0, 422, 14, 11, 177 + Math.round((info.balance + 1) / 2 * 24), 58 + Y, 14, 11);
-  }
+  } else drawSlider(c,177,57,38,(info.balance+1)/2,'#49c147');
   if (I.shufrep) {
     c.drawImage(I.shufrep, 0, info.eq ? 73 : 61, 23, 12, 219, 58 + Y, 23, 12);
     c.drawImage(I.shufrep, 23, info.pl ? 73 : 61, 23, 12, 242, 58 + Y, 23, 12);
+    c.drawImage(I.shufrep, 28, info.repeat?30:0, 28, 15, 210, 89, 28, 15);
+  } else {
+    c.font='bold 7px monospace';
+    for (const [text,x,on] of [['EQ',219,info.eq],['PL',242,info.pl],['RPT',210,info.repeat]]) {
+      const y=text==='RPT'?89:58;c.fillStyle='#535668';c.fillRect(x,y,text==='RPT'?28:23,12);c.fillStyle=on?'#6bfa54':'#ced0d9';c.fillText(text,x+3,y+9);
+    }
   }
   if (I.posbar) {
     c.drawImage(I.posbar, 0, 0, 248, 10, 16, 72 + Y, 248, 10);
     if (info.position !== null && I.posbar.width >= 277) c.drawImage(I.posbar, 248, 0, 29, 10, 16 + Math.round(info.position * 219), 72 + Y, 29, 10);
-  }
+  } else drawSlider(c,16,72,248,info.position??0,'#a1a2b4',10);
+  if(info.pressed){const [x,y,w,h]=info.pressed;c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y,w,h);c.strokeStyle='#e0e7ff';c.strokeRect(x+.5,y+.5,w-1,h-1);}
+}
+
+function drawSlider(c,x,y,w,value,color,h=13){
+  c.fillStyle='#080b0d';c.fillRect(x,y,w,h);c.strokeStyle='#65677b';c.strokeRect(x+.5,y+.5,w-1,h-1);
+  c.fillStyle=color;c.fillRect(x+2,y+h/2-1,Math.max(0,(w-4)*value),2);
+  const knob=x+Math.round(Math.max(0,Math.min(1,value))*(w-11));c.fillStyle='#b5b8c3';c.fillRect(knob+1,y+2,9,h-4);c.fillStyle='#eff0f4';c.fillRect(knob+2,y+3,7,1);
 }

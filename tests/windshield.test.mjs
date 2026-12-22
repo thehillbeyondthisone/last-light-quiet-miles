@@ -4,6 +4,15 @@ import {createWindshieldModel,windshieldAirflow,WINDSHIELD} from '../src/z31/win
 import {createWindshieldDrops} from '../src/z31/windshieldDrops.js';
 
 function run(model,state,seconds){for(let i=0;i<seconds*60;i++)model.update(state,1/60);return model;}
+test('breath gathers on the lower driver side of a cold parked car and escapes through an open window',()=>{
+  const model=createWindshieldModel();
+  const state={parked:true,fog:.3,ambient:56,ignition:false,rain:false,wipers:1};
+  const green=(col,row)=>model.pixels[4*(row*model.width+col)+1];
+  run(model,state,6);
+  assert.ok(green(25,7)>green(70,7)+20);
+  const before=green(25,7);state.windowDriver=true;run(model,state,4);
+  assert.ok(green(25,7)<before*.5);
+});
 test('wipers clear only their swept annuli, with residual film and gradual rewetting',()=>{
   const model=createWindshieldModel(),rain={rain:true,weatherIntensity:1,wipers:2};run(model,rain,3);
   // A point on the driver's blade arc versus the unswept far upper-right glass.

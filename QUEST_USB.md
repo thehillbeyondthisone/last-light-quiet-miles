@@ -12,7 +12,7 @@ run `npm run quest:setup`. It downloads the official Windows package into ignore
 
 Connect a USB data cable, wake/unlock the Quest and accept **Allow USB debugging**.
 Developer Mode must be enabled. “Always allow from this computer” is optional.
-Double-click **Connect Quest XR Lite.cmd**, or run:
+Open **Launch Midnight Z31.cmd**, choose **XR Lite** in the garage and press **Connect Quest**, or run:
 
 ```sh
 npm run quest:connect

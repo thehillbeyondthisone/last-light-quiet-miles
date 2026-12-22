@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "Winamp is a selectable independent head unit with a default skin",
+    "Weather remains accessible with the overlay hidden; amount controls GPU rain and wipers",
+    "Glovebox keyboard entry and labeled item selection work for every tray item",
+    "Painted pipe loads, transfers the lit lighter, and lights through the explicit Use action",
+    "An overlapping held-pipe hitbox lets dashboard clicks through; U still puffs the pipe"
+  ],
+  "errors": [],
+  "requests": [],
+  "pipe": {
+    "name": "Painted Smoking Pipe · OlegCoder",
+    "pipeBounds": {
+      "min": [
+        -0.026000000536441803,
+        -9.313225746154785e-10,
+        -0.016499130055308342
+      ],
+      "max": [
+        0.12399999797344208,
+        0.04262958839535713,
+        0.016499130055308342
+      ]
+    },
+    "pipeBowl": [
+      -0.0096626,
+      0.0244335,
+      -0.000012
+    ],
+    "pipeMouth": [
+      0.1232985,
+      0.0386903,
+      0.0000432
+    ],
+    "collisionHeightIgnore": true
+  }
+}

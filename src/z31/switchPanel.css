@@ -1,0 +1,12 @@
+header #switch-toggle{margin-left:0;white-space:nowrap}
+#switches{position:fixed;inset:72px 24px auto auto;margin:0;width:min(390px,94vw);max-height:calc(100dvh - 88px);overflow:auto;padding:16px;background:#0b161bf7;color:#e5eeed;border:1px solid #526265;border-radius:10px;box-shadow:0 12px 50px #0009}
+.switch-head{display:flex;align-items:center;justify-content:space-between;font:600 12px monospace;letter-spacing:.14em;color:#9fdfcd}
+#switches button{min-height:44px;padding:6px 3px;border:1px solid #435356;border-radius:5px;background:#1c2a30;color:#edf3f3;font:500 13px system-ui;cursor:pointer}
+#switches .switch-head button{min-height:34px;padding-inline:10px}
+.switch-groups,.switch-grid{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
+.switch-groups{margin-top:14px;grid-template-columns:repeat(4,1fr)}
+#switches output{display:block;padding:12px 4px;color:#ffcb8b;font:13px/1.55 monospace}
+#switches [aria-pressed=true]{background:#25463e;border-color:#84d8be;color:#acfbe0;box-shadow:inset 0 -3px #84d8be}
+#switches .switch-groups [aria-pressed=true]{color:#10211f;background:#a4e5d1}
+#switches button:is(:hover,:focus-visible){outline:2px solid #ffcb8b;outline-offset:1px}
+@media(max-width:700px){header:has(#switch-toggle){flex-wrap:wrap;gap:4px}header:has(#switch-toggle) .brand{display:none}#switches{right:3vw}}

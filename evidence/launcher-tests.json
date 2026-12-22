@@ -1,0 +1,19 @@
+{
+  "testedAt": "2026-12-13T05:08:33.003Z",
+  "checks": [
+    "production launcher loads without the game renderer or runtime bundles",
+    "rebuilt car and original cabin selection persists and follows the chosen drive",
+    "all five drive destinations, their images, saved selection and Materials Lab resolve",
+    "route atlas opens from the launcher and returning preserves the selected drive",
+    "rebuild action blocks duplicate actions/navigation, ignores an older in-flight status response, and releases controls after success",
+    "Full Quest preserves build/connect/reload; Lite connection failure surfaces useful output and allows retry (stubbed commands)",
+    "1024, 768, 390 and 320px layouts keep primary controls accessible with no horizontal overflow",
+    "static or older hosts keep desktop routes usable and explain how to enable USB/build controls"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "limitations": [
+    "Quest commands were stubbed. No hardware connection or headset performance was tested.",
+    "Drive entry HTML and destination mapping were checked; full driving/rendering regressions are outside this launcher test."
+  ]
+}

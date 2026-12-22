@@ -1,0 +1,102 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "documentWidth": 375,
+  "pixelRatio": 1,
+  "shadows": false,
+  "diagnostics": {
+    "mode": 2,
+    "instances": 400,
+    "lattice": {
+      "mode": 2,
+      "instances": 400,
+      "animatedGroups": 20,
+      "rootZ": -70,
+      "engulfment": 1,
+      "time": 24,
+      "shoulderClearance": 5.5,
+      "enclosedCeilingMinimum": 8.48,
+      "instanceMatrixUploadsPerFrame": 0,
+      "gpuCavityMotion": true
+    },
+    "highway": {
+      "roadInstances": 256,
+      "foldedSheets": 2,
+      "shaderTime": 24,
+      "engulfment": 1,
+      "followOffset": -38
+    },
+    "worldTime": 24,
+    "motion": false,
+    "engulfment": 1,
+    "position": [
+      0,
+      0,
+      -70
+    ],
+    "speed": 0,
+    "cruise": false,
+    "backend": "WebGPUBackend",
+    "stats": {
+      "median": 53.399999998509884,
+      "p95": 1487.8999999985099,
+      "sampleCount": 11,
+      "windowFrames": 600
+    },
+    "calls": 22
+  },
+  "ui": [
+    {
+      "tag": "HEADER",
+      "id": "",
+      "left": 16,
+      "right": 256,
+      "top": 16,
+      "bottom": 103
+    },
+    {
+      "tag": "ASIDE",
+      "id": "",
+      "left": 12,
+      "right": 363,
+      "top": 623,
+      "bottom": 800
+    },
+    {
+      "tag": "BUTTON",
+      "id": "drive",
+      "left": 25,
+      "right": 94.59375,
+      "top": 679,
+      "bottom": 710
+    },
+    {
+      "tag": "BUTTON",
+      "id": "reset",
+      "left": 98.59375,
+      "right": 196.515625,
+      "top": 679,
+      "bottom": 710
+    },
+    {
+      "tag": "BUTTON",
+      "id": "motion",
+      "left": 200.515625,
+      "right": 304.4375,
+      "top": 679,
+      "bottom": 710
+    },
+    {
+      "tag": "SELECT",
+      "id": "mode",
+      "left": 58.96875,
+      "right": 119.96875,
+      "top": 725,
+      "bottom": 758
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111513">
+  <title>Midnight / Z31 — After Hours</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111513'/%3E%3Cpath d='M16 17h32L16 47h32' fill='none' stroke='%23dcf58a' stroke-width='5'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#routes">Skip to drive selection</a>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="/launcher.html" aria-label="Midnight Z31 launcher">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 12h30L9 36h30M4 23h40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>MIDNIGHT <i>/</i> <strong>Z31</strong><small>AFTER HOURS MOTOR CLUB</small></span>
+      </a>
+      <div class="masthead-right"><span class="edition">1984 SPIRIT. ENDLESS NIGHT.</span><time id="local-clock" aria-label="Local time">--:--</time></div>
+    </header>
+
+    <main>
+      <div class="section-label"><span><b class="signal-dot"></b> THE NIGHT SHIFT</span><span>MIDNIGHT COAST &nbsp; / &nbsp; YOKOHAMA</span></div>
+      <section class="drive-stage" aria-label="Selected drive">
+        <div class="hero">
+          <img id="drive-image" src="/launcher/nsane.png" alt="The Z31's illuminated digital cockpit on a neon-lit expressway at night" fetchpriority="high">
+          <div class="hero-shade"></div>
+          <div class="hero-top"><span class="preview-label">IN THE DRIVER'S SEAT</span><span class="frame-corner" aria-hidden="true">↗</span></div>
+          <div class="hero-copy"><p class="eyebrow">NO DESTINATION REQUIRED</p><h1>Take the<br><em>long way.</em></h1><p>A digital dash. A tape on side A.<br>A little further from the everyday.</p></div>
+          <div class="hero-bottom"><span><b class="signal-dot"></b> NISSAN 300ZX / Z31</span><span id="hero-edition">LOCAL PROTOTYPE <b>01</b></span><a id="map-source" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+        </div>
+
+        <div class="session-panel">
+          <div class="panel-heading"><span>YOUR NEXT DRIVE</span><span id="preset-number">SIDE A</span></div>
+          <div class="tape" aria-hidden="true"><div class="tape-label"><span>MIDNIGHT RECORDINGS</span><b>A</b></div><div class="tape-window"><i></i><span class="tape-track"></span><i></i></div><div class="tape-foot"><span>STEREO</span><span>HIGH BIAS · 90</span></div></div>
+          <div class="session-copy"><p class="eyebrow" id="preset-category">THE MUSIC-LED DRIVE</p><h2 id="preset-title">NSANE <span>(REDUX)</span></h2><p id="preset-description">Follow the cassette from industrial streets to the open expressway. Light and pace move with the music.</p></div>
+          <ul class="drive-tags" id="preset-tags" aria-label="Drive features"><li>Continuous route</li><li>Song direction</li></ul>
+          <div class="car-picker"><label for="drive-car">Your Z31</label><select id="drive-car"><option value="master">1984 Anniversary · rebuilt</option><option value="original">Original interactive cabin</option></select><a href="/master.html" data-build-link>Inspect car ↗</a></div>
+          <a class="drive-button" id="launch-drive" href="/?drive=nsane&amp;car=master"><span>Enter the night</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <p class="launch-note" id="launch-note">Opens here. Start the drive from the cockpit.</p>
+          <div id="harbor-starts" hidden>
+            <a id="launch-bridge" data-build-link href="/?scene=yokohama&amp;start=international-bridge&amp;car=master">International Bridge ↗</a>
+            <a id="launch-shops" data-build-link href="/?scene=yokohama&amp;start=kaigan-dori&amp;car=master">Kaigan-dori ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="routes" id="routes" aria-labelledby="routes-title">
+        <div class="section-label"><h2 id="routes-title">PICK YOUR SIDE OF MIDNIGHT</h2><a class="text-link" href="/drive-atlas.html" data-build-link>Explore the route atlas <span aria-hidden="true">↗</span></a></div>
+        <div class="route-grid" role="group" aria-label="Drive preset">
+          <button class="route-card" type="button" data-preset="nsane" aria-pressed="true"><span class="route-top"><span>SIDE A / MIDNIGHT COAST</span><span class="route-light" aria-hidden="true"></span></span><strong>NSANE <small>(REDUX)</small></strong><span class="route-bottom">Let the tape lead <b aria-hidden="true">↗</b></span></button>
+          <button class="route-card" type="button" data-preset="coast" aria-pressed="false"><span class="route-top"><span>SIDE A / FREE DRIVE</span><span class="route-light" aria-hidden="true"></span></span><strong>Midnight Coast</strong><span class="route-bottom">Take your own tapes <b aria-hidden="true">↗</b></span></button>
+          <button class="route-card" type="button" data-preset="yokohama" aria-pressed="false"><span class="route-top"><span>SIDE B / JAPAN</span><span class="route-light" aria-hidden="true"></span></span><strong>Yokohama</strong><span class="route-bottom">Shops to the waterfront <b aria-hidden="true">↗</b></span></button>
+        </div>
+        <details id="route-archive">
+          <summary>Early experiments · East Port &amp; Original Alley</summary>
+          <div class="route-grid" role="group" aria-label="Early experiments">
+          <button class="route-card" type="button" data-preset="east-port" aria-pressed="false"><span class="route-top"><span>03 / BLOCK STUDY</span><span class="route-light" aria-hidden="true"></span></span><strong>East Port</strong><span class="route-bottom">A harbor block to explore <b aria-hidden="true">↗</b></span></button>
+          <button class="route-card" type="button" data-preset="upstream" aria-pressed="false"><span class="route-top"><span>04 / ORIGINAL</span><span class="route-light" aria-hidden="true"></span></span><strong>Original Alley</strong><span class="route-bottom">Back where it all began <b aria-hidden="true">↗</b></span></button>
+          </div>
+        </details>
+      </section>
+
+      <section class="garage" aria-labelledby="garage-title">
+        <div class="section-label"><h2 id="garage-title">BACK IN THE GARAGE</h2><span>SETTLE IN. DIAL IT IN.</span></div>
+        <div class="garage-grid">
+          <div class="quest-tool">
+            <svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20l3 13-5 2-6-5h-4l-6 5-5-2 3-13Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 14v7m-3-3h6m10-3h.1m2 4h.1" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="tool-copy"><h3>Take the driver's seat.</h3><p>USB to Quest. The night in stereo.</p><div class="quest-actions"><label class="sr-only" for="quest-mode">Quest experience</label><select id="quest-mode"><option value="quest-full">Full Z31</option><option value="quest-lite">XR Lite</option></select><button type="button" class="small-button" id="connect-quest" data-local-action disabled>Connect Quest <span aria-hidden="true">↗</span></button></div><p class="tool-note" id="quest-note">Connect USB, wake the headset and allow debugging. Enter VR inside Quest Browser.</p></div>
+          </div>
+          <a class="material-tool" href="/materials.html" data-build-link><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13M4 10l12 7 12-7M10 6l12 7v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><div class="tool-copy"><h3>Under the surface. <span aria-hidden="true">↗</span></h3><p>Vinyl, leather, glass and light.<br>Explore the Materials Lab.</p><span class="text-link">Open materials</span></div></a>
+          <div class="build-tool"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 12a10 10 0 1 0 1 9M25 4v8h-8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><div class="tool-copy"><h3>A fresh set of keys.</h3><p id="build-status">Checking the local build…</p><button class="text-link" type="button" data-local-action data-action="build" disabled>Rebuild latest changes <span aria-hidden="true">↗</span></button><p class="tool-note">Rebuild after editing while this launcher is open.</p></div></div>
+        </div>
+      </section>
+
+      <section class="activity" aria-label="Local launcher status">
+        <div class="activity-line"><span id="service-state" data-state="checking"><b class="signal-dot"></b><span id="service-label">Checking local tools</span></span><p id="action-status" role="status" aria-live="polite">Choose a drive. Bring your own sense of direction.</p></div>
+        <details id="job-details" hidden><summary>Activity log</summary><pre id="job-output" tabindex="0" aria-label="Launcher activity output"></pre></details>
+      </section>
+    </main>
+    <footer><span>BUILT FOR THE HOURS BETWEEN.</span><span>WEBGPU <i>/</i> THREE.JS <i>/</i> TSL</span><a href="/" data-build-link>Quick entry: Original Alley <span aria-hidden="true">↗</span></a></footer>
+  </div>
+  <script type="module" src="/src/launcher/main.js"></script>
+</body>
+</html>

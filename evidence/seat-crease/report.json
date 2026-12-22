@@ -1,0 +1,48 @@
+{
+  "origin": "http://127.0.0.1:5196/",
+  "quest": false,
+  "views": [
+    {
+      "name": "passenger-cushion",
+      "rot": [
+        -0.62,
+        -1.55
+      ],
+      "zoom": 2.2,
+      "files": [
+        "evidence/seat-crease/passenger-cushion-off.png",
+        "evidence/seat-crease/passenger-cushion-on.png",
+        "evidence/seat-crease/passenger-cushion-x2.png"
+      ]
+    },
+    {
+      "name": "passenger-back",
+      "rot": [
+        -0.25,
+        -1.45
+      ],
+      "zoom": 1.8,
+      "files": [
+        "evidence/seat-crease/passenger-back-off.png",
+        "evidence/seat-crease/passenger-back-on.png",
+        "evidence/seat-crease/passenger-back-x2.png"
+      ]
+    },
+    {
+      "name": "driver-cushion",
+      "rot": [
+        -1.15,
+        0.35
+      ],
+      "zoom": 1.6,
+      "files": [
+        "evidence/seat-crease/driver-cushion-off.png",
+        "evidence/seat-crease/driver-cushion-on.png",
+        "evidence/seat-crease/driver-cushion-x2.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "depth": 0.0035
+}

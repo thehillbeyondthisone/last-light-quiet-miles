@@ -359,7 +359,7 @@ export function createCyberpunkLook({ scenePass }) {
     return true;
   }
 
-  function buildComposite(beauty, { bloomContribution = null } = {}) {
+  function buildComposite(beauty, { bloomContribution = null, chromaticAberration = true } = {}) {
     // Geometry: world-space distance. Sky/background: linear depth near 1.0
     // (scene.background does not give reliable viewZ in the scene pass).
     const distanceFog = smoothstep(
@@ -392,17 +392,11 @@ export function createCyberpunkLook({ scenePass }) {
       hazed.a,
     );
 
-    const chroma = edgeChromaticAberration(
+    const withChroma = chromaticAberration ? mix(
       graded,
-      uniforms.chromaticStrength,
-      uniforms.chromaticEdgeFalloff,
-      vec2(0.5, 0.5),
-    );
-    const withChroma = mix(
-      graded,
-      chroma,
+      edgeChromaticAberration(graded, uniforms.chromaticStrength, uniforms.chromaticEdgeFalloff, vec2(0.5, 0.5)),
       step(float(0.001), uniforms.chromaticStrength),
-    );
+    ) : graded;
 
     const vigDist = length(screenUV.sub(vec2(0.5, 0.5))).mul(1.6);
     const vigFactor = float(1).sub(

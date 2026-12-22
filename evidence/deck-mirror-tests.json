@@ -1,9 +1,9 @@
 {
   "checks": [
     "webgl mirror keeps vertical scene orientation",
-    "webgl complete Winamp unit replaces Alpine geometry, preserves skin aspect, handles transport/volume/source and restores Alpine",
+    "webgl standalone Winamp with default/custom skin, transport, absolute sliders, playlist selection and independent Alpine controls",
     "webgpu mirror keeps vertical scene orientation",
-    "webgpu complete Winamp unit replaces Alpine geometry, preserves skin aspect, handles transport/volume/source and restores Alpine"
+    "webgpu standalone Winamp with default/custom skin, transport, absolute sliders, playlist selection and independent Alpine controls"
   ],
   "errors": []
 }

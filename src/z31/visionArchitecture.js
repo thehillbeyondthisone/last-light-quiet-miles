@@ -115,8 +115,10 @@ export function createVisionArchitecture({road,settings,journey,profile={},facad
     const enabled=values.unfoldingCity!==false&&values.dmtSpatial!==false;
     const target=enabled?clamp(journey.uniforms.amount.value*clamp(values.unfoldingIntensity??.75,0,1.5),0,1.5):0;
     amount.value+=(target-amount.value)*(1-Math.exp(-dt/.45));
-    if(target===0&&amount.value<.0001)amount.value=0;
-    const audible=values.reactive!==false&&state.ignition!==false&&!state.muted&&clamp(levels.gate)>.01;
+    // Once the source clears (Z), retire the spatial sheets on that very
+    // frame. Normal returns already fade at the shared journey clock.
+    if(journey.uniforms.amount.value===0||(target===0&&amount.value<.0001))amount.value=0;
+    const audible=values.reactive!==false&&(state.ignition!==false||state.parked===true)&&!state.muted&&clamp(levels.gate)>.01;
     energy.value+=((audible?clamp(levels.energy):0)-energy.value)*(1-Math.exp(-dt/.3));
     pace+=(tempoMotionGain(levels,audible)-pace)*(1-Math.exp(-dt/2));
     reach.value=low?(profile.visionArchitectureLowDistance??95):(profile.visionArchitectureDistance??190);

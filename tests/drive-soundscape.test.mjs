@@ -60,6 +60,24 @@ test('the fixed sea layer uses a prefiltered loop instead of a live 420 Hz biqua
   assert.ok(!filters.some(node=>node.type==='lowpass'&&node.frequency.value===420));
 });
 
+test('the horn can be tapped twice and the harbor plays each answering note only once',()=>{
+  const ctx=audioContext(),scene=createDriveSoundscape(ctx,ctx.createGain());
+  scene.horn();
+  const count=ctx.nodes.length;
+  scene.horn();
+  assert.equal(ctx.nodes.length,count);
+  ctx.currentTime=.65;scene.horn();
+  assert.ok(ctx.nodes.length>count);
+  for(const id of ['a','a','a','b','b']){
+    ctx.currentTime+=.1;
+    scene.update({window:true,parked:true,ambientEvent:{kind:'reply',id,distance:162,pan:-.1}});
+  }
+  const d=scene.diagnostics();
+  assert.equal(d.events.ferryReplies,2);
+  assert.equal(d.events.exteriorEvents,2);
+  assert.equal(d.events.deckStops,0);
+});
+
 test('prefiltered sea audio stays bounded, periodic and low-frequency at desktop sample rates',()=>{
   for(const sampleRate of [8000,44100,48000,96000]){
     const length=sampleRate,channels=[new Float32Array(length),new Float32Array(length)];
@@ -105,4 +123,58 @@ test('audible wiper reversal follows the windshield clock even when audio starts
   s.wipers=0;ctx.currentTime+=1;sound.update(s);
   assert.equal(sound.diagnostics().wiperPhase,7.9);
   assert.equal(sound.diagnostics().events.wiperSwishes,1);
+});
+
+test('mapped shoreline blends the harbor bed even on a street with a local name',()=>{
+  const base={roadZone:'Kitanaka bridge',throttle:.1,engineLoad:.67};
+  const inland=driveSoundMix({...base,harborExposure:0}),shore=driveSoundMix({...base,harborExposure:1});
+  assert.equal(shore.load,.67);
+  assert.equal(inland.sea,0);
+  assert.equal(driveSoundMix({...base,harborExposure:.5}).sea,shore.sea*.5);
+  assert.ok(shore.ambience>inland.ambience);
+  assert.equal(driveSoundMix({...base,harborExposure:1,roadCovered:true}).sea,0);
+  assert.ok(driveSoundMix({...base,harborExposure:1,window:true}).sea>shore.sea);
+});
+
+test('bridge thumps schedule once per axle and preserve separation on the audio clock',()=>{
+  const ctx=audioContext(),sound=createDriveSoundscape(ctx,ctx.createGain()),started=[];
+  const makeSource=ctx.createBufferSource;
+  ctx.createBufferSource=()=>{
+    const source=makeSource();
+    source.start=t=>started.push({t,buffer:source.buffer});
+    return source;
+  };
+  const state={rain:false,speed:90,jointHits:[
+    {id:1,axle:'front',strength:.9,delay:.01},{id:2,axle:'rear',strength:.9,delay:.1028}
+  ]};
+  ctx.currentTime=1;
+  sound.update(state);sound.update(state);
+  assert.equal(sound.diagnostics().events.jointThumps,2);
+  assert.deepEqual(started.map(s=>s.t),[1.01,1.1028]);
+  assert.notEqual(started[0].buffer,started[1].buffer);
+  for(const {buffer} of started){
+    const samples=buffer.getChannelData(0);
+    assert.ok(samples.every(v=>Number.isFinite(v)&&Math.abs(v)<1));
+    assert.ok(samples.some(v=>Math.abs(v)>.25));
+    assert.ok(Math.abs(samples.at(-1))<.005);
+  }
+});
+
+test('opposing traffic swells, changes bearing and pitch, and fades off the exterior bus',()=>{
+  const ctx=audioContext(),sound=createDriveSoundscape(ctx,ctx.createGain());
+  const pass=(distance,front,pan,window=false,visibility=1)=>{
+    const s={speed:44,window,rain:false,bridgePass:{kind:'car',speed:42,distance,front,pan,visibility}};
+    ctx.currentTime+=.1;sound.update(s);
+    return sound.diagnostics().pass;
+  };
+  const far=pass(115,.95,.3),near=pass(30,0,1),behind=pass(115,-.95,.3);
+  assert.ok(far.level<near.level&&near.level>behind.level);
+  assert.ok(far.motorHz>near.motorHz&&near.motorHz>behind.motorHz);
+  assert.ok(near.pan>far.pan);
+  assert.ok(pass(30,0,1,true).level>near.level);
+  assert.equal(pass(30,0,1,false,.5).level,near.level/2);
+  assert.equal(pass(170,-1,0),null);
+  sound.update({rain:false});
+  assert.equal(sound.diagnostics().pass,null);
+  assert.ok(sound.diagnostics().musicBusIsolated);
 });

@@ -17,7 +17,10 @@ try{
   assert.equal(result.desktop.quest.optimized,true);
   assert.equal(result.desktop.post.active,false);
   assert.equal(result.desktop.atmosphere.useDedicatedPass,false);
-  assert.equal(result.desktop.atmosphere.dropCount,1200);
+  const {atmosphere,state}=result.desktop;
+  assert.equal(atmosphere.rain.capacity,1200);
+  assert.ok(state.weatherIntensity>0);
+  assert.equal(atmosphere.dropCount,Math.round(atmosphere.rain.capacity*state.weatherIntensity));
   assert.equal(result.desktop.windshield.beadCount,192);
   assert.equal(result.desktop.windshield.refractionPass,false);
   assert.deepEqual(result.desktop.milkdrop.resolution,[192,108]);

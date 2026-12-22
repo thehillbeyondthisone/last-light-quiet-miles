@@ -1,0 +1,15 @@
+{
+  "copy": "C:\\Users\\thisi\\OneDrive\\Documents\\repos\\threejs-conference-z31\\authoring\\Z31-300ZX-wheels-stance.blend",
+  "camera_transforms_unchanged": true,
+  "glass_panes": 8,
+  "new_parts": 56,
+  "closed_trim_panels_checked": 48,
+  "non_manifold_trim_edges": 0,
+  "wheel_positions_preserved": true,
+  "interior_A_trim_max_signed_glass_clearance_m": -0.02762,
+  "liner_offset_below_exterior_roof_m": 0.032,
+  "reference_basis": "RM es19-05 and es19-07. Aperture and trim widths estimated.",
+  "glass_preview": "Eevee thin glass Fresnel approximation",
+  "original_master_sha256": "131ea2107460496a9e75909613ce65bf75b09a98204d7107a70202f2b356aaf2",
+  "checkpoint": "backups/before-roof-fit/Z31-300ZX-wheels-stance.blend"
+}

@@ -1,6 +1,6 @@
 # NSANE (REDUX) / night drive
 
-Double-click **Play NSANE Night Drive.cmd**, then press **Start night drive**.
+Open **Launch Midnight Z31.cmd**, choose **NSANE (REDUX)**, and **Enter the night**, then press **Start night drive** in the cockpit.
 The button starts the car, cruise and the selected cassette together. The first
 authored song profile is dark and propulsive: an industrial departure leading
 onto the continuous Midnight Coast expressway, with the car and music carrying
@@ -8,8 +8,8 @@ the drive.
 
 The launcher opens [the local NSANE drive](http://127.0.0.1:5196/?drive=nsane).
 From a terminal, use `node launch.mjs --nsane`; add `--no-browser` to start the
-server without opening a window. Run `npm run build` first after source changes.
-The existing launchers retain their original scenes and behavior.
+server without opening a window. It rebuilds the current source before opening.
+All drive presets, Materials Lab and Quest connectors share the unified launcher.
 
 The route continues without an end-of-alley reset. Steering takes over route
 guidance while speed cruise remains engaged; pedals cancel speed cruise.
@@ -17,6 +17,14 @@ Switch Cruise off and on to resume guidance. **Space** parks, **P** pauses
 or resumes the tape, and **Tab** shows or hides the controls. The authored profile
 is selected by `?drive=nsane`; an explicit `scene` parameter still selects that
 scene.
+
+## End of side A
+
+Repeat starts off on this drive. At the natural end of the recording the deck clicks once and rewinds. The rain builds back up around the engine. Cruise follows the road until you take over. Only crossing the real finish counts as a completed lap. **P** starts the tape again, including when the engine is off. Switch repeat on at the stereo to loop the song instead.
+
+The expressway tunnel darkens the cabin and brings up the engine reflections. Light returns as the roof opens, wherever you are in the song. Follow the painted arrows at the fork and use **J** to choose the guided branch. **Space** parks. Use **I** to switch off a warm engine and listen for the metal cooling. The clock and stereo can stay lit on accessory power.
+
+For a quiet start choose **Listen at Bay Rest** on the title screen. **B** opens the glovebox, **X** opens After hours and **Z** clears its effects. [The cockpit guide](Z31_README.md#after-hours) covers the mixtape, listening slips and Last Ferry on 90.1 FM.
 
 ## Local cassette
 
@@ -63,8 +71,11 @@ this song’s direction** toggles the treatment for comparison. Loading a differ
 cassette releases this song's cue sheet. Tempo cruise remains a separate control;
 manual input always takes over.
 
-Verification: `npm test`, `npm run build`, then `npm run test:nsane` against the
-local server. The browser check covers real playback, media-clock continuity,
-chapter seeks, pause/resume, treatment restoration and replacement audio.
+Run `npm test` and `npm run build`, then use `npm run test:nsane` against the
+local server to check playback, chapter seeks, pause, treatment restoration and replacement audio.
+Use `npm run test:side-a` for a full real-time lap with no seek or position override.
+It checks the transport stop, the rain during the return, a completed lap,
+engine cooling and a parked restart. The desktop tests `test:after-hours:browser`,
+`test:after-hours:harbor` and `test:mixtape:browser` cover the other controls.
 Measurements are in `evidence/nsane-reference-analysis.json`; browser results
 are written to `evidence/nsane-drive-tests.json`.

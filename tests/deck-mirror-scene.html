@@ -4,17 +4,19 @@
 <script type="module">
 import * as THREE from 'three/webgpu';
 import {createAlpineDeck} from '../src/z31/alpineDeck.js';
+import {createWinampDeck} from '../src/z31/winampDeck.js';
 import {createRearView} from '../src/z31/rearView.js';
 import {createState,action} from '../src/z31/state.js';
-const renderer=new THREE.WebGPURenderer({forceWebGL:!new URLSearchParams(location.search).has('webgpu')});await renderer.init();renderer.setSize(825,348);renderer.toneMapping=THREE.NoToneMapping;document.body.append(renderer.domElement);
+const renderer=new THREE.WebGPURenderer({forceWebGL:!new URLSearchParams(location.search).has('webgpu')});await renderer.init();renderer.setSize(825,500);renderer.toneMapping=THREE.NoToneMapping;document.body.append(renderer.domElement);
 const scene=new THREE.Scene(),parent=new THREE.Group();scene.add(parent);scene.background=new THREE.Color(0x111111);scene.add(new THREE.HemisphereLight(0xffffff,0xffffff,2));
-const camera=new THREE.OrthographicCamera(-.105,.105,.105*348/825,-.105*348/825,.01,2);camera.position.set(0,-.06,.5);camera.lookAt(0,-.06,0);
-const targets=[],deck=createAlpineDeck({parent,targets,hitMaterial:new THREE.MeshBasicMaterial({visible:false})});deck.setVisible(true);
+const camera=new THREE.OrthographicCamera(-.135,.135,.135*500/825,-.135*500/825,.01,2);camera.position.set(0,-.080,.5);camera.lookAt(0,-.080,0);
+const targets=[],hitMaterial=new THREE.MeshBasicMaterial({visible:false}),alpine=createAlpineDeck({parent,targets,hitMaterial}),deck=createWinampDeck({parent,targets,hitMaterial});deck.setVisible(true);
+const defaultSkin=deck.diagnostics().skin;
 const canvas=document.createElement('canvas');canvas.width=275;canvas.height=116;const c=canvas.getContext('2d');
 c.fillStyle='#263646';c.fillRect(0,0,275,116);c.fillStyle='#f04c40';c.fillRect(0,0,275,14);c.fillStyle='#f4cd4f';c.fillRect(0,88,275,28);c.fillStyle='#12151d';c.fillRect(16,23,248,60);c.fillStyle='#e3efff';c.font='9px monospace';c.fillText('WINAMP — FULL HEAD UNIT',22,10);c.fillStyle='#111';c.fillText('|<    >    ||    []    >|    ^',20,106);
 const skin={name:'QA complete skin',images:{main:canvas},pledit:{normal:'#53eeaa'},viscolor:Array.from({length:24},(_,i)=>i<2?'#080a0c':'#41da89')};deck.setSkin(skin);
-const state=createState();Object.assign(state,{ignition:true,deckView:1});
-function draw(){deck.update(state,.1,2);renderer.setRenderTarget(null);renderer.render(scene,camera);}
+const state=createState();Object.assign(state,{ignition:true,deck:'winamp',tapeDuration:120});
+function draw(){alpine.update(state,.1,2);deck.update(state,.1,2);renderer.setRenderTarget(null);renderer.render(scene,camera);}
 for(let i=0;i<20;i++)draw();
 async function mirror(){
  const rearScene=new THREE.Scene(),car=new THREE.Group();rearScene.add(car);rearScene.background=new THREE.Color(0x000000);
@@ -30,5 +32,5 @@ async function mirror(){
  // GPU copy readback starts at the top; WebGL readPixels starts at the bottom.
  return{top:sample(webgpu?4:27),bottom:sample(webgpu?27:4),camera:rear.camera.quaternion.toArray()};
 }
-window.deckMirror={deck,targets,renderer,scene,camera,state,draw,mirror,THREE,action};
+window.deckMirror={deck,alpine,defaultSkin,targets,renderer,scene,camera,state,draw,mirror,THREE,action};
 </script>

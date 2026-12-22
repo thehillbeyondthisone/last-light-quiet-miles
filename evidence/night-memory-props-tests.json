@@ -1,0 +1,78 @@
+{
+  "checks": [
+    "standalone Draco load returns three independent tactile props, eight print slots and the working lid hinge",
+    "front and flipped-back artwork review captures exported",
+    "mobile/standalone print budgets halve both dimensions while artwork uses the actual canvas size"
+  ],
+  "errors": [],
+  "summary": {
+    "wallet": {
+      "bounds": {
+        "min": [
+          -0.0949999988079071,
+          0,
+          -0.06499999761581421
+        ],
+        "max": [
+          0.10450000315904617,
+          0.02825000137090683,
+          0.06400000303983688
+        ]
+      },
+      "faces": [
+        "cover",
+        "card",
+        "label",
+        "controls"
+      ]
+    },
+    "receipt": {
+      "bounds": {
+        "min": [
+          -0.035999998450279236,
+          0.00017499999376013875,
+          -0.07249999791383743
+        ],
+        "max": [
+          0.035999998450279236,
+          0.004699999932199717,
+          0.07249999791383743
+        ]
+      },
+      "faces": [
+        "front",
+        "back"
+      ]
+    },
+    "postcard": {
+      "bounds": {
+        "min": [
+          -0.07500000298023224,
+          0.00017499999376013875,
+          -0.05050000175833702
+        ],
+        "max": [
+          0.07500000298023224,
+          0.001500000013038516,
+          0.05050000175833702
+        ]
+      },
+      "faces": [
+        "front",
+        "back"
+      ]
+    }
+  },
+  "prints": [
+    "walletCover",
+    "walletCard",
+    "cassetteLabel",
+    "walletControls",
+    "receiptFront",
+    "receiptBack",
+    "postcardFront",
+    "postcardBack"
+  ],
+  "openAngle": -2.6179938779914944,
+  "backend": "WebGPU"
+}

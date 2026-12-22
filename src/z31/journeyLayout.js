@@ -35,6 +35,10 @@ function spline(controls,startDirection,endDirection,spacing=3){
   return samples;
 }
 
+export function bayListeningPose(bay){
+  return {x:bay.x+bay.width*.25,y:bay.y,z:bay.z-bay.length*.095,heading:-Math.PI/2};
+}
+
 export function createJourneyLayout(){
   const north={x:0,z:-1},mergeLength=Math.hypot(170,80),merge={x:170/mergeLength,z:80/mergeLength};
   const definitions=[
@@ -78,34 +82,57 @@ export function createJourneyLayout(){
 // Spatial buckets hold short road intervals, not a dense kilometre-wide bitmap.
 // Height continuity disambiguates the elevated deck from streets beneath it.
 export function createJourneyMap(layout=createJourneyLayout()){
-  const cellSize=32,buckets=new Map(),intervals=[];let surfaceHint=null;
+  const cellSize=32,buckets=new Map();
+  let intervalCount=0,surfaceHint=null;
   const key=(i,j)=>`${i},${j}`;
   for(const segment of layout.segments)for(let i=0;i<segment.samples.length-1;i++){
-    const a=segment.samples[i],b=segment.samples[i+1],index=intervals.length,pad=segment.width/2+4;
-    intervals.push({a,b,segment});
+    const a=segment.samples[i],b=segment.samples[i+1],pad=segment.width/2+4;
+    const dx=b.x-a.x,dz=b.z-a.z,square=dx*dx+dz*dz;
+    const interval={a,b,segment,dx,dz,denominator:Math.max(1e-9,square),
+      heading:Math.atan2(-dx,-dz),pitch:Math.atan2(b.y-a.y,Math.sqrt(square))};
+    intervalCount++;
     for(let x=Math.floor((Math.min(a.x,b.x)-pad)/cellSize);x<=Math.floor((Math.max(a.x,b.x)+pad)/cellSize);x++)
       for(let z=Math.floor((Math.min(a.z,b.z)-pad)/cellSize);z<=Math.floor((Math.max(a.z,b.z)+pad)/cellSize);z++){
-        const id=key(x,z);if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(index);
+        const id=key(x,z);if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(interval);
       }
   }
+  // The footprint and cruise forecast probe the same cell many times. Cache
+  // only its candidate set; each probe still uses its own position and height.
+  const nearby=new Set();
+  let cellX,cellZ;
   function candidates(x,z){
-    const found=new Set(),i=Math.floor(x/cellSize),j=Math.floor(z/cellSize);
-    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const id of buckets.get(key(i+dx,j+dz))||[])found.add(id);
-    return found;
+    const i=Math.floor(x/cellSize),j=Math.floor(z/cellSize);
+    if(i===cellX&&j===cellZ)return nearby;
+    cellX=i;cellZ=j;nearby.clear();
+    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+      const bucket=buckets.get(key(i+dx,j+dz));
+      if(bucket)for(const interval of bucket)nearby.add(interval);
+    }
+    return nearby;
   }
-  function nearest(x,z,hint=surfaceHint){
+  // Private scratch for synchronous queries. Public road samples are snapshots.
+  const hit={t:0,y:0,lateralDistance:0};
+  function closestInterval(x,z,hint){
+    const expected=hint?.y??hint?.height,hasHeight=Number.isFinite(expected);
     let best=null,bestCost=Infinity;
-    for(const id of candidates(x,z)){
-      const {a,b,segment}=intervals[id],dx=b.x-a.x,dz=b.z-a.z,square=dx*dx+dz*dz;
-      const t=clamp(((x-a.x)*dx+(z-a.z)*dz)/Math.max(1e-9,square),0,1),px=mix(a.x,b.x,t),pz=mix(a.z,b.z,t),y=mix(a.y,b.y,t),d=Math.hypot(x-px,z-pz);
+    for(const interval of candidates(x,z)){
+      const {a,b,segment,dx,dz,denominator}=interval;
+      const t=clamp(((x-a.x)*dx+(z-a.z)*dz)/denominator,0,1);
+      const y=mix(a.y,b.y,t),d=Math.hypot(x-mix(a.x,b.x,t),z-mix(a.z,b.z,t));
       // A deck is followed by height even when an unrelated street is closer in X/Z.
-      const expected=hint?.y??hint?.height,vertical=Number.isFinite(expected)?Math.abs(y-expected):0;
+      const vertical=hasHeight?Math.abs(y-expected):0;
       const cost=d*d+vertical*vertical*9+(hint?.segmentId&&hint.segmentId!==segment.id&&vertical>2?36:0);
-      if(cost>=bestCost)continue;bestCost=cost;
-      const representative=t<.5?a:b;
-      best={...representative,x:px,y,height:y,z:pz,width:segment.width,distance:mix(a.distance,b.distance,t),heading:Math.atan2(-dx,-dz),pitch:Math.atan2(b.y-a.y,Math.sqrt(square)),segmentId:segment.id,lateralDistance:d};
+      if(cost>=bestCost)continue;
+      best=interval;bestCost=cost;hit.t=t;hit.y=y;hit.lateralDistance=d;
     }
     return best;
+  }
+  function nearest(x,z,hint=surfaceHint){
+    const interval=closestInterval(x,z,hint);
+    if(!interval)return null;
+    const {a,b,segment,heading,pitch}=interval,{t,y,lateralDistance}=hit;
+    return {...(t<.5?a:b),x:mix(a.x,b.x,t),y,height:y,z:mix(a.z,b.z,t),width:segment.width,
+      distance:mix(a.distance,b.distance,t),heading,pitch,segmentId:segment.id,lateralDistance};
   }
   function bayAt(x,z){return layout.parkingBays.find(b=>Math.abs(x-b.x)<=b.width/2&&Math.abs(z-b.z)<=b.length/2);}
   // These footprints match the authored kiosk and two benches. They remain solid
@@ -121,8 +148,8 @@ export function createJourneyMap(layout=createJourneyLayout()){
   }
   function isDrivable(x,z,hint=surfaceHint){
     if(bayObstacles.some(b=>Math.abs(x-b.x)<=b.halfX&&Math.abs(z-b.z)<=b.halfZ))return false;
-    const p=nearest(x,z,hint);
-    if(p&&p.lateralDistance<=p.width/2&&(!hint||!Number.isFinite(hint.y??hint.height)||Math.abs(p.y-(hint.y??hint.height))<2.5))return true;
+    const interval=closestInterval(x,z,hint);
+    if(interval&&hit.lateralDistance<=interval.segment.width/2&&(!hint||!Number.isFinite(hint.y??hint.height)||Math.abs(hit.y-(hint.y??hint.height))<2.5))return true;
     const bay=bayAt(x,z);return !!bay&&(!hint||Math.abs((hint.y??hint.height??0)-bay.y)<2.5);
   }
   function footprintFree(x,z,heading,{front=2.6,rear=1.9,halfWidth=.85}={}){
@@ -141,6 +168,6 @@ export function createJourneyMap(layout=createJourneyLayout()){
       .every(([lx,lz])=>isDrivable(x+lx*c+lz*s,z-lx*s+lz*c));
   }
   return {layout,sample,nearest,isDrivable,footprintFree,setHint:value=>{surfaceHint=value;},get hint(){return surfaceHint;},
-    counts:()=>({segments:layout.segments.length,intervals:intervals.length,spatialBuckets:buckets.size,parkingBays:layout.parkingBays.length}),
+    counts:()=>({segments:layout.segments.length,intervals:intervalCount,spatialBuckets:buckets.size,parkingBays:layout.parkingBays.length}),
     diagnostics:()=>({continuous:true,elevated:true,cityMeters:layout.routes.city.length,highwayMeters:layout.routes.highway.length,...{segments:layout.segments.length,spatialBuckets:buckets.size}})};
 }

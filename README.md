@@ -27,6 +27,8 @@ This README is a **knowledge base** for human developers. Headings are stable an
 
 **Requirements:** a browser with **WebGPU** support and Node.js for local development.
 
+For the local Z31 experience, double-click **[Launch Midnight Z31.cmd](Launch%20Midnight%20Z31.cmd)** or run `npm start`. The launcher builds the current source, starts the local asset/audio server, and opens the styled drive selector at `http://127.0.0.1:5196/launcher.html`. Choose NSANE, Midnight Coast, East Port, Original Alley or Yokohama Waterfront. Materials Lab and both Quest USB connectors live in the garage below. See [Z31_README.md](Z31_README.md#unified-local-launcher) for direct launch flags and local tools.
+
 ```bash
 npm install
 npm run dev      # Vite dev server (HTTPS via @vitejs/plugin-basic-ssl — WebGPU needs a secure context)

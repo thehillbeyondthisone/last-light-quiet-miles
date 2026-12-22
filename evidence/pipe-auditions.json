@@ -1,0 +1,255 @@
+{
+  "results": [
+    {
+      "door": 1.85,
+      "hand": "pipe",
+      "left": null,
+      "vrHands": [
+        null,
+        null
+      ],
+      "modes": {
+        "map": "tray",
+        "manual": "tray",
+        "eightball": "tray",
+        "lighter": "tray",
+        "pipe": "hand",
+        "freshener": "tray"
+      },
+      "mapOpen": 0,
+      "manualOpen": 0,
+      "spread": 0,
+      "lighterLit": false,
+      "pipeLit": false,
+      "pipeAsset": "ready",
+      "pipeAssetError": null,
+      "pipeModel": "glass",
+      "pipeRequested": "glass",
+      "answer": "",
+      "pipeBounds": {
+        "min": [
+          -0.026000000536441803,
+          1.862645149230957e-9,
+          -0.017890622839331627
+        ],
+        "max": [
+          0.12399999052286148,
+          0.034430842846632004,
+          0.017890622839331627
+        ]
+      },
+      "pipeBowl": [
+        -0.0081094,
+        0.03435,
+        0
+      ],
+      "pipeMouth": [
+        0.1236798,
+        0.0178906,
+        0
+      ],
+      "collisionHeightIgnore": true
+    },
+    {
+      "door": 1.85,
+      "hand": "pipe",
+      "left": null,
+      "vrHands": [
+        null,
+        null
+      ],
+      "modes": {
+        "map": "tray",
+        "manual": "tray",
+        "eightball": "tray",
+        "lighter": "tray",
+        "pipe": "hand",
+        "freshener": "tray"
+      },
+      "mapOpen": 0,
+      "manualOpen": 0,
+      "spread": 0,
+      "lighterLit": false,
+      "pipeLit": false,
+      "pipeAsset": "ready",
+      "pipeAssetError": null,
+      "pipeModel": "historic",
+      "pipeRequested": "historic",
+      "answer": "",
+      "pipeBowl": [
+        0.0010558875336113798,
+        0.07143902550091003,
+        -0.0175719446624016
+      ],
+      "pipeMouth": [
+        0.121631031151341,
+        0.03906075596455305,
+        0.025937218465659936
+      ],
+      "pipeBounds": {
+        "min": [
+          -0.026000000000000023,
+          0,
+          -0.03235861055314172
+        ],
+        "max": [
+          0.124,
+          0.07343902550091003,
+          0.03235861055314174
+        ]
+      },
+      "collisionHeightIgnore": true
+    },
+    {
+      "door": 1.85,
+      "hand": "pipe",
+      "left": null,
+      "vrHands": [
+        null,
+        null
+      ],
+      "modes": {
+        "map": "tray",
+        "manual": "tray",
+        "eightball": "tray",
+        "lighter": "tray",
+        "pipe": "hand",
+        "freshener": "tray"
+      },
+      "mapOpen": 0,
+      "manualOpen": 0,
+      "spread": 0,
+      "lighterLit": false,
+      "pipeLit": false,
+      "pipeAsset": "ready",
+      "pipeAssetError": null,
+      "pipeModel": "capped",
+      "pipeRequested": "capped",
+      "answer": "",
+      "pipeBounds": {
+        "min": [
+          -0.026000000536441803,
+          -9.313225746154785e-10,
+          -0.016499130055308342
+        ],
+        "max": [
+          0.12399999797344208,
+          0.04262958839535713,
+          0.016499130055308342
+        ]
+      },
+      "pipeBowl": [
+        -0.0096626,
+        0.0244335,
+        -0.000012
+      ],
+      "pipeMouth": [
+        0.1232985,
+        0.0386903,
+        0.0000432
+      ],
+      "collisionHeightIgnore": true
+    },
+    {
+      "door": 1.85,
+      "hand": "pipe",
+      "left": null,
+      "vrHands": [
+        null,
+        null
+      ],
+      "modes": {
+        "map": "tray",
+        "manual": "tray",
+        "eightball": "tray",
+        "lighter": "tray",
+        "pipe": "hand",
+        "freshener": "tray"
+      },
+      "mapOpen": 0,
+      "manualOpen": 0,
+      "spread": 0,
+      "lighterLit": false,
+      "pipeLit": false,
+      "pipeAsset": "ready",
+      "pipeAssetError": null,
+      "pipeModel": "painted",
+      "pipeRequested": "painted",
+      "answer": "",
+      "pipeBounds": {
+        "min": [
+          -0.026000000536441803,
+          -9.313225746154785e-10,
+          -0.016499130055308342
+        ],
+        "max": [
+          0.12399999797344208,
+          0.04262958839535713,
+          0.016499130055308342
+        ]
+      },
+      "pipeBowl": [
+        -0.0096626,
+        0.0244335,
+        -0.000012
+      ],
+      "pipeMouth": [
+        0.1232985,
+        0.0386903,
+        0.0000432
+      ],
+      "collisionHeightIgnore": true
+    },
+    {
+      "door": 1.85,
+      "hand": "pipe",
+      "left": null,
+      "vrHands": [
+        null,
+        null
+      ],
+      "modes": {
+        "map": "tray",
+        "manual": "tray",
+        "eightball": "tray",
+        "lighter": "tray",
+        "pipe": "hand",
+        "freshener": "tray"
+      },
+      "mapOpen": 0,
+      "manualOpen": 0,
+      "spread": 0,
+      "lighterLit": false,
+      "pipeLit": false,
+      "pipeAsset": "ready",
+      "pipeAssetError": null,
+      "pipeModel": "painted-1",
+      "pipeRequested": "painted-1",
+      "answer": "",
+      "pipeBounds": {
+        "min": [
+          -0.026000000536441803,
+          -9.313225746154785e-10,
+          -0.016499130055308342
+        ],
+        "max": [
+          0.12399999797344208,
+          0.04262958839535713,
+          0.016499130055308342
+        ]
+      },
+      "pipeBowl": [
+        -0.0096626,
+        0.0244335,
+        -0.000012
+      ],
+      "pipeMouth": [
+        0.1232985,
+        0.0386903,
+        0.0000432
+      ],
+      "collisionHeightIgnore": true
+    }
+  ],
+  "errors": []
+}

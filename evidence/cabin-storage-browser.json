@@ -1,0 +1,126 @@
+{
+  "checks": [
+    "master: physical road map and current-night manual open; map has a remembered door-pocket home",
+    "master: lighter/pipe pairing survives; one-item armrest capacity rejects overlap without losing held items",
+    "master: closed-glovebox physical pickup returns to pocket and follows the moving door",
+    "master: real XR grab/release API places paper in the nearby authored pocket",
+    "master: external relocation resets the paper trail instead of drawing a false connecting road",
+    "master: real engine-off music animates MilkDrop, and pausing it stops visual feedback",
+    "master: reload restores actual prop homes without restoring hands, flames or a lit pipe",
+    "original: physical road map and current-night manual open; map has a remembered door-pocket home",
+    "original: lighter/pipe pairing survives; one-item armrest capacity rejects overlap without losing held items",
+    "original: closed-glovebox physical pickup returns to pocket and follows the moving door",
+    "original: real XR grab/release API places paper in the nearby authored pocket",
+    "original: external relocation resets the paper trail instead of drawing a false connecting road",
+    "original: real engine-off music animates MilkDrop, and pausing it stops visual feedback",
+    "original: reload restores actual prop homes without restoring hands, flames or a lit pipe"
+  ],
+  "cars": {
+    "master": {
+      "storage": {
+        "version": 1,
+        "homes": {
+          "map": "door-pocket",
+          "manual": "glovebox",
+          "eightball": "glovebox",
+          "lighter": "armrest",
+          "pipe": "glovebox",
+          "freshener": "glovebox"
+        },
+        "held": [],
+        "spots": {
+          "glovebox": {
+            "label": "Glovebox",
+            "capacity": 6,
+            "items": [
+              "manual",
+              "eightball",
+              "pipe",
+              "freshener"
+            ]
+          },
+          "door-pocket": {
+            "label": "Passenger map pocket",
+            "capacity": 2,
+            "items": [
+              "map"
+            ]
+          },
+          "armrest": {
+            "label": "Console armrest",
+            "capacity": 1,
+            "items": [
+              "lighter"
+            ]
+          },
+          "mirror": {
+            "label": "Rear-view mirror",
+            "capacity": 1,
+            "items": []
+          }
+        }
+      },
+      "xr": {
+        "grabbed": true,
+        "held": true,
+        "home": "door-pocket",
+        "mode": "stored"
+      }
+    },
+    "original": {
+      "storage": {
+        "version": 1,
+        "homes": {
+          "map": "door-pocket",
+          "manual": "glovebox",
+          "eightball": "glovebox",
+          "lighter": "armrest",
+          "pipe": "glovebox",
+          "freshener": "glovebox"
+        },
+        "held": [],
+        "spots": {
+          "glovebox": {
+            "label": "Glovebox",
+            "capacity": 6,
+            "items": [
+              "manual",
+              "eightball",
+              "pipe",
+              "freshener"
+            ]
+          },
+          "door-pocket": {
+            "label": "Passenger map pocket",
+            "capacity": 2,
+            "items": [
+              "map"
+            ]
+          },
+          "armrest": {
+            "label": "Console armrest",
+            "capacity": 1,
+            "items": [
+              "lighter"
+            ]
+          },
+          "mirror": {
+            "label": "Rear-view mirror",
+            "capacity": 1,
+            "items": []
+          }
+        }
+      },
+      "xr": {
+        "grabbed": true,
+        "held": true,
+        "home": "door-pocket",
+        "mode": "stored"
+      }
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "XR storage release uses the kit’s real public hand API; headset comfort is not measured."
+  ]
+}

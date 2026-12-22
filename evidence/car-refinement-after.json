@@ -1,0 +1,375 @@
+{
+  "phase": "after",
+  "checks": [
+    "Live instruments use the exported lens outline and authored UVs",
+    "All eleven authored hinges/knobs move and restore without losing their click zones",
+    "The moving window toggle remains clickable from the seated camera"
+  ],
+  "errors": [],
+  "requests": [],
+  "cockpit": {
+    "revision": "master-prebake-1",
+    "master": true,
+    "controlTargets": 122,
+    "wiredControls": [
+      "CLUSTER_pod_left_cap_0",
+      "CLUSTER_pod_left_cap_1",
+      "CLUSTER_pod_left_cap_2",
+      "CLUSTER_pod_right_cap_0",
+      "CLUSTER_pod_right_cap_1",
+      "CLUSTER_pod_right_cap_2",
+      "CONSOLE_brake_grip",
+      "CONSOLE_shift_letter_1",
+      "CONSOLE_shift_letter_2",
+      "CONSOLE_shift_letter_D",
+      "CONSOLE_shift_letter_N",
+      "CONSOLE_shift_letter_P",
+      "CONSOLE_shift_letter_R",
+      "CONSOLE_shifter_handle",
+      "CONSOLE_knob_A",
+      "CONSOLE_knob_B",
+      "CONSOLE_rocker_0",
+      "CONSOLE_rocker_1",
+      "CONSOLE_rocker_2",
+      "SHELL_stalk_turn",
+      "DASH_knob_tune",
+      "CONSOLE_toggle_0",
+      "CONSOLE_toggle_1",
+      "DASH_cassette_eject",
+      "DASH_cassette_slot",
+      "DASH_climate_key_0",
+      "DASH_climate_key_1",
+      "DASH_climate_key_2",
+      "DASH_climate_key_3",
+      "DASH_climate_key_4",
+      "DASH_climate_mode_key_0",
+      "DASH_climate_mode_key_1",
+      "DASH_clock_button_reset",
+      "DASH_clock_button_select",
+      "DASH_fan_key_0",
+      "DASH_fan_key_1",
+      "DASH_fan_key_2",
+      "DASH_fan_key_3",
+      "DASH_ignition_lock",
+      "DASH_knob_volume",
+      "DASH_lever",
+      "DASH_radio_key_0",
+      "DASH_radio_key_1",
+      "DASH_radio_key_2",
+      "DASH_radio_preset_0",
+      "DASH_radio_preset_1",
+      "DASH_radio_preset_2",
+      "DASH_radio_preset_3",
+      "DASH_radio_preset_4",
+      "DASH_tone_key_0",
+      "DASH_tone_key_1",
+      "DASH_tone_key_2",
+      "DASH_tone_key_3",
+      "DASH_tone_key_4",
+      "DASH_tone_key_5",
+      "SHELL_mirror_housing",
+      "SHELL_stalk_wiper",
+      "WHEEL_pad",
+      "WHEEL_sw_accel_0",
+      "WHEEL_sw_fmam_scan_0",
+      "WHEEL_sw_fmam_scan_1",
+      "WHEEL_sw_resume_0",
+      "WHEEL_sw_set_0",
+      "WHEEL_sw_sw_play_0",
+      "WHEEL_sw_sw_play_1",
+      "WHEEL_sw_volume_0",
+      "DOOR_driver_handle_lever",
+      "DOOR_driver_switch_0",
+      "DOOR_driver_switch_1",
+      "DOOR_passenger_handle_lever",
+      "DOOR_passenger_switch_0",
+      "DOOR_passenger_switch_1"
+    ],
+    "unwiredControls": [],
+    "materials": {
+      "mappedMeshes": 0,
+      "glassPanes": 8,
+      "authoredMaterials": 517,
+      "textureSharing": {
+        "slots": 1915,
+        "textures": 24
+      },
+      "seatCreases": {
+        "materials": 1,
+        "meshes": 10,
+        "depth": 0.0035,
+        "size": 512
+      },
+      "textureScale": {
+        "scaled": 0,
+        "scale": 1
+      }
+    },
+    "batching": {
+      "removedMeshes": 586,
+      "staticBatches": 123
+    },
+    "motion": {
+      "doors": {
+        "doorL": 0,
+        "doorR": 0
+      },
+      "windows": {
+        "windowDriver": 0,
+        "window": 0
+      },
+      "tops": {
+        "ttopL": true,
+        "ttopR": true
+      },
+      "headlampAngle": 0.45,
+      "outerDoorSkins": 2
+    },
+    "controlMotion": {
+      "CONTROL_bodysonic_A": 0,
+      "CONTROL_bodysonic_B": 0,
+      "CONTROL_console_rocker_0": -0.12,
+      "CONTROL_console_rocker_1": -0.12,
+      "CONTROL_console_rocker_2": 0.11999999999989368,
+      "CONTROL_lighting_stalk": -0.08,
+      "CONTROL_radio_tuning": -0.7040000000000006,
+      "CONTROL_window_toggle_0": -0.16,
+      "CONTROL_window_toggle_1": -0.16,
+      "CONTROL_driver_door_handle": 0,
+      "CONTROL_passenger_door_handle": 0
+    },
+    "displays": {
+      "livePanels": [
+        "DASH_climate_window_set",
+        "DASH_climate_window_ambient",
+        "DASH_clock_display",
+        "DASH_radio_dial_window"
+      ],
+      "readouts": {
+        "DASH_climate_window_set": "75°",
+        "DASH_climate_window_ambient": "57°",
+        "DASH_clock_display": "11:48",
+        "DASH_radio_dial_window": "PAUS"
+      },
+      "updateHz": 10
+    },
+    "gloveboxOpeningTriangles": 20,
+    "capabilities": {
+      "windshield": true,
+      "mirror": true,
+      "glovebox": true,
+      "headUnits": true,
+      "windows": true,
+      "tTops": true,
+      "doors": true
+    },
+    "factoryMeasured": false
+  },
+  "display": {
+    "vertices": 6,
+    "uv": true,
+    "interactive": true,
+    "map": true,
+    "source": "Fitted to CLUSTER_cover traced from rm-es19-13; normalized UV0 for live canvas, not a measured factory display layout",
+    "parent": "CLUSTER_pivot"
+  },
+  "poses": {
+    "rest": {
+      "CONTROL_bodysonic_A": -0.9499913268224772,
+      "CONTROL_bodysonic_B": -0.9499913268224772,
+      "CONTROL_console_rocker_0": -0.12,
+      "CONTROL_console_rocker_1": -0.12,
+      "CONTROL_console_rocker_2": -0.11999780888146792,
+      "CONTROL_lighting_stalk": -7.303728440235865e-7,
+      "CONTROL_radio_tuning": -2.1999863420278167,
+      "CONTROL_window_toggle_0": -0.16,
+      "CONTROL_window_toggle_1": -0.16,
+      "CONTROL_driver_door_handle": 0,
+      "CONTROL_passenger_door_handle": 0
+    },
+    "moved": {
+      "CONTROL_bodysonic_A": 0.9499857000915551,
+      "CONTROL_bodysonic_B": 0.9499857000915551,
+      "CONTROL_console_rocker_0": 0.11999819368917239,
+      "CONTROL_console_rocker_1": 0.11999819368917239,
+      "CONTROL_console_rocker_2": 0.11999819370237838,
+      "CONTROL_lighting_stalk": -0.1599987957971836,
+      "CONTROL_radio_tuning": 2.1999668843838114,
+      "CONTROL_window_toggle_0": 0.1599975915855632,
+      "CONTROL_window_toggle_1": 0.1599975915855632,
+      "CONTROL_driver_door_handle": -0.2199983442150747,
+      "CONTROL_passenger_door_handle": 0.2199983442150747
+    },
+    "closed": {
+      "CONTROL_bodysonic_A": -0.9499865780805672,
+      "CONTROL_bodysonic_B": -0.9499865780805672,
+      "CONTROL_console_rocker_0": -0.11999830459965063,
+      "CONTROL_console_rocker_1": -0.11999830459965063,
+      "CONTROL_console_rocker_2": -0.11999830459965058,
+      "CONTROL_lighting_stalk": -0.0000011302668995975594,
+      "CONTROL_radio_tuning": -2.1999689176602613,
+      "CONTROL_window_toggle_0": -0.15999773946620086,
+      "CONTROL_window_toggle_1": -0.15999773946620086,
+      "CONTROL_driver_door_handle": -0.000001554116986912404,
+      "CONTROL_passenger_door_handle": 0.000001554116986912404
+    }
+  },
+  "final": {
+    "revision": "master-prebake-1",
+    "master": true,
+    "controlTargets": 122,
+    "wiredControls": [
+      "CLUSTER_pod_left_cap_0",
+      "CLUSTER_pod_left_cap_1",
+      "CLUSTER_pod_left_cap_2",
+      "CLUSTER_pod_right_cap_0",
+      "CLUSTER_pod_right_cap_1",
+      "CLUSTER_pod_right_cap_2",
+      "CONSOLE_brake_grip",
+      "CONSOLE_shift_letter_1",
+      "CONSOLE_shift_letter_2",
+      "CONSOLE_shift_letter_D",
+      "CONSOLE_shift_letter_N",
+      "CONSOLE_shift_letter_P",
+      "CONSOLE_shift_letter_R",
+      "CONSOLE_shifter_handle",
+      "CONSOLE_knob_A",
+      "CONSOLE_knob_B",
+      "CONSOLE_rocker_0",
+      "CONSOLE_rocker_1",
+      "CONSOLE_rocker_2",
+      "SHELL_stalk_turn",
+      "DASH_knob_tune",
+      "CONSOLE_toggle_0",
+      "CONSOLE_toggle_1",
+      "DASH_cassette_eject",
+      "DASH_cassette_slot",
+      "DASH_climate_key_0",
+      "DASH_climate_key_1",
+      "DASH_climate_key_2",
+      "DASH_climate_key_3",
+      "DASH_climate_key_4",
+      "DASH_climate_mode_key_0",
+      "DASH_climate_mode_key_1",
+      "DASH_clock_button_reset",
+      "DASH_clock_button_select",
+      "DASH_fan_key_0",
+      "DASH_fan_key_1",
+      "DASH_fan_key_2",
+      "DASH_fan_key_3",
+      "DASH_ignition_lock",
+      "DASH_knob_volume",
+      "DASH_lever",
+      "DASH_radio_key_0",
+      "DASH_radio_key_1",
+      "DASH_radio_key_2",
+      "DASH_radio_preset_0",
+      "DASH_radio_preset_1",
+      "DASH_radio_preset_2",
+      "DASH_radio_preset_3",
+      "DASH_radio_preset_4",
+      "DASH_tone_key_0",
+      "DASH_tone_key_1",
+      "DASH_tone_key_2",
+      "DASH_tone_key_3",
+      "DASH_tone_key_4",
+      "DASH_tone_key_5",
+      "SHELL_mirror_housing",
+      "SHELL_stalk_wiper",
+      "WHEEL_pad",
+      "WHEEL_sw_accel_0",
+      "WHEEL_sw_fmam_scan_0",
+      "WHEEL_sw_fmam_scan_1",
+      "WHEEL_sw_resume_0",
+      "WHEEL_sw_set_0",
+      "WHEEL_sw_sw_play_0",
+      "WHEEL_sw_sw_play_1",
+      "WHEEL_sw_volume_0",
+      "DOOR_driver_handle_lever",
+      "DOOR_driver_switch_0",
+      "DOOR_driver_switch_1",
+      "DOOR_passenger_handle_lever",
+      "DOOR_passenger_switch_0",
+      "DOOR_passenger_switch_1"
+    ],
+    "unwiredControls": [],
+    "materials": {
+      "mappedMeshes": 0,
+      "glassPanes": 8,
+      "authoredMaterials": 517,
+      "textureSharing": {
+        "slots": 1915,
+        "textures": 24
+      },
+      "seatCreases": {
+        "materials": 1,
+        "meshes": 10,
+        "depth": 0.0035,
+        "size": 512
+      },
+      "textureScale": {
+        "scaled": 0,
+        "scale": 1
+      }
+    },
+    "batching": {
+      "removedMeshes": 586,
+      "staticBatches": 123
+    },
+    "motion": {
+      "doors": {
+        "doorL": -0.0006843632676589065,
+        "doorR": 0.0006843632676589065
+      },
+      "windows": {
+        "windowDriver": 0.10807976182932078,
+        "window": 0.0002593376593233998
+      },
+      "tops": {
+        "ttopL": true,
+        "ttopR": true
+      },
+      "headlampAngle": 0.000014154389727780459,
+      "outerDoorSkins": 2
+    },
+    "controlMotion": {
+      "CONTROL_bodysonic_A": -0.949999989438445,
+      "CONTROL_bodysonic_B": -0.949999989438445,
+      "CONTROL_console_rocker_0": -0.11999999866590884,
+      "CONTROL_console_rocker_1": -0.11999999866590884,
+      "CONTROL_console_rocker_2": -0.11999999866590884,
+      "CONTROL_lighting_stalk": -8.893941035249423e-10,
+      "CONTROL_radio_tuning": -2.199999975541662,
+      "CONTROL_window_toggle_0": 0.036976662299742835,
+      "CONTROL_window_toggle_1": -0.15999999822121178,
+      "CONTROL_driver_door_handle": -1.222916892319853e-9,
+      "CONTROL_passenger_door_handle": 1.222916892319853e-9
+    },
+    "displays": {
+      "livePanels": [
+        "DASH_climate_window_set",
+        "DASH_climate_window_ambient",
+        "DASH_clock_display",
+        "DASH_radio_dial_window"
+      ],
+      "readouts": {
+        "DASH_climate_window_set": "75°",
+        "DASH_climate_window_ambient": "57°",
+        "DASH_clock_display": "11:48",
+        "DASH_radio_dial_window": "PAUS"
+      },
+      "updateHz": 10
+    },
+    "gloveboxOpeningTriangles": 20,
+    "capabilities": {
+      "windshield": true,
+      "mirror": true,
+      "glovebox": true,
+      "headUnits": true,
+      "windows": true,
+      "tTops": true,
+      "doors": true
+    },
+    "factoryMeasured": false
+  }
+}

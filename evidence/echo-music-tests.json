@@ -11,7 +11,7 @@
   "music": {
     "echo": {
       "enabled": true,
-      "time": 2.033200000000004,
+      "time": 3.350000000000001,
       "leadSeconds": 1.2,
       "waveSpeed": 72,
       "persistence": 1,
@@ -22,7 +22,7 @@
       "totalPhrases": 1,
       "capacity": 3,
       "source": "music · spectrum, energy and onsets",
-      "musicEnergy": 0.10549871296874673,
+      "musicEnergy": 0.15528231451419344,
       "materialCount": 25,
       "extraDrawCalls": 0,
       "extraRenderTargets": 0,
@@ -45,19 +45,51 @@
       "cueOrigin": "car at emission",
       "sphericalWave": true,
       "dmtAmount": 0,
-      "dmtFineDetail": false
+      "dmtFineDetail": false,
+      "dmtJourney": {
+        "stage": "idle",
+        "progress": 0,
+        "elapsed": 0,
+        "cycles": 0,
+        "duration": 90,
+        "evolution": "journey",
+        "session": false,
+        "remaining": 0,
+        "senses": {
+          "clock": 0,
+          "amount": 0,
+          "breath": 0.5,
+          "pressure": 0,
+          "openness": 0,
+          "resonance": 0
+        },
+        "active": false,
+        "amount": 0,
+        "clock": 0,
+        "morph": 0,
+        "fold": 0,
+        "detail": 0,
+        "finish": 0
+      },
+      "dmtSurfaceRelief": false,
+      "dmtReliefDistance": 65
     },
     "packets": [
-      0.20116517407342543,
+      0.21188093284611764,
       0,
       0
     ],
     "audio": {
       "context": "running",
+      "recovery": {
+        "attempts": 0,
+        "pending": false,
+        "error": null
+      },
       "source": "local file",
       "title": "NSANE (REDUX)",
       "mediaPaused": false,
-      "mediaTime": 1.298667,
+      "mediaTime": 1.949333,
       "mediaDuration": 237.816,
       "volume": 0.27,
       "routedThroughHeadUnit": true,
@@ -68,14 +100,28 @@
       "pending": false,
       "soundscape": {
         "synthesized": true,
+        "recordedEngine": {
+          "status": "ready",
+          "error": null,
+          "starts": 0,
+          "skippedLateStarts": 1,
+          "starting": false,
+          "loops": 2,
+          "source": "Nissan 300ZX Z32 / Bruh DoIt / CC BY 3.0",
+          "idle": 0.16,
+          "acceleration": 0,
+          "idleRate": 1,
+          "accelerationRate": 0.35,
+          "cutoff": 650
+        },
         "musicBusIsolated": true,
         "layers": 12,
         "speed": 0,
         "load": 0,
         "open": 0,
         "covered": false,
-        "rain": 0.8390853722742568,
-        "wet": 0.8809911953672251,
+        "rain": 0.8672257615301846,
+        "wet": 0.8816067771471245,
         "rpm": 780,
         "running": true,
         "coast": false,
@@ -85,13 +131,13 @@
         "intake": 0,
         "transmission": 0,
         "tire": 0,
-        "tireCutoff": 2171.4867930508376,
+        "tireCutoff": 2172.4101657206866,
         "wind": 0,
-        "windCutoff": 758.4425111013518,
+        "windCutoff": 818.880916218323,
         "exteriorCutoff": 1450,
-        "glassRain": 0.028528902657324735,
-        "roofRain": 0.020977134306856424,
-        "exteriorRain": 0.005034512233645541,
+        "glassRain": 0.02948567589202628,
+        "roofRain": 0.021680644038254617,
+        "exteriorRain": 0.005203354569181108,
         "ambience": 0.005,
         "sea": 0,
         "reverb": 0.005,
@@ -101,9 +147,32 @@
           "puddles": 0,
           "wiperSwishes": 0,
           "switches": 0,
-          "roofTaps": 5,
+          "roofTaps": 10,
           "exteriorEvents": 0
         }
+      },
+      "dmtSoundscape": {
+        "active": false,
+        "built": false,
+        "volume": 0.4,
+        "targetGain": 0,
+        "carrierHz": [
+          250,
+          256
+        ],
+        "beatHz": 6,
+        "earSeparated": true,
+        "musicBusIsolated": true,
+        "sensory": {
+          "linked": true,
+          "breath": 0.5,
+          "openness": 0,
+          "pressure": 0,
+          "resonance": 0,
+          "texture": 0.6
+        },
+        "sources": 0,
+        "fadingOut": false
       },
       "vibe": {
         "status": "analyzing",
@@ -111,7 +180,7 @@
         "trackId": 0,
         "bpm": null,
         "confidence": 0,
-        "time": 1.290667,
+        "time": 1.938331,
         "duration": 237.816,
         "playing": true,
         "beat": 0,
@@ -128,14 +197,14 @@
   },
   "gpu": {
     "low": {
-      "strength": 0.10793731464936744,
-      "sum": 1620.1754541993141,
-      "count": 41419
+      "strength": 0.12086729695909632,
+      "sum": 1597.5124435424805,
+      "count": 36651
     },
     "high": {
-      "strength": 0.6476238878962046,
-      "sum": 9721.217991888523,
-      "count": 41560
+      "strength": 0.7252037817545779,
+      "sum": 9585.99500656128,
+      "count": 36754
     }
   }
 }

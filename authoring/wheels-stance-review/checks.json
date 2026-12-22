@@ -1,0 +1,121 @@
+{
+  "source_sha256": "131ea2107460496a9e75909613ce65bf75b09a98204d7107a70202f2b356aaf2",
+  "source_unchanged": true,
+  "photo_cameras_unchanged": true,
+  "nominal_tire": "P225/50R16",
+  "front_track_m": 1.434999704360962,
+  "rear_track_m": 1.4549999237060547,
+  "wheelbase_m": 2.319999933242798,
+  "body_lift_m": 0.020699999999999996,
+  "face_shape_basis": "Estimated from RM photographs",
+  "wheels": {
+    "FR": {
+      "center": [
+        -3.2825000286102295,
+        0.0,
+        0.3156999945640564
+      ],
+      "diameter_m": 0.6313999891281128,
+      "section_width_m": 0.22499990463256836,
+      "ground_contact_z": 0.0,
+      "body_intersections": 0,
+      "lug_count": 5
+    },
+    "FL": {
+      "center": [
+        -4.717499732971191,
+        0.0,
+        0.3156999945640564
+      ],
+      "diameter_m": 0.6313999891281128,
+      "section_width_m": 0.22500038146972656,
+      "ground_contact_z": 0.0,
+      "body_intersections": 0,
+      "lug_count": 5
+    },
+    "RR": {
+      "center": [
+        -3.2725000381469727,
+        -2.319999933242798,
+        0.3156999945640564
+      ],
+      "diameter_m": 0.6313999891281128,
+      "section_width_m": 0.22499990463256836,
+      "ground_contact_z": 0.0,
+      "body_intersections": 0,
+      "lug_count": 5
+    },
+    "RL": {
+      "center": [
+        -4.727499961853027,
+        -2.319999933242798,
+        0.3156999945640564
+      ],
+      "diameter_m": 0.6313999891281128,
+      "section_width_m": 0.22500038146972656,
+      "ground_contact_z": 0.0,
+      "body_intersections": 0,
+      "lug_count": 5
+    }
+  },
+  "mesh_checks": {
+    "WHEEL_FR_tyre": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_rim": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_face": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_nut_0": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_nut_1": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_nut_2": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_nut_3": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_nut_4": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_hub": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_gold_ring": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_fins": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_cap": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_sidewall_0.238": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    },
+    "WHEEL_FR_sidewall_0.283": {
+      "non_manifold_edges": 0,
+      "loose_vertices": 0
+    }
+  },
+  "saved_copy": "C:\\Users\\thisi\\OneDrive\\Documents\\repos\\threejs-conference-z31\\authoring\\Z31-300ZX-wheels-stance.blend",
+  "saved_clean": true
+}

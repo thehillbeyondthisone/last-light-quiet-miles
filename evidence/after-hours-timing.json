@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-20T17:07:56.866Z",
+  "route": "timing",
+  "errors": [],
+  "checks": [
+    "A parked cassette plays through the stereo and records a listening slip.",
+    "All four layers combine with live music. The DMT ambience and the physical props share the same clocks.",
+    "One-key clear restores the cabin and road without moving the car or pausing music.",
+    "The listening slip re-cues the original recording while parked."
+  ],
+  "photos": [
+    "invitation",
+    "normal",
+    "selector",
+    "peak",
+    "active",
+    "mobile",
+    "slip",
+    "tunnel"
+  ],
+  "before": {
+    "night": {
+      "clock": 6.583000000000016,
+      "lsd": 0,
+      "cannabis": 0,
+      "mushrooms": 0,
+      "dmt": 0,
+      "phrase": 0.08228263847670628,
+      "pulse": 0.15565088944312164,
+      "tunnel": 0,
+      "exit": 0,
+      "bay": 0.7294538269315258,
+      "runout": 0,
+      "afterglow": 0,
+      "remaining": {
+        "cannabis": 0,
+        "lsd": 0
+      },
+      "depth": 0.8,
+      "reduced": false
+    },
+    "x": 687.5,
+    "z": -6.65,
+    "car": false,
+    "volume": 0.45,
+    "playing": true,
+    "seconds": 3.010667,
+    "fps": 60,
+    "pending": 0,
+    "sound": false,
+    "vision": {
+      "stage": "idle",
+      "progress": 0,
+      "elapsed": 0,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "session": false,
+      "remaining": 0,
+      "senses": {
+        "clock": 0,
+        "amount": 0,
+        "breath": 0.5,
+        "pressure": 0,
+        "openness": 0,
+        "resonance": 0
+      },
+      "active": false,
+      "amount": 0,
+      "clock": 0,
+      "morph": 0,
+      "fold": 0,
+      "detail": 0,
+      "finish": 0
+    },
+    "cruise": false,
+    "receipts": 1
+  },
+  "transitions": [
+    {
+      "frames": 569,
+      "stalls": [],
+      "pending": 0,
+      "tasks": [
+        [
+          69,
+          56
+        ]
+      ],
+      "steadyFps": 60,
+      "onClear": 0
+    },
+    {
+      "frames": 571,
+      "stalls": [],
+      "pending": 0,
+      "tasks": [],
+      "steadyFps": 60,
+      "onClear": 0
+    }
+  ],
+  "peak": {
+    "night": {
+      "clock": 47.91490000000074,
+      "lsd": 0.6710128192560036,
+      "cannabis": 0.7994869030718995,
+      "mushrooms": 0.8109868774984194,
+      "dmt": 0.7089708759072444,
+      "phrase": 0.34842460907821887,
+      "pulse": 0.6725868538409467,
+      "tunnel": 0,
+      "exit": 0,
+      "bay": 0.9999993350348818,
+      "runout": 0,
+      "afterglow": 0.45953505988134224,
+      "remaining": {
+        "cannabis": 165.68390000000423,
+        "lsd": 285.8004999999999
+      },
+      "depth": 0.8,
+      "reduced": false
+    },
+    "x": 687.5,
+    "z": -6.65,
+    "car": false,
+    "volume": 0.45,
+    "playing": true,
+    "seconds": 44.337322,
+    "fps": 60,
+    "pending": 0,
+    "sound": true,
+    "vision": {
+      "stage": "onset",
+      "progress": 0.157216666666666,
+      "elapsed": 14.14949999999994,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "session": true,
+      "remaining": 75.85050000000007,
+      "senses": {
+        "clock": 14.14949999999994,
+        "amount": 0.7090200899232297,
+        "breath": 0.07849969571602439,
+        "pressure": 0.4053670810111876,
+        "openness": 0.4304421300563491,
+        "resonance": 0.45486096360171024
+      },
+      "active": true,
+      "amount": 0.7090200899232297,
+      "clock": 14.14949999999994,
+      "morph": 0.6326253746333648,
+      "fold": 0.6070944056083882,
+      "detail": 0.7726253746333648,
+      "finish": 0.8307817182917061
+    },
+    "cruise": false,
+    "receipts": 1
+  },
+  "clear": {
+    "night": {
+      "clock": 50.31480000000089,
+      "lsd": 0,
+      "cannabis": 0,
+      "mushrooms": 0,
+      "dmt": 0,
+      "phrase": 0.3917503203994604,
+      "pulse": 0.7233722993608332,
+      "tunnel": 0,
+      "exit": 0,
+      "bay": 0.9999996858829036,
+      "runout": 0,
+      "afterglow": 0,
+      "remaining": {
+        "cannabis": 0,
+        "lsd": 0
+      },
+      "depth": 0.8,
+      "reduced": false
+    },
+    "x": 687.5,
+    "z": -6.65,
+    "car": false,
+    "volume": 0.45,
+    "playing": true,
+    "seconds": 46.738667,
+    "fps": 56,
+    "pending": 0,
+    "sound": false,
+    "vision": {
+      "stage": "idle",
+      "progress": 0,
+      "elapsed": 0,
+      "cycles": 0,
+      "duration": 90,
+      "evolution": "journey",
+      "session": false,
+      "remaining": 0,
+      "senses": {
+        "clock": 0,
+        "amount": 0,
+        "breath": 0.5,
+        "pressure": 0,
+        "openness": 0,
+        "resonance": 0
+      },
+      "active": false,
+      "amount": 0,
+      "clock": 0,
+      "morph": 0,
+      "fold": 0,
+      "detail": 0,
+      "finish": 0
+    },
+    "cruise": false,
+    "receipts": 1
+  },
+  "shelter": {
+    "covered": true,
+    "exposure": 0.03500593153706134,
+    "heightIgnored": true,
+    "amount": 0.324688306560083,
+    "skyHidden": true
+  },
+  "passed": true
+}

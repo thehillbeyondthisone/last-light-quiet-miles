@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-20T16:47:01.585Z",
+  "errors": [],
+  "milestones": [
+    {
+      "speed": 2.027284954124085,
+      "steering": 0.3115200000000048,
+      "meters": 0.09460496864514806,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "leaving-bay",
+      "chapter": "departure",
+      "route": "city",
+      "segment": "overlook",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 0.023
+    },
+    {
+      "speed": 9.999964886851869,
+      "steering": -0.6629388330231626,
+      "meters": 40.1749562551852,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "leaving-bay",
+      "chapter": "bay",
+      "route": "city",
+      "segment": "return",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 15.426
+    },
+    {
+      "speed": 20.0743140026151,
+      "steering": -0.3000973309963683,
+      "meters": 50.61380648901407,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "following",
+      "chapter": "bay",
+      "route": "city",
+      "segment": "return",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 19.028
+    },
+    {
+      "speed": 35,
+      "steering": -0.036383060416686513,
+      "meters": 1061.54715204214,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "following",
+      "chapter": "departure",
+      "route": "city",
+      "segment": "approach",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 100.495
+    },
+    {
+      "speed": 39.98100694869631,
+      "steering": -0.12500288111386182,
+      "meters": 1308.1787163198946,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "following",
+      "chapter": "harbor",
+      "route": "city",
+      "segment": "local",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 125.021
+    }
+  ],
+  "start": {
+    "ready": 46960,
+    "frames": 699,
+    "stalls": [
+      [
+        0,
+        121
+      ],
+      [
+        154,
+        1529
+      ],
+      [
+        1683,
+        889
+      ],
+      [
+        2592,
+        488
+      ],
+      [
+        3098,
+        371
+      ]
+    ],
+    "longTasks": [
+      [
+        -1,
+        106
+      ],
+      [
+        3102,
+        355
+      ]
+    ],
+    "variants": [],
+    "complete": true
+  },
+  "passed": true
+}

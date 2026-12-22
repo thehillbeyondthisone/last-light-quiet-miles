@@ -1,0 +1,86 @@
+{
+  "testedAt": "2026-11-24T19:33:02.963Z",
+  "url": "http://127.0.0.1:5196/?scene=journey&xrtest=1&debug=1",
+  "checks": [
+    "XR entered with rain off and rendered 60 frames",
+    "rain toggled on and off while presenting",
+    "no page or console errors"
+  ],
+  "errors": [],
+  "warnings": [
+    "THREE.TSL: Return statement used in an inline 'Fn()'. Define a layout struct to allow return values. Stack trace not available. Enable \"THREE.Node.captureStackTrace\" to capture stack traces."
+  ],
+  "limitations": [
+    "IWER emulation, not a physical headset."
+  ],
+  "rainOff": {
+    "rain": false,
+    "xr": {
+      "presenting": true,
+      "frames": 61,
+      "views": 2,
+      "controllers": 2,
+      "trackedHands": 0,
+      "handTrackingRequested": true,
+      "handGestures": "pinch to select; pinch the rim to steer; use Cruise and Park",
+      "handPoints": [],
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "toggled": {
+    "rain": false,
+    "xr": {
+      "presenting": true,
+      "frames": 154,
+      "views": 2,
+      "controllers": 2,
+      "trackedHands": 0,
+      "handTrackingRequested": true,
+      "handGestures": "pinch to select; pinch the rim to steer; use Cruise and Park",
+      "handPoints": [],
+      "handsOnWheel": 0,
+      "haptics": {
+        "sent": 0,
+        "noActuator": 0,
+        "rejected": 0,
+        "resolvedFalse": 0
+      },
+      "rawPosition": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rigPosition": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "worldScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

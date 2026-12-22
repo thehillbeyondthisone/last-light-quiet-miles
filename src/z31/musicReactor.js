@@ -73,8 +73,14 @@ export function createMusicReactor({road={},settings,scene=null,pipeline=null,re
     return out;
   }
   // Post, fog and exposure. fade (0..1) comes from the endless-alley cut.
-  function apply({fade=1}={}){
+  function apply({fade=1,mix=null}={}){
     const s=settings.values,beat=out.beat,bass=out.bass;
+    if(mix){
+      // Change the hue of physical signs and their reflections. The stereo
+      // analysis is upstream so these washes cannot feed themselves.
+      u.hue.value+=mix.lsd*(Math.sin(mix.clock*.32)*1.45+.55*Math.sin(mix.clock*.79))+
+        mix.mushrooms*.25*Math.sin(mix.clock*.44)+mix.afterglow*.14;
+    }
     if(pipeline){
       pipeline.bloomPass.strength.value=s.bloomStrength*(1+Math.min(2.2,(beat*.8+bass*.16+out.high*.12+out.drop*.9)*s.bloomPulse*s.intensity*responseScale));
       pipeline.bloomPass.radius.value=s.bloomRadius;

@@ -102,7 +102,8 @@ export function createVibeDrive({onChange = () => {}} = {}) {
     lastState = state;
     frame = nextFrame || {};
     authored=state.songDrive?.active&&state.songDrive.profile==='nsane-redux'&&
-      state.source==='tape'&&frame.trackId===0&&Number.isFinite(state.songDrive.targetSpeed)?state.songDrive:null;
+      state.source==='tape'&&(frame.cassetteId?frame.cassetteId==='nsane-redux':frame.trackId===0)&&
+      Number.isFinite(state.songDrive.targetSpeed)?state.songDrive:null;
     const nextSource = `${state.source}:${state.tapeIndex}`;
     const nextTrack = frame.trackId ?? null;
     const changedSource = source !== null && source !== nextSource;

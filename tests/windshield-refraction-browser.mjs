@@ -21,6 +21,14 @@ try{
       };
       a.windshield.refractionStrength.value=0;const flat=await read();
       a.windshield.refractionStrength.value=.018;const refracted=await read();
+      a.windshield.prism.value=.85;const split=await read();
+      a.windshield.prism.value=0;const restored=await read();
+      let dispersedPixels=0,changedAlpha=0,residual=0;
+      for(let i=0;i<split.length;i+=4){
+        if(Math.abs(split[i]-refracted[i])+Math.abs(split[i+2]-refracted[i+2])>.01)dispersedPixels++;
+        if(split[i+3]!==refracted[i+3])changedAlpha++;
+        for(let j=i;j<i+3;j++)residual=Math.max(residual,Math.abs(restored[j]-refracted[j]));
+      }
       let covered=0,changed=0,change=0,finite=true;
       for(let i=0;i<flat.length;i+=4){
         finite&&=Number.isFinite(refracted[i])&&Number.isFinite(refracted[i+1])&&Number.isFinite(refracted[i+2])&&Number.isFinite(refracted[i+3]);
@@ -32,13 +40,15 @@ try{
       a.cover.visible=true;const occluded=await read();let occludedCoverage=0;
       for(let i=3;i<occluded.length;i+=4)if(occluded[i]>.01)occludedCoverage++;
       a.cover.visible=false;a.render();
-      return{...a.diagnostics(),width:rt.width,height:rt.height,finite,coveragePixels:covered,distortedPixels:changed,
+      return{...a.diagnostics(),width:rt.width,height:rt.height,finite,coveragePixels:covered,distortedPixels:changed,dispersedPixels,changedAlpha,residual,
         meanRefractionDifference:change/Math.max(1,covered),currentBackgroundResponsePixels:responsePixels,
         meanCurrentBackgroundResponse:response/Math.max(1,covered),occludedCoveragePixels:occludedCoverage};
     });
     result.errors=errors;results.push(result);console.log(JSON.stringify(result));
     assert.equal(result.backend,backend==='webgpu'?'WebGPU':'WebGL2');
     assert.ok(result.secureContext&&result.finite);
+    assert.ok(result.dispersedPixels>100,'prismatic glints must change the rendered water');
+    assert.equal(result.changedAlpha,0);assert.equal(result.residual,0);
     assert.equal(result.width,720);assert.equal(result.height,450);
     assert.ok(result.coveragePixels>100&&result.distortedPixels>100&&result.meanRefractionDifference>.01,'water must visibly distort the current checker background');
     assert.ok(result.currentBackgroundResponsePixels>100&&result.meanCurrentBackgroundResponse>.02,'water must respond to a changed scene in the current frame');

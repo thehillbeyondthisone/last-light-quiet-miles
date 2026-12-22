@@ -1,0 +1,1220 @@
+{
+  "url": "http://127.0.0.1:5198/experiments/bronze-fractal/",
+  "scope": "Headless desktop WebGPU functional checks and 3-second renderer frame-interval samples. These are not GPU timings, headroom measurements, or foreground/Quest certification.",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Renderer uses WebGPU",
+      "passed": true,
+      "details": "WebGPUBackend"
+    },
+    {
+      "name": "Parked architecture changes its real transforms",
+      "passed": true,
+      "details": {
+        "maximum": 4.434672282732567,
+        "groupsChanged": 20
+      }
+    },
+    {
+      "name": "Vehicle remains parked during impossible motion",
+      "passed": true,
+      "details": {
+        "poseBefore": [
+          0,
+          0,
+          18
+        ],
+        "poseAfter": [
+          0,
+          0,
+          18
+        ]
+      }
+    },
+    {
+      "name": "Freeze button stops the world clock and geometry",
+      "passed": true,
+      "details": {
+        "start": 14.062400000005962,
+        "end": 14.062400000005962,
+        "maximum": 0,
+        "groupsChanged": 0
+      }
+    },
+    {
+      "name": "Resume button restarts the world clock",
+      "passed": true,
+      "details": {
+        "before": 14.062400000005962,
+        "after": 14.279000000007455
+      }
+    },
+    {
+      "name": "awakening has finite pose and correct deterministic time",
+      "passed": true,
+      "details": {
+        "time": 0,
+        "position": [
+          0,
+          0,
+          18
+        ]
+      }
+    },
+    {
+      "name": "unfolding has finite pose and correct deterministic time",
+      "passed": true,
+      "details": {
+        "time": 8,
+        "position": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "name": "inside-recursion has finite pose and correct deterministic time",
+      "passed": true,
+      "details": {
+        "time": 24,
+        "position": [
+          0,
+          0,
+          -70
+        ]
+      }
+    },
+    {
+      "name": "The car enters the enclosing highway",
+      "passed": true,
+      "details": {
+        "engulfment": 1,
+        "highway": {
+          "roadInstances": 448,
+          "foldedSheets": 2,
+          "shaderTime": 24,
+          "engulfment": 1,
+          "followOffset": -38
+        },
+        "lattice": {
+          "mode": 3,
+          "instances": 8000,
+          "animatedGroups": 20,
+          "rootZ": -70,
+          "engulfment": 1,
+          "time": 24,
+          "shoulderClearance": 5.5,
+          "enclosedCeilingMinimum": 8.48,
+          "instanceMatrixUploadsPerFrame": 0,
+          "gpuCavityMotion": true
+        }
+      }
+    },
+    {
+      "name": "All enclosing lattice bounds preserve the cabin aperture",
+      "passed": true,
+      "details": [
+        {
+          "name": "Bronze / rising shoulder 0 -1",
+          "min": [
+            -16.56218008939487,
+            1.2002549821708106,
+            -40.98120178109451
+          ],
+          "max": [
+            -6.334720217125232,
+            14.92624680769666,
+            -32.36026054168613
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 0 1",
+          "min": [
+            6.300123803406538,
+            1.1332341692813346,
+            -42.78087526089881
+          ],
+          "max": [
+            16.103689027178273,
+            14.038049437235955,
+            -34.22746046988938
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 0 -1",
+          "min": [
+            -12.624063648328487,
+            9.136427690283444,
+            -40.991364826802
+          ],
+          "max": [
+            1.0240636483284877,
+            17.179347609657253,
+            -32.350097495978645
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 0 1",
+          "min": [
+            -1.023947521151424,
+            9.024454408680063,
+            -43.08387300773284
+          ],
+          "max": [
+            12.623947521151424,
+            15.695414932714192,
+            -33.92446272305535
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 1 -1",
+          "min": [
+            -14.899827136645843,
+            1.1745122383759758,
+            -69.92452831202387
+          ],
+          "max": [
+            -6.209283855897692,
+            14.58508954085299,
+            -61.890631480546645
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 1 1",
+          "min": [
+            6.352592826695073,
+            1.1931245804399397,
+            -71.53963534689082
+          ],
+          "max": [
+            16.79903792711437,
+            14.831750728126107,
+            -62.841488689605534
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 1 -1",
+          "min": [
+            -12.276455598132252,
+            9.096487225528612,
+            -69.66996606739693
+          ],
+          "max": [
+            0.6764555981322511,
+            16.65003418833662,
+            -62.14519372517358
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 1 1",
+          "min": [
+            -1.0874876060631733,
+            9.121618577294232,
+            -71.6545729868744
+          ],
+          "max": [
+            12.687487606063172,
+            16.983088945388822,
+            -62.726551049621946
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 2 -1",
+          "min": [
+            -13.28569856729614,
+            1.0982334982819788,
+            -99.75575703565009
+          ],
+          "max": [
+            -6.087486367609891,
+            13.57420093099277,
+            -92.03301297118007
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 2 1",
+          "min": [
+            6.278432837463904,
+            1.1927607661140058,
+            -100.3549548283678
+          ],
+          "max": [
+            15.816228191023225,
+            14.826929256799527,
+            -91.97918819625659
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 2 -1",
+          "min": [
+            -12.106853393249516,
+            8.966990885205027,
+            -99.7007643700971
+          ],
+          "max": [
+            0.506853393249517,
+            14.933876117419574,
+            -92.08800563673306
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 2 1",
+          "min": [
+            -0.8679675316535107,
+            9.126834019357386,
+            -100.21998898961475
+          ],
+          "max": [
+            12.46796753165351,
+            17.05220690631123,
+            -92.11415403500963
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 3 -1",
+          "min": [
+            -15.29506061432583,
+            1.11942063928175,
+            -130.38852656955964
+          ],
+          "max": [
+            -6.2391070346597575,
+            13.854984796664628,
+            -122.88322491149727
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 3 1",
+          "min": [
+            6.130655068663779,
+            1.1380463081393861,
+            -129.63798273772568
+          ],
+          "max": [
+            13.857794385135556,
+            14.101822598075742,
+            -121.9630802423821
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 3 -1",
+          "min": [
+            -12.588181248072576,
+            9.038702028403517,
+            -130.7794543459647
+          ],
+          "max": [
+            0.9881812480725776,
+            15.884232373567475,
+            -122.49229713509222
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 3 1",
+          "min": [
+            -0.5223471814461371,
+            9.033711653442495,
+            -129.35906813447815
+          ],
+          "max": [
+            12.122347181446138,
+            15.818097128008691,
+            -122.24199484562965
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 4 -1",
+          "min": [
+            -16.630302065502953,
+            1.1794385705006798,
+            -162.26209502809377
+          ],
+          "max": [
+            -6.339860505045735,
+            14.650376054855624,
+            -153.47048523337338
+          ]
+        },
+        {
+          "name": "Bronze / rising shoulder 4 1",
+          "min": [
+            6.171120119215478,
+            1.1093724169494852,
+            -159.99011219671866
+          ],
+          "max": [
+            14.394059911410956,
+            13.721820123355746,
+            -152.4545191582178
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 4 -1",
+          "min": [
+            -12.791321240940208,
+            9.131540541678937,
+            -162.4299262581186
+          ],
+          "max": [
+            1.1913212409402085,
+            17.11458037762246,
+            -153.30265400334855
+          ]
+        },
+        {
+          "name": "Bronze / folding crown 4 1",
+          "min": [
+            -0.7994329734935297,
+            9.002491375962382,
+            -160.23164902434664
+          ],
+          "max": [
+            12.399432973493528,
+            15.404348515191682,
+            -152.21298233058982
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Highway matrices stay finite and planks preserve the cabin corridor throughout emergence",
+      "passed": true,
+      "details": [
+        {
+          "time": 0,
+          "engulfment": 0,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 2,
+          "engulfment": 0,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 5,
+          "engulfment": 0.09228515625,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 8,
+          "engulfment": 0.31640625,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 12,
+          "engulfment": 0.68359375,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 18,
+          "engulfment": 1,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        },
+        {
+          "time": 24,
+          "engulfment": 1,
+          "finite": true,
+          "roadCount": 112,
+          "markingCount": 336,
+          "collisions": []
+        }
+      ]
+    },
+    {
+      "name": "Detail 3 has its bounded geometry budget",
+      "passed": true,
+      "details": {
+        "instances": 8000,
+        "highway": {
+          "roadInstances": 448,
+          "foldedSheets": 2,
+          "shaderTime": 24,
+          "engulfment": 1,
+          "followOffset": 0
+        }
+      }
+    },
+    {
+      "name": "Detail 2 has its bounded geometry budget",
+      "passed": true,
+      "details": {
+        "instances": 400,
+        "highway": {
+          "roadInstances": 256,
+          "foldedSheets": 2,
+          "shaderTime": 24,
+          "engulfment": 1,
+          "followOffset": 0
+        }
+      }
+    },
+    {
+      "name": "Detail 0 has its bounded geometry budget",
+      "passed": true,
+      "details": {
+        "instances": 0,
+        "highway": {
+          "roadInstances": 0,
+          "foldedSheets": 0,
+          "shaderTime": 24,
+          "engulfment": 1,
+          "followOffset": 0
+        }
+      }
+    },
+    {
+      "name": "Replay resets time and the approach pose",
+      "passed": true,
+      "details": {
+        "time": 0,
+        "position": [
+          0,
+          0,
+          18
+        ],
+        "engulfment": 0
+      }
+    },
+    {
+      "name": "Accelerator and steering move the vehicle",
+      "passed": true,
+      "details": {
+        "position": [
+          -0.031204100403668653,
+          0,
+          16.442064922493124
+        ],
+        "speed": 3.901000000014903
+      }
+    },
+    {
+      "name": "Brake and reverse move backward from rest",
+      "passed": true,
+      "details": {
+        "position": [
+          0.030046443419228294,
+          0,
+          19.239304955641654
+        ],
+        "speed": -4.649399999946357
+      }
+    },
+    {
+      "name": "Detail 3 produces renderer interval samples",
+      "passed": true,
+      "details": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 181,
+        "windowFrames": 600
+      }
+    },
+    {
+      "name": "Detail 2 produces renderer interval samples",
+      "passed": true,
+      "details": {
+        "median": 16.69999999552965,
+        "p95": 16.799999997019768,
+        "sampleCount": 180,
+        "windowFrames": 600
+      }
+    },
+    {
+      "name": "Detail 0 produces renderer interval samples",
+      "passed": true,
+      "details": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 181,
+        "windowFrames": 600
+      }
+    },
+    {
+      "name": "No page errors or console shader errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "stages": [
+    {
+      "name": "awakening",
+      "screenshot": "awakening.png",
+      "mode": 3,
+      "instances": 8000,
+      "lattice": {
+        "mode": 3,
+        "instances": 8000,
+        "animatedGroups": 20,
+        "rootZ": -45,
+        "engulfment": 0,
+        "time": 0,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 448,
+        "foldedSheets": 2,
+        "shaderTime": 0,
+        "engulfment": 0,
+        "followOffset": 0
+      },
+      "worldTime": 0,
+      "motion": false,
+      "engulfment": 0,
+      "position": [
+        0,
+        0,
+        18
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.600000001490116,
+        "p95": 613,
+        "sampleCount": 11,
+        "windowFrames": 600
+      },
+      "calls": 180
+    },
+    {
+      "name": "unfolding",
+      "screenshot": "unfolding.png",
+      "mode": 3,
+      "instances": 8000,
+      "lattice": {
+        "mode": 3,
+        "instances": 8000,
+        "animatedGroups": 20,
+        "rootZ": -45,
+        "engulfment": 0.31640625,
+        "time": 8,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 448,
+        "foldedSheets": 2,
+        "shaderTime": 8,
+        "engulfment": 0.31640625,
+        "followOffset": 0
+      },
+      "worldTime": 8,
+      "motion": false,
+      "engulfment": 0.31640625,
+      "position": [
+        0,
+        0,
+        -12
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.600000001490116,
+        "p95": 625.5999999940395,
+        "sampleCount": 12,
+        "windowFrames": 600
+      },
+      "calls": 216
+    },
+    {
+      "name": "inside-recursion",
+      "screenshot": "inside-recursion.png",
+      "mode": 3,
+      "instances": 8000,
+      "lattice": {
+        "mode": 3,
+        "instances": 8000,
+        "animatedGroups": 20,
+        "rootZ": -70,
+        "engulfment": 1,
+        "time": 24,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 448,
+        "foldedSheets": 2,
+        "shaderTime": 24,
+        "engulfment": 1,
+        "followOffset": -38
+      },
+      "worldTime": 24,
+      "motion": false,
+      "engulfment": 1,
+      "position": [
+        0,
+        0,
+        -70
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.5,
+        "p95": 529,
+        "sampleCount": 15,
+        "windowFrames": 600
+      },
+      "calls": 264
+    }
+  ],
+  "measurements": [
+    {
+      "sampleSeconds": 3,
+      "mode": 3,
+      "instances": 8000,
+      "lattice": {
+        "mode": 3,
+        "instances": 8000,
+        "animatedGroups": 20,
+        "rootZ": -70,
+        "engulfment": 1,
+        "time": 27.251899999998514,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 448,
+        "foldedSheets": 2,
+        "shaderTime": 27.251899999998514,
+        "engulfment": 1,
+        "followOffset": -38
+      },
+      "worldTime": 27.251899999998514,
+      "motion": true,
+      "engulfment": 1,
+      "position": [
+        0,
+        0,
+        -70
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 181,
+        "windowFrames": 600
+      },
+      "calls": 1098
+    },
+    {
+      "sampleSeconds": 3,
+      "mode": 2,
+      "instances": 400,
+      "lattice": {
+        "mode": 2,
+        "instances": 400,
+        "animatedGroups": 20,
+        "rootZ": -70,
+        "engulfment": 1,
+        "time": 30.443000000000005,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 256,
+        "foldedSheets": 2,
+        "shaderTime": 30.443000000000005,
+        "engulfment": 1,
+        "followOffset": -38
+      },
+      "worldTime": 30.443000000000005,
+      "motion": true,
+      "engulfment": 1,
+      "position": [
+        0,
+        0,
+        -70
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 16.799999997019768,
+        "sampleCount": 180,
+        "windowFrames": 600
+      },
+      "calls": 1662
+    },
+    {
+      "sampleSeconds": 3,
+      "mode": 0,
+      "instances": 0,
+      "lattice": {
+        "mode": 0,
+        "instances": 0,
+        "animatedGroups": 0,
+        "rootZ": -70,
+        "engulfment": 1,
+        "time": 34.27629999999694,
+        "shoulderClearance": 5.5,
+        "enclosedCeilingMinimum": 8.48,
+        "instanceMatrixUploadsPerFrame": 0,
+        "gpuCavityMotion": true
+      },
+      "highway": {
+        "roadInstances": 0,
+        "foldedSheets": 0,
+        "shaderTime": 34.27629999999694,
+        "engulfment": 1,
+        "followOffset": -38
+      },
+      "worldTime": 34.27629999999694,
+      "motion": true,
+      "engulfment": 1,
+      "position": [
+        0,
+        0,
+        -70
+      ],
+      "speed": 0,
+      "cruise": false,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 181,
+        "windowFrames": 600
+      },
+      "calls": 2352
+    }
+  ],
+  "enclosedBounds": [
+    {
+      "name": "Bronze / rising shoulder 0 -1",
+      "min": [
+        -16.56218008939487,
+        1.2002549821708106,
+        -40.98120178109451
+      ],
+      "max": [
+        -6.334720217125232,
+        14.92624680769666,
+        -32.36026054168613
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 0 1",
+      "min": [
+        6.300123803406538,
+        1.1332341692813346,
+        -42.78087526089881
+      ],
+      "max": [
+        16.103689027178273,
+        14.038049437235955,
+        -34.22746046988938
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 0 -1",
+      "min": [
+        -12.624063648328487,
+        9.136427690283444,
+        -40.991364826802
+      ],
+      "max": [
+        1.0240636483284877,
+        17.179347609657253,
+        -32.350097495978645
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 0 1",
+      "min": [
+        -1.023947521151424,
+        9.024454408680063,
+        -43.08387300773284
+      ],
+      "max": [
+        12.623947521151424,
+        15.695414932714192,
+        -33.92446272305535
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 1 -1",
+      "min": [
+        -14.899827136645843,
+        1.1745122383759758,
+        -69.92452831202387
+      ],
+      "max": [
+        -6.209283855897692,
+        14.58508954085299,
+        -61.890631480546645
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 1 1",
+      "min": [
+        6.352592826695073,
+        1.1931245804399397,
+        -71.53963534689082
+      ],
+      "max": [
+        16.79903792711437,
+        14.831750728126107,
+        -62.841488689605534
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 1 -1",
+      "min": [
+        -12.276455598132252,
+        9.096487225528612,
+        -69.66996606739693
+      ],
+      "max": [
+        0.6764555981322511,
+        16.65003418833662,
+        -62.14519372517358
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 1 1",
+      "min": [
+        -1.0874876060631733,
+        9.121618577294232,
+        -71.6545729868744
+      ],
+      "max": [
+        12.687487606063172,
+        16.983088945388822,
+        -62.726551049621946
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 2 -1",
+      "min": [
+        -13.28569856729614,
+        1.0982334982819788,
+        -99.75575703565009
+      ],
+      "max": [
+        -6.087486367609891,
+        13.57420093099277,
+        -92.03301297118007
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 2 1",
+      "min": [
+        6.278432837463904,
+        1.1927607661140058,
+        -100.3549548283678
+      ],
+      "max": [
+        15.816228191023225,
+        14.826929256799527,
+        -91.97918819625659
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 2 -1",
+      "min": [
+        -12.106853393249516,
+        8.966990885205027,
+        -99.7007643700971
+      ],
+      "max": [
+        0.506853393249517,
+        14.933876117419574,
+        -92.08800563673306
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 2 1",
+      "min": [
+        -0.8679675316535107,
+        9.126834019357386,
+        -100.21998898961475
+      ],
+      "max": [
+        12.46796753165351,
+        17.05220690631123,
+        -92.11415403500963
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 3 -1",
+      "min": [
+        -15.29506061432583,
+        1.11942063928175,
+        -130.38852656955964
+      ],
+      "max": [
+        -6.2391070346597575,
+        13.854984796664628,
+        -122.88322491149727
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 3 1",
+      "min": [
+        6.130655068663779,
+        1.1380463081393861,
+        -129.63798273772568
+      ],
+      "max": [
+        13.857794385135556,
+        14.101822598075742,
+        -121.9630802423821
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 3 -1",
+      "min": [
+        -12.588181248072576,
+        9.038702028403517,
+        -130.7794543459647
+      ],
+      "max": [
+        0.9881812480725776,
+        15.884232373567475,
+        -122.49229713509222
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 3 1",
+      "min": [
+        -0.5223471814461371,
+        9.033711653442495,
+        -129.35906813447815
+      ],
+      "max": [
+        12.122347181446138,
+        15.818097128008691,
+        -122.24199484562965
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 4 -1",
+      "min": [
+        -16.630302065502953,
+        1.1794385705006798,
+        -162.26209502809377
+      ],
+      "max": [
+        -6.339860505045735,
+        14.650376054855624,
+        -153.47048523337338
+      ]
+    },
+    {
+      "name": "Bronze / rising shoulder 4 1",
+      "min": [
+        6.171120119215478,
+        1.1093724169494852,
+        -159.99011219671866
+      ],
+      "max": [
+        14.394059911410956,
+        13.721820123355746,
+        -152.4545191582178
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 4 -1",
+      "min": [
+        -12.791321240940208,
+        9.131540541678937,
+        -162.4299262581186
+      ],
+      "max": [
+        1.1913212409402085,
+        17.11458037762246,
+        -153.30265400334855
+      ]
+    },
+    {
+      "name": "Bronze / folding crown 4 1",
+      "min": [
+        -0.7994329734935297,
+        9.002491375962382,
+        -160.23164902434664
+      ],
+      "max": [
+        12.399432973493528,
+        15.404348515191682,
+        -152.21298233058982
+      ]
+    }
+  ],
+  "ringChecks": [
+    {
+      "time": 0,
+      "engulfment": 0,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 2,
+      "engulfment": 0,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 5,
+      "engulfment": 0.09228515625,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 8,
+      "engulfment": 0.31640625,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 12,
+      "engulfment": 0.68359375,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 18,
+      "engulfment": 1,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    },
+    {
+      "time": 24,
+      "engulfment": 1,
+      "finite": true,
+      "roadCount": 112,
+      "markingCount": 336,
+      "collisions": []
+    }
+  ],
+  "driven": {
+    "mode": 3,
+    "instances": 8000,
+    "lattice": {
+      "mode": 3,
+      "instances": 8000,
+      "animatedGroups": 20,
+      "rootZ": -45,
+      "engulfment": 0,
+      "time": 0,
+      "shoulderClearance": 5.5,
+      "enclosedCeilingMinimum": 8.48,
+      "instanceMatrixUploadsPerFrame": 0,
+      "gpuCavityMotion": true
+    },
+    "highway": {
+      "roadInstances": 448,
+      "foldedSheets": 2,
+      "shaderTime": 0,
+      "engulfment": 0,
+      "followOffset": 0
+    },
+    "worldTime": 0,
+    "motion": false,
+    "engulfment": 0,
+    "position": [
+      -0.031204100403668653,
+      0,
+      16.442064922493124
+    ],
+    "speed": 3.901000000014903,
+    "cruise": false,
+    "backend": "WebGPUBackend",
+    "stats": {
+      "median": 16.69999999552965,
+      "p95": 17,
+      "sampleCount": 45,
+      "windowFrames": 600
+    },
+    "calls": 429
+  },
+  "reversed": {
+    "mode": 3,
+    "instances": 8000,
+    "lattice": {
+      "mode": 3,
+      "instances": 8000,
+      "animatedGroups": 20,
+      "rootZ": -45,
+      "engulfment": 0,
+      "time": 0,
+      "shoulderClearance": 5.5,
+      "enclosedCeilingMinimum": 8.48,
+      "instanceMatrixUploadsPerFrame": 0,
+      "gpuCavityMotion": true
+    },
+    "highway": {
+      "roadInstances": 448,
+      "foldedSheets": 2,
+      "shaderTime": 0,
+      "engulfment": 0,
+      "followOffset": 0
+    },
+    "worldTime": 0,
+    "motion": false,
+    "engulfment": 0,
+    "position": [
+      0.030046443419228294,
+      0,
+      19.239304955641654
+    ],
+    "speed": -4.649399999946357,
+    "cruise": false,
+    "backend": "WebGPUBackend",
+    "stats": {
+      "median": 16.69999999552965,
+      "p95": 17,
+      "sampleCount": 76,
+      "windowFrames": 600
+    },
+    "calls": 522
+  },
+  "passed": true
+}

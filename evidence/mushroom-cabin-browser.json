@@ -1,0 +1,327 @@
+{
+  "checks": [
+    "original: retained passing interaction and GPU checks from the same source revision",
+    "master: both supplied assets load, pick up, activate via U, stow without cancelling, and settle from the panel",
+    "master: spatial drift follows the live bloom and returns to neutral at zero",
+    "master: GPU readback confirms visible bloom, animated breathing, quiet restoration and stable camera"
+  ],
+  "cars": {
+    "original": {
+      "initial": {
+        "assets": {
+          "glowingMushroom": {
+            "status": "ready",
+            "error": null
+          },
+          "flyAgaric": {
+            "status": "ready",
+            "error": null
+          }
+        },
+        "experience": {
+          "source": null,
+          "elapsed": 1.2334000000000014,
+          "amount": 0,
+          "phase": "quiet",
+          "rhythm": {
+            "clock": 0,
+            "rate": 1,
+            "amount": 0,
+            "clarity": 0
+          },
+          "warp": 0,
+          "color": 0,
+          "meshes": 16,
+          "materials": 8,
+          "relief": 1,
+          "reducedMotion": false
+        }
+      },
+      "xr": {
+        "grabbed": true,
+        "source": "flyAgaric",
+        "held": [
+          null,
+          null
+        ]
+      },
+      "gpu": {
+        "quiet": {
+          "changed": 0,
+          "total": 0
+        },
+        "bloom": {
+          "changed": 8428,
+          "total": 197788
+        },
+        "motion": {
+          "changed": 9915,
+          "total": 229883
+        },
+        "cameraBefore": [
+          0.8419009751622688,
+          -1.3877787807814457e-17,
+          0.5396320487339692,
+          0,
+          0.15947217456294466,
+          0.955336489125606,
+          -0.248798750168337,
+          0,
+          -0.515530186857168,
+          0.2955202066613396,
+          0.8042987218029459,
+          0,
+          -0.36,
+          1.15,
+          0.36,
+          1
+        ],
+        "cameraAfter": [
+          0.8419009751622688,
+          -1.3877787807814457e-17,
+          0.5396320487339692,
+          0,
+          0.15947217456294466,
+          0.955336489125606,
+          -0.248798750168337,
+          0,
+          -0.515530186857168,
+          0.2955202066613396,
+          0.8042987218029459,
+          0,
+          -0.36,
+          1.15,
+          0.36,
+          1
+        ],
+        "diagnostics": {
+          "source": "glowingMushroom",
+          "elapsed": 18.51669999999997,
+          "amount": 1,
+          "phase": "breathing",
+          "rhythm": {
+            "clock": 2.308331129161424,
+            "rate": 1.2888183193638625,
+            "amount": 0.99053735833247,
+            "clarity": 0
+          },
+          "warp": 1,
+          "color": 1,
+          "meshes": 16,
+          "materials": 8,
+          "relief": 1,
+          "reducedMotion": false
+        },
+        "screens": {
+          "cluster": {
+            "count": 1,
+            "lit": 56398,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 2949,
+              "total": 141399
+            },
+            "motion": {
+              "changed": 3664,
+              "total": 175039
+            }
+          },
+          "dials": {
+            "count": 3,
+            "lit": 35037,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 644,
+              "total": 23998
+            },
+            "motion": {
+              "changed": 935,
+              "total": 32404
+            }
+          },
+          "panels": {
+            "count": 4,
+            "lit": 19336,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 784,
+              "total": 29284
+            },
+            "motion": {
+              "changed": 997,
+              "total": 40851
+            }
+          }
+        }
+      }
+    },
+    "master": {
+      "initial": {
+        "assets": {
+          "glowingMushroom": {
+            "status": "ready",
+            "error": null
+          },
+          "flyAgaric": {
+            "status": "ready",
+            "error": null
+          }
+        },
+        "experience": {
+          "source": null,
+          "elapsed": 0.766699999999997,
+          "amount": 0,
+          "phase": "quiet",
+          "rhythm": {
+            "clock": 0,
+            "rate": 1,
+            "amount": 0,
+            "clarity": 0
+          },
+          "warp": 0,
+          "color": 0,
+          "meshes": 44,
+          "materials": 26,
+          "relief": 1,
+          "reducedMotion": false
+        }
+      },
+      "xr": {
+        "grabbed": true,
+        "source": "flyAgaric",
+        "held": [
+          null,
+          null
+        ]
+      },
+      "gpu": {
+        "quiet": {
+          "changed": 0,
+          "total": 0
+        },
+        "bloom": {
+          "changed": 13234,
+          "total": 294237
+        },
+        "motion": {
+          "changed": 15554,
+          "total": 366494
+        },
+        "cameraBefore": [
+          0.8419009751622688,
+          -1.3877787807814457e-17,
+          0.5396320487339692,
+          0,
+          0.15947217456294466,
+          0.955336489125606,
+          -0.248798750168337,
+          0,
+          -0.515530186857168,
+          0.2955202066613396,
+          0.8042987218029459,
+          0,
+          -0.37,
+          1.08,
+          0.36,
+          1
+        ],
+        "cameraAfter": [
+          0.8419009751622688,
+          -1.3877787807814457e-17,
+          0.5396320487339692,
+          0,
+          0.15947217456294466,
+          0.955336489125606,
+          -0.248798750168337,
+          0,
+          -0.515530186857168,
+          0.2955202066613396,
+          0.8042987218029459,
+          0,
+          -0.37,
+          1.08,
+          0.36,
+          1
+        ],
+        "diagnostics": {
+          "source": "glowingMushroom",
+          "elapsed": 18.483199999999965,
+          "amount": 1,
+          "phase": "breathing",
+          "rhythm": {
+            "clock": 2.108321077436578,
+            "rate": 1.2860712005608306,
+            "amount": 0.9901845796566373,
+            "clarity": 0
+          },
+          "warp": 1,
+          "color": 1,
+          "meshes": 44,
+          "materials": 26,
+          "relief": 1,
+          "reducedMotion": false
+        },
+        "screens": {
+          "cluster": {
+            "count": 1,
+            "lit": 54564,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 3058,
+              "total": 139792
+            },
+            "motion": {
+              "changed": 3496,
+              "total": 166986
+            }
+          },
+          "dials": {
+            "count": 3,
+            "lit": 38895,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 1021,
+              "total": 575696
+            },
+            "motion": {
+              "changed": 1011,
+              "total": 585945
+            }
+          },
+          "panels": {
+            "count": 5,
+            "lit": 3269,
+            "colour": {
+              "changed": 0,
+              "total": 0
+            },
+            "warp": {
+              "changed": 91,
+              "total": 3053
+            },
+            "motion": {
+              "changed": 122,
+              "total": 4584
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

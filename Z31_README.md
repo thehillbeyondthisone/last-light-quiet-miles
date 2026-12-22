@@ -4,6 +4,122 @@ Relocated on 7 October 2026 to C:\Users\fillt\source\repos\threejs-conference-z3
 
 # Z31 in the original Threejs-Punk city
 
+## After hours
+
+Start with **Launch Midnight Z31.cmd** or `npm start`. On a running local server, [open the garage](http://127.0.0.1:5196/launcher.html). The [playtest report](evidence/AFTER_HOURS.md) includes the full lap, cockpit views, audio samples and checks to run again.
+
+| Where to start | What to listen for |
+| --- | --- |
+| [NSANE (REDUX)](http://127.0.0.1:5196/?drive=nsane&car=master) → **Start night drive** | The music sets the pace. Take the expressway and listen for the deck to click off as you come back toward East Port. |
+| [Midnight Coast](http://127.0.0.1:5196/?scene=journey&car=master) → **Listen at Bay Rest** | Lower a window and tune **Last Ferry · 90.1 FM**. Tap **F** twice as the ferry passes. Watch the mast light, then listen for the answer. |
+| [International Bridge](http://127.0.0.1:5196/?scene=yokohama&start=international-bridge&car=master) or [Kaigan-dori](http://127.0.0.1:5196/?scene=yokohama&start=kaigan-dori&car=master) | Two starts on the Yokohama circuit. Put on a tape and look out the passenger window at Cosmo Clock. |
+
+**X** opens After hours in the cockpit. Each layer is optional. Turn one on at a time or combine them. Press **Z** to clear every layer and its afterglow immediately. The car, radio and cassette stay where they are.
+
+| Layer | Effect | Duration |
+| --- | --- | --- |
+| Cannabis | Warmer cabin light and a gentle change in the stereo EQ | 3 minutes |
+| Mushrooms | Grain and gauges breathe together, with a slow drift across the speakers | Until you let it settle |
+| LSD | Prismatic sky, neon trails and spectral highlights in wet glass | 5 minutes |
+| DMT | Folding geometry, spatial sound and moving spokes on Cosmo Clock | 90 seconds |
+
+The slider sets the strength of cannabis and LSD. Settings has separate mushroom, DMT and audio controls. **G** still toggles the longer DMT mode. The two physical mushrooms in the glovebox share the same cabin effect as the menu.
+
+**B** opens the glovebox. Choose **Cassette wallet**, add local files, browse with **Previous** and **Next**, and use **Add to mix** in the order you want. **Play mix** starts at the beginning. The deck's repeat switch loops the entire side. **Leave mix** lets the current song play by itself. The synth tape contributes one 16-second interlude. A saved visual preset follows its tape. Only the order is added to local storage.
+
+To keep a moment, park and listen for three seconds. Choose **Listening slips** or **Postcards** and press **Hear it again**. A slip can cue the passage you heard, a radio memory retunes the station live, and the old weather returns briefly if rain is enabled. The car stays put and any effects remain yours to choose. The original recording must still be available.
+
+## Unified local launcher
+
+Double-click **Launch Midnight Z31.cmd** or run `npm start`. This replaces the seven separate play, materials and Quest shortcuts. It builds the latest source before opening [Midnight / Z31 — After Hours](http://127.0.0.1:5196/launcher.html), served by the existing local asset/audio server. Install dependencies with `npm install` in a new checkout.
+
+Choose **NSANE (REDUX)**, **Midnight Coast** or one of the Yokohama starts, then **Enter the night**. The earlier East Port and Original Alley drives are tucked away in the archive. The launcher remembers its selected drive separately from cockpit preferences. **Under the surface** opens Materials Lab. **Connect Quest** offers Full Z31 (build → connect → reload) or XR Lite (the existing lightweight connector). Keep the headset awake and authorize USB debugging. The activity log reports command output and failures. Full Z31 uses 5196 and XR Lite uses 5197.
+
+Use **Rebuild latest changes** after editing with the launcher already open. Desktop destinations also work on ordinary static hosting, but build/USB controls require `node serve.mjs`. Local command routes accept only the fixed build and Quest actions from the same loopback origin. The launcher does not stop a conflicting server; an older local server must be stopped from its original terminal before reopening.
+
+Direct terminal shortcuts remain available: `node launch.mjs --nsane`, `--journey`, `--east-port`, `--upstream`, `--yokohama` or `--materials`. Add `--no-browser` for server-only startup, or `--no-build` to deliberately reuse an existing build. The game remains at `/`; the launcher lives at `/launcher.html`.
+
+Validation: `npm run build`, `npm run test:launcher`, and `npm run test:launcher:browser`. Browser checks cover route selection, saved selection, narrow layouts, command states and unavailable local tools. Backend tests exercise command sequencing with stubs; they do not claim a physical Quest connection.
+
+### Desktop switches
+
+Move the mouse to the top edge and click **Switches**, or press **K** even with the overlay hidden. Choose **Drive**, **Climate**, **Stereo** or **Cabin**. The panel stays open for repeated adjustments. Press **K** or **Escape** to close it. Right-drag to look around and scroll to zoom in on the physical switches.
+
+**Early experiments** in both route selectors contains East Port and Original Alley. Their direct links still work.
+
+Run `node tests/switch-panel-browser.mjs` after building to check the rebuilt cabin on International Bridge.
+
+### Title screen and pause
+
+Every full Z31 drive opens on a six-stage loading screen. **Play theme**
+starts the optional original keyboard and bass loop. It fades out when
+you enter the cockpit, leaving the cassette and radio alone.
+
+Run `node tests/title-theme-browser.mjs` to render the same eight bars as
+`evidence/midnight-z31-theme.wav` and check the stereo channels and loop seam.
+The [title artwork notes](public/artwork/midnight-waterfront.md) include
+the source reference and image generation prompt.
+
+- **Start night drive** starts the engine and cruise. **Sit in cockpit** leaves the car parked for manual driving. Use **I** for ignition and **W** for throttle.
+- **Select route** shows in-game previews and lets you switch cabin models. Load a different route to see its title screen. The garage still hosts the route atlas, build and headset tools.
+- Choose **Settings** to change effects, rain, wipers, music volume, game sound and seat height. These choices are saved in this browser. The speaker button in the top corner controls the menu cues.
+- Use **↑** and **↓** to move through the menu, **Enter** to select and **Esc** to go back. In the cockpit **Esc** pauses the desktop drive and audio. You can also move the pointer to the top and click **Menu**. **Tab** still shows the auxiliary controls in the car.
+- Add `view=cockpit` to the launch query for a direct parked inspection after loading. The full menu is available with **Esc**. With the production server running, `npm run test:night-menu` checks the title, preferences, keyboard navigation, pause, audio, screen sizes and changing routes.
+
+### Drive atlas and consolidation
+
+**Explore the route atlas** in the launcher opens `/drive-atlas.html`: a common-scale comparison and individual maps of Midnight Coast, Yokohama Waterfront, Original Alley and East Port. Maps derive from the actual route/collision data. Original Alley uses the retained collision snapshot, explicitly labelled on its map. Road corridors do not guarantee full-car clearance at every angle or a junction at every overhead crossing.
+
+Midnight Coast is the strongest authored drive: its expressway circuit is 4.51 km and its local circuit is 2.58 km, sharing the approach and coastal return. NSANE adds song direction to this same world. Yokohama supplies a 3.52 km guided waterfront circuit plus other mapped road corridors. East Port is a finite 170 m block with service alleys, suitable as a scenery workshop rather than a separate complete drive. Keep its kit and factory: `createJourney` uses `createEastPort` for the Coast departure.
+
+Side A groups the two ways into Midnight Coast. Take the left fork for the harbor or the right for the tunnel. Both roads meet on the coastal return. Side B has three starting points in Yokohama. **Early experiments** keeps the shorter drives available for comparison. Changing destinations loads a new drive.
+
+`npm run atlas` regenerates the map assets; `npm run build` does this automatically before bundling. The atlas runs without the game renderer or external map services. Source: `tools/build-drive-atlas.mjs`.
+
+### A lap, a listening stop, and the night kit
+
+On Midnight Coast, **Sit in cockpit** leaves the engine, cassette and cruise under your control. **Start night drive** is the guided start. Blender-authored signs lead through the harbor fork, tunnel, bay reveal, Bay Rest and the return to East Port. You can park anywhere on the clear apron.
+
+**Listen at Bay Rest** starts at Bay 03 with the key off and the ferry already on approach. This option appears only before departure. Use the stop card to change the music, open a window and choose a branch for the next fork. From the marked spot facing the water, **Pull out & cruise** (or **I** to start, then **C**) makes a slow forward turn across the apron and joins the coast road. Steering or either pedal cancels the maneuver. The first trip through East Port from here starts your lap.
+
+The folded map and the owner's manual now carry the current journey, the next landmark, remembered stops and completed circuits. These follow the physical drive. Listening with the engine off can become a note in the road book; music seeking or reloading cannot complete a lap. Trip memory is saved locally without restoring a moving car's position.
+
+The glovebox **Night kit** remembers item homes. Papers can live in the passenger door pocket; a lighter, pipe or fortune ball can occupy the console armrest surface, one at a time. Take an item, choose a place and **Leave here**, or use the physical destination targets. **Q** returns held items to their remembered homes. Closing the glovebox leaves items stored outside it in place. The existing near-hand VR grab/release path supports these destinations as well. Storage fit and capacity are deliberate; the armrest is its existing surface, not a new concealed compartment.
+
+### Cassette wallet and paper memories
+
+Open **Night kit → Cassette wallet** and use it to unfold the vinyl folio. The arrows browse real cassettes; **Load** plays the chosen tape through the current head unit. **Add tapes** accepts multiple local audio files. The browser wallet saves up to eight files and 128 MB; additional playable session tapes are clearly marked. Returning to the drive restores a saved cassette paused. NSANE's dedicated entry starts with its authored cassette. **Keep this mix** writes the current visual preset and place onto that cassette's J-card.
+
+Parking and listening to audible music for three seconds keeps a listening receipt with the actual place, local date, weather and cassette or radio station. Changing tapes at a stop preserves both records. A schematic postcard remembers the place and its music; its reverse carries the real visit notes. Completed Coast trips also become drive records. Old records without weather or music say so. Use the receipts and postcards to read, flip and browse those memories, then leave them in the existing paper pocket. The collection keeps 32 recent paper records; removing a saved tape retains its listening records.
+
+Audio files live in this browser's IndexedDB; small J-card and trip records use localStorage. Original file identity follows its audio bytes so duplicate imports reuse the card. The live Blender-authored props are in `public/props/night-memory-kit.glb`, with source under `authoring/night-memory/`; printed artwork remains canvas code. New prints use half dimensions on mobile/Quest and prepare their materials before entry. Run `npm run test:memories`, `npm run test:wallet:browser` and `npm run test:keepsakes:browser` for persistence, actual playback and physical controls.
+
+Source: `coastJourney.js`, `coastRituals.js`, `coastWayfindingPlan.js`, `coastWayfinding.js`, `cabinStorage.js` and `gloveboxKit.js` under `src/z31/`. Visible road furniture is exported from `authoring/journey/Coast-Wayfinding.blend` with `authoring/author_coast_wayfinding.py` through live Blender. Run `npm run test:coast`, `npm run test:coast:browser` and `npm run test:storage:browser` against the local launcher for this flow. Browser verification does not establish physical headset comfort.
+
+## Rebuilt Anniversary car performance
+
+Select **1984 Anniversary · rebuilt** in the launcher. The full-detail player cockpit uses the same authored GLB at every driving distance. Journey and East Port select Blender-authored high, middle and far scenery meshes, with shared material batches and per-camera culling. The garage lazily loads reduced car meshes beyond 14 m and 30 m, and restores full detail for close views and cabin inspection.
+
+Startup prepares the actual scene, mirror, rain, windshield and post attachments with concurrent shader links, then enables Drive after the scene is complete. A scoped Three r185 cache fix prevents material warmup from being discarded when switching lighting layers. Rendering effects and cockpit geometry keep their existing quality.
+
+Measured before/after load times, frame rates, method and limits are in [the performance report](evidence/performance-pass-report.md). Raw intervals and matching screenshots live alongside it. Reproduce with `npm run test:performance`, `npm run test:performance:browser` and `npm run test:car:lod`. Add `&lod=off` to a drive URL to compare full scenery geometry; the batching and startup improvements remain active.
+
+## Yokohama Waterfront
+
+[Kaigan-dori](http://127.0.0.1:5196/?scene=yokohama&car=master&start=kaigan-dori) starts near the shops, 2.63 km along the driving line. The same loop is available from the waterfront and International Bridge. Along the way, look for bilingual signs at mapped junctions, umbrella walkers, record shops, diners and vending machines. Try setting the rain to zero to see the umbrellas close. Signals on the guided approach stay green.
+
+Choose **Yokohama** in the launcher or run `node launch.mjs --yokohama`. **Start night drive** engages cruise. The pedals and steering take over manually. **Route map ↗** opens a north-up map of the circuit. [Open the local drive](http://127.0.0.1:5196/?scene=yokohama)
+
+The 3.52 km mapped circuit follows Minatomirai-odori, Keyaki-dori and Kokusai-odori across the International Bridge into Shinko. It returns via Kaigan-dori, Bankokubashi-dori, Honcho-dori and Kitanaka Bridge. The road centerlines, coast, building footprints and landmark positions come from the bundled OpenStreetMap extract. Cruise follows a smoothed left-hand driving line. Lighting, facades and heights missing from the data are stylized.
+
+**Start at International Bridge** places the car on Kokusai-odori just before the crossing. Start the drive, then look to the right as the road bends. On desktop, hold the right mouse button and drag right. The two carriageways follow their mapped alignments. Their open blue-and-white rails frame the channel, where ripples break up the reflections of Cosmo Clock’s rim and cabin lights. The scene uses an illustrative deck profile above the flat surrounding terrain. [Drive the bridge approach](http://127.0.0.1:5196/?scene=yokohama&start=international-bridge)
+
+The bridge shortcut in the launcher keeps your selected cockpit. The controls fade after you start. Press **Tab** to bring them back. Listen for the separate front and rear axle sounds at each end of the bridge and for passing traffic on the opposite span. The four-speed automatic responds to throttle and road grade. The illuminated Cosmo Clock shows your device time.
+
+The evening skyline uses 454 buildings and parts adapted from [Yokohama City’s FY2024 PLATEAU model](public/yokohama/credits.html). The street trees use 395 mapped OpenStreetMap locations. The night finishes, traffic and audio are illustrative.
+
+World geometry and driving logic live in `src/z31/yokohama/`. See the [geography and rebuild notes](tools/yokohama/README.md) for the road, building and tree importers. Regenerate the launcher map with `python tools/yokohama/render-preview.py` and Pillow. Run `npm run test:yokohama` for circuit checks. With a production build running locally, use `npm run test:yokohama:browser` for the launcher and drive, `npm run test:yokohama:bridge:browser` for water reflections through the original windows and `npm run test:yokohama:night` for the rebuilt cockpit crossing and audio events. [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+
 ## Full Z31 on standalone Quest · 31 October 2026
 
 Quest Browser automatically selects a standalone performance profile for the
@@ -20,7 +136,7 @@ the existing 256×256 collision-height map and hide list. Coarse DMT shapes rema
 fine engraving and surface relief stay off. PC browsers and Quest Link retain
 their desktop profile. Budget definitions live in `src/platform/questProfile.js`.
 
-With USB debugging authorized, double-click **Connect Quest Full Z31.cmd**, or:
+With USB debugging authorized, open **Launch Midnight Z31.cmd**, select **Full Z31** under **Connect Quest**, and connect, or:
 
 ```sh
 npm run build
@@ -132,8 +248,10 @@ Checks: `npm test`, `npm run test:speed`, `npm run build`, then
 launcher server. The speed browser check compares actual distance with dashboard
 speed while throttling app frames to about 12 fps.
 Long stalls retain a 250 ms catch-up cap. Normal rainy stereo rendering and
-tracked seat calibration pass. Entering XR after disabling rain exposed a
-windshield-pass render-list error; that rain-off path remains an open issue.
+tracked seat calibration pass. Entering XR after disabling rain once exposed a
+windshield-pass render-list error. It no longer reproduces (24 November 2026:
+journey, original alley and East Port, plus the speed check run with rain left
+off); `npm run test:xr:rain-off` guards that path in IWER emulation.
 
 ## Music-driven Echo pulses · 30 October 2026
 
@@ -224,7 +342,7 @@ routing still needs a physical listening check.
 
 Local project: `C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31` (previously `C:\Users\fillt\source\repos\threejs-conference-z31`). Work is committed on the local `z31` branch.
 
-Open **http://127.0.0.1:5196/** on Toast in Chrome, or double-click **Play Z31 Upstream.cmd**. With Steam Link connected and SteamVR ready, sit facing forward and click **Enter VR**. A/X recenters; B/Y parks; trigger rays operate the cockpit; thumbsticks control throttle and steering. Entry starts parked. One unit is one meter. The earlier procedural prototype remains at **http://127.0.0.1:5195/**.
+Open **http://127.0.0.1:5196/** on Toast in Chrome, or choose **Original Alley** in **Launch Midnight Z31.cmd**. With Steam Link connected and SteamVR ready, sit facing forward and click **Enter VR**. A/X recenters; B/Y parks; trigger rays operate the cockpit; thumbsticks control throttle and steering. Entry starts parked. One unit is one meter. The earlier procedural prototype remains at **http://127.0.0.1:5195/**.
 
 Press **I** for ignition, **P** for cassette play/pause, **L** for lights, **V** for wipers, **C** for cruise and **Space** to park; **W/S** or the arrows drive, **A/D** steer, or left-drag the wheel rim. In VR, squeeze grip on the rim to steer with your hands. Every switch, knob, vent, door, visor, T-top and display in the cabin works; see the 16 October entry in HISTORY.md. Use **Reduced effects** if needed. `?post=0` bypasses the cinematic pipeline; `?scene=procedural` selects the earlier procedural street. `?pipeline=1` is the minimal stereo diagnostic. `?xrtest=1` installs the explicitly gated IWER emulator and framebuffer adapter and must not be used for a native headset session.
 
@@ -267,7 +385,7 @@ physical headset hand reach, tracking quality and comfort still need a native ru
 ## Midnight Coast journey · 26 October 2026
 
 Open **http://127.0.0.1:5196/?scene=journey**, choose **Midnight Coast journey**
-in the City selector, or double-click **Play Midnight Coast.cmd**. Start night
+in the City selector, or choose **Midnight Coast** in **Launch Midnight Z31.cmd**. Start night
 drive engages the existing cruise controls. The expressway tour is 4.51 km;
 the local harbor loop is 2.58 km. Both return continuously to East Port without
 an end-of-alley fade or reposition.
@@ -317,7 +435,7 @@ controller actions; native headset frame time and comfort still require a
 physical headset run.
 ## East Port driving scene · 24 October 2026
 
-Open **http://127.0.0.1:5196/?scene=east-port**, double-click **Play East Port.cmd**,
+Open **http://127.0.0.1:5196/?scene=east-port**, choose **East Port** in **Launch Midnight Z31.cmd**,
 or choose **City → East Port** in the cockpit overlay. **Start night drive** follows
 the street; **I** starts the ignition for manual **W/S, A/D** or arrow-key driving.
 **Space** parks. The existing controller and VR entry controls are retained.
@@ -539,7 +657,7 @@ Additional checks: node tests/interior-controls.mjs exercises all 21 physical mo
 
 ## Materials and interactive guide, 6 October 2026
 
-Open **Explore Z31 Materials.cmd** for the live Materials Lab, or double-click **Z31 Materials Guide.html** for its portable, self-contained copy. The game control bar also links to Materials guide. The portable HTML contains its renderer, cockpit model, procedural textures, styles and MIT notices; it needs no server, external assets or install. Use Chrome/Edge with working hardware WebGL2.
+Choose **Under the surface** in **Launch Midnight Z31.cmd** for the live Materials Lab, or double-click **Z31 Materials Guide.html** for its portable, self-contained copy. The game control bar also links to Materials guide. The portable HTML contains its renderer, cockpit model, procedural textures, styles and MIT notices; it needs no server, external assets or install. Use Chrome/Edge with working hardware WebGL2.
 
 The lab reuses the actual cockpit/model/material code, with five close-ups (dash vinyl, wheel leather, seat seams, controls and gauge glass), a movable/sweeping light, individual surface-effect toggles, a plain comparison and restore/reset buttons. Its brighter inspection lighting is separate from the game night scene. It explains normal/bump versus displacement and explicitly states that the cockpit has no displacement. AO is a small authored seat-seam map, not full-scene screen-space AO; glass is a faint reflecting transparent cover without refraction.
 
@@ -551,7 +669,7 @@ Preserved checkpoint: checkpoints/working-before-materials-pass, including sourc
 
 ## Cinematic night drive · 26 October 2026
 
-Double-click **Play Midnight Coast.cmd**, or open
+Choose **Midnight Coast** in **Launch Midnight Z31.cmd**, or open
 **http://127.0.0.1:5196/?scene=journey** after starting the existing local launcher.
 The same ignition, cassette, wiper, window, climate and route controls remain
 available. The experimental Gaussian dashboard workflow is reserved for a later

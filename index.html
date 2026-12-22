@@ -1,17 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091015"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132227'/%3E%3Cpath d='M8 8h16L8 24h16' fill='none' stroke='%23bfe7cd' stroke-width='3'/%3E%3C/svg%3E"><title>Midnight / Z31 upstream — local VR night drive</title></head>
-<body class="app-loading">
+<body class="app-loading at-menu">
+  <link rel="stylesheet" href="/src/z31/nightMenu.css">
+  <section id="night-shell" aria-label="Midnight Z31" data-page="loading" role="dialog" aria-modal="true">
+    <img id="night-art" src="/artwork/midnight-waterfront.png" fetchpriority="high" alt="">
+    <img id="night-preview" alt="" hidden>
+    <div class="night-rain" aria-hidden="true"></div>
+    <div class="night-shade"></div>
+    <div class="night-top">
+      <button id="night-theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg><span>Play theme</span></button>
+      <a href="/launcher.html" class="night-garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M6 21v-9h12v9M6 15h12M6 18h12"/></svg> Garage</a>
+      <button id="night-sound" aria-pressed="true" aria-label="Menu sounds" title="Menu sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="night-waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="night-mute" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+    </div>
+    <div class="night-content">
+      <div class="night-logo" role="img" aria-label="Midnight Z31">
+        <svg viewBox="0 0 500 125" aria-hidden="true">
+          <g transform="translate(21 2) skewX(-16)" fill="currentColor" fill-rule="evenodd">
+            <path d="M0 70V0H27L38 42 50 0H77V70H59V25L46 70H29L17 25V70Z"/>
+            <path d="M85 0H105V70H85Z"/>
+            <path d="M113 0H163L176 13V57L163 70H113ZM133 15V55H152L156 51V19L152 15Z"/>
+            <path d="M184 0H205L230 40V0H248V70H226L202 31V70H184Z"/>
+            <path d="M256 0H276V70H256Z"/>
+            <path d="M297 0H338L350 12V23H330V19L326 15H308L304 19V51L308 55H330V43H317V30H350V70H296L284 58V13Z"/>
+            <path d="M358 0H378V26H401V0H421V70H401V42H378V70H358Z"/>
+            <path d="M427 0H487L483 16H466V70H446V16H427Z"/>
+          </g>
+          <g fill="var(--signal)" transform="translate(347 82) skewX(-16)">
+            <path d="M0 0H48V9L20 31H48V41H0V32L28 10H0Z"/>
+            <path d="M53 0H93L99 6V16L94 20L99 24V35L93 41H53V31H85V25H62V16H85V10H53Z"/>
+            <path d="M116 0H133V41H119V12L104 18V6Z"/>
+          </g>
+          <path d="M163 103H323" stroke="currentColor" opacity=".55" stroke-width="2"/>
+        </svg>
+        <span lang="ja">ミッドナイト</span>
+      </div>
+      <div id="night-loading">
+        <div class="night-status"><p id="startup-status" role="status">Loading cockpit and scene…</p><span id="night-step"></span></div>
+        <div id="night-meter" role="progressbar" aria-label="Drive preparation" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
+        <div class="night-liner">
+          <span><kbd>P</kbd> Play or pause the tape</span>
+          <span><kbd>B</kbd> Glovebox &amp; mixtapes</span>
+          <span><kbd>X</kbd> After hours</span>
+          <span><kbd>Z</kbd> Return to sober</span>
+        </div>
+        <div id="night-recovery" hidden><button type="button" onclick="location.reload()">Retry</button><a href="/launcher.html">Return to garage</a></div>
+      </div>
+      <div id="night-main" hidden>
+        <div id="night-play"></div>
+        <button id="night-resume" hidden>Resume drive</button>
+        <div id="night-park"></div>
+        <button data-night-page="routes">Select route</button>
+        <button data-night-page="settings">Settings</button>
+        <button data-night-page="controls">Controls</button>
+        <button id="night-bay" hidden>Listen at Bay Rest</button>
+        <div id="night-vr"></div>
+        <button id="night-restart" hidden>Restart drive</button>
+      </div>
+      <section id="night-sub" hidden>
+        <button id="night-back"><span aria-hidden="true">←</span> Back</button>
+        <h2 id="night-heading"></h2>
+        <div id="night-routes" hidden>
+          <div id="night-choices" aria-label="Choose a drive" role="group">
+            <div id="night-coast" role="group" aria-label="Midnight Coast">
+              <h3>01 &nbsp; Midnight Coast <span>Choose a mix</span></h3>
+            </div>
+            <div id="night-city" role="group" aria-label="Yokohama">
+              <h3>02 &nbsp; Yokohama <span>Choose a start</span></h3>
+            </div>
+          </div>
+          <label>Car <select id="night-car"><option value="master">1984 Anniversary</option><option value="original">Original cabin</option></select></label>
+          <button id="night-apply">Load route</button>
+        </div>
+        <div id="night-settings" hidden>
+          <label>Effects <select id="night-quality"><option value="balanced">Balanced</option><option value="low">Low</option></select></label>
+          <label>Rain <output for="night-rain"></output><input id="night-rain" type="range" min="0" max="100"></label>
+          <label>Wipers <select id="night-wiper"><option value="0">Off</option><option value="1">Slow</option><option value="2">Fast</option></select></label>
+          <label>Music <output for="night-volume"></output><input id="night-volume" type="range" min="0" max="100"></label>
+          <label>Game audio <select id="night-audio"><option value="1">On</option><option value="0">Muted</option></select></label>
+          <label>Eye height <output for="night-eye"></output><input id="night-eye" type="range" min="96" max="132"></label>
+          <label>DMT intensity <output for="night-dmt"></output><input id="night-dmt" type="range" min="0" max="150" step="5"></label>
+          <label>Mushroom warp <output for="night-mushroom-warp"></output><input id="night-mushroom-warp" type="range" min="0" max="200" step="5" value="100"></label>
+          <label>Mushroom colour <output for="night-mushroom-color"></output><input id="night-mushroom-color" type="range" min="0" max="200" step="5" value="100"></label>
+          <label>Organic timing <output for="night-mushroom-timing"></output><input id="night-mushroom-timing" type="range" min="0" max="100" step="5" value="60"></label>
+          <label>Spatial audio drift <output for="night-mushroom-drift"></output><input id="night-mushroom-drift" type="range" min="0" max="100" step="5" value="35"></label>
+          <div id="mushroom-presets" role="group" aria-label="Mushroom visual and audio presets">
+            <button value="0" data-timing="0" data-drift="0">Off</button>
+            <button value="50" data-timing="35" data-drift="15">Subtle</button>
+            <button value="100" data-timing="60" data-drift="35">Classic</button>
+            <button value="150" data-timing="80" data-drift="65">Vivid</button>
+            <button value="200" data-timing="100" data-drift="100">Max</button>
+          </div>
+          <p>Press <kbd>`</kbd> in the cockpit for advanced settings.</p>
+        </div>
+        <div id="night-controls" hidden>
+          <dl>
+            <dt>Accelerate / Brake</dt><dd>W / S</dd>
+            <dt>Steer</dt><dd>A / D</dd>
+            <dt>Park</dt><dd>Space</dd>
+            <dt>Cruise / Adjust</dt><dd>C &nbsp; − / +</dd>
+            <dt>Ignition / Lights</dt><dd>I / L</dd>
+            <dt>Wipers / Tape</dt><dd>V / P</dd>
+            <dt>Look around</dt><dd>Right-drag</dd>
+            <dt>Switches / Overlay</dt><dd>K / Tab</dd>
+            <dt>Glovebox / After hours</dt><dd>B / X</dd>
+            <dt>Return to sober</dt><dd>Z</dd>
+            <dt>Pause / Resume</dt><dd>Esc</dd>
+          </dl>
+          <p>Click the dash switches or drag the wheel. Steering and pedals take over from cruise.</p>
+        </div>
+        <div id="night-confirm" hidden><p id="night-warning"></p><button id="night-yes">Restart</button><button id="night-no">Cancel</button></div>
+      </section>
+    </div>
+    <div class="night-location">
+      <small id="night-region"></small>
+      <strong id="night-destination"></strong>
+      <span id="night-detail"></span>
+      <a id="night-bridge" hidden>Start at International Bridge ↗</a>
+    </div>
+    <div class="night-keys"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span><span><kbd>Esc</kbd> <b>Back</b></span></div>
+  </section>
   <div id="app" aria-busy="true"></div>
   <output id="fps-counter" aria-label="Rendering performance" aria-live="off" title="Live frame rate and frame time · Effects → Low reduces GPU load"><span><b id="fps-value">—</b> FPS</span><small id="fps-detail">Measuring…</small></output>
-  <p id="startup-status" role="status">Loading cockpit and scene…</p>
-  <header><div class="brand">MIDNIGHT <span>/ Z31</span></div><div class="tag">LOCAL PROTOTYPE · 01</div><button id="hide-ui" title="Toggle controls (Tab)">Hide controls</button></header>
+  <header><div class="brand">MIDNIGHT <span>/ Z31</span></div><button id="night-pause" title="Pause drive (Esc)">Menu</button><button id="switch-toggle" popovertarget="switches" title="Individual car controls (K)">Switches · K</button><button id="weather-toggle" aria-controls="weather-panel" aria-expanded="false" title="Rain intensity and wipers">Weather</button><button id="hide-ui" title="Toggle controls (Tab)">Hide controls</button></header>
+  <section id="weather-panel" aria-labelledby="weather-title" hidden><div class="weather-head"><h2 id="weather-title">Weather</h2><button id="weather-close" aria-label="Close weather controls">Close</button></div><div class="weather-switches"><button data-weather-action="rain" aria-pressed="true">Rain on</button><button data-weather-action="wipers">Wipers off · V</button></div><div class="weather-amount"><label for="weather-rain-amount">Rain intensity</label><output for="weather-rain-amount">100%</output><input id="weather-rain-amount" type="range" min="0" max="100" step="1" value="100"></div><p>0% clears the rain. Your intensity is saved in this browser.</p></section>
   <aside id="intro"><span class="eyebrow">AFTER HOURS / EAST PORT</span><h1>Take the<br>long way home.</h1><p>A digital dash. A tape on side A.<br>A city with nowhere to be.</p><button id="drive" class="primary">Start night drive <span>↗</span></button><div class="vr-row"><button id="enter-vr">Check VR runtime</button><button id="recenter">Recenter · R</button></div><p id="xr-status" class="micro" role="status">Checking local VR support…</p></aside>
+  <nav id="map-credit" aria-label="Yokohama map and data" hidden><a href="/launcher/yokohama.png" target="_blank" rel="noopener">Route map ↗</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><a href="/yokohama/credits.html" target="_blank" rel="noopener">© Yokohama City · PLATEAU</a></nav>
   <div id="telemetry"><span id="drive-state">PARKED</span><span><b id="speed">0</b> km/h</span><span id="route">EAST PORT / 0.00 km</span></div>
-  <section id="console" aria-label="Cockpit controls"><div class="console-head"><span>COCKPIT / AUXILIARY CONTROLS</span><span><a href="/materials.html" style="color:#bcd4b9;font-size:12px;margin-right:15px">Materials guide</a><button id="debug-toggle" aria-controls="debug-menu" aria-expanded="false" title="Settings and debug (backtick)">Settings · `</button><button id="help-toggle">Help</button></span></div><div class="controls">
-    <button data-action="ignition">Ignition · I</button><button data-action="lights">Lights · L</button><button data-action="wipers">Wipers · V</button><button data-action="cruise">Cruise · C</button><button data-action="hazards">Hazards · H</button><button data-action="rain">Rain</button><button data-action="tape">Tape ▶ / ❚❚ · P</button><button data-action="volDown">Volume −</button><button data-action="volUp">Volume +</button><button data-action="fan">Climate fan</button><button data-action="mapLight">Map light</button><button data-action="window">Passenger window</button><button data-action="defrost">Demist</button><button data-action="band">Radio FM/AM</button><button data-action="seek">Seek</button><button data-action="doorL">Driver door</button><button data-action="ttopL">T-top</button>
+  <section id="console" aria-label="Cockpit controls"><div class="console-head"><span>COCKPIT / AUXILIARY CONTROLS</span><span><a href="/materials.html" style="color:#bcd4b9;font-size:12px;margin-right:15px">Materials guide</a><button id="debug-toggle" aria-controls="debug-menu" aria-expanded="false" title="Settings and debug (backtick)">Settings · `</button><button id="help-toggle">Help</button></span></div><section class="weather-inline" aria-label="Rain and wipers"><div class="weather-switches"><button data-action="rain" aria-pressed="true">Rain on</button><button data-action="wipers">Wipers off · V</button></div><div class="weather-amount"><label for="rain-amount">Rain intensity</label><output for="rain-amount">100%</output><input id="rain-amount" type="range" min="0" max="100" step="1" value="100"></div></section><div class="controls">
+    <button data-action="ignition">Ignition · I</button><button data-action="lights">Lights · L</button><button data-action="cruise">Cruise · C</button><button data-action="hazards">Hazards · H</button><button data-action="tape">Tape ▶ / ❚❚ · P</button><button data-action="volDown">Volume −</button><button data-action="volUp">Volume +</button><button data-action="fan">Climate fan</button><button data-action="mapLight">Map light</button><button data-action="window">Passenger window</button><button data-action="defrost">Demist</button><button data-action="band">Radio FM/AM</button><button data-action="seek">Seek</button><button data-action="doorL">Driver door</button><button data-action="ttopL">T-top</button>
   </div><div class="cruise-controls" role="group" aria-label="Cruise speed"><button data-action="cruiseDown" aria-label="Decrease cruise speed by 5 km/h">− 5</button><output id="cruise-target" aria-live="off">Cruise off · target 55 km/h</output><button data-action="cruiseUp" aria-label="Increase cruise speed by 5 km/h">+ 5</button><button data-action="cruiseSet">Set current</button></div><div class="audio-row"><label class="file-button">Load local tape<input id="audio-file" type="file" accept="audio/*"></label><span id="tape-name">Original synth demo</span><button id="mute">Mute</button></div>
-  <div class="audio-row deck-row"><label>Head unit <select id="deck"><option value="stock">Nissan factory stereo</option><option value="alpine">Alpine CDA-7894</option></select></label><label class="file-button">Load Winamp skin<input id="skin-file" type="file" accept=".wsz,.zip"></label><span id="skin-name">No skin · DISP replaces the entire Alpine with Winamp</span></div>
+  <div class="audio-row deck-row"><label>Head unit <select id="deck"><option value="stock">Nissan factory stereo</option><option value="alpine">Alpine CDA-7894</option><option value="winamp">Winamp · classic skin</option></select></label><label class="file-button">Load Winamp skin<input id="skin-file" type="file" accept=".wsz,.zip"></label><span id="skin-name">Classic skin · load a .wsz to customize Winamp</span></div>
   <section class="vibe-mode" aria-labelledby="vibe-title"><div class="vibe-head"><span id="vibe-title">VIBE MODE</span><span id="vibe-track">Ready for your tape</span></div><div class="vibe-options"><label><input id="vibe-beats" type="checkbox" aria-describedby="vibe-status">Music visuals</label><label><input id="vibe-tempo" type="checkbox" aria-describedby="vibe-status">Tempo cruise</label><label><input id="vibe-neon" type="checkbox" checked>Cabin neon</label></div><p id="vibe-status" role="status">Play tape or radio for music visuals. Pedals cancel tempo cruise.</p></section>
   <section class="echo-mode" aria-labelledby="echo-title"><div class="vibe-head"><span id="echo-title">ECHO CITY / 02</span><span>THE STREET LISTENS</span></div><div class="vibe-options"><label><input id="echo-enabled" type="checkbox" checked>Echo City</label><button id="echo-send">Send echo · E</button></div><p id="echo-status" role="status">Play tape or radio for frequency-woven windows. E sends a pulse outward from the car.</p><div class="vibe-options"><label><input id="milkdrop-enabled" type="checkbox" checked>MilkDrop</label></div><div class="milkdrop-presets" role="group" aria-label="MilkDrop presets"><button data-action="milkdropPrev" title="Previous MilkDrop preset ([)">← Previous · [</button><span id="milkdrop-preset" aria-live="polite">aurora · auto</span><button data-action="milkdropNext" title="Next MilkDrop preset (])">Next · ] →</button></div><p id="milkdrop-status" role="status">Play tape or radio to light the passenger display and city screens.</p></section>
   <section class="dmt-mode" aria-labelledby="dmt-title">
@@ -20,23 +139,40 @@
     <div class="dmt-volume"><label for="dmt-audio-volume">Ambient volume</label><output id="dmt-audio-level" for="dmt-audio-volume">40%</output><input id="dmt-audio-volume" type="range" min="0" max="100" step="1" value="40" aria-describedby="dmt-audio-description"></div>
     <p id="dmt-audio-description">Warm drones, soft rain and slowly drifting harmonics.</p><p id="dmt-audio-status" role="status">Sound fades in with DMT vision.</p>
   </section>
-  <div id="journey-choice" hidden><label>The long way home <select id="journey-route"><option value="highway">Expressway and coast</option><option value="city">Local harbor streets</option><option value="mixed">Alternate each lap</option></select></label><p>Choose the next junction · J or the cabin ROUTE switch. Steer to explore either road.</p></div><div class="setup-row"><label>City <select id="scene"><option value="journey">Midnight Coast journey</option><option value="upstream">Original alley</option><option value="east-port">East Port</option><option value="procedural">Prototype loop</option></select></label><label>Eye height <input id="eye-height" type="range" min="0.96" max="1.32" step="0.01" value="1.15"></label><label>Effects <select id="quality"><option value="balanced">Balanced</option><option value="low">Low</option></select></label><span id="perf">Starting…</span></div></section>
-  <section id="debug-menu" aria-labelledby="debug-title" hidden>
-    <div class="debug-head"><h2 id="debug-title">Settings</h2><button id="close-debug" aria-label="Close settings">Close · Esc</button></div>
-    <div id="debug-meter" aria-hidden="true">
-      <div data-level="bass"><span>Bass</span><b><i></i></b></div>
-      <div data-level="beat"><span>Beat</span><b><i></i></b></div>
-      <div data-level="ring"><span>Wave</span><b><i></i></b></div>
+  <div id="journey-choice" hidden><label>The long way home <select id="journey-route"><option value="highway">Expressway and coast</option><option value="city">Local harbor streets</option><option value="mixed">Alternate each lap</option></select></label><p>Choose the next junction · J or the cabin ROUTE switch. Steer to explore either road.</p></div><div class="setup-row"><label>City <select id="scene"><option value="journey">Midnight Coast journey</option><option value="upstream">Original alley</option><option value="east-port">East Port</option><option value="yokohama">Yokohama Waterfront</option><option value="procedural">Prototype loop</option></select></label><label>Eye height <input id="eye-height" type="range" min="0.96" max="1.32" step="0.01" value="1.15"></label><label>Effects <select id="quality"><option value="balanced">Balanced</option><option value="low">Low</option></select></label><span id="perf">Starting…</span></div></section>
+  <section id="debug-menu" aria-labelledby="debug-title" tabindex="-1" hidden>
+    <div class="debug-head">
+      <div><span class="debug-eyebrow">Z31 · Tuning</span><h2 id="debug-title">Settings</h2></div>
+      <button id="close-debug" class="debug-close" aria-label="Close settings" title="Close · Esc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <div id="debug-meter" aria-hidden="true" data-state="waiting">
+      <div class="debug-meter-bars">
+        <div data-level="bass"><span>Bass</span><b><i></i></b></div>
+        <div data-level="beat"><span>Beat</span><b><i></i></b></div>
+        <div data-level="ring"><span>Wave</span><b><i></i></b></div>
+      </div>
       <p class="debug-meter-text">Waiting for music</p>
     </div>
-    <details class="debug-section" data-section="Drive" open><summary>Drive</summary><div class="debug-body">
-      <label class="debug-option"><input id="debug-traffic" type="checkbox" aria-describedby="debug-traffic-note debug-traffic-status">Traffic</label>
-      <p id="debug-traffic-note" class="debug-note">Experimental cars and collisions. Off by default; lasts for this session. Set this before entering VR.</p>
-      <p id="debug-traffic-status" class="debug-note" role="status"></p>
-    </div></details>
-    <div id="debug-settings"></div>
-    <div class="debug-foot"><button id="debug-reset">Reset to defaults</button><span>` toggles · double-click a slider to reset it · saved in this browser · <a href="/audio-credits.html" style="color:inherit">Engine audio credits &amp; previews</a></span></div>
+    <div class="debug-tools">
+      <label class="debug-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="debug-search" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <nav id="debug-nav" aria-label="Settings sections"></nav>
+    </div>
+    <div class="debug-scroll">
+      <details data-section="Drive" open><summary>Drive</summary><div class="debug-body">
+        <div class="dm-row dm-toggle" data-search="traffic cars collisions drive experimental vr">
+          <div class="dm-line"><label class="dm-name" for="debug-traffic">Traffic</label><input id="debug-traffic" class="dm-switch" type="checkbox" aria-describedby="debug-traffic-note debug-traffic-status"></div>
+          <p id="debug-traffic-note" class="dm-note">Experimental cars and collisions. Off by default; lasts for this session. Set this before entering VR.</p>
+          <p id="debug-traffic-status" class="dm-status" role="status"></p>
+        </div>
+      </div></details>
+      <div id="debug-settings"></div>
+      <p id="debug-empty" class="debug-empty" hidden>No settings match your search.</p>
+    </div>
+    <div class="debug-foot">
+      <div class="debug-keys"><span><kbd>`</kbd> toggle</span><span><kbd>/</kbd> search</span><span>Double-click a slider to reset</span></div>
+      <div class="debug-foot-row"><span class="debug-saved">Saved in this browser · <a href="/audio-credits.html">Engine audio credits &amp; previews</a></span><button id="debug-reset" type="button">Reset all</button></div>
+    </div>
   </section>
-  <div id="toast" role="status"></div><div id="help" hidden><h2>Stay a little longer.</h2><p>Mouse: click any switch, knob (left/right half turns it down/up), door handle, vent, visor, T-top, belt buckle or the gear legend. Left-drag the wheel rim to steer. Right drag: look around. Scroll: adjust view. Tab hides the overlay. Backtick (`) opens the debug menu.</p><p>W / S or ↑ / ↓: throttle / brake (hold to reverse from a stop). A / D or ← / →: steer. Space parks. R recenters. V wipers; I ignition; L lights (twice for high beam); C cruise; − / + adjusts the cruise target by 5 km/h; P tape; F horn. [ / ]: previous / next MilkDrop preset (also on the cabin ◀ MILK / MILK ▶ switches). Choose Auto in Settings → MilkDrop to resume automatic changes.</p><p>Start night drive / Cruise follows the alley and slows for bends and roadside props. The speedometer shows actual speed; SET shows the selected target in km/h. Adjust it with − / + on the wheel or overlay. Manual target changes turn Tempo cruise off. Steering or pedals take over immediately; switch Cruise off and on to resume guidance. At the end of the alley the view fades and the drive carries on (turn around or loop; choose in Settings).</p><p>The windshield mists up in the rain: use the fan, fresh air, DEMIST or an open window. Traffic is off by default. Enable it in the debug menu to try cars that queue, honk, flash back at high beams and answer your horn.</p><p>VR: sit comfortably, look forward, then press Enter VR. Point either controller and pull its trigger to press a switch. Squeeze grip on the wheel rim to hold it and steer with your hands; while holding, right trigger accelerates and left trigger brakes/reverses. Thumbsticks still drive and steer. A / X recenters. B / Y parks.</p><p>Midnight Coast: J or the cabin ROUTE switch chooses expressway, local streets, or alternating laps for Cruise. The overhead signs mark the fork; manual steering can take either road. Pull into Bay Rest on the coast to park. The route is continuous.</p><p>One unit equals one meter. Eye height is adjustable. Park and look around before driving. Press Escape to close this help.</p><button id="close-help">Back to the road</button></div>
+  <div id="toast" role="status"></div><div id="help" hidden><h2>Stay a little longer.</h2><p>Press K for large, labeled car controls. Mouse: click any switch, knob (left/right half turns it down/up), door handle, vent, visor, T-top, belt buckle or the gear legend. Left-drag the wheel rim to steer. Right drag: look around. Scroll: adjust view. Tab hides the overlay. Backtick (`) opens Settings.</p><p>Glovebox or B opens the tray and labeled item picker. Choose an item to take it; U uses it and Q puts it away. Cabin switches stay clickable while holding the pipe. Weather at the top of the screen adjusts rain intensity and wipers, even with the overlay hidden. Choose Winamp in Head unit for its own working player; load a .wsz to change its skin.</p><p>W / S or ↑ / ↓: throttle / brake (hold to reverse from a stop). A / D or ← / →: steer. Space parks. R recenters. V wipers; I ignition; L lights (twice for high beam); C cruise; − / + adjusts the cruise target by 5 km/h; P tape; F horn. [ / ]: previous / next MilkDrop preset (also on the cabin ◀ MILK / MILK ▶ switches). Choose Auto in Settings → MilkDrop to resume automatic changes.</p><p>Start night drive / Cruise follows the alley and slows for bends and roadside props. The speedometer shows actual speed; SET shows the selected target in km/h. Adjust it with − / + on the wheel or overlay. Manual target changes turn Tempo cruise off. Steering or pedals take over immediately; switch Cruise off and on to resume guidance. At the end of the alley the view fades and the drive carries on (turn around or loop; choose in Settings).</p><p>The windshield mists up in the rain: use the fan, fresh air, DEMIST or an open window. Traffic is off by default. Enable it in the debug menu to try cars that queue, honk, flash back at high beams and answer your horn.</p><p>VR: sit comfortably, look forward, then press Enter VR. Point either controller and pull its trigger to press a switch. Squeeze grip on the wheel rim to hold it and steer with your hands; while holding, right trigger accelerates and left trigger brakes/reverses. Thumbsticks still drive and steer. A / X recenters. B / Y parks.</p><p>Midnight Coast: J or the cabin ROUTE switch chooses expressway, local streets, or alternating laps for Cruise. The overhead signs mark the fork; manual steering can take either road. Pull into Bay Rest on the coast to park. The route is continuous.</p><p>One unit equals one meter. Eye height is adjustable. Park and look around before driving. Press Escape to close this help.</p><button id="close-help">Back to the road</button></div>
   <script type="module" src="/src/main.js"></script>
 </body></html>

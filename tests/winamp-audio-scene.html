@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Winamp media transport verification</title>
+<label>Local tape <input id="audio-file" type="file" accept="audio/*"></label><span id="tape-name"></span>
+<button data-action="winampPlay">Play</button><button data-action="winampPause">Pause</button><button data-action="winampStop">Stop</button><button data-action="winampSeek10">Seek 50%</button>
+<script type="module">
+import {createTapeAudio} from '../src/z31/audio.js';
+import {createState,action} from '../src/z31/state.js';
+const state=createState();state.ignition=true;state.beltL=true;state.rain=false;
+const notifications=[],audio=createTapeAudio(message=>notifications.push(message));
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{action(state,button.dataset.action);audio.start(state).catch(error=>notifications.push(error.message));}));
+setInterval(()=>audio.update(state),16);
+window.winampAudio={state,audio,notifications};
+</script></html>

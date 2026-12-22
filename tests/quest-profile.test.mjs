@@ -26,4 +26,5 @@ test('standalone budgets preserve scene features and keep a repeatable opt-out',
   assert.ok(profile.milkdropUpdateHz>0);
   assert.ok(profile.unfoldingCityCount>0);
   assert.equal(profile.dmtFineDetail,false);
+  assert.equal(profile.cabinTextureScale,.5);
 });

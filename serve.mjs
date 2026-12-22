@@ -4,6 +4,8 @@ import {createReadStream} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createLauncherApi} from './tools/launcher/api.mjs';
+import {LAUNCHER_API_VERSION} from './tools/launcher/jobs.mjs';
 
 const projectRoot=path.dirname(fileURLToPath(import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wasm':'application/wasm','.mp4':'video/mp4','.mp3':'audio/mpeg','.wav':'audio/wav','.hdr':'application/octet-stream','.ico':'image/x-icon','.json':'application/json; charset=utf-8'};
@@ -44,10 +46,14 @@ async function sendFile(req,res,file,{cache='private, max-age=0, must-revalidate
   await pipeline(createReadStream(file,{start,end}),res);
 }
 
-export function createNightDriveServer({root=projectRoot}={}){
+export function createNightDriveServer({root=projectRoot,launcherManager}={}){
   const folder=path.join(root,'dist'),sessions=path.join(root,'evidence','quest3-sessions');
+  const launcherApi=createLauncherApi({root,manager:launcherManager});
   return http.createServer(async(req,res)=>{try{
+    res.setHeader('X-Night-Drive','Midnight-Z31-upstream');
+    res.setHeader('X-Z31-Launcher-API',LAUNCHER_API_VERSION);
     const url=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(url.pathname),file=path.resolve(folder,'.'+(pathname==='/'?'/index.html':pathname));
+    if(await launcherApi(req,res,pathname))return;
     if(pathname==='/session-log'){
       // ?log=1 headset recorder (src/z31/sessionLog.js): append one NDJSON line per POST.
       const id=url.searchParams.get('id')||'';if(req.method!=='POST'||!/^[\w-]{1,40}$/.test(id)){res.writeHead(400);res.end('Bad request');return;}
@@ -57,7 +63,15 @@ export function createNightDriveServer({root=projectRoot}={}){
       res.writeHead(204);res.end();return;
     }
     if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{Allow:'GET, HEAD'});res.end();return;}
+    if(file!==folder&&!file.startsWith(folder+path.sep)){res.writeHead(403);res.end('Forbidden');return;}
     if(/^\/(models|textures|libs|hdri|video)\//.test(pathname)){
+      // Authored assets are part of the build. Private reference sidecars fill
+      // only paths absent from dist, including the original downloaded city.
+      try{
+        if((await fs.stat(file)).isFile()){await sendFile(req,res,file);return;}
+      }catch(error){
+        if(error.code!=='ENOENT'&&error.code!=='ENOTDIR')throw error;
+      }
       const assetRoot=path.join(root,'local-reference-assets'),asset=path.resolve(assetRoot,'.'+pathname);
       if(!asset.startsWith(assetRoot+path.sep)){res.writeHead(403);res.end('Forbidden');return;}
       await sendFile(req,res,asset);return;
@@ -66,7 +80,6 @@ export function createNightDriveServer({root=projectRoot}={}){
       // Fixed local-only path, excluded from Git and dist. Never copied/uploaded.
       await sendFile(req,res,path.join(root,'local-audio','nsane-redux.mp3'));return;
     }
-    if(file!==folder&&!file.startsWith(folder+path.sep)){res.writeHead(403);res.end('Forbidden');return;}
     const hashed=/^\/assets\/[^/]+-[\w-]{8,}\.[\w.]+$/.test(pathname);
     await sendFile(req,res,file,{cache:hashed?'public, max-age=31536000, immutable':undefined,headers:{'X-Night-Drive':'Midnight-Z31-upstream'}});
   }catch(error){
@@ -79,6 +92,6 @@ export function createNightDriveServer({root=projectRoot}={}){
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   await fs.access(path.join(projectRoot,'dist','index.html'));
   const port=5196,server=createNightDriveServer();
-  server.listen(port,'127.0.0.1',()=>console.log(`Midnight / Z31 upstream local prototype: http://127.0.0.1:${port}/`));
+  server.listen(port,'127.0.0.1',()=>console.log(`Midnight / Z31 local launcher: http://127.0.0.1:${port}/launcher.html`));
   server.on('error',error=>{console.error(error.message);process.exitCode=1;});
 }

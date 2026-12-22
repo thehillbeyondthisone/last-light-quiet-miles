@@ -1,0 +1,117 @@
+{
+  "checks": [
+    "settling in leaves the ignition, cassette and driving controls in the player’s hands",
+    "scenic review positions do not create a completed lap or show a driving-time stop panel",
+    "the parked bay invitation operates real cassette/window/next-fork controls and remembers audible engine-off listening",
+    "the parked invitation and every control fit a 320-pixel viewport",
+    "opening the road book uses the physical map and clears the stop invitation",
+    "a fresh drive remembers the stop without restoring the car’s old position or moving it"
+  ],
+  "errors": [],
+  "limitations": [
+    "Scenic screenshots use explicit review positions. Full physical lap completion is tested separately by coast-journey.test.mjs.",
+    "Desktop browser checks do not establish physical headset comfort."
+  ],
+  "wayfinding": {
+    "authored": "Blender",
+    "stations": 8,
+    "edgeChunks": 8,
+    "visible": 9,
+    "meshBatches": 48,
+    "distance": 280,
+    "updateHz": 5,
+    "extraLights": 0,
+    "extraPasses": 0,
+    "heightExcluded": true,
+    "parking": {
+      "x": 687.5,
+      "y": 0,
+      "z": -6.65,
+      "heading": -1.5707963267948966
+    }
+  },
+  "stop": {
+    "version": 1,
+    "revision": 6,
+    "title": "Stay a while",
+    "chapter": "overlook",
+    "routeId": "highway",
+    "routeLabel": "Expressway + coast",
+    "progress": {
+      "meters": 3481,
+      "totalMeters": 4510,
+      "fraction": 0.7717303755083716
+    },
+    "nextLandmark": {
+      "id": "home",
+      "label": "East Port",
+      "meters": 651
+    },
+    "landmarks": [
+      {
+        "id": "fork",
+        "label": "Harbor junction",
+        "meters": 240,
+        "visited": false
+      },
+      {
+        "id": "tunnel",
+        "label": "Bay tunnel",
+        "meters": 642,
+        "visited": false
+      },
+      {
+        "id": "water",
+        "label": "Open water",
+        "meters": 3028,
+        "visited": false
+      },
+      {
+        "id": "overlook",
+        "label": "Bay Rest",
+        "meters": 3481,
+        "visited": false
+      },
+      {
+        "id": "home",
+        "label": "East Port",
+        "meters": 4132,
+        "visited": false
+      },
+      {
+        "id": "arrival",
+        "label": "Departure point",
+        "meters": 4510,
+        "visited": false
+      }
+    ],
+    "visitedStops": [
+      {
+        "id": "overlook",
+        "label": "Bay Rest",
+        "visits": 1,
+        "lastAt": 1794451493372,
+        "engineOff": true,
+        "windowsOpen": true,
+        "listeningSeconds": 3,
+        "title": "Night Demo (synth)"
+      }
+    ],
+    "lapCount": 0,
+    "lastTrip": null,
+    "stop": {
+      "id": "overlook",
+      "label": "Bay Rest",
+      "bayLabel": "Bay 03",
+      "atOverlook": true,
+      "available": true,
+      "parked": true,
+      "engineOff": true,
+      "listening": true,
+      "windowsOpen": true,
+      "dwellSeconds": 4.7,
+      "listeningSeconds": 3.8,
+      "remembered": true
+    }
+  }
+}

@@ -45,6 +45,11 @@ export const SETTINGS_SCHEMA=[
     {key:'milkdropIntensity',label:'MilkDrop brightness',type:'range',min:0,max:2,step:.05,default:1},
     {key:'milkdropPreset',label:'MilkDrop preset',type:'select',default:'auto',options:[['auto','Auto · slow crossfades'],...MILKDROP_PRESETS.map(preset=>[preset.key,preset.name])]},
   ]},
+  {section:'Spectral ribbon',open:true,items:[
+    {key:'spectralRibbon',label:'Spectral silk',type:'checkbox',default:true,note:'Live waveforms braid above the road with luminous afterimages. DMT vision unfolds them into nested petals. Play a tape or radio to see the music.'},
+    {key:'spectralRibbonIntensity',label:'Ribbon intensity',type:'range',min:0,max:2,step:.05,default:.85},
+    {key:'spectralRibbonFold',label:'Psychedelic folding',type:'range',min:0,max:1,step:.05,default:.7},
+  ]},
   {section:'Equalizer skyline',open:true,items:[
     {key:'reactiveBuildings',label:'Spectrum buildings',type:'checkbox',default:true,note:'Three building styles turn real music frequencies into window columns, bass lifts and traveling light.'},
     {key:'buildingIntensity',label:'Window light intensity',type:'range',min:0,max:3,step:.05,default:1.45},
@@ -59,6 +64,12 @@ export const SETTINGS_SCHEMA=[
     {key:'lightMistIntensity',label:'Mist and light strength',type:'range',min:0,max:2,step:.05,default:.85},
     {key:'unfoldingCity',label:'Unfolding architecture',type:'checkbox',default:true,note:'DMT unfolds filled fractal surfaces from the pavement and sky, surrounding the car and dissolving as you drive through.'},
     {key:'unfoldingIntensity',label:'Architectural movement',type:'range',min:0,max:1.5,step:.05,default:.75},
+  ]},
+  {section:'Mushrooms',open:true,items:[
+    {key:'mushroomWarp',label:'Mushroom warp',type:'range',min:0,max:2,step:.05,default:1,unit:'×',note:'Rolls the cabin surfaces and bends the gauges and displays. Zero keeps their shapes steady.'},
+    {key:'mushroomColor',label:'Mushroom colour',type:'range',min:0,max:2,step:.05,default:1,unit:'×',note:'Controls the tint and glow on the cabin trim. Zero keeps the original material colours.'},
+    {key:'mushroomTiming',label:'Organic timing',type:'range',min:0,max:100,step:5,default:60,unit:'%',note:'Varies the pace of the cabin waves and introduces brief moments of clarity. Zero restores a steady rhythm.'},
+    {key:'mushroomDrift',label:'Spatial audio drift',type:'range',min:0,max:100,step:5,default:35,unit:'%',note:'Moves music and outdoor ambience gently across the stereo field. Width and resonance follow the cabin rhythm. Zero restores the original mix.'},
   ]},
   {section:'DMT vision',open:true,items:[
     {key:'dmtMode',label:'DMT mode · G',type:'checkbox',default:false,note:'Evolving lattices unfold into angular corridors and nested chambers, with embossed and pearlescent surfaces. G eases back to the night sky.'},
@@ -110,6 +121,10 @@ export function createVibeSettings({persist=true}={}){
   if(persist){
     try{
       const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+      if(Number.isFinite(saved.mushroomIntensity)){
+        saved.mushroomWarp??=saved.mushroomIntensity;
+        saved.mushroomColor??=saved.mushroomIntensity;
+      }
       // Preserve existing tuning when upgrading the former local facade effect.
       if(saved.echoModel!=='radial-v2'){
         if(Number.isFinite(saved.echoSpeed))saved.echoSpeed*=8;

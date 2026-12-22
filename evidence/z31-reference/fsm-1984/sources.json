@@ -1,0 +1,20 @@
+﻿[
+    {
+        "name":  "GI.pdf",
+        "url":  "https://xenonzcar.com/z31/FSM/1984/GI.pdf",
+        "bytes":  591210,
+        "magic":  "%PDF-"
+    },
+    {
+        "name":  "BF.pdf",
+        "url":  "https://xenonzcar.com/z31/FSM/1984/BF.pdf",
+        "bytes":  2058475,
+        "magic":  "%PDF-"
+    },
+    {
+        "name":  "1984FSMAEsup.pdf",
+        "url":  "http://www.xenonzcar.com/z31/files/1984FSMAEsup.pdf",
+        "bytes":  1088067,
+        "magic":  "%PDF-"
+    }
+]

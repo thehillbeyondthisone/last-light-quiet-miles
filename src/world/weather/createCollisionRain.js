@@ -15,9 +15,11 @@ export async function createCollisionRain({
   scene, renderer, collisionHeight, camera = null,
   count = performanceProfile.collisionRainCount ?? 5000,
   rainArea = {width: 60, height: 60}, splashTexture = null,
+  spawnHeight = 28,
   useDedicatedPass = false,
 } = {}) {
   const activeCount = Math.min(Math.max(500, Math.round(count)), 5000);
+  const rainHeight = Math.max(4, finite(spawnHeight, 28));
   const params = {
     enabled: true, count: activeCount, opacity: .38, intensity: .75,
     splashOpacity: .24, splashSpeed: 3.4, fallSpeed: .13,
@@ -54,7 +56,7 @@ export async function createCollisionRain({
   const computeInit = Fn(() => {
     const p = positionBuffer.element(instanceIndex);
     p.assign(vec3(hash(instanceIndex).sub(.5).mul(uWidth).add(center.x),
-      hash(instanceIndex.add(uint(77))).mul(28).add(uCameraPos.y).sub(2),
+      hash(instanceIndex.add(uint(77))).mul(rainHeight).add(uCameraPos.y).sub(2),
       hash(instanceIndex.add(uint(123))).sub(.5).mul(uDepth).add(center.z)));
     velocityBuffer.element(instanceIndex).assign(vec3(0, fallVelocity, 0));
     splashPositionBuffer.element(instanceIndex).assign(vec4(0, -1000, 0, 10));
@@ -111,7 +113,7 @@ export async function createCollisionRain({
       p.x.assign(hash(seed.add(11.1)).sub(.5).mul(uWidth).add(center.x));
       p.z.assign(hash(seed.add(44.4)).sub(.5).mul(uDepth).add(center.z));
       const roof = texture(collisionHeight.renderTarget.texture, collisionHeight.getUV(p)).y;
-      p.y.assign(hash(seed.add(77.7)).mul(12).add(uCameraPos.y).add(16).max(roof.add(1)));
+      p.y.assign(hash(seed.add(77.7)).mul(rainHeight * 3 / 7).add(uCameraPos.y).add(rainHeight * 4 / 7).max(roof.add(1)));
     });
     const impact = splashPositionBuffer.element(instanceIndex);
     If(impact.x.sub(center.x).abs().greaterThan(uWidth.mul(.5))
@@ -151,7 +153,9 @@ export async function createCollisionRain({
   // A bounded light list catches actual headlight cones and sign colours.
   // This approximation adds no lighting render pass or scene texture.
   const waterLight = Fn(([worldPosition]) => {
-    const illumination = vec3(.045, .061, .080).toVar();
+    // Broad sky/sign light must remain readable after transparent blending and
+    // half-resolution reconstruction. Local lamps still add coloured glints.
+    const illumination = vec3(.32, .40, .50).toVar();
     for (const slot of lightSlots) {
       const fromLight = worldPosition.sub(slot.position), distance = fromLight.length();
       const cone = mix(fromLight.div(distance.max(.001)).dot(slot.direction).smoothstep(slot.cone.x, slot.cone.y),
@@ -178,7 +182,7 @@ export async function createCollisionRain({
   const viewPosition = cameraViewMatrix.mul(vec4(rainPosition,1));
   const projectedDiameter = dropSize.mul(.0075).add(.0018).mul(cameraProjectionMatrix[0][0])
     .mul(cameraViewport.z).div(viewPosition.z.abs().max(.05).mul(2));
-  const opticalCoverage = projectedDiameter.div(.72).min(1).max(.14).sqrt();
+  const opticalCoverage = projectedDiameter.div(.95).min(1).max(.30).sqrt();
   const rainUV = uv(), crossSection = rainUV.x.sub(.5).abs().mul(2);
   const filamentWidth = sin(rainUV.y.mul(11).add(dropPhase)).mul(.08).add(.72);
   const core = crossSection.div(filamentWidth).smoothstep(.04,.98).oneMinus().pow(1.7);
@@ -187,9 +191,9 @@ export async function createCollisionRain({
   // needles. The broad head/tail response differs for every drop size/phase.
   const lobeFrequency=hash(instanceIndex.add(uint(552))).mul(19).add(7);
   const lobe=sin(rainUV.y.mul(lobeFrequency).add(dropPhase)).mul(.5).add(.5).pow(7);
-  const glint = lobe.mul(.70).add(rainUV.y.oneMinus().pow(5).mul(.35)).add(.28);
+  const glint = lobe.mul(.70).add(rainUV.y.oneMinus().pow(5).mul(.35)).add(.55);
   const illumination = waterLight(rainPosition);
-  const lightVisibility = illumination.dot(vec3(.2126,.7152,.0722)).smoothstep(.045,.72).mul(.76).add(.24);
+  const lightVisibility = illumination.dot(vec3(.2126,.7152,.0722)).smoothstep(.045,.72).mul(.45).add(.55);
   const rainFragmentDepth=varyingProperty('float','rainShutterViewDepth');
   const rainMaterial = new THREE.MeshBasicNodeMaterial();
   rainMaterial.name = 'Rain / projected exposure and light-catching water';
@@ -209,7 +213,7 @@ export async function createCollisionRain({
     const pixels=cameraViewport.zw;
     const pixelMotion=tail.xy.div(tail.w.max(.001)).sub(head.xy.div(head.w.max(.001))).mul(pixels);
     const direction=pixelMotion.div(pixelMotion.length().max(.001));
-    const width=projectedDiameter.max(.72).min(3.2);
+    const width=projectedDiameter.max(.95).min(3.2);
     const clip=mix(head,tail,positionGeometry.y).toVar();
     clip.xy.addAssign(vec2(direction.y,direction.x.negate()).mul(positionGeometry.x).mul(width).mul(2).div(pixels).mul(clip.w));
     rainFragmentDepth.assign(mix(view.z.negate(),tailView.z.negate(),positionGeometry.y));
@@ -317,7 +321,7 @@ export async function createCollisionRain({
     setRainAreaWidth: setter('rainAreaWidth', uWidth, 4, 100), setRainAreaHeight: setter('rainAreaHeight', uDepth, 4, 100),
     diagnostics: () => ({model: 'perspective exposure / light sheets / impact-driven', capacity: activeCount, dropCount: params.count,
       fallSpeedMetersPerSecond: [params.fallSpeed * 60 * .65, params.fallSpeed * 60 * 1.21], shutterSeconds: uShutter.value,
-      lightSlots: lightSlots.length, impactDriven: true, surfaceRings: true, computePasses: 1, drawCalls: 3, distanceFade: [20, 48],
+      lightSlots: lightSlots.length, spawnHeight: rainHeight, impactDriven: true, surfaceRings: true, computePasses: 1, drawCalls: 3, distanceFade: [20, 48],
       projectedMotion:true,coherentSheets:true,lightDependentVisibility:true,frameVelocity:uSurfaceVelocity.value.toArray()}),
     dispose() {
       scene.remove(group);

@@ -15,7 +15,15 @@ export function createDriveWeather(){
     time=Number.isFinite(time)?time:0;
     const directed=!!(s.songDrive?.active&&Number.isFinite(s.songDrive.rain));
     const amount=rainAmount(s),raining=amount>0;
-    const storm=raining?(directed?clamp(s.songDrive.rain):clamp(.76+Math.sin(time*.047)*.13+Math.sin(time*.113+.8)*.09)):0;
+    let storm=raining?(directed?clamp(s.songDrive.rain):clamp(.76+Math.sin(time*.047)*.13+Math.sin(time*.113+.8)*.09)):0;
+    // A listening slip briefly recalls the old rain through the current
+    // weather limits. The physical rain switch always takes precedence.
+    if(s.rememberedRain){
+      const memory=s.rememberedRain;
+      memory.seconds-=dt;
+      if(!raining||memory.seconds<=0)s.rememberedRain=null;
+      else storm+=(clamp(memory.value/amount)-storm)*clamp(memory.seconds/8);
+    }
     // A song phrase can steer weather, but water takes time to arrive or ease.
     // The manual rain switch still stops new droplets immediately below.
     intensity=ease(intensity,storm,directed?.18:1.4,dt);

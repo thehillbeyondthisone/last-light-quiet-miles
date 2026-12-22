@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Living surfaces · Visual passes</title></head>
+<body>
+  <header class="page-head"><div><p class="eyebrow">Living surfaces / visual passes</p><h1>Three visual passes</h1><p class="intro">Same camera and timing. Compare stills or play the revisions together.</p></div><a class="live-link" href="/breathing-room.html">Explore the live room <span aria-hidden="true">↗</span></a></header>
+  <main>
+    <section class="toolbar" aria-label="Comparison controls">
+      <div class="mode-group" aria-label="View mode"><button id="still-mode" aria-pressed="true">Still frames</button><button id="motion-mode" aria-pressed="false">Breathing motion</button></div>
+      <div class="playback" id="playback" hidden><button id="play" aria-label="Play all passes">Play all</button><button id="restart" aria-label="Restart all passes">Restart</button><label class="scrubber"><span class="sr-only">Shared playback time</span><input id="timeline" type="range" min="0" max="8" step=".05" value="0"><output id="time">0.0s</output></label></div>
+      <button id="before" aria-pressed="false" hidden>Include before</button>
+      <button id="phase" aria-pressed="false">Relaxed phase</button>
+    </section>
+    <p id="comparison-note" class="comparison-note">Same camera · same moment · frame 3.2s</p>
+    <p class="mobile-hint">Swipe across to compare the passes.</p>
+    <section id="passes" class="passes" aria-label="Visual passes side by side"></section>
+    <p id="status" class="status" role="status">Loading visual passes…</p>
+  </main>
+  <footer><a href="https://www.reddit.com/r/Fractalish/s/Pqnu2u9G8H" target="_blank" rel="noopener">Original reference video ↗</a><a href="/breathing-room.html">Return to the room</a></footer>
+  <script type="module" src="/src/breathing-room/comparison.js"></script>
+</body>
+</html>

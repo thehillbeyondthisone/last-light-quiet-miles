@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "checks": [
+    "Two local tracks advance in order and reach the master at distinct measured pitches.",
+    "A single end stop leaves the Z parked.",
+    "Leaving keeps the current song. Reload remembers the sleeve in silence."
+  ],
+  "first": {
+    "db": -37.84243392944336,
+    "hz": 439.453125
+  },
+  "second": {
+    "db": -32.41773223876953,
+    "hz": 662.109375
+  },
+  "passed": true
+}

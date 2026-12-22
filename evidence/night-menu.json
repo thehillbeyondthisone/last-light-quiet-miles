@@ -1,0 +1,96 @@
+{
+  "errors": [],
+  "stages": [
+    {
+      "message": "Loading the drive…",
+      "atMs": 1
+    },
+    {
+      "message": "Starting graphics…",
+      "atMs": 259
+    },
+    {
+      "message": "Preparing the cockpit…",
+      "atMs": 1507
+    },
+    {
+      "message": "Loading the road and scenery…",
+      "atMs": 2469
+    },
+    {
+      "message": "Preparing rain and wet roads…",
+      "atMs": 3015
+    },
+    {
+      "message": "Preparing the scene shaders…",
+      "atMs": 3053
+    },
+    {
+      "message": "Preparing driving materials…",
+      "atMs": 3180
+    },
+    {
+      "message": "Preloading vision surfaces and sky…",
+      "atMs": 18499
+    },
+    {
+      "message": "Rendering the first frames…",
+      "atMs": 19205
+    }
+  ],
+  "settings": {
+    "travel": 0,
+    "gear": "P",
+    "ignition": false,
+    "speed": 0,
+    "cruise": false,
+    "rain": 0,
+    "volume": 1,
+    "low": true,
+    "audio": "not started"
+  },
+  "paused": {
+    "travel": 8.33752866850354,
+    "gear": "D",
+    "ignition": true,
+    "speed": 26.706865021864807,
+    "cruise": true,
+    "rain": 1,
+    "volume": 1,
+    "low": false,
+    "audio": "suspended"
+  },
+  "resumed": {
+    "travel": 12.528946405152482,
+    "gear": "D",
+    "ignition": true,
+    "speed": 29.586650343146832,
+    "cruise": true,
+    "rain": 1,
+    "volume": 1,
+    "low": false,
+    "audio": "running"
+  },
+  "parked": {
+    "travel": 0,
+    "gear": "P",
+    "ignition": false,
+    "speed": 0,
+    "cruise": false,
+    "rain": 1,
+    "volume": 1,
+    "low": false,
+    "audio": "running"
+  },
+  "kaigan": {
+    "travel": 28.451964241202685,
+    "gear": "D",
+    "ignition": true,
+    "speed": 33.69955298703504,
+    "cruise": true,
+    "rain": 1,
+    "volume": 1,
+    "low": false,
+    "audio": "running"
+  }
+}

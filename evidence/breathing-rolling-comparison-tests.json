@@ -1,0 +1,25 @@
+{
+  "labels": [
+    "Refined coupled relief",
+    "Rolling swell restored",
+    "Rolling walls"
+  ],
+  "playing": [
+    {
+      "paused": false,
+      "time": 0.5229,
+      "duration": "Infinity"
+    },
+    {
+      "paused": false,
+      "time": 0.5228,
+      "duration": "Infinity"
+    },
+    {
+      "paused": false,
+      "time": 0.5228,
+      "duration": "Infinity"
+    }
+  ],
+  "errors": []
+}

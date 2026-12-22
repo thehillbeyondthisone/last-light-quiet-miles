@@ -22,9 +22,11 @@ export function createWindshieldModel({width=96,height=40}={}){
   const cells=Array.from({length:count},(_,i)=>{
     const x=((i%width+.5)/width-.5)*WINDSHIELD.width,y=(Math.floor(i/width)+.5)/height*WINDSHIELD.height-WINDSHIELD.height/2;
     const blades=WINDSHIELD.pivots.map(pivot=>{const dx=x-pivot,dy=y-WINDSHIELD.pivotY;return {radius:Math.hypot(dx,dy),angle:Math.atan2(-dx,dy)};});
-    return {x,y,blades,grain:.72+.28*Math.sin(x*137+y*79)**2,edge:clamp(Math.min(.7-Math.abs(x),.295-Math.abs(y))/.025)};
+    const breath=Math.exp(-(((x+.326)/.155)**2+((y+.19)/.096)**2));
+    return {x,y,blades,breath,grain:.72+.28*Math.sin(x*137+y*79)**2,edge:clamp(Math.min(.7-Math.abs(x),.295-Math.abs(y))/.025)};
   });
   let angle=WINDSHIELD.parkAngle,phase=0,timer=1,defrostCharge=0,version=0,totalWiped=0,low=false,airflow=windshieldAirflow(),lastRain=1,lastFog=0;
+  let breathClock=0,breathFog=0;
   const pendingSweeps=[],sweepQueue=[],cellArea=WINDSHIELD.width*WINDSHIELD.height/count;
   function update(s={},dt=0){
     if(version===0&&rainIntensity(s)===0)wetness.fill(0);
@@ -43,6 +45,14 @@ export function createWindshieldModel({width=96,height=40}={}){
     lastRain=rainIntensity(s)*(s.roadCovered?.025:1);
     lastFog=clamp(finite(s.fog));
     const fan=s.ignition?clamp(finite(s.fan)/3):0,demist=fan*(s.defrost?1:.10),open=s.window||s.windowDriver||s.doorL||s.doorR;
+    // An oval on the inside of the lower glass gathers with each breath.
+    // Use the existing condensation channel. Outside blades cannot erase it.
+    const sealed=!open&&s.ttopL!==false&&s.ttopR!==false;
+    breathClock+=step;
+    const exhale=.5+.5*Math.sin(1.37*breathClock+.24*Math.sin(breathClock*.52));
+    const chill=clamp((72-finite(s.ambient,72))/18);
+    const breathTarget=s.parked&&sealed&&!s.ignition?chill*clamp(lastFog*4)*(.07+.26*exhale):0;
+    breathFog+=(breathTarget-breathFog)*(1-Math.exp(-step*(sealed?.86:1.7)));
     defrostCharge=clamp(defrostCharge+step*(demist>.01?demist*.32:-.09),0,3.8);
     const wetRate=lastRain*(.11+Math.min(40,airflow.speed)*.0018),dryRate=.008+airflow.speed*.0004;
     const sweeps=low?[]:pendingSweeps.flatMap(sweep=>WINDSHIELD.pivots.map((pivotX,blade)=>({
@@ -79,7 +89,7 @@ export function createWindshieldModel({width=96,height=40}={}){
       clear[i]=clamp(clear[i]+step*(clearing*(1-clear[i])-(demist>.01?.018:.065)*clear[i]));
       const k=i*4;
       pixels[k]=Math.round(wet*cell.grain*cell.edge*255);
-      pixels[k+1]=Math.round(lastFog*(1-clear[i])*(.65+.35*cell.grain)*cell.edge*255);
+      pixels[k+1]=Math.round(clamp(lastFog+breathFog*cell.breath)*(1-clear[i])*(.65+.35*cell.grain)*cell.edge*255);
       pixels[k+2]=Math.round(trail*cell.edge*255);pixels[k+3]=255;
     }
     totalWiped+=wiped;pendingSweeps.length=0;

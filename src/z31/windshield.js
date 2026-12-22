@@ -44,21 +44,23 @@ export function createWindshield({glass,wipers}){
   const trailMesh=new THREE.Mesh(film.geometry,trailFallback);
   trailMesh.name='Windshield / running water trails';trailMesh.position.z=.001;trailMesh.userData.collisionHeightIgnore=true;glass.add(trailMesh);
   const refractionStrength=uniform(performanceProfile.windshieldRefractionStrength);
+  const prism=uniform(0);
   let low=false,beadClock=1,refracting=false;
   function bindScene({sceneColor,sceneDepth,rainColor,rainEnabled}){
     if(refracting)return;
-    beads.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:normalView,coverage:uniform(.88),strength:refractionStrength,lensShape:normalLocal});
+    beads.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:normalView,coverage:uniform(.88),strength:refractionStrength,lensShape:normalLocal,prism});
     // Height gradients are in glass-local XY, then transformed for the current
     // camera/eye. Unlike a scrolling noise mask this follows the bead's path.
     const gradient=trailState.rg.mul(255).sub(128).div(127);
     const trailNormal=transformNormalToView(vec3(gradient,1)).normalize();
-    trailMesh.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:trailNormal,coverage:trailState.a.mul(.74),strength:refractionStrength.mul(.55),roughness:trailState.b});
+    trailMesh.material=createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal:trailNormal,coverage:trailState.a.mul(.74),strength:refractionStrength.mul(.55),roughness:trailState.b,prism});
     beads.layers.set(WINDSHIELD_WATER_LAYER);trailMesh.layers.set(WINDSHIELD_WATER_LAYER);
     trailMesh.renderOrder=20;beads.renderOrder=21;refracting=true;
     beadMaterial.dispose();trailFallback.dispose();
   }
   function update(s={},dt=0){
     const delta=Math.max(0,Math.min(.1,Number.isFinite(dt)?dt:0));
+    prism.value=(s.nightMix?.lsd||0)*(.72+.28*(s.nightMix?.pulse||0));
     if(model.update(s,delta))history.needsUpdate=true;
     s.wiperPhase=model.phase;
     for(const arm of wipers)arm.rotation.z=model.angle;
@@ -82,7 +84,7 @@ export function createWindshield({glass,wipers}){
     }
     beads.instanceMatrix.needsUpdate=true;
   }
-  return {update,model,history,beads,film,condensation,water,wiperWater,trails,trailTexture,trailMesh,bindScene,refractionStrength,layer:WINDSHIELD_WATER_LAYER,
+  return {update,model,history,beads,film,condensation,water,wiperWater,trails,trailTexture,trailMesh,bindScene,refractionStrength,prism,layer:WINDSHIELD_WATER_LAYER,
     setQuality(value){low=!!value;model.setQuality(low);film.visible=beads.visible=trailMesh.visible=!low;},
     diagnostics:()=>({...model.diagnostics(),beads:water.diagnostics(),wiperWater:wiperWater.diagnostics(),trails:trails.diagnostics(),beadCount:count,beadUpdateHz:performanceProfile.windshieldBeadUpdateHz,historyBytes:model.pixels.byteLength,refractionPass:refracting,refractionResolutionScale:refracting?performanceProfile.windshieldResolutionScale:0,refractionStrength:refractionStrength.value,sceneSource:refracting?'current beauty + falling rain':'reflective fallback'})};
 }

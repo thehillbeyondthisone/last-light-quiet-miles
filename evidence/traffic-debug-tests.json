@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-20T14:59:28.799Z",
+  "testedAt": "2026-11-01T05:02:07.784Z",
   "checks": [
     "traffic exists for debugging but starts hidden and disabled",
     "backquote opens the menu and enabling traffic makes its cars visible and solid",
@@ -14,7 +14,12 @@
     "?traffic=1 explicitly enables traffic and synchronizes the checkbox",
     "?traffic=0 explicitly disables traffic while preserving its debug control"
   ],
-  "errors": [],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
   "overlapDrive": {
     "start": {
       "x": 0,
@@ -23,9 +28,10 @@
     },
     "end": {
       "x": 0,
-      "z": -0.2805497788888864,
-      "travel": 0.2805497788888864,
+      "z": -0.3365576933333383,
+      "travel": 0.3365576933333383,
       "bumped": false
     }
-  }
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: the server responded with a status of 404 (Not Found)',\n+   'Failed to load resource: the server responded with a status of 404 (Not Found)',\n+   'Failed to load resource: the server responded with a status of 404 (Not Found)',\n+   'Failed to load resource: the server responded with a status of 404 (Not Found)'\n+ ]\n- []\n\n    at file:///C:/Users/thisi/OneDrive/Documents/repos/threejs-conference-z31/tests/traffic-debug.mjs:91:10"
 }

@@ -1,0 +1,586 @@
+{
+  "checkedAt": "2026-12-12T18:58:05.642Z",
+  "errors": [],
+  "failedRequests": [],
+  "mediaPreloads": [
+    {
+      "url": "http://127.0.0.1:5196/local-tape.mp3",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "start": {
+    "world": {
+      "yokohama": true,
+      "geographic": true,
+      "name": "Minato Mirai / Shinko waterfront loop",
+      "routeMeters": 3515.738226103868,
+      "routeSamples": 1408,
+      "closed": true,
+      "source": {
+        "attribution": "© OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "copyrightUrl": "https://www.openstreetmap.org/copyright",
+        "dataTimestamp": "2026-11-11T15:55:01Z",
+        "restrictionsTimestamp": "2026-11-11T15:58:02Z",
+        "queryBounds": [
+          35.441,
+          139.622,
+          35.465,
+          139.655
+        ],
+        "projection": "Local equirectangular metres: x east, z south; R=6378137 m; origin latitude longitude above.",
+        "elevation": "No surveyed elevations in this extract. Renderer ground and bridge heights are illustrative.",
+        "sourceSha256": "2b85d0796837b58f5d15bb2aad1fae7804bae80a04103be462dba78227cd48b5",
+        "restrictionsSha256": "21ed8cce33114ec162f2a26890795a903b93f4c1a1b9a66aa782f4a288d37f40"
+      },
+      "mappedBuildings": 2182,
+      "footprintVertices": 13881,
+      "explicitHeightBuildings": 164,
+      "buildingBatches": 239,
+      "visibleChunks": 195,
+      "roads": 519,
+      "waterPolygons": 6,
+      "coastlineWays": 2,
+      "landmarks": [
+        "Cosmo Clock 21"
+      ],
+      "internationalBridge": {
+        "wayIds": [
+          25831182,
+          25758205
+        ],
+        "carriageways": 2,
+        "deckWidthMeters": 12.6,
+        "deckHeightMeters": 4.65,
+        "railHeightMeters": {
+          "inner": 0.8,
+          "outer": 1
+        },
+        "stations": {
+          "approach": 1175,
+          "entry": 1240,
+          "midspan": 1300,
+          "exit": 1360
+        },
+        "gradeSource": "Illustrative harbor crossing profile"
+      },
+      "plateau": {
+        "tiles": 22,
+        "buildings": 454,
+        "triangles": 53185,
+        "replaced": 355
+      },
+      "streetEdges": {
+        "runs": 1586,
+        "meters": 5358,
+        "drains": 245,
+        "triangles": 22952,
+        "drawCalls": 1,
+        "additionalRenderTargets": 0
+      },
+      "trees": {
+        "source": "© OpenStreetMap contributors (ODbL 1.0)",
+        "mapped": 395,
+        "visible": 40,
+        "low": false,
+        "batches": 2
+      },
+      "intersections": {
+        "signals": 16,
+        "crossings": 28,
+        "stripes": 191,
+        "visibleGlints": 2,
+        "low": false,
+        "drawCalls": 3,
+        "additionalRenderTargets": 0
+      },
+      "streetLife": {
+        "frontages": 35,
+        "vendingMachines": 30,
+        "sites": 79,
+        "visible": 8,
+        "triangles": 1836,
+        "low": false,
+        "batches": 3,
+        "additionalRenderTargets": 0
+      },
+      "pedestrians": {
+        "mappedPaths": 20,
+        "visible": 2,
+        "umbrellaOpen": 1,
+        "low": false,
+        "drawCalls": 5,
+        "additionalRenderTargets": 0,
+        "walkers": [
+          {
+            "way": 220878911,
+            "x": -451.5515963829336,
+            "y": -0.055,
+            "z": 15.824463612209286,
+            "yaw": 4.012136241939488,
+            "offset": 5.5600000000000005,
+            "bridge": false
+          },
+          {
+            "way": 220878911,
+            "x": -498.066616409585,
+            "y": -0.055,
+            "z": -33.37311230970267,
+            "yaw": 0.5967981423689932,
+            "offset": 5.5600000000000005,
+            "bridge": false
+          }
+        ]
+      },
+      "bridgeResponse": {
+        "joints": 8,
+        "frontHits": 0,
+        "rearHits": 0,
+        "harborExposure": 1
+      },
+      "bridgeTraffic": {
+        "wayIds": [
+          328071944,
+          25758205,
+          36114184
+        ],
+        "visible": 0,
+        "wetPlumes": 0,
+        "additionalRenderTargets": 0,
+        "collisionChanges": false,
+        "vehicles": []
+      },
+      "cosmoClock": {
+        "radius": 50,
+        "height": 112.5,
+        "cars": 60,
+        "seconds": 900,
+        "bearing": 8,
+        "angle": 0.011282506416592133
+      },
+      "heightPolicy": "PLATEAU LOD2 where available, otherwise OSM height, levels or inferred defaults",
+      "landmarkPolicy": "Mapped landmarks with illustrative lighting",
+      "surface": {
+        "x": -415.7102307530114,
+        "z": 36.85447688955695,
+        "y": 0,
+        "distance": 134.612435012779,
+        "heading": -0.4506613260806265,
+        "pitch": 0,
+        "width": 6.8,
+        "zone": "Yokohama waterfront",
+        "speedLimit": 45,
+        "covered": false,
+        "segmentId": "road-1214882135",
+        "height": 0,
+        "lateralDistance": 0.197704496842318
+      },
+      "localLightPool": 3,
+      "additionalRenderTargets": 0,
+      "low": false
+    },
+    "loopMeters": 3515.738226103868,
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 2969,
+      "rain": {
+        "model": "perspective exposure / light sheets / impact-driven",
+        "capacity": 3600,
+        "dropCount": 2969,
+        "fallSpeedMetersPerSecond": [
+          5.07,
+          9.438
+        ],
+        "shutterSeconds": 0.020833333333333332,
+        "lightSlots": 4,
+        "spawnHeight": 12,
+        "impactDriven": true,
+        "surfaceRings": true,
+        "computePasses": 1,
+        "drawCalls": 3,
+        "distanceFade": [
+          20,
+          48
+        ],
+        "projectedMotion": true,
+        "coherentSheets": true,
+        "lightDependentVisibility": true,
+        "frameVelocity": [
+          0,
+          0
+        ]
+      },
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 5,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "roadWeather": {
+        "pool": 32,
+        "visible": 26,
+        "updateHz": 15,
+        "passes": 0,
+        "heightPassExcluded": true
+      },
+      "wetRoadDetail": true,
+      "rainPassResolutionScale": 0.5,
+      "publicAssetsUsed": 0,
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "cruiseGuide": {
+      "active": false,
+      "status": "idle",
+      "speedLimit": 0,
+      "route": "Yokohama waterfront",
+      "closed": true,
+      "geographic": true,
+      "laps": 0,
+      "waypoints": 1408,
+      "routeMeters": 3515.738226103868,
+      "remaining": 3515.738226103868,
+      "continuous": true,
+      "cuts": 0,
+      "cutPending": false
+    },
+    "calls": 403,
+    "triangles": 764743,
+    "frameMs": {
+      "median": 16.700000000000728,
+      "p95": 16.700000000000728,
+      "sampleCount": 1,
+      "windowFrames": 240
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drive": {
+      "x": -415.88819628489045,
+      "z": 36.76836453542193,
+      "heading": 0.9530715867134358,
+      "travel": 0,
+      "speed": 0,
+      "cruise": false,
+      "contacts": 0,
+      "zone": "Yokohama waterfront"
+    },
+    "free": true,
+    "seat": [
+      -0.37,
+      1.08,
+      0.36
+    ]
+  },
+  "drive": {
+    "world": {
+      "yokohama": true,
+      "geographic": true,
+      "name": "Minato Mirai / Shinko waterfront loop",
+      "routeMeters": 3515.738226103868,
+      "routeSamples": 1408,
+      "closed": true,
+      "source": {
+        "attribution": "© OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "copyrightUrl": "https://www.openstreetmap.org/copyright",
+        "dataTimestamp": "2026-11-11T15:55:01Z",
+        "restrictionsTimestamp": "2026-11-11T15:58:02Z",
+        "queryBounds": [
+          35.441,
+          139.622,
+          35.465,
+          139.655
+        ],
+        "projection": "Local equirectangular metres: x east, z south; R=6378137 m; origin latitude longitude above.",
+        "elevation": "No surveyed elevations in this extract. Renderer ground and bridge heights are illustrative.",
+        "sourceSha256": "2b85d0796837b58f5d15bb2aad1fae7804bae80a04103be462dba78227cd48b5",
+        "restrictionsSha256": "21ed8cce33114ec162f2a26890795a903b93f4c1a1b9a66aa782f4a288d37f40"
+      },
+      "mappedBuildings": 2182,
+      "footprintVertices": 13881,
+      "explicitHeightBuildings": 164,
+      "buildingBatches": 239,
+      "visibleChunks": 186,
+      "roads": 519,
+      "waterPolygons": 6,
+      "coastlineWays": 2,
+      "landmarks": [
+        "Cosmo Clock 21"
+      ],
+      "internationalBridge": {
+        "wayIds": [
+          25831182,
+          25758205
+        ],
+        "carriageways": 2,
+        "deckWidthMeters": 12.6,
+        "deckHeightMeters": 4.65,
+        "railHeightMeters": {
+          "inner": 0.8,
+          "outer": 1
+        },
+        "stations": {
+          "approach": 1175,
+          "entry": 1240,
+          "midspan": 1300,
+          "exit": 1360
+        },
+        "gradeSource": "Illustrative harbor crossing profile"
+      },
+      "plateau": {
+        "tiles": 22,
+        "buildings": 454,
+        "triangles": 53185,
+        "replaced": 355
+      },
+      "streetEdges": {
+        "runs": 1586,
+        "meters": 5358,
+        "drains": 245,
+        "triangles": 22952,
+        "drawCalls": 1,
+        "additionalRenderTargets": 0
+      },
+      "trees": {
+        "source": "© OpenStreetMap contributors (ODbL 1.0)",
+        "mapped": 395,
+        "visible": 56,
+        "low": false,
+        "batches": 2
+      },
+      "intersections": {
+        "signals": 16,
+        "crossings": 28,
+        "stripes": 191,
+        "visibleGlints": 1,
+        "low": false,
+        "drawCalls": 3,
+        "additionalRenderTargets": 0
+      },
+      "streetLife": {
+        "frontages": 35,
+        "vendingMachines": 30,
+        "sites": 79,
+        "visible": 14,
+        "triangles": 2718,
+        "low": false,
+        "batches": 3,
+        "additionalRenderTargets": 0
+      },
+      "pedestrians": {
+        "mappedPaths": 20,
+        "visible": 2,
+        "umbrellaOpen": 1,
+        "low": false,
+        "drawCalls": 5,
+        "additionalRenderTargets": 0,
+        "walkers": [
+          {
+            "way": 220878911,
+            "x": -444.45424478088336,
+            "y": -0.055,
+            "z": 21.426318043537936,
+            "yaw": 0.9376750721805517,
+            "offset": 5.5600000000000005,
+            "bridge": false
+          },
+          {
+            "way": 220878911,
+            "x": -510.03572904338364,
+            "y": -0.055,
+            "z": -50.989084802387126,
+            "yaw": 0.5967981423689932,
+            "offset": 5.5600000000000005,
+            "bridge": false
+          }
+        ]
+      },
+      "bridgeResponse": {
+        "joints": 8,
+        "frontHits": 0,
+        "rearHits": 0,
+        "harborExposure": 1
+      },
+      "bridgeTraffic": {
+        "wayIds": [
+          328071944,
+          25758205,
+          36114184
+        ],
+        "visible": 0,
+        "wetPlumes": 0,
+        "additionalRenderTargets": 0,
+        "collisionChanges": false,
+        "vehicles": []
+      },
+      "cosmoClock": {
+        "radius": 50,
+        "height": 112.5,
+        "cars": 60,
+        "seconds": 900,
+        "bearing": 8,
+        "angle": 0.12856374522870476
+      },
+      "heightPolicy": "PLATEAU LOD2 where available, otherwise OSM height, levels or inferred defaults",
+      "landmarkPolicy": "Mapped landmarks with illustrative lighting",
+      "surface": {
+        "x": -517.3673194107772,
+        "z": -71.69197103625677,
+        "y": 0,
+        "distance": 149.76077727588057,
+        "heading": 0.594929897149621,
+        "pitch": 0,
+        "width": 9.9,
+        "zone": "Minatomirai-Odori Boulevard",
+        "speedLimit": 45,
+        "covered": false,
+        "segmentId": "road-220878911",
+        "height": 0,
+        "lateralDistance": 1.1878682618585528
+      },
+      "localLightPool": 3,
+      "additionalRenderTargets": 0,
+      "low": false
+    },
+    "loopMeters": 3515.738226103868,
+    "post": {
+      "active": true,
+      "upstreamBloom": true,
+      "grade": "neonNoir"
+    },
+    "atmosphere": {
+      "upstreamRain": true,
+      "upstreamRippleGraph": true,
+      "dropCount": 3186,
+      "rain": {
+        "model": "perspective exposure / light sheets / impact-driven",
+        "capacity": 3600,
+        "dropCount": 3186,
+        "fallSpeedMetersPerSecond": [
+          5.07,
+          9.438
+        ],
+        "shutterSeconds": 0.020833333333333332,
+        "lightSlots": 4,
+        "spawnHeight": 12,
+        "impactDriven": true,
+        "surfaceRings": true,
+        "computePasses": 1,
+        "drawCalls": 3,
+        "distanceFade": [
+          20,
+          48
+        ],
+        "projectedMotion": true,
+        "coherentSheets": true,
+        "lightDependentVisibility": true,
+        "frameVelocity": [
+          0,
+          9.721778457478289
+        ]
+      },
+      "heightResolution": 256,
+      "heightFrameSkip": 3,
+      "heightUpdates": 284,
+      "reflectionResolutionScale": 0.5,
+      "reflectionFrameSkip": 3,
+      "reflectionActive": true,
+      "reflectionInXR": true,
+      "reflectionMode": "per-eye world-projected planar",
+      "reflectionUpdates": [
+        0,
+        0
+      ],
+      "roadWeather": {
+        "pool": 32,
+        "visible": 28,
+        "updateHz": 15,
+        "passes": 0,
+        "heightPassExcluded": true
+      },
+      "wetRoadDetail": true,
+      "rainPassResolutionScale": 0.5,
+      "publicAssetsUsed": 0,
+      "useDedicatedPass": false,
+      "simulationFramebufferAdapter": false
+    },
+    "cruiseGuide": {
+      "active": true,
+      "status": "following",
+      "speedLimit": 45,
+      "route": "Yokohama waterfront",
+      "closed": true,
+      "geographic": true,
+      "laps": 0,
+      "waypoints": 1408,
+      "routeMeters": 3515.738226103868,
+      "remaining": 3365.722613460991,
+      "continuous": true,
+      "cuts": 0,
+      "cutPending": false
+    },
+    "calls": 406,
+    "triangles": 773404,
+    "frameMs": {
+      "median": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "sampleCount": 240,
+      "windowFrames": 240
+    },
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drive": {
+      "x": -518.3510974014554,
+      "z": -71.02622944029923,
+      "heading": 0.5951721663533894,
+      "travel": 150.15496468478364,
+      "speed": 34.99840244692184,
+      "cruise": true,
+      "contacts": 0,
+      "zone": "Minatomirai-Odori Boulevard"
+    },
+    "free": true,
+    "seat": [
+      -0.37,
+      1.08,
+      0.36
+    ]
+  },
+  "rain": {
+    "drops": 3600,
+    "finite": true
+  },
+  "reflection": {
+    "width": 720,
+    "height": 450,
+    "finite": true,
+    "lit": 722017
+  },
+  "wheelApproach": {
+    "x": -128.25597924681483,
+    "z": -610.6180337121002,
+    "heading": -2.559552500679255,
+    "distance": 1087.5,
+    "zone": "Kokusai-Odori Boulevard"
+  },
+  "bridge": {
+    "x": 8.369072373005446,
+    "z": -410.4221034284828,
+    "heading": -2.4399243030975866,
+    "distance": 1330,
+    "zone": "International bridge"
+  },
+  "roofClearance": 9.25
+}

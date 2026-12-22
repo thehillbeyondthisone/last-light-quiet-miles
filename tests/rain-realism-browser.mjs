@@ -24,12 +24,24 @@ try{
     const values=Array.from(pixels,v=>pixels instanceof Uint16Array?window.THREE.DataUtils.fromHalfFloat(v):v);
     return{positions:Array.from(positions.slice(0,48)),velocities:Array.from(velocities.slice(0,48)),ageRange:[Math.min(...ages),Math.max(...ages)],
       alphaPixels:values.filter((v,i)=>i%4===3&&v>.002).length,max:values.reduce((max,v,i)=>i%4===3?Math.max(max,v):max,0),
+      readablePixels:values.filter((v,i)=>i%4===3&&v>.02).length,
       finite:[...positions,...velocities,...ages,...values].every(Number.isFinite)};
   });
   console.log(JSON.stringify({rain:result.rain,weather:result.diagnostics.atmosphere,glass:result.diagnostics.windshield}));
   await page.screenshot({path:'evidence/rain-realism-after.png'});
-  assert.ok(result.rain.finite&&result.rain.alphaPixels>30,'rain is visible and finite');
+  assert.ok(result.rain.finite&&result.rain.readablePixels>50&&result.rain.max>.1,'rain must have readable contrast in the cockpit, beyond merely nonzero pixels');
   result.checks.push('visible rain, finite simulation buffers and impact ages');
+  await page.locator('#hide-ui').click();
+  await page.locator('#quality').selectOption('low');
+  await wait(12);
+  result.reduced=await page.evaluate(()=>{const r=window.__nightDrive.atmosphere.rain;return{enabled:r.params.enabled,visible:r.group.visible,count:r.params.count,capacity:r.diagnostics().capacity};});
+  assert.ok(result.reduced.enabled&&result.reduced.visible&&result.reduced.count>0&&result.reduced.count<=result.reduced.capacity/2,'reduced effects must retain falling rain at a lower density');
+  await page.locator('#weather-toggle').click();
+  await page.locator('#weather-rain-amount').fill('0');await wait(3);
+  assert.equal(await page.evaluate(()=>window.__nightDrive.atmosphere.rain.params.count),0);
+  await page.locator('#weather-rain-amount').fill('100');await wait(3);
+  assert.ok(await page.evaluate(()=>window.__nightDrive.atmosphere.rain.params.count>0));
+  result.checks.push('reduced effects keeps rain; zero stops it and raising the slider restores it');
   assert.deepEqual(result.errors,[]);
 }finally{
   await fs.writeFile('evidence/rain-realism-tests.json',JSON.stringify(result,null,2));await browser.close();

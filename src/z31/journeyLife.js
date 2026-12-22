@@ -134,7 +134,8 @@ export function createJourneyLife({frame,layout,profile={}}){
   batch(ferry,materials.hull,[[[9,3.4,43],[0,-1.0,0]],[[8.1,.55,37],[0,.5,0]]],'Night ferry / hull');
   batch(ferry,materials.ferry,[[[7.5,2.3,27],[0,1.85,3]],[[6.8,2.1,12],[0,3.9,7]],
     [[.17,7,.17],[0,7.5,9]],[[7.8,.18,29],[0,3.1,3]]],'Night ferry / bridge');
-  batch(ferry,materials.warm,[-1,1].flatMap(side=>Array.from({length:10},(_,i)=>[[.035,.63,1.4],[side*3.78,2.0,-8+i*2.35]])),
+  const ferryWindows=materials.warm.clone(),lampBase=materials.warm.color;
+  batch(ferry,ferryWindows,[-1,1].flatMap(side=>Array.from({length:10},(_,i)=>[[.035,.63,1.4],[side*3.78,2.0,-8+i*2.35]])),
     'Night ferry / cabin windows');
   const navigation=[addGlow(ferry,glowMap,0xff5734,3,[-4.4,2,-15]),addGlow(ferry,glowMap,0x62ffb7,3,[4.4,2,-15]),
     addGlow(ferry,glowMap,0xffd5a1,4,[0,10.95,9])];
@@ -156,6 +157,40 @@ export function createJourneyLife({frame,layout,profile={}}){
 
   let low=false,visibilityTimer=1,visible=0,nearest=null,chapter='THE LONG WAY HOME';
   const eventCandidates=[];
+  // A title-screen seat at the bay starts just before the crossing. Drivers
+  // arriving by road see the original ferry clock for the entire journey.
+  let boardingTime=null;
+  // One or two short taps at the railing. Light travels first, then the
+  // answer comes back over the water. Everything runs on the scene clock.
+  let lastHorn=-10,lastCall=-100,reply=null;
+  function answerHorn(state,t,distance){
+    const at=state.hornAt;
+    state.ferryInRange=ferry.visible&&distance<245&&state.parked===true&&
+      Math.abs(state.x-bay.x)<=bay.width/2&&Math.abs(state.z-bay.z)<=bay.length/2;
+    if(Number.isFinite(at)&&at>lastHorn){
+      lastHorn=at;
+      if(state.ferryInRange&&t-at<.5){
+        if(at-lastCall>9){
+          lastCall=at;
+          const travel=distance/343;
+          reply={start:at+1.25+travel,travel,taps:[0]};
+        }else if(reply&&reply.taps.length===1&&at-lastCall<=1.1){
+          reply.taps.push(Math.max(.46,at-lastCall));
+        }
+      }
+    }
+    let glow=0;
+    if(reply){
+      for(const offset of reply.taps){
+        const age=t-reply.start-offset;
+        if(age>=0&&age<.46)glow=Math.sin(Math.PI*age/.46);
+        if(age>=reply.travel&&age<reply.travel+.36)
+          candidate(state,ferry.position,'reply','ferry-answer-'+lastCall+'-'+offset,300);
+      }
+      if(t>reply.start+reply.travel+1.6)reply=null;
+    }
+    return glow;
+  }
   function candidate(state,position,kind,id,range){
     const dx=position.x-state.x,dz=position.z-state.z,distance=Math.hypot(dx,dz);
     if(distance>range)return;
@@ -180,13 +215,20 @@ export function createJourneyLife({frame,layout,profile={}}){
     const trainDistance=Math.hypot(train.position.x+15-state.x,-176-state.z);
     train.visible=trainDistance<reach;trainGlow.visible=!low;
     candidate(state,{x:train.position.x+15,z:-176},'train',`last-train-${trainCycle}`,95);
-    const shipCycle=Math.floor(t/760),shipPhase=wrap(t,760);
-    ferry.position.set(842+Math.sin(t*.004)*10,Math.sin(t*.38)*.07,205-shipPhase*.83);
+    const sailing=boardingTime===null?t:t-boardingTime+204;
+    const shipCycle=Math.floor(sailing/760),shipPhase=wrap(sailing,760);
+    ferry.position.set(842+Math.sin(sailing*.004)*10,Math.sin(t*.38)*.07,205-shipPhase*.83);
     ferry.rotation.set(Math.sin(t*.21)*.007,Math.sin(t*.004)*.04,Math.sin(t*.29)*.011);
     const shipDistance=Math.hypot(ferry.position.x-state.x,ferry.position.z-state.z);
     ferry.visible=shipDistance<reach*1.7;wake.visible=!low;
     navigation.forEach((glow,i)=>{glow.visible=!low||i===2;glow.material.opacity=i===2?.48+.13*Math.sin(t*.4):.6;});
-    candidate(state,ferry.position,'ship',`night-ferry-${shipCycle}`,420);
+    const mix=state.nightMix,replyGlow=answerHorn(state,t,shipDistance);
+    const size=4+replyGlow*11;
+    navigation[2].scale.set(size,size,1);
+    navigation[2].material.opacity+=replyGlow*.38;
+    ferryWindows.color.copy(lampBase).multiplyScalar(1+(mix?.phrase||0)*.62+replyGlow*.9);
+    if(t-lastCall>6&&(boardingTime===null||shipPhase>=240||shipCycle>0))
+      candidate(state,ferry.position,'ship',`night-ferry-${shipCycle}`,420);
     const beaconDistance=Math.hypot(795-state.x,85-state.z);
     beacon.visible=beaconDistance<reach*1.7;
     beaconLamp.material.opacity=.10+.64*Math.pow(Math.max(0,Math.cos(t*.44-Math.atan2(state.x-795,state.z-85))),18);
@@ -195,7 +237,7 @@ export function createJourneyLife({frame,layout,profile={}}){
     person.visible=Math.hypot(person.position.x-state.x,person.position.z-state.z)<(low?60:100);
     restGlow.visible=!low&&person.visible;restGlow.material.opacity=.12;
     eventCandidates.sort((a,b)=>a.distance-b.distance);
-    nearest=eventCandidates[0]||null;state.ambientEvent=nearest;
+    nearest=eventCandidates.find(event=>event.kind==='reply')||eventCandidates[0]||null;state.ambientEvent=nearest;
     visibilityTimer+=dt;
     if(visibilityTimer>.2){
       visibilityTimer=0;rail.visible=Math.hypot(state.x,state.z+176)<reach;
@@ -203,6 +245,7 @@ export function createJourneyLife({frame,layout,profile={}}){
     }
   }
   return {root,update,setQuality:value=>{low=!!value;visibilityTimer=1;},
+    startAtBay(elapsed){boardingTime=elapsed;},
     diagnostics:()=>({enabled:true,scriptedScenery:true,collisionChanges:false,chapter,visibleActors:visible,
       deliveryVehicles:trucks.length,train:true,ferry:true,lateShift:true,beacon:true,nearestEvent:nearest?{...nearest,distance:+nearest.distance.toFixed(1)}:null,
       additionalRenderTargets:0,low}),

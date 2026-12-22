@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three/webgpu';
 import {collectMistSources,createLightMist} from '../src/z31/lightMist.js';
 import {createJourneyLayout,createJourneyMap} from '../src/z31/journeyLayout.js';
+import {createDmtJourney} from '../src/z31/dmtJourney.js';
 
 function harness(){
   const frame=new THREE.Group(),layout=createJourneyLayout(),driveMap=createJourneyMap(layout);
@@ -57,4 +58,25 @@ test('mist settings restore exact off and do not rebuild material graphs',()=>{
   assert.equal(mist.shafts.material,material);
   let disposed=0;mist.shafts.geometry.addEventListener('dispose',()=>disposed++);
   mist.dispose();mist.dispose();assert.equal(disposed,1);assert.equal(mist.root.parent,null);
+});
+
+test('living air shares the journey, clears its pool at zero and respects quality/device gates',()=>{
+  const frame=new THREE.Group(),settings={values:{dmtMode:true,dmtEvolution:'hold'}};
+  const journey=createDmtJourney({settings});
+  const road={frame,lightSources:[{position:new THREE.Vector3(4,6,-14),color:new THREE.Color(1,.5,.2)}]};
+  const mist=createLightMist({road,settings,visionJourney:journey,profile:{dmtAirFilamentCount:8,dmtAirFilamentLowCount:1}});
+  journey.update(.1);mist.update({},.1);
+  assert.equal(mist.uniforms.visionClock,journey.uniforms.clock);
+  assert.equal(mist.uniforms.form,journey.uniforms.form);
+  assert.equal(mist.filaments.count,2);
+  const clock=mist.uniforms.visionClock.value;journey.update(.1,true);mist.update({},.1);
+  assert.equal(mist.uniforms.visionClock.value,clock);
+  frame.position.set(-4,0,14);frame.updateMatrixWorld(true);mist.update({},.1);
+  assert.deepEqual(mist.uniforms.car.value.toArray(),[4,0,-14]);
+  mist.setQuality(true);mist.update({},.1);assert.equal(mist.filaments.count,1);
+  settings.values.dmtSpatial=false;mist.update({},0);assert.equal(mist.filaments.count,0);
+  settings.values.dmtSpatial=true;journey.uniforms.amount.value=0;mist.update({},0);
+  assert.equal(mist.uniforms.vision.value,0);assert.equal(mist.filaments.count,0);
+  assert.equal(mist.filaments.userData.collisionHeightIgnore,true);
+  mist.dispose();
 });

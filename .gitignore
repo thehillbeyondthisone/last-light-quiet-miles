@@ -143,6 +143,10 @@ local-audio/
 local-reference-assets/
 checkpoints/
 evidence/interior-research/
+# Third-party reference photos and manual scans stay on disk only (README and sources.json are committed).
+evidence/z31-reference/**/*.webp
+evidence/z31-reference/**/*.jpg
+evidence/z31-reference/**/*.pdf
 
 # Large binary evidence stays on disk only (JSON/MD evidence is committed).
 evidence/**/*.png

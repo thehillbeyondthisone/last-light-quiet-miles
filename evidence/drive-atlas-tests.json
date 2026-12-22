@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "all four maps load, have finite SVG coordinates and correct drive links",
+    "keyboard map selection and source disclosure work",
+    "deep links preserve the selected map",
+    "320, 390 and 768 pixel layouts remain within the viewport",
+    "missing data and images show recovery messages; another map remains selectable",
+    "same-scale overview exports at its native 1772 × 1720 size"
+  ],
+  "errors": [],
+  "failedRequests": []
+}

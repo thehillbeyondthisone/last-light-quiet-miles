@@ -8,11 +8,14 @@ import {createNightDriveServer} from '../serve.mjs';
 test('local game server streams ranges and reuses unchanged assets',async t=>{
   const root=await mkdtemp(path.join(os.tmpdir(),'z31-local-server-'));
   const audio=Buffer.from('0123456789abcdefghijklmnopqrstuvwxyz');
-  for(const dir of ['dist/assets','local-audio','local-reference-assets/models'])await mkdir(path.join(root,dir),{recursive:true});
+  const authoredModel=Buffer.from('glTF-authored-cabin-v2');
+  for(const dir of ['dist/assets','dist/models','local-audio','local-reference-assets/models'])await mkdir(path.join(root,dir),{recursive:true});
   await writeFile(path.join(root,'dist/index.html'),'<title>Test drive</title>');
   await writeFile(path.join(root,'dist/assets/game-12345678.js'),'console.log("test");');
   await writeFile(path.join(root,'local-audio/nsane-redux.mp3'),audio);
   await writeFile(path.join(root,'local-reference-assets/models/test.glb'),audio);
+  await writeFile(path.join(root,'dist/models/z31-master.glb'),authoredModel);
+  await writeFile(path.join(root,'local-reference-assets/models/z31-master.glb'),'outdated reference sidecar');
   const server=createNightDriveServer({root});
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const base=`http://127.0.0.1:${server.address().port}`;
@@ -62,6 +65,23 @@ test('local game server streams ranges and reuses unchanged assets',async t=>{
       assert.match(built.headers.get('cache-control'),/immutable/);
       const entry=await fetch(`${base}/`);assert.match(await entry.text(),/Test drive/);
       assert.equal(entry.headers.get('x-night-drive'),'Midnight-Z31-upstream');assert.doesNotMatch(entry.headers.get('cache-control'),/immutable/);
+    });
+    await t.test('packaged authored models take precedence over reference sidecars',async()=>{
+      const model=await fetch(`${base}/models/z31-master.glb`);
+      assert.equal(model.status,200);
+      assert.deepEqual(Buffer.from(await model.arrayBuffer()),authoredModel);
+      const head=await fetch(`${base}/models/z31-master.glb`,{method:'HEAD'});
+      assert.equal(head.status,200);
+      assert.equal(Number(head.headers.get('content-length')),authoredModel.length);
+      assert.equal((await head.arrayBuffer()).byteLength,0);
+      const partial=await fetch(`${base}/models/z31-master.glb`,{headers:{Range:'bytes=4-10'}});
+      assert.equal(partial.status,206);
+      assert.equal(partial.headers.get('content-range'),`bytes 4-10/${authoredModel.length}`);
+      assert.deepEqual(Buffer.from(await partial.arrayBuffer()),authoredModel.subarray(4,11));
+      const unchanged=await fetch(`${base}/models/z31-master.glb`,{headers:{'If-None-Match':model.headers.get('etag')}});
+      assert.equal(unchanged.status,304);
+      assert.equal((await fetch(`${base}/models/absent.glb`)).status,404);
+      assert.equal((await fetch(`${base}/models/%2e%2e%2f%2e%2e%2flocal-audio/nsane-redux.mp3`)).status,403);
     });
     await t.test('session logging and route boundaries remain intact',async()=>{
       const posted=await fetch(`${base}/session-log?id=stream-test`,{method:'POST',body:JSON.stringify({type:'chunk',frames:[]})});

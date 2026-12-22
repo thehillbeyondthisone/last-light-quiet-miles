@@ -8,7 +8,7 @@
 // polling here rather than via window.requestAnimationFrame keeps it working when a
 // headset browser throttles window rAF during an immersive session.
 export function createAsyncPipelineCompile(renderer){
-  const backend=renderer.backend,gl=backend.gl,parallel=backend.isWebGLBackend?backend.parallel:null,pending=[];
+  const backend=renderer.backend,gl=backend.gl,parallel=backend.isWebGLBackend?backend.parallel:null,pending=[],variants=[];
   let enabled=false,linked=0,completed=0,lastCompletedAt=0;
   if(parallel){
     const createRenderPipeline=backend.createRenderPipeline.bind(backend);
@@ -17,6 +17,10 @@ export function createAsyncPipelineCompile(renderer){
       const pipeline=renderObject.pipeline,fragmentShader=backend.get(pipeline.fragmentProgram).shaderGPU,vertexShader=backend.get(pipeline.vertexProgram).shaderGPU,programGPU=gl.createProgram();
       gl.attachShader(programGPU,fragmentShader);gl.attachShader(programGPU,vertexShader);gl.linkProgram(programGPU);
       backend.set(pipeline,{programGPU,fragmentShader,vertexShader});
+      if(variants.length<256)variants.push({object:renderObject.object.name,type:renderObject.object.type,material:renderObject.material.name,
+        camera:renderObject.camera.isArrayCamera?'stereo':renderObject.camera.isOrthographicCamera?'orthographic':'perspective',
+        context:renderObject.context?.id,attachments:renderObject.context?.textures?.map(texture=>texture.name),
+        atMs:performance.now()});
       pending.push({renderObject,pipeline,programGPU});linked++;
     };
   }
@@ -33,6 +37,6 @@ export function createAsyncPipelineCompile(renderer){
     setEnabled(value){enabled=!!value&&!!parallel;},
     poll(){if(pending.length)poll();},
     get pending(){return pending.length;},
-    diagnostics:()=>({supported:!!parallel,enabled,pending:pending.length,linked,completed,lastCompletedAt})
+    diagnostics:()=>({supported:!!parallel,enabled,pending:pending.length,linked,completed,lastCompletedAt,variants:[...variants]})
   };
 }

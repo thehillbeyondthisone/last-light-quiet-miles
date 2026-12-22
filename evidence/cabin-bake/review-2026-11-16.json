@@ -1,0 +1,457 @@
+{
+  "tag": "review-2026-11-16",
+  "origin": "http://127.0.0.1:5220/",
+  "views": [
+    {
+      "name": "seat",
+      "rot": null,
+      "zoom": 1,
+      "file": "evidence/cabin-bake/review-2026-11-16-seat.png",
+      "drawCalls": 379,
+      "triangles": 1187764
+    },
+    {
+      "name": "wheel",
+      "rot": [
+        -0.42,
+        0
+      ],
+      "zoom": 2.2,
+      "file": "evidence/cabin-bake/review-2026-11-16-wheel.png",
+      "drawCalls": 296,
+      "triangles": 979555
+    },
+    {
+      "name": "dash-centre",
+      "rot": [
+        -0.38,
+        -0.55
+      ],
+      "zoom": 1.7,
+      "file": "evidence/cabin-bake/review-2026-11-16-dash-centre.png",
+      "drawCalls": 389,
+      "triangles": 1082399
+    },
+    {
+      "name": "console",
+      "rot": [
+        -0.85,
+        -0.55
+      ],
+      "zoom": 1.5,
+      "file": "evidence/cabin-bake/review-2026-11-16-console.png",
+      "drawCalls": 380,
+      "triangles": 887038
+    },
+    {
+      "name": "door-driver",
+      "rot": [
+        -0.38,
+        1.25
+      ],
+      "zoom": 1.3,
+      "file": "evidence/cabin-bake/review-2026-11-16-door-driver.png",
+      "drawCalls": 184,
+      "triangles": 813919
+    },
+    {
+      "name": "door-passenger",
+      "rot": [
+        -0.3,
+        -1.15
+      ],
+      "zoom": 1.1,
+      "file": "evidence/cabin-bake/review-2026-11-16-door-passenger.png",
+      "drawCalls": 375,
+      "triangles": 892989
+    },
+    {
+      "name": "seat-passenger",
+      "rot": [
+        -0.55,
+        -1.75
+      ],
+      "zoom": 1.1,
+      "file": "evidence/cabin-bake/review-2026-11-16-seat-passenger.png",
+      "drawCalls": 251,
+      "triangles": 781191
+    },
+    {
+      "name": "rear-cabin",
+      "rot": [
+        -0.25,
+        3
+      ],
+      "zoom": 1,
+      "file": "evidence/cabin-bake/review-2026-11-16-rear-cabin.png",
+      "drawCalls": 171,
+      "triangles": 725928
+    },
+    {
+      "name": "footwell",
+      "rot": [
+        -1.05,
+        0.05
+      ],
+      "zoom": 1.2,
+      "file": "evidence/cabin-bake/review-2026-11-16-footwell.png",
+      "drawCalls": 364,
+      "triangles": 839214
+    },
+    {
+      "name": "headliner",
+      "rot": [
+        0.75,
+        0.2
+      ],
+      "zoom": 1,
+      "file": "evidence/cabin-bake/review-2026-11-16-headliner.png",
+      "drawCalls": 174,
+      "triangles": 962923
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "state": {
+    "gear": "P",
+    "speed": 0,
+    "travel": 1.5932427055619023
+  },
+  "movingState": {
+    "doorR": true,
+    "ttopL": false,
+    "visorL": true,
+    "glovebox": true
+  },
+  "folioClearance": {
+    "angle": -1.349999999999707,
+    "center": [
+      0.37081438910385367,
+      0.8609579692928274,
+      -0.05575492259018755
+    ],
+    "hinge": [
+      0.5,
+      0.9,
+      -0.235
+    ]
+  },
+  "textureScale": {
+    "scaled": 0,
+    "scale": 1
+  },
+  "materials": {
+    "z31Materials": 102,
+    "bakedMaterials": 58,
+    "textureImages": 22,
+    "textureMB": 77,
+    "sizes": [
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "memory": {
+    "attributes": 1255,
+    "attributesSize": 63973640,
+    "geometries": 496,
+    "indexAttributes": 368,
+    "indexAttributesSize": 5608878,
+    "indirectStorageAttributes": 0,
+    "indirectStorageAttributesSize": 0,
+    "programs": 263,
+    "programsSize": 6308560,
+    "readbackBuffers": 0,
+    "readbackBuffersSize": 0,
+    "renderTargets": 21,
+    "storageAttributes": 4,
+    "storageAttributesSize": 187200,
+    "textures": 200,
+    "texturesSize": 380496235,
+    "uniformBuffers": 1694,
+    "uniformBuffersSize": 787120,
+    "total": 457361633
+  },
+  "audit": {
+    "zones": {
+      "driver": 12,
+      "console": 9,
+      "shell": 9,
+      "dash": 11,
+      "doors": 9,
+      "seats": 8
+    },
+    "images": [
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 512,
+        "height": 512
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "issues": [],
+    "capabilities": {
+      "windshield": true,
+      "mirror": true,
+      "glovebox": true,
+      "headUnits": true,
+      "windows": true,
+      "tTops": true,
+      "doors": true
+    },
+    "diagnostics": {
+      "revision": "master-prebake-1",
+      "master": true,
+      "controlTargets": 120,
+      "wiredControls": [
+        "CLUSTER_pod_left_cap_0",
+        "CLUSTER_pod_left_cap_1",
+        "CLUSTER_pod_left_cap_2",
+        "CLUSTER_pod_right_cap_0",
+        "CLUSTER_pod_right_cap_1",
+        "CLUSTER_pod_right_cap_2",
+        "CONSOLE_brake_grip",
+        "CONSOLE_shift_letter_1",
+        "CONSOLE_shift_letter_2",
+        "CONSOLE_shift_letter_D",
+        "CONSOLE_shift_letter_N",
+        "CONSOLE_shift_letter_P",
+        "CONSOLE_shift_letter_R",
+        "CONSOLE_shifter_handle",
+        "CONSOLE_knob_A",
+        "CONSOLE_knob_B",
+        "CONSOLE_rocker_0",
+        "CONSOLE_rocker_1",
+        "CONSOLE_rocker_2",
+        "SHELL_stalk_turn",
+        "DASH_knob_tune",
+        "CONSOLE_toggle_0",
+        "CONSOLE_toggle_1",
+        "DASH_cassette_eject",
+        "DASH_cassette_slot",
+        "DASH_climate_key_0",
+        "DASH_climate_key_1",
+        "DASH_climate_key_2",
+        "DASH_climate_key_3",
+        "DASH_climate_key_4",
+        "DASH_climate_mode_key_0",
+        "DASH_climate_mode_key_1",
+        "DASH_clock_button_reset",
+        "DASH_clock_button_select",
+        "DASH_fan_key_0",
+        "DASH_fan_key_1",
+        "DASH_fan_key_2",
+        "DASH_fan_key_3",
+        "DASH_ignition_lock",
+        "DASH_knob_volume",
+        "DASH_lever",
+        "DASH_radio_key_0",
+        "DASH_radio_key_1",
+        "DASH_radio_key_2",
+        "DASH_radio_preset_0",
+        "DASH_radio_preset_1",
+        "DASH_radio_preset_2",
+        "DASH_radio_preset_3",
+        "DASH_radio_preset_4",
+        "DASH_tone_key_0",
+        "DASH_tone_key_1",
+        "DASH_tone_key_2",
+        "DASH_tone_key_3",
+        "DASH_tone_key_4",
+        "DASH_tone_key_5",
+        "SHELL_mirror_housing",
+        "SHELL_stalk_wiper",
+        "WHEEL_pad",
+        "WHEEL_sw_accel_0",
+        "WHEEL_sw_fmam_scan_0",
+        "WHEEL_sw_fmam_scan_1",
+        "WHEEL_sw_resume_0",
+        "WHEEL_sw_set_0",
+        "WHEEL_sw_sw_play_0",
+        "WHEEL_sw_sw_play_1",
+        "WHEEL_sw_volume_0",
+        "DOOR_driver_handle_lever",
+        "DOOR_driver_switch_0",
+        "DOOR_driver_switch_1",
+        "DOOR_passenger_handle_lever",
+        "DOOR_passenger_switch_0",
+        "DOOR_passenger_switch_1"
+      ],
+      "unwiredControls": [],
+      "materials": {
+        "mappedMeshes": 0,
+        "glassPanes": 8,
+        "authoredMaterials": 360,
+        "textureSharing": {
+          "slots": 1601,
+          "textures": 22
+        },
+        "textureScale": {
+          "scaled": 0,
+          "scale": 1
+        }
+      },
+      "batching": {
+        "removedMeshes": 586,
+        "staticBatches": 121
+      },
+      "motion": {
+        "doors": {
+          "doorL": 0,
+          "doorR": 0.95
+        },
+        "windows": {
+          "windowDriver": 0,
+          "window": 0
+        },
+        "tops": {
+          "ttopL": false,
+          "ttopR": true
+        },
+        "headlampAngle": 0.45,
+        "outerDoorSkins": 2
+      },
+      "controlMotion": {
+        "CONTROL_bodysonic_A": 0,
+        "CONTROL_bodysonic_B": 0,
+        "CONTROL_console_rocker_0": -0.12,
+        "CONTROL_console_rocker_1": -0.12,
+        "CONTROL_console_rocker_2": -0.12,
+        "CONTROL_lighting_stalk": -0.08,
+        "CONTROL_radio_tuning": -0.7040000000000006,
+        "CONTROL_window_toggle_0": -0.16,
+        "CONTROL_window_toggle_1": -0.16,
+        "CONTROL_driver_door_handle": 0,
+        "CONTROL_passenger_door_handle": 0.22
+      },
+      "displays": {
+        "livePanels": [
+          "DASH_climate_window_set",
+          "DASH_climate_window_ambient",
+          "DASH_clock_display",
+          "DASH_radio_dial_window"
+        ],
+        "readouts": {
+          "DASH_climate_window_set": "75°",
+          "DASH_climate_window_ambient": "57°",
+          "DASH_clock_display": "8:34",
+          "DASH_radio_dial_window": "PAUS"
+        },
+        "updateHz": 10
+      },
+      "gloveboxOpeningTriangles": 20,
+      "capabilities": {
+        "windshield": true,
+        "mirror": true,
+        "glovebox": true,
+        "headUnits": true,
+        "windows": true,
+        "tTops": true,
+        "doors": true
+      },
+      "factoryMeasured": false
+    }
+  }
+}

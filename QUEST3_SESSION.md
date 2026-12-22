@@ -9,7 +9,7 @@ While you drive, the game records itself (`?log=1`). Afterwards, one command tur
 ## Before you put the headset on (10 min)
 
 - [ ] `npm run build`. The recorder only exists in a fresh build.
-- [ ] Start the game with **Play Z31 Upstream.cmd**, then open **http://127.0.0.1:5196/?log=1** in Chrome. The performance readout (`fps · calls`) should end in **· LOG**.
+- [ ] Start **Launch Midnight Z31.cmd**, then open **http://127.0.0.1:5196/?log=1** in Chrome. The performance readout (`fps · calls`) should end in **· LOG**.
 - [ ] Close GPU-heavy apps (LichtFeld Studio, RealityScan, Blender). Earlier benchmarks were skewed by them holding the RTX 4060 near 96%. Note anything you leave open: ______
 - [ ] Connect Steam Link and SteamVR. Note the Steam Link refresh rate ______ Hz and its resolution/quality setting ______.
 - [ ] Optional cross-check: open SteamVR's frame timing graph (SteamVR menu → Developer → Frame Timing) so you can compare it with the browser-side numbers afterwards.

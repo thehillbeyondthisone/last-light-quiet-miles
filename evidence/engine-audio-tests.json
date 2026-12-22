@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-10-31T18:51:02.206Z",
+  "testedAt": "2026-11-01T05:13:39.455Z",
   "checks": [
     "real sample decode, normalization, startup edges, loop boundaries, equal-power RPM blend, engine-off fade, mute, asynchronous cancellation, rapid restart, missing-asset fallback and disposal",
     "app: user gesture triggers exactly three local loads; startup once, ignition restart, global mute, isolated music bus, accessible attribution"
@@ -332,7 +332,7 @@
     }
   },
   "integration": {
-    "appUrl": "http://127.0.0.1:5196/",
+    "appUrl": "http://127.0.0.1:5196/?pipeline=1&post=0",
     "first": {
       "synthesized": true,
       "recordedEngine": {
@@ -355,8 +355,8 @@
       "load": 0,
       "open": 0,
       "covered": false,
-      "rain": 0.821625302550821,
-      "wet": 0.8804369071444927,
+      "rain": 1,
+      "wet": 0.85,
       "rpm": 780,
       "running": true,
       "coast": false,
@@ -366,13 +366,13 @@
       "intake": 0,
       "transmission": 0,
       "tire": 0,
-      "tireCutoff": 2170.655360716739,
+      "tireCutoff": 2125,
       "wind": 0,
-      "windCutoff": 692.3330193436562,
+      "windCutoff": 530,
       "exteriorCutoff": 1450,
-      "glassRain": 0.027935260286727916,
-      "roofRain": 0.020540632563770526,
-      "exteriorRain": 0.0049297518153049264,
+      "glassRain": 0.034,
+      "roofRain": 0.025,
+      "exteriorRain": 0.006,
       "ambience": 0.005,
       "sea": 0,
       "reverb": 0.005,
@@ -408,10 +408,10 @@
       "starting": false,
       "loops": 2,
       "source": "Nissan 300ZX Z32 / Bruh DoIt / CC BY 3.0",
-      "idle": 0.2791412436346076,
-      "acceleration": 0.02191269271734163,
-      "idleRate": 1.6320879487179454,
-      "accelerationRate": 0.42434286666666576,
+      "idle": 0.2793320297674043,
+      "acceleration": 0.01932917861736423,
+      "idleRate": 1.6138279487179492,
+      "accelerationRate": 0.4195952666666668,
       "cutoff": 2150
     },
     "requests": [

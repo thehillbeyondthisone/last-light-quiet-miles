@@ -1,0 +1,37 @@
+#after-hours {
+  --amber:#ffb57e; --mint:#89ebca;
+  box-sizing:border-box; inset:0 max(16px,3vw) 0 auto; margin:auto 0;
+  width:min(354px,calc(100vw - 32px));max-height:90dvh;overflow:auto;
+  border:1px solid #829ca0a3;border-radius:6px; padding:20px 22px;
+  background:linear-gradient(155deg,#162631fa,#080f16fa 78%);
+  box-shadow:0 18px 80px #0009;color:#e9f0ed;text-align:left;
+  font:14px/1.4 system-ui,sans-serif;scrollbar-width:thin;
+}
+#after-hours button,#after-hours-open {cursor:pointer}
+#after-hours .ah-top,#after-hours label,#after-hours [data-clear],#glovebox-controls #after-hours-open {
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+}
+#after-hours .ah-top {font:600 10px monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+#after-hours .ah-top button {font:24px/1 system-ui;background:none;padding:1px 4px;border:0;color:inherit}
+#after-hours h2 {font:italic 500 34px/1.1 Georgia,serif;letter-spacing:-.035em;margin:4px 0}
+#after-hours p {font-size:12px;color:#b0c0c7;margin:7px 0 17px}
+#after-hours .ah-sides {border-top:1px solid #607d8a66;margin-bottom:16px}
+#after-hours [data-layer] {
+  display:grid;grid-template-columns:14px auto 52px;gap:3px 7px;align-items:center;
+  padding:12px 4px;text-align:left;color:inherit;background:none;width:100%;
+  border:0;border-bottom:1px solid #607d8a66;border-radius:0;
+}
+#after-hours [data-layer]:before {content:'';width:7px;height:7px;border:1px solid #768794;border-radius:50%}
+#after-hours [data-layer] b {font:600 15px/1.2 system-ui;letter-spacing:.01em}
+#after-hours [data-layer] span {grid-column:3;grid-row:1/3;text-align:right;font:12px monospace;color:#bbccd1}
+#after-hours [data-layer] small {font:12px/1.3 system-ui;color:#a6bbc4;grid-column:2}
+#after-hours [data-layer][aria-pressed=true] {color:var(--mint);background:#5fdeb30b}
+#after-hours [data-layer][aria-pressed=true]:before {background:var(--mint);border-color:transparent;box-shadow:0 0 10px #5bf8ba80}
+#after-hours [data-layer]:hover {background:#779cb41f}
+#after-hours label {font-size:12px}
+#after-hours output {color:var(--mint);font:12px monospace}
+#after-hours input {margin:10px 0 0;width:100%;accent-color:var(--mint)}
+#after-hours .ah-note {font-size:11px}
+#after-hours [data-clear],#glovebox-controls #after-hours-open {padding:10px 12px;color:#ffcfad;background:#482d214f;border:1px solid #ca865f80;font-size:13px}
+#glovebox-controls #after-hours-open {margin:10px 0}
+#after-hours kbd,#after-hours-open kbd {font:11px monospace;border:1px solid #ffcfad75;padding:2px 5px;border-radius:3px}

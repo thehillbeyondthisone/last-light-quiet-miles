@@ -56,7 +56,7 @@ function collectCitySources(road){
   const bins=new Map(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),edge=new THREE.Vector3(),cross=new THREE.Vector3();
   let meshCount=0,triangleSamples=0;
   for(const root of [road.city,road.billboards])root?.traverse(mesh=>{
-    if(!mesh.isMesh||mesh.isInstancedMesh||!mesh.visible)return;
+    if(!mesh.isMesh||mesh.isInstancedMesh||mesh.isBatchedMesh||!mesh.visible)return;
     const geometry=mesh.geometry,positions=geometry?.attributes.position,index=geometry?.index;
     if(!positions)return;
     mesh.updateWorldMatrix(true,false);
@@ -119,16 +119,21 @@ function collectProceduralSources(road){
 /** Passing reflected sign light, evaluated in route space; no render pass. */
 export function createNeonCabin({scene,road={},cockpit={}}={}){
   road||={};cockpit||={};
-  const procedural=!road.isUpstreamCity&&!road.isEastPort&&!!road.mesh;
-  const collected=road.neonSources?{sources:road.neonSources,meshCount:0,triangleSamples:0}:procedural?collectProceduralSources(road):collectCitySources(road);
-  const sources=collected.sources,lamps=[],targets=[new THREE.Color(),new THREE.Color()],targetIntensity=[0,0],weights=[[],[]];
+  // Coast adds road and tunnel lamps to the original East Port signs. The
+  // waterfront also supplies route-space emitters, even though it has a mesh.
+  const authored=road.lightSources??road.neonSources;
+  const procedural=!authored&&!road.isUpstreamCity&&!road.isEastPort&&!!road.mesh;
+  const collected=authored?{sources:authored,meshCount:0,triangleSamples:0}:procedural?collectProceduralSources(road):collectCitySources(road);
+  const sources=collected.sources,lamps=[],weights=[[],[]];
+  const windows=[-1,1].map(()=>({color:new THREE.Color(),power:0,aimZ:-.45}));
   const sourceBuckets=new Map();
   if(!procedural)for(const source of sources){
     const key=`${Math.floor(source.position.x/GRID)},${Math.floor(source.position.z/GRID)}`;
     if(!sourceBuckets.has(key))sourceBuckets.set(key,[]);
     sourceBuckets.get(key).push(source);
   }
-  let enabled=true,low=false,sampleTimer=1,previousX=NaN,previousZ=NaN,previousHeading=NaN,activeSources=0,nearbyCandidates=0,nearestDistance=null;
+  let enabled=true,low=false,sampleTimer=1,previousX=NaN,previousZ=NaN,previousHeading=NaN,previousHeight=0,previousPitch=0;
+  let activeSources=0,nearbyCandidates=0,nearestDistance=null,hadMovingLights=false;
   if(scene&&cockpit.car){
     for(const side of [-1,1]){
       const light=new THREE.PointLight(0xffffff,0,2.8,2);
@@ -143,20 +148,26 @@ export function createNeonCabin({scene,road={},cockpit={}}={}){
   function sample(state){
     weights[0].length=weights[1].length=0;activeSources=0;nearbyCandidates=0;nearestDistance=null;
     const heading=state.heading||0,cos=Math.cos(heading),sin=Math.sin(heading),radius=low?16:23;
+    const pitch=state.roadPitch||0,cosPitch=Math.cos(pitch),sinPitch=Math.sin(pitch),floor=state.roadHeight||0;
     const consider=source=>{
       nearbyCandidates++;
-      let x,z;
+      if(!(source.power>0))return;
+      let x,y,z;
       if(source.object){
         source.object.updateWorldMatrix(true,false);source.position.copy(source.local).applyMatrix4(source.object.matrixWorld);
-        x=source.position.x;z=source.position.z;
+        ({x,y,z}=source.position);
       }else{
-        const dx=source.position.x-(state.x||0),dz=source.position.z-(state.z||0);
-        x=cos*dx-sin*dz;z=sin*dx+cos*dz;
+        // Match the driving frame's inverse yaw and pitch on ramps and bridges.
+        const dx=source.position.x-(state.x||0),dy=source.position.y-floor,dz=source.position.z-(state.z||0);
+        const depth=sin*dx+cos*dz;
+        x=cos*dx-sin*dz;y=cosPitch*dy+sinPitch*depth;z=cosPitch*depth-sinPitch*dy;
       }
+      // On the bridge the opposite carriageway is beyond the shop-sign grid.
+      const reach=source.radius?clamp(source.radius,radius,64):radius;
       const distance=Math.hypot(x,z);
-      if(distance>=radius)return;
-      const height=source.position.y-1.16;
-      const fade=(1-distance/radius)**2/(1+(height/8)**2);
+      if(distance>=reach)return;
+      const height=y-1.16;
+      const fade=(1-distance/reach)**2/(1+(height/8)**2);
       // Side windows receive more light from signs alongside the car. Turning
       // naturally changes both window exposure and the sign's left/right side.
       const windowExposure=.25+.75*Math.abs(x)/(distance+.1),power=source.power*fade*windowExposure;
@@ -167,7 +178,7 @@ export function createNeonCabin({scene,road={},cockpit={}}={}){
         const weight=power*sideExposure,list=weights[side];
         let insert=0;while(insert<list.length&&list[insert].weight>=weight)insert++;
         // At most four contributors per window, even in a dense sign cluster.
-        if(insert<4){list.splice(insert,0,{source,weight});if(list.length>4)list.pop();}
+        if(insert<4){list.splice(insert,0,{source,weight,z});if(list.length>4)list.pop();}
       }
     };
     if(procedural){
@@ -181,16 +192,24 @@ export function createNeonCabin({scene,road={},cockpit={}}={}){
         }
       }
     }
+    // A small pool of moving headlights shares the same four slots per side.
+    hadMovingLights=!!road.movingLightSources?.length;
+    if(hadMovingLights)for(const source of road.movingLightSources)consider(source);
     for(let side=0;side<2;side++){
-      const nearest=weights[side];
-      targets[side].setRGB(0,0,0);let sum=0;
-      for(let i=0;i<Math.min(4,nearest.length);i++){
-        const {color}=nearest[i].source,weight=nearest[i].weight;
-        targets[side].r+=color.r*weight;targets[side].g+=color.g*weight;targets[side].b+=color.b*weight;sum+=weight;
+      const wash=windows[side],target=wash.color;
+      target.setRGB(0,0,0);let sum=0,depth=0;
+      for(const {source,weight,z} of weights[side]){
+        const {color}=source;
+        target.r+=color.r*weight;target.g+=color.g*weight;target.b+=color.b*weight;sum+=weight;
+        depth+=weight*clamp(z/7,-1,1);
       }
-      if(sum>0)targets[side].multiplyScalar(1/sum);
-      targetIntensity[side]=(low?2.4:3.8)*(1-Math.exp(-sum));
+      wash.power=sum;
+      if(sum>0){
+        target.multiplyScalar(1/sum);
+        wash.aimZ=-.45+.6*depth/sum;
+      }
     }
+    previousHeight=floor;previousPitch=pitch;
     previousX=procedural?state.travel:state.x;previousZ=procedural?state.lane:state.z;previousHeading=heading;
   }
 
@@ -198,19 +217,21 @@ export function createNeonCabin({scene,road={},cockpit={}}={}){
   function update(state={},dt=0,vibe={},beatVisuals=false,pulse){
     const delta=clamp(Number.isFinite(dt)?dt:0,0,.1);sampleTimer+=delta;
     const x=procedural?state.travel:state.x,z=procedural?state.lane:state.z;
-    const moved=!Number.isFinite(previousX)||Math.abs((x||0)-(previousX||0))>.015||Math.abs((z||0)-(previousZ||0))>.015||Math.abs((state.heading||0)-previousHeading)>.001;
-    if(enabled&&sampleTimer>=(low?.12:1/15)&&moved){sample(state);sampleTimer=0;}
+    const moved=!Number.isFinite(previousX)||Math.abs((x||0)-(previousX||0))>.015||Math.abs((z||0)-(previousZ||0))>.015||
+      Math.abs((state.heading||0)-previousHeading)>.001||Math.abs((state.roadHeight||0)-previousHeight)>.015||Math.abs((state.roadPitch||0)-previousPitch)>.001;
+    if(enabled&&sampleTimer>=(low?.12:1/15)&&(moved||hadMovingLights||road.movingLightSources?.length)){sample(state);sampleTimer=0;}
     const boost=Number.isFinite(pulse)?Math.max(0,pulse):beatVisuals&&vibe.playing?1+clamp(vibe.beat||0,0,1)*.16+clamp(vibe.energy||0,0,1)*.06:1;
     // Music pulses need a fast attack to land on the beat; ordinary drift stays smooth.
     const ease=1-Math.exp(-delta*(Number.isFinite(pulse)?30:8));
     for(let i=0;i<lamps.length;i++){
-      lamps[i].color.lerp(targets[i],1-Math.exp(-delta*8));
-      const target=enabled?targetIntensity[i]*boost:0;
+      lamps[i].color.lerp(windows[i].color,1-Math.exp(-delta*8));
+      const target=enabled?(low?2.4:3.8)*(1-Math.exp(-windows[i].power))*boost:0;
       lamps[i].intensity+=(target-lamps[i].intensity)*ease;
       if(lamps[i].intensity<.00001)lamps[i].intensity=0;
     }
   }
   return {update,
+    windowLight:side=>enabled?windows[side]:null,
     setEnabled(value){enabled=!!value;sampleTimer=1;previousX=NaN;},
     setQuality(value){low=!!value;sampleTimer=1;previousX=NaN;},
     diagnostics:()=>({enabled,low,sourceMode:procedural?'rendered procedural shop signs':'authored city emissive geometry',sourceCount:sources.length,spatialBuckets:sourceBuckets.size,nearbyCandidates,emissiveMeshes:collected.meshCount,triangleSamples:collected.triangleSamples,activeSources,nearestDistance:nearestDistance===null?null:+nearestDistance.toFixed(2),updateHz:low?8.3:15,lightCount:lamps.length,range:2.8,shadows:false,passes:0,lights:lamps.map(light=>({side:light.position.x<0?'left':'right',intensity:+light.intensity.toFixed(3),color:`#${light.color.getHexString()}`}))}),

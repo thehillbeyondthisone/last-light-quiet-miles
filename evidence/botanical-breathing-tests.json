@@ -1,0 +1,1849 @@
+[
+  {
+    "backend": "WebGPU",
+    "paused": true,
+    "time": 8,
+    "amount": 0.75,
+    "rolling": {
+      "defaultStrength": 0.75,
+      "pixelChanges": [
+        {
+          "time": 2,
+          "pixels": 3696,
+          "total": 130561
+        },
+        {
+          "time": 6,
+          "pixels": 6310,
+          "total": 216053
+        }
+      ],
+      "times": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "finite": true,
+      "aggregateP95ForwardMetres": 0.1126556396484375,
+      "peakMeanForwardMetres": 0.09667180929928719,
+      "maxAbsoluteForwardMetres": 0.12264633178710938,
+      "objects": [
+        {
+          "name": "Seat cushion 2",
+          "pixelCount": 3700,
+          "phases": [
+            {
+              "time": 0,
+              "meanForwardMetres": 0.09095051079183011,
+              "p95ForwardMetres": 0.1210784912109375,
+              "outwardFraction": 1
+            },
+            {
+              "time": 2,
+              "meanForwardMetres": 0.053423014460383236,
+              "p95ForwardMetres": 0.088653564453125,
+              "outwardFraction": 0.9948648648648649
+            },
+            {
+              "time": 4,
+              "meanForwardMetres": 0.003548758174922015,
+              "p95ForwardMetres": 0.011566162109375,
+              "outwardFraction": 0.10081081081081081
+            },
+            {
+              "time": 6,
+              "meanForwardMetres": 0.0011939590041701858,
+              "p95ForwardMetres": 0.004608154296875,
+              "outwardFraction": 0
+            },
+            {
+              "time": 8,
+              "meanForwardMetres": 0.03214168421320013,
+              "p95ForwardMetres": 0.0579986572265625,
+              "outwardFraction": 0.924054054054054
+            }
+          ]
+        },
+        {
+          "name": "Back cushion 2",
+          "pixelCount": 10449,
+          "phases": [
+            {
+              "time": 0,
+              "meanForwardMetres": 0.09667180929928719,
+              "p95ForwardMetres": 0.120086669921875,
+              "outwardFraction": 1
+            },
+            {
+              "time": 2,
+              "meanForwardMetres": 0.05875349084730182,
+              "p95ForwardMetres": 0.0898284912109375,
+              "outwardFraction": 0.9989472676811179
+            },
+            {
+              "time": 4,
+              "meanForwardMetres": 0.004246346065673843,
+              "p95ForwardMetres": 0.0130767822265625,
+              "outwardFraction": 0.1522633744855967
+            },
+            {
+              "time": 6,
+              "meanForwardMetres": 0.0010041727644596982,
+              "p95ForwardMetres": 0.003966331481933594,
+              "outwardFraction": 0
+            },
+            {
+              "time": 8,
+              "meanForwardMetres": 0.03260190143050366,
+              "p95ForwardMetres": 0.0571136474609375,
+              "outwardFraction": 0.9282227964398507
+            }
+          ]
+        }
+      ]
+    },
+    "growth": 0.85,
+    "detail": 1,
+    "drawCalls": 829,
+    "pixelRatio": 1,
+    "motion": {
+      "pixels": 26954,
+      "total": 1372354
+    },
+    "enabled": {
+      "pixels": 27638,
+      "total": 1126885
+    },
+    "restored": {
+      "pixels": 0,
+      "total": 0
+    },
+    "pigment": {
+      "pixels": 26604,
+      "total": 975834
+    },
+    "detailDifference": {
+      "pixels": 24881,
+      "total": 949288
+    },
+    "geometryOnlyMotion": {
+      "pixels": 14028,
+      "total": 524583
+    },
+    "patternOnlyMotion": {
+      "pixels": 24768,
+      "total": 1127614
+    },
+    "patternChangedEdges": 16712,
+    "growthPersistence": [
+      {
+        "time": 0,
+        "pixels": 26712,
+        "total": 976439,
+        "changedEdges": 17048
+      },
+      {
+        "time": 3,
+        "pixels": 26653,
+        "total": 962409,
+        "changedEdges": 16692
+      },
+      {
+        "time": 6,
+        "pixels": 26710,
+        "total": 998147,
+        "changedEdges": 17028
+      },
+      {
+        "time": 9,
+        "pixels": 26962,
+        "total": 949824,
+        "changedEdges": 16548
+      },
+      {
+        "time": 12,
+        "pixels": 27048,
+        "total": 960674,
+        "changedEdges": 16862
+      }
+    ],
+    "geometry": {
+      "Back wall": {
+        "visiblePixels": 14928,
+        "silhouettePixels": 101,
+        "overlapPixels": 14827,
+        "meanShiftMetres": 0.04793266066471159,
+        "p95ShiftMetres": 0.15137978778200803,
+        "finite": true
+      },
+      "Seat cushion 2": {
+        "visiblePixels": 620,
+        "silhouettePixels": 125,
+        "overlapPixels": 495,
+        "meanShiftMetres": 0.1954673453853696,
+        "p95ShiftMetres": 0.5149917796379322,
+        "finite": true
+      }
+    },
+    "localPatches": {
+      "times": [
+        0,
+        3,
+        6,
+        9,
+        12
+      ],
+      "pixelCounts": [
+        3825,
+        3825,
+        3825,
+        3825
+      ],
+      "verticalProfilesMetres": [
+        [
+          0.1045578342013889,
+          0.008813015214757981,
+          0.017425202840293936,
+          0.09108121585222631,
+          0.029383001389846303
+        ],
+        [
+          0.10263912824244281,
+          0.02131111593807445,
+          -0.003209034929088518,
+          0.05960782319112541,
+          0.06550373950035744
+        ],
+        [
+          0.10884870940563726,
+          -0.0007664293089723275,
+          0.0027652658200731464,
+          0.07700372434129903,
+          0.03238003001493566
+        ],
+        [
+          0.09386224883833742,
+          0.026109013775594873,
+          -0.006952923824584562,
+          0.05252023335375817,
+          0.06719733743106618
+        ]
+      ],
+      "pairCorrelations": [
+        0.805342985255766,
+        0.9828244281928791,
+        0.7277794378369519,
+        0.8949036903673174,
+        0.9914058335464481,
+        0.8316092162044993
+      ],
+      "finite": true,
+      "maxAbsoluteDisplacementMetres": 0.127685546875
+    },
+    "wallRolling": {
+      "finite": true,
+      "aggregateP95RoomwardMetres": 0.07876205444335938,
+      "peakMeanRoomwardMetres": 0.036770334385676416,
+      "maxAbsoluteRoomwardMetres": 0.089691162109375,
+      "objects": [
+        {
+          "name": "Back wall",
+          "pixelCount": 16432,
+          "phases": [
+            {
+              "time": 0,
+              "meanRoomwardMetres": 0.02337142193967435,
+              "p95RoomwardMetres": 0.08579635620117188,
+              "roomwardFraction": 0.4553310613437196
+            },
+            {
+              "time": 2,
+              "meanRoomwardMetres": 0.020052917969087546,
+              "p95RoomwardMetres": 0.0856475830078125,
+              "roomwardFraction": 0.34542356377799416
+            },
+            {
+              "time": 4,
+              "meanRoomwardMetres": 0.012044289948268201,
+              "p95RoomwardMetres": 0.076629638671875,
+              "roomwardFraction": 0.24671372930866603
+            },
+            {
+              "time": 6,
+              "meanRoomwardMetres": 0.008280982543599175,
+              "p95RoomwardMetres": 0.04509162902832031,
+              "roomwardFraction": 0.2444620253164557
+            },
+            {
+              "time": 8,
+              "meanRoomwardMetres": 0.01359345544829689,
+              "p95RoomwardMetres": 0.073272705078125,
+              "roomwardFraction": 0.2720910418695229
+            }
+          ],
+          "pigmentDifference": 0
+        },
+        {
+          "name": "Right wall",
+          "pixelCount": 16432,
+          "phases": [
+            {
+              "time": 0,
+              "meanRoomwardMetres": 0.00781453092525393,
+              "p95RoomwardMetres": 0.043285369873046875,
+              "roomwardFraction": 0.23648977604673807
+            },
+            {
+              "time": 2,
+              "meanRoomwardMetres": 0.0009880260307751705,
+              "p95RoomwardMetres": 0.00574493408203125,
+              "roomwardFraction": 0.013388510223953261
+            },
+            {
+              "time": 4,
+              "meanRoomwardMetres": 0.005274969054260876,
+              "p95RoomwardMetres": 0.0318756103515625,
+              "roomwardFraction": 0.18208373904576436
+            },
+            {
+              "time": 6,
+              "meanRoomwardMetres": 0.021340042617473073,
+              "p95RoomwardMetres": 0.08213043212890625,
+              "roomwardFraction": 0.431475170399221
+            },
+            {
+              "time": 8,
+              "meanRoomwardMetres": 0.036770334385676416,
+              "p95RoomwardMetres": 0.0886077880859375,
+              "roomwardFraction": 0.5742453748782863
+            }
+          ],
+          "pigmentDifference": 0
+        }
+      ]
+    },
+    "continuity": [
+      {
+        "label": "wall corner",
+        "maxDifferenceMetres": 0,
+        "finite": true,
+        "samples": [
+          {
+            "name": "Back wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Right wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Crown / back",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Crown / right",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "picture layers",
+        "maxDifferenceMetres": 0,
+        "finite": true,
+        "samples": [
+          {
+            "name": "Back wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Picture wooden frame",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Picture mat",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Seascape",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cameraUnchanged": true,
+    "warmFrameIntervalsMs": {
+      "mean": 16.666666666666668,
+      "p95": 16.799999999995634,
+      "samples": 24
+    },
+    "errors": []
+  },
+  {
+    "backend": "WebGL2",
+    "paused": true,
+    "time": 8,
+    "amount": 0.75,
+    "rolling": {
+      "defaultStrength": 0.75,
+      "pixelChanges": [
+        {
+          "time": 2,
+          "pixels": 3693,
+          "total": 130485
+        },
+        {
+          "time": 6,
+          "pixels": 6308,
+          "total": 216123
+        }
+      ],
+      "times": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "finite": true,
+      "aggregateP95ForwardMetres": 0.1126556396484375,
+      "peakMeanForwardMetres": 0.09667180328120888,
+      "maxAbsoluteForwardMetres": 0.12264633178710938,
+      "objects": [
+        {
+          "name": "Seat cushion 2",
+          "pixelCount": 3700,
+          "phases": [
+            {
+              "time": 0,
+              "meanForwardMetres": 0.0909505165267635,
+              "p95ForwardMetres": 0.1210784912109375,
+              "outwardFraction": 1
+            },
+            {
+              "time": 2,
+              "meanForwardMetres": 0.053422994871397275,
+              "p95ForwardMetres": 0.088653564453125,
+              "outwardFraction": 0.9948648648648649
+            },
+            {
+              "time": 4,
+              "meanForwardMetres": 0.0035487650052921193,
+              "p95ForwardMetres": 0.011566162109375,
+              "outwardFraction": 0.10081081081081081
+            },
+            {
+              "time": 6,
+              "meanForwardMetres": 0.0011939847791517103,
+              "p95ForwardMetres": 0.004608154296875,
+              "outwardFraction": 0
+            },
+            {
+              "time": 8,
+              "meanForwardMetres": 0.03214168780558818,
+              "p95ForwardMetres": 0.0579986572265625,
+              "outwardFraction": 0.924054054054054
+            }
+          ]
+        },
+        {
+          "name": "Back cushion 2",
+          "pixelCount": 10449,
+          "phases": [
+            {
+              "time": 0,
+              "meanForwardMetres": 0.09667180328120888,
+              "p95ForwardMetres": 0.120086669921875,
+              "outwardFraction": 1
+            },
+            {
+              "time": 2,
+              "meanForwardMetres": 0.05875349221063899,
+              "p95ForwardMetres": 0.0898284912109375,
+              "outwardFraction": 0.9989472676811179
+            },
+            {
+              "time": 4,
+              "meanForwardMetres": 0.0042463404526036485,
+              "p95ForwardMetres": 0.0130767822265625,
+              "outwardFraction": 0.1522633744855967
+            },
+            {
+              "time": 6,
+              "meanForwardMetres": 0.001004177721530835,
+              "p95ForwardMetres": 0.003966331481933594,
+              "outwardFraction": 0
+            },
+            {
+              "time": 8,
+              "meanForwardMetres": 0.032601905811436495,
+              "p95ForwardMetres": 0.0571136474609375,
+              "outwardFraction": 0.9282227964398507
+            }
+          ]
+        }
+      ]
+    },
+    "growth": 0.85,
+    "detail": 1,
+    "drawCalls": 1032,
+    "pixelRatio": 1,
+    "motion": {
+      "pixels": 27007,
+      "total": 1373527
+    },
+    "enabled": {
+      "pixels": 27654,
+      "total": 1126745
+    },
+    "restored": {
+      "pixels": 0,
+      "total": 0
+    },
+    "pigment": {
+      "pixels": 26636,
+      "total": 976210
+    },
+    "detailDifference": {
+      "pixels": 24912,
+      "total": 951032
+    },
+    "geometryOnlyMotion": {
+      "pixels": 14030,
+      "total": 524551
+    },
+    "patternOnlyMotion": {
+      "pixels": 24797,
+      "total": 1128041
+    },
+    "patternChangedEdges": 11988,
+    "growthPersistence": [
+      {
+        "time": 0,
+        "pixels": 26690,
+        "total": 978293,
+        "changedEdges": 12289
+      },
+      {
+        "time": 3,
+        "pixels": 26692,
+        "total": 964621,
+        "changedEdges": 12325
+      },
+      {
+        "time": 6,
+        "pixels": 26718,
+        "total": 997908,
+        "changedEdges": 12474
+      },
+      {
+        "time": 9,
+        "pixels": 26979,
+        "total": 950661,
+        "changedEdges": 12134
+      },
+      {
+        "time": 12,
+        "pixels": 27092,
+        "total": 961402,
+        "changedEdges": 11653
+      }
+    ],
+    "geometry": {
+      "Back wall": {
+        "visiblePixels": 14928,
+        "silhouettePixels": 101,
+        "overlapPixels": 14827,
+        "meanShiftMetres": 0.047932797222653006,
+        "p95ShiftMetres": 0.15137978778200803,
+        "finite": true
+      },
+      "Seat cushion 2": {
+        "visiblePixels": 620,
+        "silhouettePixels": 125,
+        "overlapPixels": 495,
+        "meanShiftMetres": 0.19546736096537143,
+        "p95ShiftMetres": 0.5149917796379322,
+        "finite": true
+      }
+    },
+    "localPatches": {
+      "times": [
+        0,
+        3,
+        6,
+        9,
+        12
+      ],
+      "pixelCounts": [
+        3825,
+        3825,
+        3825,
+        3825
+      ],
+      "verticalProfilesMetres": [
+        [
+          0.10455781824448529,
+          0.00881300938674827,
+          0.017425199832791595,
+          0.09108121585222631,
+          0.029383009368298102
+        ],
+        [
+          0.10263912824244281,
+          0.02131110795962265,
+          -0.0032090345239327626,
+          0.059607847126480804,
+          0.06550373950035744
+        ],
+        [
+          0.10884874131944444,
+          -0.0007664325346354565,
+          0.0027652680951785417,
+          0.07700370838439542,
+          0.03238003599877451
+        ],
+        [
+          0.09386224883833742,
+          0.026109013775594873,
+          -0.0069529240894940945,
+          0.05252022537530637,
+          0.06719732147416259
+        ]
+      ],
+      "pairCorrelations": [
+        0.8053431250793185,
+        0.9828243834489775,
+        0.7277795033110193,
+        0.8949038299899201,
+        0.9914058203538393,
+        0.831609319677632
+      ],
+      "finite": true,
+      "maxAbsoluteDisplacementMetres": 0.127685546875
+    },
+    "wallRolling": {
+      "finite": true,
+      "aggregateP95RoomwardMetres": 0.07876205444335938,
+      "peakMeanRoomwardMetres": 0.036770324301638416,
+      "maxAbsoluteRoomwardMetres": 0.089691162109375,
+      "objects": [
+        {
+          "name": "Back wall",
+          "pixelCount": 16432,
+          "phases": [
+            {
+              "time": 0,
+              "meanRoomwardMetres": 0.023371417380093136,
+              "p95RoomwardMetres": 0.08579635620117188,
+              "roomwardFraction": 0.4553310613437196
+            },
+            {
+              "time": 2,
+              "meanRoomwardMetres": 0.020052925136734703,
+              "p95RoomwardMetres": 0.0856475830078125,
+              "roomwardFraction": 0.34542356377799416
+            },
+            {
+              "time": 4,
+              "meanRoomwardMetres": 0.01204428970523563,
+              "p95RoomwardMetres": 0.076629638671875,
+              "roomwardFraction": 0.24671372930866603
+            },
+            {
+              "time": 6,
+              "meanRoomwardMetres": 0.008280981266771343,
+              "p95RoomwardMetres": 0.0450897216796875,
+              "roomwardFraction": 0.2444620253164557
+            },
+            {
+              "time": 8,
+              "meanRoomwardMetres": 0.013593448472899379,
+              "p95RoomwardMetres": 0.073272705078125,
+              "roomwardFraction": 0.2720910418695229
+            }
+          ],
+          "pigmentDifference": 0
+        },
+        {
+          "name": "Right wall",
+          "pixelCount": 16432,
+          "phases": [
+            {
+              "time": 0,
+              "meanRoomwardMetres": 0.007814532271001448,
+              "p95RoomwardMetres": 0.043285369873046875,
+              "roomwardFraction": 0.23648977604673807
+            },
+            {
+              "time": 2,
+              "meanRoomwardMetres": 0.000988025620884417,
+              "p95RoomwardMetres": 0.005744457244873047,
+              "roomwardFraction": 0.013388510223953261
+            },
+            {
+              "time": 4,
+              "meanRoomwardMetres": 0.005274964911825121,
+              "p95RoomwardMetres": 0.0318756103515625,
+              "roomwardFraction": 0.18208373904576436
+            },
+            {
+              "time": 6,
+              "meanRoomwardMetres": 0.021340037096643633,
+              "p95RoomwardMetres": 0.08213043212890625,
+              "roomwardFraction": 0.431475170399221
+            },
+            {
+              "time": 8,
+              "meanRoomwardMetres": 0.036770324301638416,
+              "p95RoomwardMetres": 0.0886077880859375,
+              "roomwardFraction": 0.5742453748782863
+            }
+          ],
+          "pigmentDifference": 0
+        }
+      ]
+    },
+    "continuity": [
+      {
+        "label": "wall corner",
+        "maxDifferenceMetres": 0,
+        "finite": true,
+        "samples": [
+          {
+            "name": "Back wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Right wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Crown / back",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Crown / right",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  0.02880859375,
+                  0.01261138916015625,
+                  0.006595611572265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  -0.006748199462890625,
+                  -0.0041351318359375,
+                  -0.03515625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  -0.041534423828125,
+                  -0.01055908203125,
+                  -0.00036025047302246094
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.02606201171875,
+                  0.01129150390625,
+                  0.0027103424072265625
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0121307373046875,
+                  0.004245758056640625,
+                  0.0408935546875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "picture layers",
+        "maxDifferenceMetres": 0,
+        "finite": true,
+        "samples": [
+          {
+            "name": "Back wall",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Picture wooden frame",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Picture mat",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          },
+          {
+            "name": "Seascape",
+            "values": [
+              {
+                "time": 0,
+                "strength": 0,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.006134033203125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 0,
+                "strength": 0.75,
+                "displacement": [
+                  -0.0022449493408203125,
+                  0.004123687744140625,
+                  0.079345703125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.001758575439453125
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 4,
+                "strength": 0.75,
+                "displacement": [
+                  0.0019168853759765625,
+                  -0.0035190582275390625,
+                  0.0021572113037109375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  -0.00984954833984375
+                ],
+                "alpha": 1,
+                "finite": true
+              },
+              {
+                "time": 8,
+                "strength": 0.75,
+                "displacement": [
+                  0.0012407302856445312,
+                  -0.0022792816162109375,
+                  0.00597381591796875
+                ],
+                "alpha": 1,
+                "finite": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cameraUnchanged": true,
+    "warmFrameIntervalsMs": {
+      "mean": 16.666666666666668,
+      "p95": 16.900000000001455,
+      "samples": 24
+    },
+    "errors": []
+  },
+  {
+    "mobile": {
+      "backend": "WebGPU",
+      "paused": true,
+      "time": 0,
+      "amount": 0.75,
+      "rolling": 0.75,
+      "growth": 0.85,
+      "detail": 0,
+      "drawCalls": 3,
+      "pixelRatio": 1
+    }
+  }
+]

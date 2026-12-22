@@ -1,0 +1,324 @@
+{
+  "errors": [],
+  "start": {
+    "plateau": {
+      "tiles": 22,
+      "buildings": 454,
+      "triangles": 53185,
+      "replaced": 355
+    },
+    "bridgeTraffic": {
+      "wayIds": [
+        328071944,
+        25758205,
+        36114184
+      ],
+      "visible": 2,
+      "wetPlumes": 8,
+      "additionalRenderTargets": 0,
+      "collisionChanges": false,
+      "vehicles": [
+        {
+          "id": "bridge-taxi",
+          "x": -80.84088710038371,
+          "y": 3.392990500799978,
+          "z": -482.39900416659134,
+          "power": 0.7676231461063785
+        },
+        {
+          "id": "bridge-van",
+          "x": 48.150069122087324,
+          "y": 0.4195607327561998,
+          "z": -314.0584659229822,
+          "power": 0.10152318497890363
+        }
+      ]
+    },
+    "bridgeResponse": {
+      "joints": 8,
+      "frontHits": 0,
+      "rearHits": 0,
+      "harborExposure": 0.8911233487127747
+    },
+    "cosmoClock": {
+      "radius": 50,
+      "height": 112.5,
+      "cars": 60,
+      "seconds": 900,
+      "bearing": 8,
+      "angle": 0.052475767422162305
+    },
+    "trees": {
+      "source": "© OpenStreetMap contributors (ODbL 1.0)",
+      "mapped": 395,
+      "visible": 16,
+      "low": false,
+      "batches": 2
+    },
+    "streetEdges": {
+      "runs": 1586,
+      "meters": 5358,
+      "drains": 245,
+      "triangles": 22952,
+      "drawCalls": 1,
+      "additionalRenderTargets": 0
+    },
+    "intersections": {
+      "signals": 16,
+      "crossings": 28,
+      "stripes": 191,
+      "visibleGlints": 1,
+      "low": false,
+      "drawCalls": 3,
+      "additionalRenderTargets": 0
+    },
+    "streetLife": {
+      "frontages": 35,
+      "vendingMachines": 30,
+      "sites": 79,
+      "visible": 11,
+      "triangles": 2158,
+      "low": false,
+      "batches": 3,
+      "additionalRenderTargets": 0
+    },
+    "walkers": {
+      "visible": 4,
+      "umbrellaOpen": 1,
+      "mappedPaths": 20
+    },
+    "sound": {
+      "puddles": 1,
+      "wiperSwishes": 2,
+      "switches": 2,
+      "roofTaps": 15,
+      "exteriorEvents": 0,
+      "jointThumps": 0
+    },
+    "backend": "WebGL2",
+    "eye": [
+      -0.37,
+      1.08,
+      0.36
+    ],
+    "contacts": 0,
+    "gear": 2,
+    "speed": 33.61071661826717,
+    "travel": 27.712371304635447,
+    "header": "0"
+  },
+  "crossing": {
+    "plateau": {
+      "tiles": 22,
+      "buildings": 454,
+      "triangles": 53185,
+      "replaced": 355
+    },
+    "bridgeTraffic": {
+      "wayIds": [
+        328071944,
+        25758205,
+        36114184
+      ],
+      "visible": 2,
+      "wetPlumes": 8,
+      "additionalRenderTargets": 0,
+      "collisionChanges": false,
+      "vehicles": [
+        {
+          "id": "bridge-taxi",
+          "x": -134.34589260805262,
+          "y": 0.035,
+          "z": -564.2942928836319,
+          "power": 0.34
+        },
+        {
+          "id": "bridge-van",
+          "x": -16.131670250358713,
+          "y": 4.68508325740756,
+          "z": -387.3708102766855,
+          "power": 1.0306002348479428
+        }
+      ]
+    },
+    "bridgeResponse": {
+      "joints": 8,
+      "frontHits": 1,
+      "rearHits": 1,
+      "harborExposure": 1
+    },
+    "cosmoClock": {
+      "radius": 50,
+      "height": 112.5,
+      "cars": 60,
+      "seconds": 900,
+      "bearing": 8,
+      "angle": 0.11565249755415227
+    },
+    "trees": {
+      "source": "© OpenStreetMap contributors (ODbL 1.0)",
+      "mapped": 395,
+      "visible": 5,
+      "low": false,
+      "batches": 2
+    },
+    "streetEdges": {
+      "runs": 1586,
+      "meters": 5358,
+      "drains": 245,
+      "triangles": 22952,
+      "drawCalls": 1,
+      "additionalRenderTargets": 0
+    },
+    "intersections": {
+      "signals": 16,
+      "crossings": 28,
+      "stripes": 191,
+      "visibleGlints": 1,
+      "low": false,
+      "drawCalls": 3,
+      "additionalRenderTargets": 0
+    },
+    "streetLife": {
+      "frontages": 35,
+      "vendingMachines": 30,
+      "sites": 79,
+      "visible": 7,
+      "triangles": 1404,
+      "low": false,
+      "batches": 3,
+      "additionalRenderTargets": 0
+    },
+    "walkers": {
+      "visible": 3,
+      "umbrellaOpen": 1,
+      "mappedPaths": 20
+    },
+    "sound": {
+      "puddles": 3,
+      "wiperSwishes": 8,
+      "switches": 2,
+      "roofTaps": 46,
+      "exteriorEvents": 0,
+      "jointThumps": 2
+    },
+    "backend": "WebGL2",
+    "eye": [
+      -0.37,
+      1.08,
+      0.36
+    ],
+    "contacts": 0,
+    "gear": 2,
+    "speed": 34.99901628264057,
+    "travel": 115.38044134481525,
+    "header": "0"
+  },
+  "exit": {
+    "plateau": {
+      "tiles": 22,
+      "buildings": 454,
+      "triangles": 53185,
+      "replaced": 355
+    },
+    "bridgeTraffic": {
+      "wayIds": [
+        328071944,
+        25758205,
+        36114184
+      ],
+      "visible": 2,
+      "wetPlumes": 8,
+      "additionalRenderTargets": 0,
+      "collisionChanges": false,
+      "vehicles": [
+        {
+          "id": "bridge-taxi",
+          "x": 67.74757418255018,
+          "y": 0.0345116289282376,
+          "z": -296.57431206013234,
+          "power": 0.47277199292925937
+        },
+        {
+          "id": "bridge-van",
+          "x": -66.40238726099922,
+          "y": 4.530869258240496,
+          "z": -460.4941406003435,
+          "power": 0.34
+        }
+      ]
+    },
+    "bridgeResponse": {
+      "joints": 8,
+      "frontHits": 2,
+      "rearHits": 2,
+      "harborExposure": 1
+    },
+    "cosmoClock": {
+      "radius": 50,
+      "height": 112.5,
+      "cars": 60,
+      "seconds": 900,
+      "bearing": 8,
+      "angle": 0.1730144887501981
+    },
+    "trees": {
+      "source": "© OpenStreetMap contributors (ODbL 1.0)",
+      "mapped": 395,
+      "visible": 2,
+      "low": false,
+      "batches": 2
+    },
+    "streetEdges": {
+      "runs": 1586,
+      "meters": 5358,
+      "drains": 245,
+      "triangles": 22952,
+      "drawCalls": 1,
+      "additionalRenderTargets": 0
+    },
+    "intersections": {
+      "signals": 16,
+      "crossings": 28,
+      "stripes": 191,
+      "visibleGlints": 1,
+      "low": false,
+      "drawCalls": 3,
+      "additionalRenderTargets": 0
+    },
+    "streetLife": {
+      "frontages": 35,
+      "vendingMachines": 30,
+      "sites": 79,
+      "visible": 5,
+      "triangles": 866,
+      "low": false,
+      "batches": 3,
+      "additionalRenderTargets": 0
+    },
+    "walkers": {
+      "visible": 4,
+      "umbrellaOpen": 1,
+      "mappedPaths": 20
+    },
+    "sound": {
+      "puddles": 4,
+      "wiperSwishes": 13,
+      "switches": 2,
+      "roofTaps": 76,
+      "exteriorEvents": 0,
+      "jointThumps": 4
+    },
+    "backend": "WebGL2",
+    "eye": [
+      -0.37,
+      1.08,
+      0.36
+    ],
+    "contacts": 0,
+    "gear": 3,
+    "speed": 34.999998625323244,
+    "travel": 195.26177094648637,
+    "header": "0"
+  }
+}

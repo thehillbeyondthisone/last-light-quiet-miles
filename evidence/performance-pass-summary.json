@@ -1,0 +1,797 @@
+{
+  "date": "2026-11-11",
+  "timezone": "America/Chicago",
+  "profiles": [
+    {
+      "label": "1280 × 720",
+      "method": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "deviceScaleFactor": 1,
+        "runs": 3,
+        "route": "Journey",
+        "car": "rebuilt Anniversary",
+        "cache": "New Chromium process per run, HTTP cache disabled and GPU shader disk cache disabled. OS/driver caches are not purged.",
+        "motion": "Two 12-second prescribed moving paths at35/75km/h, fixed driver camera, default rain/post/quality;2-second settling before each sample.",
+        "audio": "Tape paused; stock head unit; engine sound enabled by Drive. Music-triggered vision is not an FPS stress case in this comparison.",
+        "timing": "Navigation start to Drive enabled and first complete scene. rAF sample FPS, median and p95 frame time include all intervals; no outlier removal.",
+        "hardwareLimit": "Desktop browser results, not native Quest frame rates."
+      },
+      "before": {
+        "navigationReadyMs": 47450.40000000037,
+        "views": {
+          "city": {
+            "fps": 60.00183084643358,
+            "p95Ms": 16.799999999995634,
+            "meanTriangles": 1788086.7517337033,
+            "meanCalls": 483.1059972105997
+          },
+          "expressway": {
+            "fps": 60.05430708490895,
+            "p95Ms": 16.70000000001164,
+            "meanTriangles": 979135.2704576977,
+            "meanCalls": 426.47295423023576
+          }
+        }
+      },
+      "after": {
+        "navigationReadyMs": 13911.900000000373,
+        "views": {
+          "city": {
+            "fps": 59.97650920056683,
+            "p95Ms": 16.799999999995634,
+            "meanTriangles": 1349084.552777778,
+            "meanCalls": 449.1375
+          },
+          "expressway": {
+            "fps": 60.07732560077699,
+            "p95Ms": 16.799999999995634,
+            "meanTriangles": 949873.4701803052,
+            "meanCalls": 404.5894590846047
+          }
+        }
+      },
+      "startupReduction": 0.7068117444742243,
+      "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "shaderPreparations": [
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.3999999985098839,
+              "milliseconds": 109.60000000149012,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 778.3999999985099,
+              "milliseconds": 593.2000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1371.699999999255,
+              "milliseconds": 346.40000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1750.8999999985099,
+              "milliseconds": 26.200000001117587,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1777.199999999255,
+              "milliseconds": 3.599999999627471,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1799.8999999985099,
+              "milliseconds": 11442,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1800.0999999996275,
+              "milliseconds": 10525.099999999627,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 12325.199999999255,
+              "milliseconds": 39.59999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 12337.099999999627,
+              "milliseconds": 27.699999999254942,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 12364.89999999851,
+              "milliseconds": 2.5,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 12367.39999999851,
+              "milliseconds": 266.7000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13243.39999999851,
+              "milliseconds": 322.1000000014901,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 10834.199999999255,
+            "completionWaitMs": 607.6999999992549,
+            "totalMs": 11441.89999999851
+          }
+        },
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.40000000037252903,
+              "milliseconds": 17.59999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 806.4000000003725,
+              "milliseconds": 626.5,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1433,
+              "milliseconds": 364.30000000074506,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1829.300000000745,
+              "milliseconds": 26,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1855.4000000003725,
+              "milliseconds": 3.5,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1877.9000000003725,
+              "milliseconds": 12063.599999999627,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1878.2000000011176,
+              "milliseconds": 11137.599999999627,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 13015.800000000745,
+              "milliseconds": 57.5,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 13032.60000000149,
+              "milliseconds": 40.69999999925494,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 13073.400000000373,
+              "milliseconds": 4.099999999627471,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 13077.800000000745,
+              "milliseconds": 161.40000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13943.5,
+              "milliseconds": 319.30000000074506,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 11361.200000001118,
+            "completionWaitMs": 702.2999999988824,
+            "totalMs": 12063.5
+          }
+        },
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.3999999985098839,
+              "milliseconds": 27.300000000745058,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 785.5,
+              "milliseconds": 606,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1391.699999999255,
+              "milliseconds": 349.80000000074506,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1774,
+              "milliseconds": 25.5,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1799.5999999996275,
+              "milliseconds": 3.199999999254942,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1820.8999999985099,
+              "milliseconds": 11684.700000001118,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1821.199999999255,
+              "milliseconds": 10729.400000000373,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 12550.599999999627,
+              "milliseconds": 50.59999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 12567.599999999627,
+              "milliseconds": 33.59999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 12601.299999998882,
+              "milliseconds": 1.400000000372529,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 12602.699999999255,
+              "milliseconds": 251.40000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13507.5,
+              "milliseconds": 305.3999999985099,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 11033.099999999627,
+            "completionWaitMs": 651.5,
+            "totalMs": 11684.599999999627
+          }
+        }
+      ],
+      "steadyCompilation": [
+        {
+          "city": 0,
+          "expressway": 0
+        },
+        {
+          "city": 0,
+          "expressway": 0
+        },
+        {
+          "city": 0,
+          "expressway": 0
+        }
+      ]
+    },
+    {
+      "label": "2560 × 1440",
+      "method": {
+        "viewport": [
+          2560,
+          1440
+        ],
+        "deviceScaleFactor": 1,
+        "runs": 3,
+        "route": "Journey",
+        "car": "rebuilt Anniversary",
+        "cache": "New Chromium process per run, HTTP cache disabled and GPU shader disk cache disabled. OS/driver caches are not purged.",
+        "motion": "Two 12-second prescribed moving paths at35/75km/h, fixed driver camera, default rain/post/quality;2-second settling before each sample.",
+        "audio": "Tape paused; stock head unit; engine sound enabled by Drive. Music-triggered vision is not an FPS stress case in this comparison.",
+        "timing": "Navigation start to Drive enabled and first complete scene. rAF sample FPS, median and p95 frame time include all intervals; no outlier removal.",
+        "hardwareLimit": "Desktop browser results, not native Quest frame rates."
+      },
+      "before": {
+        "navigationReadyMs": 44978.39999999851,
+        "views": {
+          "city": {
+            "fps": 59.986503036816735,
+            "p95Ms": 16.799999999995634,
+            "meanTriangles": 1789714.213888889,
+            "meanCalls": 483.2291666666667
+          },
+          "expressway": {
+            "fps": 60.049305393608456,
+            "p95Ms": 16.79999999998836,
+            "meanTriangles": 979069.0624133148,
+            "meanCalls": 426.4826629680999
+          }
+        }
+      },
+      "after": {
+        "navigationReadyMs": 14027.300000000745,
+        "views": {
+          "city": {
+            "fps": 60.07131906952318,
+            "p95Ms": 16.700000000004366,
+            "meanTriangles": 1349722.6477115117,
+            "meanCalls": 449.12205270457696
+          },
+          "expressway": {
+            "fps": 60.06331222925691,
+            "p95Ms": 16.799999999995634,
+            "meanTriangles": 950249.2399445215,
+            "meanCalls": 404.64216366158115
+          }
+        }
+      },
+      "startupReduction": 0.6881325258345959,
+      "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "shaderPreparations": [
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.2999999988824129,
+              "milliseconds": 25.600000001490116,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 792.1999999992549,
+              "milliseconds": 580.7000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1373,
+              "milliseconds": 350.19999999925494,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1757.0999999996275,
+              "milliseconds": 24,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1781.199999999255,
+              "milliseconds": 3.700000001117587,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1804.4000000003725,
+              "milliseconds": 11476.099999999627,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1804.699999999255,
+              "milliseconds": 10610,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 12414.699999999255,
+              "milliseconds": 45,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 12426.299999998882,
+              "milliseconds": 33.40000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 12459.799999998882,
+              "milliseconds": 2.300000000745058,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 12462.199999999255,
+              "milliseconds": 155.80000000074506,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13282.099999999627,
+              "milliseconds": 322.09999999962747,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 10813.5,
+            "completionWaitMs": 662.5,
+            "totalMs": 11476
+          }
+        },
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.30000000074505806,
+              "milliseconds": 13.799999998882413,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 790.0999999996275,
+              "milliseconds": 628.3000000007451,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1418.5,
+              "milliseconds": 367.7000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1820.300000000745,
+              "milliseconds": 24.799999998882413,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1845.2000000011176,
+              "milliseconds": 3.699999999254942,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1868.2000000011176,
+              "milliseconds": 12046.599999999627,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1868.5,
+              "milliseconds": 11140.700000001118,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 13009.200000001118,
+              "milliseconds": 107.09999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 13024.700000001118,
+              "milliseconds": 91.59999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 13116.800000000745,
+              "milliseconds": 1.799999998882413,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 13118.599999999627,
+              "milliseconds": 259.7000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13916.400000000373,
+              "milliseconds": 319.69999999925494,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 11509.900000000373,
+            "completionWaitMs": 536.5,
+            "totalMs": 12046.400000000373
+          }
+        },
+        {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.40000000037252903,
+              "milliseconds": 17.800000000745058,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 788.1000000014901,
+              "milliseconds": 618.5,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1406.6000000014901,
+              "milliseconds": 349.5,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1791.7000000011176,
+              "milliseconds": 24.90000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1816.6000000014901,
+              "milliseconds": 3.399999998509884,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1838,
+              "milliseconds": 11753.400000000373,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1838.300000000745,
+              "milliseconds": 10857.5,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 12695.800000000745,
+              "milliseconds": 52.69999999925494,
+              "status": "ready"
+            },
+            {
+              "name": "post filter submission",
+              "atMs": 12712.300000000745,
+              "milliseconds": 36.19999999925494,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 12748.60000000149,
+              "milliseconds": 1.799999998882413,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 12750.400000000373,
+              "milliseconds": 217.09999999962747,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 13592.900000000373,
+              "milliseconds": 327.09999999962747,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 149,
+            "completed": 149,
+            "pending": 0,
+            "submissionMs": 11129.599999999627,
+            "completionWaitMs": 623.6999999992549,
+            "totalMs": 11753.299999998882
+          }
+        }
+      ],
+      "steadyCompilation": [
+        {
+          "city": 0,
+          "expressway": 0
+        },
+        {
+          "city": 0,
+          "expressway": 0
+        },
+        {
+          "city": 0,
+          "expressway": 0
+        }
+      ]
+    }
+  ],
+  "carCases": {
+    "near-off": {
+      "distance": 7,
+      "triangles": 425102,
+      "calls": 741,
+      "fps": 59.99900001666638,
+      "frameMs": {
+        "mean": 16.666944444444447,
+        "median": 16.69999999999891,
+        "p95": 17,
+        "sampleCount": 360
+      }
+    },
+    "near-on": {
+      "distance": 7,
+      "triangles": 425102,
+      "calls": 741,
+      "fps": 59.99867038957586,
+      "frameMs": {
+        "mean": 16.66703601108033,
+        "median": 16.700000000000728,
+        "p95": 17,
+        "sampleCount": 361
+      }
+    },
+    "middle-off": {
+      "distance": 20,
+      "triangles": 425102,
+      "calls": 741,
+      "fps": 60.00166209590294,
+      "frameMs": {
+        "mean": 16.666204986149584,
+        "median": 16.700000000000728,
+        "p95": 16.900000000001455,
+        "sampleCount": 361
+      }
+    },
+    "middle-on": {
+      "distance": 20,
+      "triangles": 65009,
+      "calls": 35,
+      "fps": 60.00066482731105,
+      "frameMs": {
+        "mean": 16.66648199445985,
+        "median": 16.69999999999709,
+        "p95": 16.900000000001455,
+        "sampleCount": 361
+      }
+    },
+    "far-off": {
+      "distance": 40,
+      "triangles": 425102,
+      "calls": 741,
+      "fps": 60.00265939764642,
+      "frameMs": {
+        "mean": 16.66592797783934,
+        "median": 16.69999999999709,
+        "p95": 17,
+        "sampleCount": 361
+      }
+    },
+    "far-on": {
+      "distance": 40,
+      "triangles": 17750,
+      "calls": 35,
+      "fps": 59.999667591869326,
+      "frameMs": {
+        "mean": 16.666759002770075,
+        "median": 16.69999999999709,
+        "p95": 16.900000000001455,
+        "sampleCount": 361
+      }
+    }
+  },
+  "preserved": {
+    "authoring/Z31-300ZX-master.blend": true,
+    "authoring/Z31-300ZX-wheels-stance.blend": true,
+    "public/models/z31-master.glb": true,
+    "public/east-port/city-kit.glb": true,
+    "public/east-port/kit-metadata.json": true,
+    "public/journey/journey-scenery.glb": true,
+    "public/journey/scenery-metadata.json": true
+  },
+  "functionalChecks": {
+    "desktop": [
+      "The Blender car loads through the normal drive entry point",
+      "Displayed eye height matches the actual seated camera",
+      "The export retains fitted glazing, two movable outer door skins and every mapped control",
+      "Ignition, drive selection and cruise move the car along the route",
+      "The rebuilt cockpit supplies the wet windshield and live rear-view mirror",
+      "Window, removable roof and visor controls survive state changes",
+      "Head-unit selection and taking/stowing a glovebox item work in the rebuilt car",
+      "The same production asset loads in the exterior garage and rear view"
+    ],
+    "garage": [
+      "At 7m both modes render full authored cockpit detail with no LOD asset requests",
+      "At 20m the middle asset reduces measured geometry and draw calls",
+      "At 40m the far asset reduces measured geometry and draw calls with one download per tier",
+      "Returning to 7m immediately restores full detail",
+      "Body inspection uses the full cabin and returns to the appropriate distant tier",
+      "The full source asset is unchanged and the garage has no page or request failures"
+    ],
+    "emulatedStereo": [
+      "The rebuilt cockpit enters emulated stereo with both eyes and completed shader variants",
+      "Cruise, windshield rain and both reflection targets remain active while driving in stereo",
+      "Leaving stereo returns to the desktop cockpit"
+    ]
+  },
+  "scenery": [
+    {
+      "scene": "journey",
+      "sourceBytes": 9485656,
+      "outputBytes": 2497428,
+      "triangles": [
+        175504,
+        103168,
+        50762
+      ]
+    },
+    {
+      "scene": "east-port",
+      "sourceBytes": 5672296,
+      "outputBytes": 3569092,
+      "triangles": [
+        81141,
+        64213,
+        55128
+      ]
+    }
+  ],
+  "limits": [
+    "Both measured resolutions are approximately 60 Hz presentation limited on this desktop; do not infer an FPS increase from reduced triangle counts.",
+    "New Chromium processes with HTTP/GPU shader disk caches disabled; OS/driver caches were not purged.",
+    "Desktop ANGLE/WebGL2 through the upstream WebGPURenderer. These are not native Quest performance measurements."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-17T02:25:33.776Z",
+  "bytes": 4022804,
+  "meshes": 765,
+  "materials": 119,
+  "images": 22,
+  "textures": 138,
+  "zones": {
+    "baked": 11,
+    "dash": 9,
+    "console": 9,
+    "doors": 9,
+    "shell": 9,
+    "seats": 8
+  },
+  "missingTextureUVs": [],
+  "lodSourceHashMatches": true,
+  "sha256": "7d4d20512dba2cf4b39b42b944186ac4c86052a021934f6f7c5b051b450300ac"
+}

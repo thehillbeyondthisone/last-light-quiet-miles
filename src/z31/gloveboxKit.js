@@ -1,14 +1,19 @@
 // Glovebox kit: the drop-down door with a tray molded into its inner face, and the things kept
 // in it. All geometry is Blender-authored (authoring/author_glovebox_kit.py); printed faces are
 // canvases drawn here. Click the latch to open, click an item to take it, click it again to use
-// it, Q (or the tray) puts it back. Closing the door puts everything away.
+// it, Q returns it to its remembered home. Existing door pockets and the console
+// armrest can hold the same props; no additional visible compartment is built.
 import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import data from './authored/gloveboxGeometry.json';
 import {canvasTexture,glowTexture} from './visuals.js';
-import {loadHistoricPipe} from './pipeAsset.js';
+import {createMirrorPendulum} from './cabinMechanics.js';
+import {loadSmokingPipe,disposeSmokingPipe,PIPE_MODELS} from './pipeAsset.js';
+import {createCabinStorage,STORAGE_SPOTS,CABIN_ITEMS} from './cabinStorage.js';
+import {createKeepsakeInventory} from './keepsakeInventory.js';
+import {MUSHROOMS,loadMushroom} from './mushroomAssets.js';
 
-const ITEMS=['map','manual','eightball','lighter','pipe','freshener'];
+const ITEMS=CABIN_ITEMS;
 const ANSWERS=['Keep driving.','Ask the radio.','Signs point to the coast.','Not on this road.','Take the long way.','Outlook: neon.',
   'Pull over and ask again.','Yes — after midnight.','The tape knows.',"Don't count on it.",'Turn left. Trust me.','Fog. Try again.',
   'Definitely not the highway.','It is written on the overpass.','Mirror says yes.','Reply hazy, wipers on.','Ask at the next light.','All green from here.'];
@@ -26,6 +31,11 @@ const POSE={
   lighterLeft:{p:new THREE.Vector3(-.085,-.105,-.26),q:e(-.1,.35,0)},
   pipe:{p:new THREE.Vector3(.05,-.115,-.27),q:e(.55,-2.35,0)},  // bowl tipped so the ember shows
   freshener:{p:new THREE.Vector3(.06,.005,-.26),q:e(0,-.15,0)},
+  wallet:{p:new THREE.Vector3(.025,-.06,-.35),q:e(Math.PI/2-.34,0,-.035)},
+  receipt:{p:new THREE.Vector3(.035,-.06,-.27),q:e(Math.PI/2-.18,0,-.02)},
+  postcard:{p:new THREE.Vector3(.03,-.055,-.27),q:e(Math.PI/2-.18,0,-.025)},
+  glowingMushroom:{p:new THREE.Vector3(.07,-.095,-.27),q:e(.1,-.3,-.12)},
+  flyAgaric:{p:new THREE.Vector3(.065,-.095,-.27),q:e(.1,.2,.08)},
 };
 // VR: poses in the controller's grip space (-Z forward along the hand, +Y up); printed faces
 // turn back and up toward the eyes.
@@ -38,11 +48,20 @@ const GRIP={
   lighter:{p:new THREE.Vector3(0,-.02,-.035),q:e(-.25,0,0)},
   pipe:{p:new THREE.Vector3(0,-.012,-.045),q:e(.35,-Math.PI/2,0)},
   freshener:{p:new THREE.Vector3(0,.025,-.04),q:e(0,0,0)},
+  wallet:{p:new THREE.Vector3(0,.015,-.12),q:e(Math.PI/2-.55,0,0)},
+  receipt:{p:new THREE.Vector3(0,.018,-.085),q:e(Math.PI/2-.55,0,0)},
+  postcard:{p:new THREE.Vector3(0,.018,-.085),q:e(Math.PI/2-.55,0,0)},
+  glowingMushroom:{p:new THREE.Vector3(0,-.012,-.05),q:e(0,0,0)},
+  flyAgaric:{p:new THREE.Vector3(0,-.012,-.05),q:e(0,0,0)},
 };
 
-export function createGloveboxKit({car,targets,hitMaterial,materials}){
-  let camera=null,notify=()=>{},route=null,clearance=()=>1,onPipePuff=()=>{};
+export function createGloveboxKit({car,targets,hitMaterial,materials,anchors:anchorOverrides={}}){
+  let camera=null,notify=()=>{},route=null,clearance=()=>1,onPipePuff=()=>{},mushroomExperience=null;
+  const mushroomAssets=Object.fromEntries(Object.keys(MUSHROOMS).map(id=>[id,{status:'loading',error:null}]));
+  const storage=createCabinStorage();let journeyContext=null,journeyKey='',nightPagesInserted=false;
+  const keepsakes=createKeepsakeInventory({notify:text=>notify(text)});let keepsakeProps=null,keepsakesStatus='loading',keepsakesError=null,walletOpen=0,receiptFlip=0,postcardFlip=0;
   let pipeAsset='loading',pipeAssetError=null;
+  let pipeModel='painted-1',pipeRequested=pipeModel,pipeRequest=0,pipeVisual=null,pipeCoal=null;
   // ---- printed faces ------------------------------------------------------------------------
   const mapPrint=canvasTexture(2048,1024),mapCover=canvasTexture(2048,1024),mapBase=document.createElement('canvas');mapBase.width=2048;mapBase.height=1024;
   const pages={cover:canvasTexture(512,776),pageL:canvasTexture(512,776),pageR:canvasTexture(512,776),leafF:canvasTexture(512,776),leafB:canvasTexture(512,776)};
@@ -66,6 +85,17 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
   // ---- authored nodes and meshes ----------------------------------------------------------------
   const nodes={car};
   for(const [name,n] of Object.entries(data.nodes)){const g=new THREE.Group();g.name='Glovebox · '+name;g.position.fromArray(n.position);g.quaternion.fromArray(n.quaternion);nodes[n.parent].add(g);nodes[name]=g;}
+  const paperRest=new THREE.Quaternion().fromArray(data.nodes.map.quaternion);
+  for(const [id,entry] of Object.entries(MUSHROOMS)){
+    const group=new THREE.Group();group.name='Glovebox · '+entry.label;group.position.fromArray(entry.position);
+    group.rotation.x=-Math.PI/2;group.userData.masterInteractive=true;nodes.gb_door.add(group);nodes[id]=group;
+    data.bounds[id]={min:[-.03,0,-.03],max:[.03,.08,.03]};
+  }
+  for(const [name,position,bounds] of [
+    ['wallet',[-.10,.103,.014],{min:[-.095,0,-.065],max:[.105,.029,.064]}],
+    ['receipt',[-.126,.033,-.043],{min:[-.036,-.001,-.072],max:[.036,.003,.072]}],
+    ['postcard',[-.106,.105,-.035],{min:[-.075,-.001,-.05],max:[.075,.003,.05]}],
+  ]){const group=new THREE.Group();group.name='Glovebox · '+name;group.position.fromArray(position);group.quaternion.copy(paperRest);group.userData.masterInteractive=true;nodes.gb_door.add(group);nodes[name]=group;data.bounds[name]=bounds;}
   nodes.pipe_mouth=new THREE.Object3D();nodes.pipe_mouth.position.set(.14,.02,0);nodes.pipe.add(nodes.pipe_mouth);
   nodes.pipe_bowl=new THREE.Object3D();nodes.pipe_bowl.position.fromArray(data.anchors.pipe_smoke.position);nodes.pipe.add(nodes.pipe_bowl);
   const batches=new Map();
@@ -81,7 +111,15 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     if(material==='ballGlass'||material==='ballDie')mesh.renderOrder=2;
     nodes[parent].add(mesh);if(list.length>1)list.forEach(g=>g.dispose());
   }
-  const pipeReady=loadHistoricPipe().then(model=>{
+  async function setPipeModel(id){
+    if(!PIPE_MODELS.some(p=>p.id===id))return false;
+    const request=++pipeRequest;pipeRequested=id;pipeAsset='loading';pipeAssetError=null;
+    try{
+    const model=await loadSmokingPipe(id);
+    if(request!==pipeRequest){disposeSmokingPipe(model);return false;}
+    if(pipeVisual){nodes.pipe.remove(pipeVisual);disposeSmokingPipe(pipeVisual);}
+    if(pipeCoal){nodes.pipe.remove(pipeCoal);pipeCoal.geometry.dispose();}
+    pipeVisual=model;
     // Replace only the old pipe's visible meshes; its pivot and hit target stay intact.
     for(const mesh of [...nodes.pipe.children])if(mesh.isMesh&&mesh.material!==hitMaterial){nodes.pipe.remove(mesh);mesh.geometry.dispose();}
     nodes.pipe.add(model);nodes.pipe.updateWorldMatrix(true,true);
@@ -94,10 +132,13 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     nodes.pipe_bowl.position.fromArray(model.userData.pipeBowl);
     nodes.pipe_mouth.position.fromArray(model.userData.pipeMouth);
     const coal=new THREE.Mesh(new THREE.SphereGeometry(.008,12,6),ember);
-    coal.position.fromArray(anchors.pipe_smoke.position);coal.position.y-=.004;coal.scale.y=.25;nodes.pipe.add(coal);
-    pipeAsset='ready';
-  }).catch(error=>{pipeAsset='error';pipeAssetError=error.message;console.warn('Historic pipe could not load',error);});
-  const door=nodes.gb_door,anchors=data.anchors;
+    coal.position.fromArray(anchors.pipe_smoke.position);coal.position.y-=.004;coal.scale.y=.25;nodes.pipe.add(coal);pipeCoal=coal;
+    pipeModel=id;pipeAsset='ready';pipeLit=false;lighting=-1;lightContact=0;puff=0;exhaleAt=-1;
+    return true;
+    }catch(error){if(request===pipeRequest){pipeAsset='error';pipeAssetError=error.message;console.warn('Pipe could not load',error);}return false;}
+  }
+  const pipeReady=setPipeModel(pipeModel);
+  const door=nodes.gb_door,anchors={...data.anchors,...anchorOverrides};
   const anchorPose=name=>({p:new THREE.Vector3().fromArray(anchors[name].position),q:new THREE.Quaternion().fromArray(anchors[name].quaternion)});
 
   // ---- hit volumes ----------------------------------------------------------------------------
@@ -106,20 +147,67 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     const m=new THREE.Mesh(new THREE.BoxGeometry(size.x,size.y,size.z),hitMaterial);
     m.position.fromArray(min).add(new THREE.Vector3().fromArray(max)).multiplyScalar(.5);m.userData.action=action;parent.add(m);targets.push(m);return m;
   }
-  const latchHit=hit('glovebox',[-.06,.16,-.004],[.06,.19,.02],door);
+  const latchHit=hit('glovebox',[-.09,.145,-.004],[.09,.20,.025],door);
   const trayHit=hit('gb.tray',[-.18,.0,-.021],[.18,.19,-.017],door);
   const MW=.095,MH=.19,FOLD=Math.PI-.03,W=.11,H=.165;
   const items={};
   for(const name of ITEMS){
     const group=nodes[name],b=data.bounds[name];group.userData.collisionHeightIgnore=true;
-    const it=items[name]={name,group,rest:{p:group.position.clone(),q:group.quaternion.clone()},mode:'tray',parent:door,slide:0,slideV:0,hits:[hit('gb.'+name,b.min,b.max,group)]};
+    const it=items[name]={name,group,rest:{p:group.position.clone(),q:group.quaternion.clone()},mode:'tray',parent:door,slide:0,slideV:0,hits:[hit('gb.'+name,b.min,b.max,group)],controls:[]};
     // Unfolded map and open manual get a second, larger hit volume.
     if(name==='map')it.hits.push(hit('gb.map',[0,-.004,-MH/2],[4*MW,.004,MH/2],group));
     if(name==='manual')it.hits.push(hit('gb.manual',[-W,-.005,-H/2],[W,.005,H/2],group));
   }
+  const mushroomsReady=Promise.all(Object.keys(MUSHROOMS).map(async id=>{
+    try{
+      const model=await loadMushroom(id),it=items[id],bounds=model.userData.bounds;
+      it.group.add(model);data.bounds[id]=bounds;
+      const target=it.hits[0],size=new THREE.Vector3().fromArray(bounds.max).sub(new THREE.Vector3().fromArray(bounds.min)).addScalar(.012);
+      target.geometry.dispose();target.geometry=new THREE.BoxGeometry(size.x,size.y,size.z);
+      target.position.fromArray(bounds.min).add(new THREE.Vector3().fromArray(bounds.max)).multiplyScalar(.5);
+      mushroomAssets[id].status='ready';return true;
+    }catch(error){mushroomAssets[id]={status:'error',error:error.message};console.warn('Mushroom could not load',id,error);return false;}
+  }));
   const cassette=nodes.cassette;const cassetteHit=hit('swapTape',data.bounds.cassette.min,data.bounds.cassette.max,cassette);
+  cassetteHit.userData.label='Load the spare cassette';
+  // Mounts sit on actual authored surfaces. A door-pocket mount follows its door
+  // hinge, while the armrest surface stays clear of the selector and Bodysonic.
+  const masterDoor=car.getObjectByName('Master right door hinge'),passengerDoor=masterDoor||car.getObjectByName('Passenger door');
+  const isMaster=!!masterDoor,storageMounts={};
+  function storageMount(id,parent,position){
+    const root=new THREE.Group();root.name='Cabin storage / '+id;root.userData.masterInteractive=true;root.userData.collisionHeightIgnore=true;
+    car.updateMatrixWorld(true);root.position.copy(parent.worldToLocal(car.localToWorld(new THREE.Vector3(...position))));parent.add(root);storageMounts[id]=root;return root;
+  }
+  const pocket=storageMount('door-pocket',passengerDoor||car,isMaster?[.681,.435,-.025]:[.699,.402,.10]);
+  const lidSurface=car.getObjectByName('CONSOLE_armrest_lid');let armrestPosition=isMaster?[-.039,.57,.355]:[.100,.527,.410];
+  if(lidSurface){car.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(lidSurface),top=car.worldToLocal(bounds.getCenter(new THREE.Vector3()).setY(bounds.max.y));armrestPosition=[top.x,top.y+.004,top.z];}
+  const armrest=storageMount('armrest',car,armrestPosition);
+  const storageHits={
+    'door-pocket':hit('gb.store.door-pocket',[-.025,.025,-.21],[.025,.13,.21],pocket),
+    armrest:hit('gb.store.armrest',[-.052,-.002,-.13],[.052,.024,.13],armrest),
+  };
+  for(const [id,target] of Object.entries(storageHits)){target.userData.label='Leave held item in '+STORAGE_SPOTS[id].label.toLowerCase();target.layers.set(31);}
   const mapHinges=[nodes.map_h1,nodes.map_h2,nodes.map_h3],lid=nodes.lighter_lid,manualLeft=nodes.manual_left,leaf=nodes.manual_leaf;
   leaf.visible=false;
+  const keepsakesReady=import('./nightMemoryProps.js').then(({createNightMemoryProps})=>createNightMemoryProps()).then(props=>{
+    keepsakeProps=props;
+    for(const name of ['wallet','receipt','postcard']){
+      const it=items[name],asset=props[name];it.group.add(asset.group);data.bounds[name]=asset.bounds;
+      for(const face of Object.values(asset.faces))if(face?.isMesh)for(const material of Array.isArray(face.material)?face.material:[face.material])if(material.emissiveMap&&!paperMaterials.includes(material)){material.userData.glow=material.emissiveIntensity||.08;paperMaterials.push(material);}
+      const body=it.hits[0],size=new THREE.Vector3().fromArray(asset.bounds.max).sub(new THREE.Vector3().fromArray(asset.bounds.min)).addScalar(.008);
+      body.geometry.dispose();body.geometry=new THREE.BoxGeometry(size.x,size.y,size.z);body.position.fromArray(asset.bounds.min).add(new THREE.Vector3().fromArray(asset.bounds.max)).multiplyScalar(.5);
+    }
+    for(const [name,action] of Object.entries(props.wallet.actions)){
+      const id={prev:'walletPrev',next:'walletNext',load:'walletLoad'}[name];if(!id)continue;
+      const target=hit('gb.'+id,action.min,action.max,items.wallet.group);target.userData.label={prev:'Previous cassette',next:'Next cassette',load:'Load this cassette'}[name];target.layers.set(31);items.wallet.controls.push({target,side:'open'});
+    }
+    for(const name of ['receipt','postcard'])for(const side of ['front','back'])for(const direction of [-1,1]){
+      const width=name==='receipt'?.024:.038,edge=name==='receipt'?.063:.039,x=(name==='receipt'?.021:.054)*direction,z=side==='front'?edge:-edge;
+      const target=hit(`gb.${name}${direction<0?'Prev':'Next'}`,[x-width/2,-.004,z-.011],[x+width/2,.004,z+.011],items[name].group);
+      target.userData.label=`${direction<0?'Previous':'Next'} ${name==='receipt'?'listening record':'postcard'}`;target.layers.set(31);items[name].controls.push({target,side});
+    }
+    keepsakes.bindProps(props);keepsakesStatus='ready';return true;
+  }).catch(error=>{keepsakesStatus='error';keepsakesError=error?.message||'The night kit could not be opened';return false;});
 
   // ---- effects: lighter flame, pipe smoke -------------------------------------------------------
   const glow=glowTexture(),flame=new THREE.Group();flame.position.fromArray(anchors.lighter_flame.position);nodes.lighter.add(flame);
@@ -140,36 +228,57 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
 
   // ---- item state ------------------------------------------------------------------------------
   let hand=null,left=null,mapOpen=0,mapTarget=0,lidOpen=0,lighterLit=false,lighting=-1,pipeLit=false,pipeLitUntil=0,puff=0,exhaleAt=-1,
-    shake=0,dieFade=0,answer='',answerAt=-1,doorAngle=0,wasOpen=false,wasBumped=false,lastSpeed=0,swingZ=0,swingX=0,swingVZ=0,swingVX=0,
-    manualOpen=0,manualTarget=0,spread=0,flipping=-1,time=0,mapTimer=1,trail=[],lastTrail=null,lastLabel='',now=0;
+    shake=0,dieFade=0,answer='',answerAt=-1,doorAngle=0,wasOpen=false,wasBumped=false,lastSpeed=0,
+    manualOpen=0,manualTarget=0,spread=0,flipping=-1,time=0,mapTimer=1,trail=[],lastTrail=null,lastLabel='',now=0,trailResets=0;
+  const trailFrame={x:0,z:0,ready:false};
   // VR hands: one holder per controller/hand, posed each frame by xr.js through `xrItems.track`.
   const holders=[0,1].map(i=>{const o=new THREE.Object3D();o.name='Glovebox · VR hand '+i;return o;});
   const xrHeld=[null,null],xrMotion=[0,1].map(()=>({p:new THREE.Vector3(),v:new THREE.Vector3(),t:0,shake:0,live:false}));
   let haptic=()=>{},lastState=null,puffReady=0,lightContact=0;
   function setMode(it,mode,xrHand){
-    const parent=mode==='tray'?door:mode==='mirror'?car:mode==='xr'?holders[xrHand]:camera;if(!parent)return false;
+    const parent=mode==='tray'?door:mode==='stored'?storageMounts[storage.where(it.name)]:mode==='mirror'?car:mode==='xr'?holders[xrHand]:camera;if(!parent)return false;
     if(it.mode==='xr'&&xrHeld[it.xrHand]===it)xrHeld[it.xrHand]=null;
     if(mode==='xr'){if(it===hand)hand=null;if(it===left)left=null;it.xrHand=xrHand;xrHeld[xrHand]=it;}
+    if(['hand','left','xr'].includes(mode))storage.hold(it.name);
     parent.attach(it.group);it.mode=mode;it.parent=parent;it.slide=it.slideV=0;return true;
   }
-  function toTray(it){
-    if(!it||it.mode==='tray')return;
+  function toTray(it,destination=null){
+    if(!it)return false;
+    const result=destination?storage.store(it.name,destination):{ok:true,spot:storage.returnHome(it.name)};
+    if(!result.ok)return false;
     if(it===hand)hand=null;if(it===left)left=null;
     if(it.name==='map')mapTarget=0;if(it.name==='manual'){manualTarget=0;flipping=-1;leaf.visible=false;}
     if(it.name==='lighter'){lighterLit=false;lighting=-1;}
-    it.atMouth=false;setMode(it,'tray');
+    keepsakes.stow(it.name);
+    it.atMouth=false;if(it.name==='pipe'&&result.spot==='armrest'){pipeLit=false;lighting=-1;}
+    setMode(it,result.spot==='glovebox'?'tray':result.spot==='mirror'?'mirror':'stored');return result;
   }
-  function stowAll(){const any=!!(hand||left);toTray(hand);toTray(left);return any;}
+  function stowAll(destination=null){const held=[hand,left].filter(Boolean);let count=0;for(const it of held)if(toTray(it,destination))count++;return count>0;}
+  function storeHeld(destination){
+    if(!STORAGE_SPOTS[destination])return null;
+    if(!hand&&!left)return'Choose something to leave here first';
+    const item=hand||left,result=storage.canStore(item.name,destination);
+    if(!result.ok)return result.reason==='full'?`${STORAGE_SPOTS[destination].label} is full`:`That item does not fit in ${STORAGE_SPOTS[destination].label.toLowerCase()}`;
+    const placed=toTray(item,destination),changed=placed.displaced?.length?` · ${placed.displaced.join(' and ')} now returns to the glovebox`:'';
+    return`Left ${item.name==='eightball'?'fortune ball':item.name} in ${STORAGE_SPOTS[destination].label.toLowerCase()}${changed}`;
+  }
   function take(it){
     if(!camera)return null;
     if(it.name==='pipe'&&hand?.name==='lighter'){left=hand;left.mode='left';}else{toTray(hand);if(left&&it.name!=='lighter')toTray(left);}
     if(it===left)left=null;
     setMode(it,'hand');hand=it;
+    if(MUSHROOMS[it.name])return`${MUSHROOMS[it.name].label} · U begins slow cabin breathing`;
     return{map:'Road map · click to unfold',manual:"Owner's manual · click to open",eightball:'Fortune ball · click to shake',
       lighter:'Lighter · click to flip it open',freshener:'Midnight Musk air freshener · click to hang it on the mirror',
-      pipe:pipeLit?'Historic pipe · click to puff · 20 s vision':left?.name==='lighter'&&lighterLit?'Click the pipe to light it':'Historic pipe · it’s cold — open the lighter first, then take the pipe'}[it.name];
+      wallet:'Cassette wallet · U opens it; the tabs choose and load a real tape',receipt:'Listening records · U turns the slip over; tap its edges to browse',postcard:'Postcards · U turns the card over; tap its edges to browse',
+      pipe:pipeLit?'Pipe · click or U to puff · 20 s vision':left?.name==='lighter'&&lighterLit?'Click the pipe or press U to light it':'Pipe · it’s cold — open the lighter first, then take the pipe'}[it.name];
   }
   function use(it,s){
+    if(MUSHROOMS[it.name]){
+      if(!mushroomExperience)return'Cabin breathing is not ready yet';
+      return mushroomExperience.use(it.name)?'The cabin will slowly bloom · use again to let it settle':'The cabin is slowly settling';
+    }
+    if(['wallet','receipt','postcard'].includes(it.name))return keepsakes.use(it.name);
     switch(it.name){
       case 'map':mapTarget=mapTarget?0:1;if(mapTarget)drawMap(s);return mapTarget?'Map unfolded · you are here':'Map folded (not the way it came)';
       case 'manual':
@@ -185,8 +294,7 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
         if(left?.name==='lighter'&&lighterLit){lighting=0;return'Lighting the pipe…';}
         return'The pipe is cold — open the lighter, then take the pipe';
       case 'freshener':
-        if(it.mode==='mirror'){toTray(hand);setMode(it,'hand');hand=it;return'Took the air freshener down';}
-        if(it===hand)hand=null;setMode(it,'mirror');swingVZ=.8;return'Hung on the mirror · it swings in the corners';
+        if(it===hand)hand=null;storage.store(it.name,'mirror');setMode(it,'mirror');pendulum.hang(.8);return'Hung on the mirror · it swings in the corners';
     }
     return null;
   }
@@ -202,6 +310,8 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
   function grabTarget(point,reach){
     let best=null,bestGap=reach,bestMiddle=Infinity;
     for(const it of Object.values(items)){
+      if(MUSHROOMS[it.name]&&mushroomAssets[it.name].status!=='ready')continue;
+      if(['wallet','receipt','postcard'].includes(it.name)&&keepsakesStatus!=='ready')continue;
       if(it.mode==='tray'&&!(lastState?.glovebox&&doorAngle>data.doorOpen*.85))continue;
       const b=data.bounds[it.name];box.min.fromArray(b.min);box.max.fromArray(b.max);
       const gap=box.distanceToPoint(it.group.worldToLocal(center.copy(point)));
@@ -221,15 +331,20 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
       setMode(it,'xr',i);haptic(i,.35,30);
       notify({map:'Map · trigger unfolds it',manual:"Owner's manual · trigger turns the page",eightball:'Fortune ball · shake it',
         lighter:'Lighter · trigger flips it open',pipe:pipeLit?'Pipe · raise it to your mouth':'Pipe · hold a lit lighter to the bowl',
-        freshener:'Air freshener · let go of it by the mirror to hang it'}[it.name]);
+        wallet:'Wallet · trigger opens it; point at the tabs to choose and load',receipt:'Listening records · trigger flips; point at a lower edge to browse',postcard:'Postcards · trigger flips; point at a lower edge to browse',
+        freshener:'Air freshener · let go of it by the mirror to hang it',glowingMushroom:'Glowing mushroom · trigger begins slow cabin breathing',flyAgaric:'Fly agaric · trigger begins slow cabin breathing'}[it.name]);
       return true;
     },
     // Letting go: the freshener hangs if it is by the mirror; anything else goes back in the tray.
     release(i){
       const it=xrHeld[i];if(!it)return false;
       const hang=anchorPose('freshener_hang');car.localToWorld(hang.p);
-      if(it.name==='freshener'&&holders[i].position.distanceTo(hang.p)<.2){setMode(it,'mirror');swingVZ=1.2;notify('Hung on the mirror');}
-      else toTray(it);
+      if(it.name==='freshener'&&holders[i].position.distanceTo(hang.p)<.2){storage.store(it.name,'mirror');setMode(it,'mirror');pendulum.hang(1.2);notify('Hung on the mirror');}
+      else{
+        let destination=null,distance=.21;
+        for(const [id,root] of Object.entries(storageMounts)){const d=holders[i].position.distanceTo(root.getWorldPosition(tmp));if(d<distance&&storage.canStore(it.name,id).ok){destination=id;distance=d;}}
+        toTray(it,destination);if(destination)notify(`Left in ${STORAGE_SPOTS[destination].label.toLowerCase()}`);
+      }
       haptic(i,.2,20);return true;
     },
     use(i){const it=xrHeld[i];if(!it||!lastState)return null;const m=use(it,lastState);haptic(i,.3,25);return m;},
@@ -267,9 +382,16 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
   function handleAction(id,s){
     if(typeof id!=='string'||!id.startsWith('gb.'))return undefined;
     const key=id.slice(3);
-    if(key==='stow'||key==='tray')return stowAll()?'Back in the glove box':key==='stow'?'Nothing in hand':null;
+    if(key==='settle'){mushroomExperience?.stop();return'The cabin is slowly settling';}
+    const keepsakeAction=keepsakes.handleAction(key,hand?.name||xrHeld.find(Boolean)?.name);if(keepsakeAction!==undefined)return keepsakeAction;
+    if(key.startsWith('store.'))return storeHeld(key.slice(6));
+    if(key==='use')return hand?use(hand,s):'Choose an item from the glovebox first';
+    if(key==='stow'||key==='tray')return stowAll(key==='tray'?'glovebox':null)?key==='tray'?'Back in the glovebox':'Returned to its place':key==='stow'?'Nothing in hand':null;
     const it=items[key];if(!it)return null;
-    if(it.mode==='tray')return s.glovebox?take(it):null;
+    if(MUSHROOMS[key]&&mushroomAssets[key].status!=='ready')return mushroomAssets[key].status==='loading'?'Taking out the mushroom…':'This mushroom could not be loaded';
+    if(['wallet','receipt','postcard'].includes(key)&&keepsakesStatus!=='ready')return keepsakesStatus==='loading'?'Taking out the night kit…':'The night kit could not be opened';
+    if(it.mode==='tray')return s.glovebox?take(it):'Open the glovebox to reach it';
+    if(it.mode==='stored'||it.mode==='mirror')return take(it);
     return use(it,s);
   }
 
@@ -294,12 +416,21 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     [{title:'1  Driving',list:[['W / ↑','Accelerate'],['S / ↓','Brake, then reverse'],['A D ← →','Steer, or drag the wheel rim'],['I','Ignition'],['C','Cruise; − and = set the speed'],['Space','Park'],['F','Horn'],['H','Hazards'],['L','Lights'],['V','Wipers']],number:2},
      {title:'2  Looking around',body:'Hold the right mouse button and drag to look around the cabin. The mouse wheel zooms. R recenters the view and Tab hides the on-screen controls.\n\nEvery switch in the car works: click it.',number:3}],
     [{title:'3  Audio',body:'P plays or pauses the tape. The spare cassette lives in the glove box tray — click it to swap tapes. The radio, Dolby and tone controls are on the stereo, and the Bodysonic seat knobs are on the console.',number:4},
-     {title:'4  The glove box',body:'Click the latch to open it. Click anything in the tray to take it; click it again to use it. Q, or a click on the tray, puts it back. Closing the door puts everything away.',hand:'pipe: open the lighter, THEN take the pipe. Crack a window for the smoke.',number:5}],
-    [{title:'5  Weather and roof',body:'The T-top glass lifts out — click a panel — and the rain comes in. V cycles the wipers; the demister clears the inside of the glass.',number:6},
+     {title:'4  Your night kit',body:'B opens the glovebox. Choose an item or click it in the car to take it. U uses it; Q returns it where you left it. Leave folded papers in the passenger map pocket, or one small item on the console armrest. The car remembers those places.',hand:'pipe: open the lighter, THEN take the pipe. Crack a window for the smoke.',number:5}],
+    [{title:'5  Weather and roof',body:'Weather at the top of the screen adjusts rain from clear to heavy. V cycles the wipers; the demister clears inside mist. The T-top glass lifts out — click a panel — and the rain comes in.',number:6},
      {title:'6  Service record',hand:'12/84  delivered — 6 mi\n3/85  oil + filter, 3,012 mi\n8/86  tape deck belt\n2/87  new moon freshener\n6/87  new moon freshener (again)\n???  map refolded',number:7}],
     [{title:'7  Notes',hand:'don’t trust the ball on freeway exits.\n\nthe map is folded wrong. it is always folded wrong.\n\nsmoke goes out the passenger window if it’s down.',number:8},
      {body:'\n\n\n\n\n\n\n\nZ31 · night drive edition\nPrinted in the glove box',number:null}],
   ];
+  function refreshNightPages(){
+    if(!journeyContext)return;
+    const c=journeyContext,next=c.nextLandmark,stops=c.visitedStops||[],distance=(c.progress?.meters||0)/1000;
+    const record=[`${distance.toFixed(1)} km into tonight`,`${c.lapCount||0} completed ${c.lapCount===1?'lap':'laps'}`,c.lastTrip?`Last trip: ${((c.lastTrip.distanceMeters||0)/1000).toFixed(1)} km`:null].filter(Boolean).join('\n');
+    const leaves=[{title:'Tonight’s drive',body:`${c.title||'Midnight Coast'}\n\n${c.routeLabel||''}\n${next?`Ahead: ${next.label} · ${Math.round(next.meters/10)*10} m`:'The road is yours.'}`,hand:record},
+      {title:'Places remembered',body:stops.length?stops.map(stop=>`${stop.label}\n${stop.visits||1} ${(stop.visits||1)===1?'visit':'visits'}${stop.title?`\n${stop.title}`:''}`).join('\n\n'):'No places written down yet. A quiet stop at the overlook belongs here when you find one.',hand:c.stop?.remembered?`Tonight: ${c.stop.label}\n${Math.floor(c.stop.listeningSeconds||0)} seconds with the music.`:'Nothing to collect. Just somewhere to come back to.'}];
+    if(!nightPagesInserted){SPREADS.unshift(leaves);nightPagesInserted=true;}else SPREADS[0]=leaves;
+    if(spread===0)drawSpread(0);
+  }
   function drawSpread(n){page(pages.pageL,SPREADS[n][0]);page(pages.pageR,SPREADS[n][1]);}
   function startFlip(){page(pages.leafF,SPREADS[spread][1]);page(pages.leafB,SPREADS[spread+1][0]);page(pages.pageR,SPREADS[spread+1][1]);leaf.visible=true;leaf.rotation.z=0;flipping=0;}
   function drawCover(){
@@ -333,13 +464,14 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     // compass (north to the right), title block, fold creases
     c.save();c.translate(1880,150);c.fillStyle=INK;c.beginPath();c.moveTo(50,0);c.lineTo(-20,-16);c.lineTo(-8,0);c.lineTo(-20,16);c.closePath();c.fill();c.font='bold 26px Georgia, serif';c.textAlign='center';c.fillText('N',78,9);c.restore();
     c.fillStyle='rgba(236,228,207,.92)';c.fillRect(70,40,520,110);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(70,40,520,110);c.fillStyle=INK;c.textAlign='left';
-    c.font='bold 34px Georgia, serif';c.fillText(route?'MIDNIGHT COAST':'EAST PORT',92,88);c.font='20px Georgia, serif';c.fillText(route?'East Port · harbor streets · expressway':'Trip log — your route in red',92,124);
+    c.font='bold 34px Georgia, serif';c.fillText(route?'MIDNIGHT COAST':'EAST PORT',92,88,475);c.font='20px Georgia, serif';c.fillText(route?'Harbor streets · expressway · coast':'Trip log — your route in red',92,124,475);
     c.strokeStyle='rgba(80,60,40,.18)';c.lineWidth=3;for(const x of [512,1024,1536]){c.beginPath();c.moveTo(x,0);c.lineTo(x,1024);c.stroke();}
   }
   function drawMap(s){
     if(!route){const xs=trail.map(p=>p[0]).concat(s.x),zs=trail.map(p=>p[1]).concat(s.z),cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2;
       const r=Math.max(200,(Math.max(...xs)-Math.min(...xs))*.6,(Math.max(...zs)-Math.min(...zs))*.3);fit({minX:cx-r,maxX:cx+r,minZ:cz-2*r,maxZ:cz+2*r});}
     const c=mapPrint.ctx;c.drawImage(mapBase,0,0);
+    if(journeyContext){const context=journeyContext,next=context.nextLandmark;c.fillStyle='rgba(236,228,207,.96)';c.fillRect(70,868,1000,112);c.fillStyle=INK;c.textAlign='left';c.font='bold 28px Georgia, serif';c.fillText(context.title||context.routeLabel||'Tonight’s drive',90,906,950);c.font='22px Georgia, serif';c.fillText(next?`Next: ${next.label} · ${Math.round(next.meters/10)*10} m`:'Take the long way home.',90,942,950);c.font=`20px ${HAND_FONT}`;c.fillText(`${context.lapCount||0} laps · ${(context.visitedStops||[]).length} places remembered`,90,970,950);}
     if(trail.length>1){c.strokeStyle=RED;c.lineWidth=4;c.lineCap=c.lineJoin='round';c.beginPath();trail.forEach(([x,z],i)=>{const [X,Y]=project(x,z);i?c.lineTo(X,Y):c.moveTo(X,Y);});const [X,Y]=project(s.x,s.z);c.lineTo(X,Y);c.stroke();}
     const [X,Y]=project(s.x,s.z),[AX,AY]=project(s.x-Math.sin(s.heading)*40,s.z-Math.cos(s.heading)*40),a=Math.atan2(AY-Y,AX-X);
     c.save();c.translate(X,Y);c.rotate(a);c.fillStyle=RED;c.beginPath();c.moveTo(26,0);c.lineTo(-14,-14);c.lineTo(-6,0);c.lineTo(-14,14);c.closePath();c.fill();c.restore();
@@ -384,13 +516,29 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
   // ---- per frame -------------------------------------------------------------------------------
   const ease=(v,t,r,dt)=>v+(t-v)*Math.min(1,dt*r);
   const handPose={p:new THREE.Vector3(),q:new THREE.Quaternion()},swingQ=new THREE.Quaternion(),swingE=new THREE.Euler(),rollQ=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);
+  const pendulum=createMirrorPendulum();
+  const storedRotations={paper:e(0,0,Math.PI/2),postcard:e(0,0,Math.PI/2).multiply(e(0,Math.PI/2,0)),freshener:e(0,-Math.PI/2,0),lighter:e(Math.PI/2,0,0),pipe:e(0,Math.PI/2,0),eightball:e(0,0,0)};
+  const printFlip=new THREE.Quaternion(),printAxis=new THREE.Vector3(1,0,0);
+  function storagePose(it){
+    const home=storage.where(it.name),index=storage.slot(it.name);
+    if(home==='door-pocket'){
+      handPose.p.set(0,it.name==='freshener'?.15:it.name==='receipt'||it.name==='postcard'?.075:0,index>0?.105:-.105);
+      handPose.q.copy(it.name==='freshener'?storedRotations.freshener:it.name==='postcard'?storedRotations.postcard:storedRotations.paper);
+    }else{
+      handPose.p.set(0,it.name==='eightball'?.045:.009,it.name==='pipe'?.075:it.name==='lighter'?-.03:0);
+      handPose.q.copy(storedRotations[it.name]||storedRotations.eightball);
+    }
+    return handPose;
+  }
   function targetPose(it,s){
     if(it.mode==='tray'){handPose.p.copy(it.rest.p);handPose.p.x+=it.slide;handPose.q.copy(it.rest.q);
       if(it.name==='eightball')handPose.q.premultiply(rollQ.setFromAxisAngle(Y,-it.slide/.042));return handPose;}
-    if(it.mode==='mirror'){const a=anchorPose('freshener_hang');handPose.p.copy(a.p);swingE.set(swingX,0,swingZ);handPose.q.copy(a.q).multiply(swingQ.setFromEuler(swingE));return handPose;}
+    if(it.mode==='stored')return storagePose(it);
+    if(it.mode==='mirror'){const a=anchorPose('freshener_hang');handPose.p.copy(a.p);swingE.set(pendulum.pose.x,0,pendulum.pose.z);handPose.q.copy(a.q).multiply(swingQ.setFromEuler(swingE));return handPose;}
     const table=it.mode==='xr'?GRIP:POSE;
     const pose=it.mode==='left'?POSE.lighterLeft:it.name==='map'?(mapOpen>.5?table.mapOpen:table.map):it.name==='manual'?(manualOpen>.5?table.manualOpen:table.manual):table[it.name];
     handPose.p.copy(pose.p);handPose.q.copy(pose.q);
+    if(it.name==='receipt'||it.name==='postcard')handPose.q.multiply(printFlip.setFromAxisAngle(printAxis,Math.PI*(it.name==='receipt'?receiptFlip:postcardFlip)));
     // hand sway: breathing bob, and a lean against the corners (VR hands move on their own)
     if(it.mode!=='xr'){handPose.p.x+=Math.sin(time*1.3+it.name.length)*.0018-(s.lateralG||0)*.018;handPose.p.y+=Math.cos(time*1.7)*.0014;}
     if(it.name==='lighter'&&lighting>=0&&it.mode!=='xr'){const pipe=POSE.pipe.p;handPose.p.set(pipe.x-.035+Math.min(1,lighting/.5)*.02,pipe.y+.012,pipe.z-.01);handPose.q.copy(e(0,0,-.5));}
@@ -398,7 +546,9 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     return handPose;
   }
   function update(s,dt,t){
-    time=t;now=t;lastState=s;xrGestures(dt);
+    time=t;now=t;lastState=s;xrGestures(dt);keepsakes.update(dt);
+    walletOpen=ease(walletOpen,keepsakes.pose('wallet').open?1:0,8,dt);receiptFlip=ease(receiptFlip,keepsakes.pose('receipt').back?1:0,11,dt);postcardFlip=ease(postcardFlip,keepsakes.pose('postcard').back?1:0,11,dt);
+    if(keepsakeProps){keepsakeProps.wallet.setOpen(walletOpen);data.bounds.wallet=walletOpen>.5?keepsakeProps.wallet.openBounds:keepsakeProps.wallet.bounds;}
     // Door: eases open/closed; a hard bump can pop it.
     const bumped=!!s.bumped;if(bumped&&!wasBumped&&Math.abs(s.speed)>25&&!s.glovebox&&Math.random()<.3){s.glovebox=true;notify('The glove box popped open on that bump');}
     if(bumped&&!wasBumped&&hand?.name==='eightball'&&shake<=0)use(hand,s);
@@ -408,6 +558,7 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     doorAngle=ease(doorAngle,s.glovebox&&clearance()>.9?data.doorOpen:0,5,dt);if(doorAngle<1e-4)doorAngle=0;door.rotation.x=doorAngle;
     const trayOpen=doorAngle>data.doorOpen*.85,trayVisible=doorAngle>.04;
     latchHit.layers.set(0);trayHit.layers.set(trayOpen&&(hand||left)?0:31);cassetteHit.layers.set(trayOpen?0:31);cassette.visible=trayVisible;
+    for(const [id,target] of Object.entries(storageHits))target.layers.set(hand&&storage.canStore(hand.name,id).ok?0:31);
     // Loose cargo: things in the tray slide against the turns.
     const aLat=(s.lateralG||0)*9.81,v=s.speed/3.6,aLong=dt>0?(v-lastSpeed)/dt:0;lastSpeed=v;
     for(const it of Object.values(items)){
@@ -415,17 +566,30 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
       const pose=targetPose(it,s),k=1-Math.exp(-dt*(it.mode==='mirror'||it.mode==='xr'?20:11));
       it.group.position.lerp(pose.p,k);it.group.quaternion.slerp(pose.q,k);
       it.group.visible=it.mode!=='tray'||trayVisible;
-      for(const h of it.hits)h.layers.set(it.mode!=='tray'||trayOpen?0:31);
+      for(const h of it.hits){h.layers.set(it.mode!=='tray'||trayOpen?0:31);h.userData.heldGloveboxItem=it.mode==='hand'||it.mode==='left';}
+      if(MUSHROOMS[it.name]&&mushroomAssets[it.name].status!=='ready'){it.group.visible=false;it.hits.forEach(h=>h.layers.set(31));}
+      if(['wallet','receipt','postcard'].includes(it.name)){
+        const held=it.mode==='hand'||it.mode==='xr',ready=keepsakesStatus==='ready';it.group.visible=ready&&it.group.visible;
+        if(!ready)it.hits.forEach(target=>target.layers.set(31));
+        // Grip proximity still uses the full authored bounds. Ray use goes to
+        // the small tabs/edges while held, so a free VR ray cannot hit an
+        // enclosing item box before the actual key. U/holding trigger flips it.
+        if(ready&&(it.name==='wallet'?held&&walletOpen>.15:held))it.hits.forEach(target=>target.layers.set(31));
+        const back=it.name==='receipt'?receiptFlip:postcardFlip;
+        for(const {target,side} of it.controls)target.layers.set(ready&&held&&(side==='open'?walletOpen>.8:side==='front'?back<.15:back>.85)?0:31);
+      }
     }
     // Hanging freshener: a damped pendulum against the car's acceleration.
-    {const L=.12,g=9.81;swingVZ+=(-g/L*Math.sin(swingZ)-aLat/L*Math.cos(swingZ)-1.2*swingVZ)*dt;swingVX+=(-g/L*Math.sin(swingX)+Math.max(-6,Math.min(6,aLong))/L*Math.cos(swingX)-1.2*swingVX)*dt;
-      swingZ=Math.max(-1,Math.min(1,swingZ+swingVZ*dt));swingX=Math.max(-.8,Math.min(.8,swingX+swingVX*dt));}
+    pendulum.update(s,dt,aLat,Math.max(-6,Math.min(6,aLong)));
     // Map unfolds along its hinges; its hit volume follows.
     const inHand=it=>it.mode==='hand'||it.mode==='xr';
     mapOpen=ease(mapOpen,inHand(items.map)?mapTarget:0,4,dt);
     mapHinges.forEach((h,i)=>{h.rotation.z=(i%2?-1:1)*FOLD*(1-mapOpen);});
     const held=it=>it.mode!=='tray',hitLayer=(it,open,big)=>held(it)?((open>.5)===big?0:31):(!big&&trayOpen?0:31);
     items.map.hits.forEach((h,i)=>h.layers.set(hitLayer(items.map,mapOpen,i===1)));
+    const relocated=trailFrame.ready&&Math.hypot(s.x-trailFrame.x,s.z-trailFrame.z)>12+Math.abs(s.speed||0)/3.6*Math.max(.001,dt)*3;
+    if(relocated){trail.length=0;lastTrail=null;mapTimer=1;trailResets++;}
+    trailFrame.x=s.x;trailFrame.z=s.z;trailFrame.ready=true;
     if(trail.length===0||Math.hypot(s.x-lastTrail[0],s.z-lastTrail[1])>8){lastTrail=[s.x,s.z];trail.push(lastTrail);if(trail.length>3000)trail.splice(0,trail.length-3000);}
     mapTimer+=dt;if(inHand(items.map)&&mapOpen>.1&&mapTimer>.5){mapTimer=0;drawMap(s);}
     // Manual: front cover swings open, pages turn on the leaf.
@@ -447,18 +611,47 @@ export function createGloveboxKit({car,targets,hitMaterial,materials}){
     if(exhaleAt>0&&now>=exhaleAt&&camera){exhaleAt=-1;camera.getWorldQuaternion(tmpQ);const mouth=camera.localToWorld(new THREE.Vector3(0,-.07,-.09));puffAt(mouth,new THREE.Vector3(0,0,-.35).applyQuaternion(tmpQ),10,.2);}
     const drift=s.window?.5:s.windowDriver?-.5:0,roofOpen=s.ttopL===false||s.ttopR===false;
     for(const p of smoke){if(!p.s.visible)continue;p.age+=dt;if(p.age>=p.life){p.s.visible=false;continue;}
+      if(s.smokeLight!==undefined)p.s.material.color.setHex(s.smokeLight);
       p.v.x+=drift*dt;p.v.y+=(roofOpen?.25:.035)*dt;p.v.multiplyScalar(Math.exp(-dt*(drift||roofOpen?.3:1.4)));p.s.position.addScaledVector(p.v,dt);
       const u=p.age/p.life,size=p.size+u*(drift||roofOpen?.16:.10);p.s.scale.set(size,size,1);p.s.material.opacity=p.alpha*Math.min(1,p.age*4)*(1-u)*(drift||roofOpen?Math.max(0,1-u*1.5):1);}
     // Reading light: printed paper picks up the map lamp.
     const readGlow=s.mapLight?3:1;for(const m of paperMaterials)m.emissiveIntensity=m.userData.glow*readGlow;
     const spare=s.tapeNames?.[1-s.tapeIndex]||'Spare tape';if(spare!==lastLabel){lastLabel=spare;drawLabel(spare);}
   }
-  return{update,handleAction,pipeReady,
-    connect(options={}){if(options.camera)camera=options.camera;if(options.notify)notify=options.notify;if(options.onPipePuff)onPipePuff=options.onPipePuff;},
+  // Restore homes only after every item and pose exists. No held pose, flame or
+  // pipe ignition is persisted across sessions.
+  for(const it of Object.values(items))if(storage.where(it.name)!=='glovebox'){
+    toTray(it,storage.where(it.name));const pose=targetPose(it,{});it.group.position.copy(pose.p);it.group.quaternion.copy(pose.q);
+  }
+  // Submit real draws behind the loading screen without opening the door or enabling hits.
+  function warmTray(){
+    const roots=[cassette,...Object.values(items).filter(it=>it.mode==='tray').map(it=>it.group)];
+    const hidden=roots.filter(root=>!root.visible),culled=[];
+    for(const root of roots){
+      root.visible=true;
+      root.traverseVisible(node=>{
+        if(node.isMesh&&node.frustumCulled){culled.push(node);node.frustumCulled=false;}
+      });
+    }
+    return ()=>{
+      for(const root of hidden)root.visible=false;
+      for(const node of culled)node.frustumCulled=true;
+    };
+  }
+  return{update,handleAction,warmTray,pipeReady,keepsakesReady,mushroomsReady,setPipeModel,pipeModels:PIPE_MODELS,storageMounts,storageDestinations:STORAGE_SPOTS,
+    connect(options={}){if(options.camera)camera=options.camera;if(options.notify)notify=options.notify;if(options.onPipePuff)onPipePuff=options.onPipePuff;if(options.mushroomExperience)mushroomExperience=options.mushroomExperience;keepsakes.connect(options);},
+    setNightMemory(snapshot){keepsakes.setMemory(snapshot);},
+    importCassettes:files=>keepsakes.importFiles(files),removeCassette:()=>keepsakes.removeSelected(),
     setRoute(layout){route=layout?.segments&&layout.bounds?layout:null;drawMapBase();},
+    setJourneyContext(context){
+      if(!context)return;journeyContext=context;
+      const key=JSON.stringify([context.title,context.chapter,context.routeId,Math.round((context.nextLandmark?.meters||0)/50),context.nextLandmark?.id,context.lapCount,context.visitedStops,context.stop?.remembered,Math.floor((context.stop?.listeningSeconds||0)/5)]);
+      if(key!==journeyKey){journeyKey=key;refreshNightPages();}
+    },
     setClearance(fn){clearance=fn;},
+    mushroomDiagnostics:()=>({assets:mushroomAssets,experience:mushroomExperience?.diagnostics()||null}),
     doorAmount:()=>doorAngle/data.doorOpen,
     stow:stowAll,xrItems,
-    diagnostics:()=>({door:+doorAngle.toFixed(3),hand:hand?.name||null,left:left?.name||null,vrHands:xrHeld.map(it=>it?.name||null),modes:Object.fromEntries(Object.values(items).map(i=>[i.name,i.mode])),mapOpen:+mapOpen.toFixed(2),manualOpen:+manualOpen.toFixed(2),spread,lighterLit,pipeLit,pipeAsset,pipeAssetError,answer}),
+    diagnostics:()=>({door:+doorAngle.toFixed(3),hand:hand?.name||null,left:left?.name||null,vrHands:xrHeld.map(it=>it?.name||null),modes:Object.fromEntries(Object.values(items).map(i=>[i.name,i.mode])),storage:storage.snapshot(),keepsakes:{...keepsakes.diagnostics(),status:keepsakesStatus,assetError:keepsakesError,walletOpen:+walletOpen.toFixed(2),receiptFlip:+receiptFlip.toFixed(2),postcardFlip:+postcardFlip.toFixed(2)},journey:journeyContext?{title:journeyContext.title,chapter:journeyContext.chapter,nextLandmark:journeyContext.nextLandmark,lapCount:journeyContext.lapCount,visitedStops:journeyContext.visitedStops}:null,mapTrail:{points:trail.length,resets:trailResets},mapOpen:+mapOpen.toFixed(2),manualOpen:+manualOpen.toFixed(2),spread,lighterLit,pipeLit,pipeAsset,pipeAssetError,pipeModel,pipeRequested,answer}),
     items,nodes};
 }

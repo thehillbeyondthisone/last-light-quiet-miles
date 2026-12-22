@@ -1,0 +1,83 @@
+{
+  "reviewDateLocal": "2026-11-16",
+  "timezone": "America/Chicago",
+  "result": "No blocking cabin-bake integration defects found in the checked production-game views and regression flows",
+  "modelSha256": "7d4d20512dba2cf4b39b42b944186ac4c86052a021934f6f7c5b051b450300ac",
+  "assetUnchangedDuringReview": true,
+  "productionAssetMatchesSource": true,
+  "sourceBlendModified": false,
+  "runtimeCodeModified": true,
+  "testHarnessChange": "Added --verify assertions to cabin-texture-captures.mjs for all six baked zones, UVs, color spaces, 22 image sizes, clean browser output, folio clearance and return to rest",
+  "unitTests": {
+    "core": 277,
+    "master": 13,
+    "performance": 21,
+    "questAndPipeline": 5,
+    "total": 316
+  },
+  "productionBuild": "passed with existing large-chunk advisory",
+  "browserChecks": [
+    {
+      "file": "evidence/game-ready-after-browser.json",
+      "passed": 8
+    },
+    {
+      "file": "evidence/car-refinement-after.json",
+      "passed": 3
+    },
+    {
+      "file": "evidence/car-lod-browser.json",
+      "passed": 6
+    }
+  ],
+  "viewsReviewed": [
+    "seat",
+    "wheel",
+    "dash-centre",
+    "console",
+    "door-driver",
+    "door-passenger",
+    "seat-passenger",
+    "rear-cabin",
+    "footwell",
+    "headliner",
+    "moving-door-passenger",
+    "moving-glovebox",
+    "moving-roof"
+  ],
+  "visualFindings": [
+    "Wheel grain is continuous in the checked close view; the former box-projection faceting is not apparent",
+    "Baked vinyl, leather, carpet and headliner remain distinct under night lighting",
+    "No obvious atlas bleeding, bright seams, missing maps or color-space shifts in the inspected views",
+    "Moving door, visor, roof and glovebox views retain their materials; live displays remain readable",
+    "Corrected the preexisting open-glovebox folio/dash intersection; fresh captures show the panel above the drawer and clear of the fascia"
+  ],
+  "textures": {
+    "images": 22,
+    "desktopMBEstimated": 77,
+    "questMBEstimated": 19,
+    "questIssues": []
+  },
+  "remaining": [
+    "Seat crease relief is not included in the bake; upholstery remains smoother than the intended final reference",
+    "Not an exhaustive inspection of every UV border under every grazing light",
+    "Native Quest comfort, sustained frame rate and headset appearance remain unverified",
+    "Existing factory-accuracy caveats and exterior bake remain outside this cabin verification"
+  ],
+  "evidence": {
+    "desktop": "review-2026-11-16.json",
+    "quest": "review-quest-2026-11-16.json",
+    "asset": "review-asset-audit.json",
+    "browser": "review-browser-regressions.json",
+    "core": "review-core-tests.log",
+    "build": "review-build.log"
+  },
+  "runtimeFix": {
+    "file": "src/z31/listeningConsole.js",
+    "problem": "The lifted passenger folio folded forwards through the rebuilt dashboard, leaving a black slit in open-glovebox views",
+    "fix": "Reverse the fold direction for the master car only; the panel lifts toward the driver and faces upward",
+    "desktopVerified": true,
+    "questProfileVerified": true,
+    "returnsToRestVerified": true
+  }
+}

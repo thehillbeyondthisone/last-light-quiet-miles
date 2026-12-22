@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-11-17T02:30:23.957Z",
+  "reports": [
+    {
+      "file": "evidence/game-ready-after-browser.json",
+      "checks": [
+        "The Blender car loads through the normal drive entry point",
+        "Displayed eye height matches the actual seated camera",
+        "The export retains fitted glazing, two movable outer door skins and every mapped control",
+        "Ignition, drive selection and cruise move the car along the route",
+        "The rebuilt cockpit supplies the wet windshield and live rear-view mirror",
+        "Window, removable roof and visor controls survive state changes",
+        "Head-unit selection and taking/stowing a glovebox item work in the rebuilt car",
+        "The same production asset loads in the exterior garage and rear view"
+      ],
+      "errors": [],
+      "requestErrors": []
+    },
+    {
+      "file": "evidence/car-refinement-after.json",
+      "checks": [
+        "Live instruments use the exported lens outline and authored UVs",
+        "All eleven authored hinges/knobs move and restore without losing their click zones",
+        "The moving window toggle remains clickable from the seated camera"
+      ],
+      "errors": [],
+      "requestErrors": []
+    },
+    {
+      "file": "evidence/car-lod-browser.json",
+      "checks": [
+        "At 7m both modes render full authored cockpit detail with no LOD asset requests",
+        "At 20m the middle asset reduces measured geometry and draw calls",
+        "At 40m the far asset reduces measured geometry and draw calls with one download per tier",
+        "Returning to 7m immediately restores full detail",
+        "Body inspection uses the full cabin and returns to the appropriate distant tier",
+        "The full source asset is unchanged and the garage has no page or request failures"
+      ],
+      "errors": [],
+      "requestErrors": [],
+      "failedRequests": []
+    }
+  ]
+}

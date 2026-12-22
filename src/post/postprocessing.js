@@ -329,7 +329,9 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
     return beauty;
   }
 
+  let chromaticAberration;
   function rebuildSteadyOutput() {
+    chromaticAberration = look.uniforms.chromaticStrength.value >= 0.001;
     let beauty = buildBeautyInput();
 
     if (dofActive && !isSafari()) {
@@ -342,7 +344,7 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
     }
 
     const bloomContribution = buildBloomContribution();
-    const preAA = look.buildComposite(beauty, { bloomContribution });
+    const preAA = look.buildComposite(beauty, { bloomContribution, chromaticAberration });
     const aaOutput = smaa(preAA);
     steadyOutput = look.applyFilmGrain(preAA);
     steadyOutputWithSmaa = look.applyFilmGrain(aaOutput);
@@ -509,6 +511,18 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
 
   return {
     post,
+    render() {
+      if (renderer.xr.isPresenting || !scene.matrixWorldAutoUpdate) return post.render();
+      // Beauty, rain and windshield read the same desktop pose inside this
+      // synchronous composite. Their cameras were synchronized before entry.
+      scene.updateMatrixWorld();
+      scene.matrixWorldAutoUpdate = false;
+      try {
+        post.render();
+      } finally {
+        scene.matrixWorldAutoUpdate = true;
+      }
+    },
     beautyCamera: sceneCamera,
     sceneCamera,
     aoCamera,
@@ -516,7 +530,12 @@ export function createPostProcessing(renderer, scene, camera, { rain, smoke, win
     rainPass,
     windshieldCamera,
     windshieldPass,
-    syncCameras,
+    syncCameras(sourceCamera) {
+      syncCameras(sourceCamera);
+      // The chromatic node captures the entire graded image into a texture.
+      // Only rebuild when crossing its existing on/off threshold.
+      if (chromaticAberration !== (look.uniforms.chromaticStrength.value >= 0.001)) rebuildSteadyOutput();
+    },
     bloomPass,
     aoPass,
     lensflare: {

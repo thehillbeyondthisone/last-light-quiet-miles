@@ -1,10 +1,12 @@
 import * as THREE from 'three/webgpu';
 import {uniform,texture} from 'three/tsl';
 import {MILKDROP_PRESETS} from './milkdropPresets.js';
+import {getListeningConsole} from './listeningConsole.js';
 export {MILKDROP_PRESETS} from './milkdropPresets.js';
 
 const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,Number.isFinite(value)?value:0));
-// The standard pack and two legacy choices load only on first audible music.
+// Free drives request the pack on first audible music. The directed side can
+// warm the same instance during its startup shader pass on desktop.
 // The selector uses lightweight metadata, without importing shader data at boot.
 let runtimePromise;
 async function loadRuntime(){
@@ -50,11 +52,12 @@ export function createMilkdrop({road={},cockpit={},settings={values:{}},profile=
   const visuals=[],geometries=[],frameTexture=new THREE.CanvasTexture(frameCanvas);
   frameTexture.colorSpace=THREE.SRGBColorSpace;frameTexture.generateMipmaps=false;
   const frameMaterial=new THREE.MeshBasicMaterial({map:frameTexture,depthWrite:true,toneMapped:false,fog:false,side:THREE.DoubleSide});
-  const cabin=new THREE.Group();cabin.name='MilkDrop / passenger dash screen';
+  const console=getListeningConsole(cockpit);
+  const cabin=new THREE.Group();cabin.name='MilkDrop / passenger listening folio';
   cabin.userData.collisionHeightIgnore=true;
-  if(cockpit.accessoryMount){cockpit.accessoryMount.add(cabin);cabin.position.y=.065;}
+  if(console){const slot=console.layout.screen;console.hinge.add(cabin);cabin.position.set(slot.x,slot.y,.006);cabin.scale.set(slot.width/.56,slot.height/.37,.56);}
   else{group.add(cabin);cabin.position.set(.51,.975,-.53);cabin.rotation.y=-.20;}
-  cabin.scale.setScalar(.56);
+  if(!console)cabin.scale.setScalar(.56);
   const housingGeometry=new THREE.PlaneGeometry(.56,.37);geometries.push(housingGeometry);
   const housing=new THREE.Mesh(housingGeometry,frameMaterial);housing.name='MilkDrop / labeled screen housing';cabin.add(housing);
   function display(parent,width,height,x=0,y=0,z=0){
@@ -62,7 +65,12 @@ export function createMilkdrop({road={},cockpit={},settings={values:{}},profile=
     const mesh=new THREE.Mesh(geometry,material);mesh.name='MilkDrop / live preset';mesh.position.set(x,y,z);mesh.userData.collisionHeightIgnore=true;
     mesh.visible=false;parent.add(mesh);visuals.push(mesh);return mesh;
   }
-  display(cabin,.52,.2925,0,-.008,.008);
+  const passenger=display(cabin,.52,.2925,0,-.008,.008);
+  // Keep route screens undistorted while reusing the same feedback texture.
+  if(cockpit.displays){
+    passenger.material=material.clone();
+    passenger.material.colorNode=texture(textureMap,cockpit.displays.screenUV).rgb.mul(uniforms.gain).mul(uniforms.gate);
+  }
   const backGeometry=new THREE.BoxGeometry(.56,.37,.03);geometries.push(backGeometry);
   const backMaterial=new THREE.MeshBasicMaterial({color:0x0a1115});
   const back=new THREE.Mesh(backGeometry,backMaterial);back.position.z=-.018;cabin.add(back);
@@ -85,12 +93,12 @@ export function createMilkdrop({road={},cockpit={},settings={values:{}},profile=
     const message=status==='ready'?`${presetIndex+1}/${MILKDROP_PRESETS.length} · ${MILKDROP_PRESETS[presetIndex].label.toUpperCase()}`:status==='loading'?'LOADING PRESETS':status==='unavailable'?'VISUALIZER UNAVAILABLE':'PLAY MUSIC TO START';
     if(frameLabel===message)return;frameLabel=message;frameCanvas.width=768;frameCanvas.height=500;
     const context=frameCanvas.getContext('2d');if(!context)return;
-    context.fillStyle='#061315';context.fillRect(0,0,768,500);
-    context.strokeStyle='#4d8b83';context.lineWidth=3;context.strokeRect(3,3,762,494);
-    context.fillStyle='#9de3ce';context.font='500 27px monospace';context.fillText('MILKDROP',24,37);
-    context.fillStyle='#679b95';context.font='16px monospace';context.textAlign='right';context.fillText('LIVE / HEAD UNIT',742,34);context.textAlign='left';
-    context.fillStyle='#87b5ad';context.font='20px monospace';context.fillText(message,24,480,720);
-    if(status!=='ready'){context.font='22px monospace';context.textAlign='center';context.fillText(message,384,270);context.textAlign='left';}
+    context.fillStyle='#0a1012';context.fillRect(0,0,768,500);
+    context.strokeStyle='#9a8051';context.lineWidth=3;context.beginPath();context.moveTo(24,8);context.lineTo(8,8);context.lineTo(8,44);context.moveTo(744,456);context.lineTo(760,456);context.lineTo(760,492);context.lineTo(724,492);context.stroke();
+    context.fillStyle='#c4c6ae';context.font='500 24px monospace';context.fillText('SIDE A / MILKDROP',24,37);
+    context.fillStyle='#819b90';context.font='15px monospace';context.textAlign='right';context.fillText('VISUAL RETURN',742,34);context.textAlign='left';
+    context.fillStyle='#9db7a7';context.font='20px monospace';context.fillText(status==='ready'?message:'Z31 / AFTER HOURS',24,480,720);
+    if(status!=='ready'){context.font='21px monospace';context.textAlign='center';context.fillText(message,384,270);context.textAlign='left';}
     frameTexture.needsUpdate=true;
   }
   function loadPreset(index,blend=2.4){
@@ -134,14 +142,28 @@ export function createMilkdrop({road={},cockpit={},settings={values:{}},profile=
       releaseVisualizer();status='unavailable';error=cause?.message||'MilkDrop could not initialize';drawFrame();
     }).finally(()=>{pending=null;});
   }
+  async function prepare(tap){
+    if(!tap||disposed||pending||visualizer)return;
+    initialize(tap);await pending;
+    if(disposed||!visualizer)return;
+    try{
+      visualizer.render({elapsedTime:1/60});
+      // Complete the initial transfer while the loading screen is up. Keep
+      // the display gate closed until there is real music on the head unit.
+      outputContext?.drawImage(canvas,0,0);
+    }catch(cause){
+      releaseVisualizer();status='idle';error=cause?.message||'Visualizer warmup skipped';
+    }
+  }
   function update(state={},delta=0,levels={}){
     if(disposed)return;
     const dt=clamp(delta,0,.1),values=settings.values||{},enabled=values.milkdrop!==false;
+    console?.update(state,dt);
     group.visible=enabled;cabin.visible=enabled;
     if(enabled&&!previousEnabled&&status==='unavailable'){status='idle';error=null;drawFrame();}
     previousEnabled=enabled;
     const gain=clamp(values.milkdropIntensity??1,0,2)*clamp(values.intensity??1.5,0,3)/1.5;
-    const transport=state.ignition!==false&&!state.muted&&(state.volume??1)>0&&(state.source==='radio'||state.tape!==false);
+    const transport=!state.muted&&(state.volume??1)>0&&(state.source==='radio'||state.tape!==false);
     const audible=clamp(levels.energy)+clamp(levels.bass)+clamp(levels.mid)+clamp(levels.high)>.002;
     const on=enabled&&transport&&values.reactive!==false&&clamp(levels.gate)>.002&&gain>0&&audible&&!(typeof document!=='undefined'&&document.hidden);
     uniforms.gain.value=gain;
@@ -169,16 +191,19 @@ export function createMilkdrop({road={},cockpit={},settings={values:{}},profile=
     }
   }
   resize();drawFrame();
-  return {group,cabin,street,visuals,canvas,texture:textureMap,uniforms,update,
+  return {group,cabin,street,visuals,canvas,texture:textureMap,uniforms,update,prepare,
     get visualizer(){return visualizer;},
+    setCabinMode(mode){if(console)cabin.position.x=mode==='solo'?0:console.layout.screen.x;},
     nextPreset:()=>stepPreset(1),previousPreset:()=>stepPreset(-1),
     setQuality(value){low=!!value;resize();renderTimer=0;},
     diagnostics:()=>({engine:'Butterchurn 2.6.7 / MilkDrop',status,ready:status==='ready',error,preset:MILKDROP_PRESETS[presetIndex].name,presetKey:MILKDROP_PRESETS[presetIndex].key,
       presetLabel:MILKDROP_PRESETS[presetIndex].label,presetIndex,presetCount:MILKDROP_PRESETS.length,
       active:uniforms.gate.value>0,enabled:settings.values?.milkdrop!==false,low,frames,resolution:[canvas.width,canvas.height],updateHz:budget().hz,
       screens:visuals.length,draws:visuals.length+1,extraPasses:0,extraRenderTargets:0,separateVisualizer:true,internalFeedback:true,
-      audio:'existing head-unit music bus',heightExcluded:true,retainedFrames:!!outputContext,opaqueScreens:!material.transparent}),
+      audio:'existing head-unit music bus',heightExcluded:true,retainedFrames:!!outputContext,opaqueScreens:!material.transparent,
+      cabinLayout:console?'passenger-listening-console':'legacy-fallback'}),
     dispose(){if(disposed)return;disposed=true;uniforms.gate.value=0;releaseVisualizer();group.removeFromParent();cabin.removeFromParent();
+      if(passenger.material!==material)passenger.material.dispose();
       geometries.forEach(geometry=>geometry.dispose());material.dispose();frameMaterial.dispose();backMaterial.dispose();textureMap.dispose();frameTexture.dispose();},
   };
 }

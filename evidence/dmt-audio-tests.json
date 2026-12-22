@@ -56,22 +56,22 @@
       "sources": 11,
       "fadingOut": false
     },
-    "left250": 0.015735501495115007,
-    "left256": 0.00010659349875215679,
-    "right250": 0.0002486836258841043,
-    "right256": 0.015774693316990097,
-    "quieter250": 0.004309075567255249,
+    "left250": 0.015735501508961216,
+    "left256": 0.0001065934983897153,
+    "right250": 0.00024868361537166224,
+    "right256": 0.015774693316465808,
+    "quieter250": 0.0043090755676424165,
     "on": {
-      "rms": 0.015008702325289044,
+      "rms": 0.015008702347233616,
       "peak": 0.04438483715057373
     },
     "tail": {
-      "rms": 0.000004670307611016042,
-      "peak": 0.000020237268472556025
+      "rms": 0.000004670307607511344,
+      "peak": 0.00002023727029154543
     },
     "whole": {
-      "rms": 0.008465202245522304,
-      "peak": 0.044902361929416656
+      "rms": 0.008465202245781005,
+      "peak": 0.044902365654706955
     },
     "muted": {
       "active": false,
@@ -190,8 +190,8 @@
       "sources": 11,
       "fadingOut": false
     },
-    "shapeDifference": 0.0027666904218453772,
-    "textureDifference": 0.0011127820239771689,
+    "shapeDifference": 0.002766690418426844,
+    "textureDifference": 0.0011127820185093432,
     "zero": 0,
     "finite": true
   },
@@ -201,7 +201,7 @@
       "hits": [
         {
           "action": "dmtAudio",
-          "distance": 0.23591867561517565
+          "distance": 0.2359186158712263
         }
       ]
     },
@@ -210,7 +210,7 @@
       "hits": [
         {
           "action": "dmtAudio",
-          "distance": 0.23591867561517565
+          "distance": 0.2359186158712263
         }
       ]
     },
@@ -219,7 +219,7 @@
       "hits": [
         {
           "action": "dmtQuieter",
-          "distance": 0.23591867561517565
+          "distance": 0.2359186158712263
         }
       ]
     },
@@ -228,7 +228,7 @@
       "hits": [
         {
           "action": "dmtLouder",
-          "distance": 0.23591867022077728
+          "distance": 0.23591867008147283
         }
       ]
     },
@@ -237,7 +237,7 @@
       "hits": [
         {
           "action": "journeyRoute",
-          "distance": 0.23387793469236118
+          "distance": 0.2338779466355163
         }
       ]
     }
@@ -253,24 +253,38 @@
     "title": "NSANE (REDUX)",
     "mediaPaused": true,
     "mediaTime": 0,
-    "mediaDuration": null,
+    "mediaDuration": 237.816,
     "volume": 0.27,
     "routedThroughHeadUnit": true,
     "radioStations": 0,
     "synthTapePlaying": false,
-    "error": true,
-    "decodeError": true,
+    "error": false,
+    "decodeError": false,
     "pending": false,
     "soundscape": {
       "synthesized": true,
+      "recordedEngine": {
+        "status": "ready",
+        "error": null,
+        "starts": 0,
+        "skippedLateStarts": 0,
+        "starting": false,
+        "loops": 2,
+        "source": "Nissan 300ZX Z32 / Bruh DoIt / CC BY 3.0",
+        "idle": 0,
+        "acceleration": 0,
+        "idleRate": 0.7692307692307693,
+        "accelerationRate": 0.35,
+        "cutoff": 650
+      },
       "musicBusIsolated": true,
       "layers": 12,
       "speed": 0,
       "load": 0,
       "open": 0,
       "covered": false,
-      "rain": 0.8732273629349933,
-      "wet": 0.8819032063973531,
+      "rain": 0.8276535890935751,
+      "wet": 0.8806153837720743,
       "rpm": 0,
       "running": false,
       "coast": false,
@@ -280,13 +294,13 @@
       "intake": 0,
       "transmission": 0,
       "tire": 0,
-      "tireCutoff": 2172.8548095960296,
+      "tireCutoff": 2170.9230756581114,
       "wind": 0,
-      "windCutoff": 824.4181365597954,
+      "windCutoff": 720.2605382044485,
       "exteriorCutoff": 1450,
-      "glassRain": 0.029689730339789774,
-      "roofRain": 0.021830684073374833,
-      "exteriorRain": 0.0052393641776099596,
+      "glassRain": 0.028140222029181556,
+      "roofRain": 0.02069133972733938,
+      "exteriorRain": 0.0049659215345614505,
       "ambience": 0.005,
       "sea": 0,
       "reverb": 0.005,
@@ -296,7 +310,7 @@
         "puddles": 0,
         "wiperSwishes": 0,
         "switches": 0,
-        "roofTaps": 2,
+        "roofTaps": 3,
         "exteriorEvents": 0
       }
     },
@@ -304,7 +318,7 @@
       "active": true,
       "built": true,
       "volume": 0.99,
-      "targetGain": 0.5392594077398538,
+      "targetGain": 0.6377740583691536,
       "carrierHz": [
         250,
         256
@@ -314,10 +328,10 @@
       "musicBusIsolated": true,
       "sensory": {
         "linked": true,
-        "breath": 0.5793834424938492,
-        "openness": 0.01805556741459572,
-        "pressure": 0.1502015229079455,
-        "resonance": 0.14201881230981678,
+        "breath": 0.9016962018789465,
+        "openness": 0.309764563615172,
+        "pressure": 0.394686523596938,
+        "resonance": 0.4964759397145006,
         "texture": 0.6
       },
       "sources": 11,
@@ -330,7 +344,7 @@
       "bpm": null,
       "confidence": 0,
       "time": 0,
-      "duration": 0,
+      "duration": 237.816,
       "playing": false,
       "beat": 0,
       "energy": 0,
@@ -345,18 +359,18 @@
   },
   "link": {
     "experience": {
-      "clock": 4.0166000000000155,
-      "amount": 0.5473504978127915,
-      "breath": 0.5732449010486379,
-      "pressure": 0.15075105820227738,
-      "openness": 0.01821228520319327,
-      "resonance": 0.14251076768933577
+      "clock": 1.2666999999999995,
+      "amount": 0.6443886542566978,
+      "breath": 0.9053529308921411,
+      "pressure": 0.3951300288932262,
+      "openness": 0.309866254589323,
+      "resonance": 0.4971421362484209
     },
     "sound": {
       "active": true,
       "built": true,
       "volume": 0.99,
-      "targetGain": 0.5418769928346636,
+      "targetGain": 0.6379447677141308,
       "carrierHz": [
         250,
         256
@@ -366,10 +380,10 @@
       "musicBusIsolated": true,
       "sensory": {
         "linked": true,
-        "breath": 0.5732449010486379,
-        "openness": 0.01821228520319327,
-        "pressure": 0.15075105820227738,
-        "resonance": 0.14251076768933577,
+        "breath": 0.9053529308921411,
+        "openness": 0.309866254589323,
+        "pressure": 0.3951300288932262,
+        "resonance": 0.4971421362484209,
         "texture": 0.6
       },
       "sources": 11,

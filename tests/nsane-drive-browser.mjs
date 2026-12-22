@@ -41,7 +41,14 @@ const capture=async name=>{const file=`evidence/nsane-drive-${name}.png`;await p
 const waitFrames=async(count=12)=>page.evaluate(count=>new Promise(resolve=>{
   const step=()=>--count<=0?resolve():requestAnimationFrame(step);requestAnimationFrame(step);
 }),count);
-async function showControls(){if(await page.locator('body').evaluate(element=>element.classList.contains('ui-hidden')))await page.locator('#hide-ui').click();}
+async function showControls(){
+  if(await page.locator('body').evaluate(element=>element.classList.contains('ui-hidden'))){
+    // After a few seconds of driving the controls hide until the pointer
+    // reaches the top of the windshield. Exercise the real reveal gesture.
+    await page.mouse.move(710,12);
+    await page.locator('#hide-ui').click();
+  }
+}
 async function hideControls(){if(!await page.locator('body').evaluate(element=>element.classList.contains('ui-hidden')))await page.locator('#hide-ui').click();}
 async function seek(seconds){
   await page.evaluate(seconds=>{

@@ -1,0 +1,12 @@
+<!doctype html><html><head><link rel="icon" href="data:,"></head><body style="margin:0"><script type="module">
+import * as THREE from 'three/webgpu';
+import {createCabinBreathing} from '/src/z31/cabinBreathing.js';
+const renderer=new THREE.WebGPURenderer({forceWebGL:new URLSearchParams(location.search).has('webgl')});
+await renderer.init();renderer.setSize(480,320);document.body.append(renderer.domElement);
+const scene=new THREE.Scene(),car=new THREE.Group();scene.add(car,new THREE.AmbientLight(0xffffff,2));
+const material=new THREE.MeshStandardMaterial({name:'Z31 seat leather',color:0x545458,roughness:.7});
+car.add(new THREE.Mesh(new THREE.BoxGeometry(1,.6,.8,20,12,16),material));
+const camera=new THREE.PerspectiveCamera(45,1.5,.01,20);camera.position.set(1.4,1.2,2);camera.lookAt(0,0,0);
+const effect=createCabinBreathing({cockpit:{car},profile:{cabinBreathingRelief:true}});effect.update(0);
+renderer.render(scene,camera);window.cabinBreathingProbe={THREE,renderer,scene,camera,effect};
+</script></body></html>

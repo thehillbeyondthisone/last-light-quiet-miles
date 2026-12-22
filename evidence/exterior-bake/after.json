@@ -1,0 +1,136 @@
+{
+  "tag": "after",
+  "origin": "http://127.0.0.1:5196/",
+  "quest": false,
+  "views": [
+    {
+      "name": "three-quarter",
+      "eye": [
+        3.4,
+        1.25,
+        -2.9
+      ],
+      "target": [
+        0,
+        0.5,
+        0.9
+      ],
+      "file": "evidence/exterior-bake/after-garage-three-quarter.png"
+    },
+    {
+      "name": "front-wheel",
+      "eye": [
+        1.95,
+        0.55,
+        -0.55
+      ],
+      "target": [
+        0.72,
+        0.32,
+        0
+      ],
+      "fov": 34,
+      "file": "evidence/exterior-bake/after-garage-front-wheel.png"
+    },
+    {
+      "name": "front-intake",
+      "eye": [
+        0.7,
+        0.62,
+        -3.1
+      ],
+      "target": [
+        0,
+        0.38,
+        -0.75
+      ],
+      "fov": 36,
+      "file": "evidence/exterior-bake/after-garage-front-intake.png"
+    },
+    {
+      "name": "bonnet",
+      "eye": [
+        1.7,
+        1.95,
+        -1.9
+      ],
+      "target": [
+        0,
+        0.72,
+        -0.15
+      ],
+      "fov": 40,
+      "file": "evidence/exterior-bake/after-garage-bonnet.png"
+    },
+    {
+      "name": "side-sill",
+      "eye": [
+        3.2,
+        0.45,
+        1.2
+      ],
+      "target": [
+        0.8,
+        0.35,
+        1.2
+      ],
+      "fov": 44,
+      "file": "evidence/exterior-bake/after-garage-side-sill.png"
+    },
+    {
+      "name": "rear",
+      "eye": [
+        -2.7,
+        1.15,
+        5.4
+      ],
+      "target": [
+        0,
+        0.6,
+        2.6
+      ],
+      "file": "evidence/exterior-bake/after-garage-rear.png"
+    },
+    {
+      "name": "seat-bonnet",
+      "rot": [
+        -0.12,
+        0
+      ],
+      "zoom": 1.15,
+      "file": "evidence/exterior-bake/after-seat-bonnet.png"
+    },
+    {
+      "name": "seat-mirror",
+      "rot": [
+        -0.12,
+        0.95
+      ],
+      "zoom": 1.6,
+      "file": "evidence/exterior-bake/after-seat-mirror.png"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "memory": {
+    "attributes": 1160,
+    "attributesSize": 43495528,
+    "geometries": 458,
+    "indexAttributes": 441,
+    "indexAttributesSize": 8278014,
+    "indirectStorageAttributes": 0,
+    "indirectStorageAttributesSize": 0,
+    "programs": 291,
+    "programsSize": 7533535,
+    "readbackBuffers": 0,
+    "readbackBuffersSize": 0,
+    "renderTargets": 20,
+    "storageAttributes": 4,
+    "storageAttributesSize": 187200,
+    "textures": 206,
+    "texturesSize": 399991372,
+    "uniformBuffers": 1424,
+    "uniformBuffersSize": 693856,
+    "total": 460179505
+  }
+}

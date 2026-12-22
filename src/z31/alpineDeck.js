@@ -3,11 +3,11 @@
 // frame. Everything printed on the nose is one canvas on front-projected UVs; the VFD is a
 // second canvas. Winamp replaces this complete unit with its own face and controls.
 import * as THREE from 'three/webgpu';
+import {cabinScreen} from './cabinDisplays.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import data from './authored/alpineGeometry.json';
 import {canvasTexture} from './visuals.js';
-import {reception} from './state.js';
-import {drawWinampMain,WINAMP_VIEW} from './winampSkin.js';
+import {accessoryPower,reception} from './state.js';
 
 const L=data.layout,[NW,NH]=L.noseSizeMM,[CX,CY]=L.center,MM=.001;
 const ALPINE_GLOW='#58e3b9';
@@ -124,7 +124,7 @@ function drawPrint(c,glow,keys){
   const rc=(r0+r1)/2,rv=(s0+s1)/2;c.fillStyle='#7a7d83';c.beginPath();c.moveTo(rc,rv-1.3);c.lineTo(rc+1.2,rv+.1);c.lineTo(rc-1.2,rv+.1);c.fill();c.fillRect(rc-1.2,rv+.5,2.4,.35);
 }
 
-export function createAlpineDeck({parent,targets,hitMaterial}){
+export function createAlpineDeck({parent,targets,hitMaterial,displays}){
   const group=new THREE.Group();group.name='Alpine CDA-7894 + Z31 dash kit';parent.add(group);
   const chassis=new THREE.Group();chassis.name='Alpine chassis';group.add(chassis);
   const nose=new THREE.Group();nose.name='Alpine detachable nose';group.add(nose);
@@ -155,7 +155,7 @@ export function createAlpineDeck({parent,targets,hitMaterial}){
     alpineLed:new THREE.MeshBasicMaterial({color:0x2a0303,toneMapped:false}),
   };
   const DW=1024,DH=Math.round(DW*(L.display[3]-L.display[1])/(L.display[2]-L.display[0])),screen=canvasTexture(DW,DH);
-  M.alpineDisplay=new THREE.MeshBasicMaterial({map:screen.texture,toneMapped:false});
+  M.alpineDisplay=cabinScreen(screen.texture,displays);
   const geometryOf=(m,offset)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(m.position,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(m.normal,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(m.uv,2));g.setIndex(m.index);if(offset)g.translate(-offset.x,-offset.y,-offset.z);return g;};
   const statics=new Map(),keys=[];
   for(const [name,m] of Object.entries(data.meshes)){
@@ -179,32 +179,13 @@ export function createAlpineDeck({parent,targets,hitMaterial}){
 
   // ---- VFD ------------------------------------------------------------------------------------
   const vfd=screen.ctx,LIT='#9bdcff',HOT='#e2f6ff',GHOST='rgba(110,160,210,.085)',DIM='rgba(110,160,210,.16)';
-  // A complete 275×116 Winamp main window, at its original aspect ratio. The
-  // titlebar, transport, volume and balance now belong to this head unit rather
-  // than being squeezed inside the Alpine's display strip.
-  const winamp=new THREE.Group();winamp.name='Winamp complete head unit';group.add(winamp);
-  const winampScreen=canvasTexture(WINAMP_VIEW.width,WINAMP_VIEW.height),wctx=winampScreen.ctx;
-  winampScreen.texture.minFilter=winampScreen.texture.magFilter=THREE.NearestFilter;winampScreen.texture.generateMipmaps=false;
-  const winampWidth=.180,winampHeight=winampWidth*WINAMP_VIEW.height/WINAMP_VIEW.width,winampZ=.041;
-  const winampBody=new THREE.Mesh(new THREE.BoxGeometry(winampWidth+.004,winampHeight+.004,.016),new THREE.MeshStandardMaterial({color:0x080a0d,roughness:.46}));winampBody.position.set(CX,CY,winampZ-.009);winamp.add(winampBody);
-  const winampMaterial=new THREE.MeshBasicMaterial({map:winampScreen.texture,toneMapped:false});
-  const winampFace=new THREE.Mesh(new THREE.PlaneGeometry(winampWidth,winampHeight),winampMaterial);winampFace.name='Winamp full faceplate';winampFace.position.set(CX,CY,winampZ);winamp.add(winampFace);
-  const winampHits=[];
-  function skinControl(action,x,y,w,h){
-    const hit=new THREE.Mesh(new THREE.BoxGeometry(w/WINAMP_VIEW.width*winampWidth,h/WINAMP_VIEW.height*winampHeight,.003),hitMaterial);
-    hit.position.set(CX+((x+w/2)/WINAMP_VIEW.width-.5)*winampWidth,CY+(.5-(y+h/2)/WINAMP_VIEW.height)*winampHeight,winampZ+.002);
-    hit.userData.action=action;hit.userData.headUnit='winamp';winamp.add(hit);targets.push(hit);winampHits.push(hit);
-  }
-  [['trackDown',16,88,23,18],['tape',39,88,23,18],['tape',62,88,23,18],['tapeStop',85,88,23,18],['trackUp',108,88,22,18],['swapTape',136,89,22,16],
-    ['volDown',107,57,34,13],['volUp',141,57,34,13],['balL',177,57,19,13],['balR',196,57,19,13],
-    ['deckSource',6,2,30,12],['deckView',244,2,25,12],['defeat',219,58,23,12],['repeat',242,58,23,12],['tapeRew',16,72,124,10],['tapeFF',140,72,124,10]].forEach(args=>skinControl(...args));
   const raw=new Float32Array(19),bars=new Float32Array(19),peaks=new Float32Array(19);
-  let skin=null,spectrumSource=null,welcome=0,lastIgnition=false,lastVolume=null,volumeShown=0,scroll=0,radioSince=0,lastSource='',flip=0,flipping=false,angle=0,drawTimer=1,ledTime=0,visible=false,skinMode=false;
+  let spectrumSource=null,welcome=0,lastIgnition=false,lastVolume=null,volumeShown=0,flip=0,flipping=false,angle=0,drawTimer=1,ledTime=0,visible=false;
   const two=n=>String(n).padStart(2,'0'),mmss=t=>`${Math.floor(t/60)}:${two(Math.floor(t%60))}`;
   function indicator(text,x,y,on,size=15){vfd.font=`bold ${size}px "Arial Narrow", Arial, sans-serif`;vfd.fillStyle=on?LIT:GHOST;vfd.fillText(text,x,y);}
   function drawAlpine(s,time){
     vfd.textBaseline='middle';vfd.textAlign='left';
-    const radio=s.source==='radio',rx=radio?reception(s):null,on=s.ignition;
+    const radio=s.source==='radio',rx=radio?reception(s):null,on=accessoryPower(s);
     // Left: Front/Center analyzer matrix over the Sub.W level ring.
     indicator('Front/Center',20,14,on,13);
     for(let col=0;col<10;col++){const v=(bars[col*2]+bars[Math.min(18,col*2+1)])/2,lit=on?Math.round(v*7):0;for(let row=0;row<7;row++){vfd.fillStyle=6-row<lit?LIT:GHOST;vfd.fillRect(26+col*19,30+row*12,14,8);}}
@@ -231,18 +212,9 @@ export function createAlpineDeck({parent,targets,hitMaterial}){
     // Bottom flags.
     [['MX',s.metal],['B.ENG',s.bass!==0],['B.Wide',false],['SUB.W',s.bass>0],['RPT',!radio&&s.repeat],['ALL',false],['SCN',false],['Frequency',radio]].forEach(([t,v],i)=>indicator(t,300+i*86,252,on&&v,14));
   }
-  function drawWinamp(s){
-    const radio=s.source==='radio',rx=radio?reception(s):null;
-    const title=radio?`${s.band==='FM'?s.FM.toFixed(1):s.AM} ${s.band} - ${rx.station&&rx.strength>.3?rx.station.name:'no signal'}`:`${s.tapeIndex+1}. ${s.tapeName||'Tape'}${s.tapeDuration?` (${mmss(s.tapeDuration)})`:''}`;
-    drawWinampMain(wctx,skin,{seconds:radio?performance.now()/1000-radioSince:s.tapeTime||0,play:!s.ignition?'stop':radio||s.tape?'play':'pause',title:`${title}  ***  `,scroll,
-      kbps:radio?(s.band==='FM'?128:32):192,khz:radio?(s.band==='FM'?44:22):44,stereo:!radio||(s.band==='FM'&&rx.strength>.45),mono:radio&&(s.band==='AM'||rx.strength<=.45),
-      volume:s.volume,balance:s.balance/5,position:!radio&&s.tapeDuration?Math.min(1,(s.tapeTime||0)/s.tapeDuration):null,spectrum:s.ignition?bars:raw.fill(0),peaks:s.ignition?peaks:raw,eq:s.bass!==0||s.treble!==0||s.metal,pl:s.repeat});
-    winampScreen.texture.needsUpdate=true;
-  }
   function draw(s,time){
     vfd.fillStyle='#020509';vfd.fillRect(0,0,DW,DH);
-    if(skinMode)drawWinamp(s);else drawAlpine(s,time);
-    if(s.ignition&&s.deckView===1&&!skin&&welcome<=0){vfd.fillStyle='rgba(2,5,9,.85)';vfd.fillRect(296,88,720,104);vfdText(vfd,'NO SKIN',300,92,92,10,HOT,GHOST,{pitch:70});}
+    drawAlpine(s,time);
     screen.texture.needsUpdate=true;
   }
 
@@ -252,38 +224,33 @@ export function createAlpineDeck({parent,targets,hitMaterial}){
   const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
   function update(s,dt,time){
     if(!visible)return;
-    const on=s.ignition,dim=s.dimmer??1;
-    const nextSkinMode=s.deckView===1&&!!skin;
-    if(nextSkinMode!==skinMode){skinMode=nextSkinMode;drawTimer=1;syncVisibility();}
+    const on=accessoryPower(s),dim=s.dimmer??1;
     if(on&&!lastIgnition)welcome=1.6;lastIgnition=on;welcome-=dt;
     if(lastVolume!==null&&Math.abs(s.volume-lastVolume)>1e-4)volumeShown=1.5;lastVolume=s.volume;volumeShown-=dt;
-    if(s.source!==lastSource){lastSource=s.source;if(s.source==='radio')radioSince=performance.now()/1000;}
     if(flipping){flip+=dt/2.4;if(flip>=1){flip=0;flipping=false;}}
     angle+=((s.deckAngle?1:0)-angle)*Math.min(1,dt*4);
     if(flipping){const open=flip<.4?flip/.4:flip<.6?1:1-(flip-.6)/.4;placeNose(bottom,smooth((open-.25)/.75)*1.32,.0095*Math.min(1,open*3));}
     else placeNose(top,-.3*smooth(angle),.007*Math.min(1,angle*2.5));
     const target=-s.volume*Math.PI*4;knob.rotation.z+=(target-knob.rotation.z)*Math.min(1,dt*10);
     for(const key of keys){key.press=Math.max(0,key.press-dt*7);key.mesh.position.z=-.0009*Math.min(1,key.press*2);}
-    // Illumination follows the accessory feed and the dash dimmer; the skin tints it.
-    const tint=s.deckView===1&&skin?skin.pledit.normal:ALPINE_GLOW;glowColor.set(tint);
+    // Illumination follows the accessory feed and the dash dimmer.
+    glowColor.set(ALPINE_GLOW);
     M.alpineKey.emissive.copy(glowColor);M.alpineRubber.emissive.copy(glowColor);M.alpineRubberLight.emissive.copy(glowColor);
     M.alpineKey.emissiveIntensity=on?1.15*dim:0;M.alpineRubber.emissiveIntensity=M.alpineRubberLight.emissiveIntensity=on?.8*dim:0;
     M.alpineLightPipe.color.copy(glowColor).multiplyScalar(on?1.4*dim:.05);
     M.alpineDisplay.color.setScalar(on?dim:1);
-    winampMaterial.color.setScalar(on?dim:.22);
     ledTime+=dt;M.alpineLed.color.setRGB(!on&&ledTime%1<.12?1.6:.14,0,0);
     // Analyzer: fast attack, gravity release, slower peaks.
     spectrumSource?.(raw);for(let i=0;i<19;i++){bars[i]=Math.max(on&&!s.muted?raw[i]:0,bars[i]-dt*1.8);peaks[i]=Math.max(bars[i],peaks[i]-dt*.45);}
-    scroll+=dt*26;
     drawTimer+=dt;if(drawTimer>.05){drawTimer=0;draw(s,time);}
   }
   function syncVisibility(){
-    group.visible=visible;nose.visible=chassis.visible=!skinMode;winamp.visible=skinMode;
-    hits.forEach(h=>h.layers.set(visible&&!skinMode?0:31));winampHits.forEach(h=>h.layers.set(visible&&skinMode?0:31));
+    group.visible=visible;
+    hits.forEach(h=>h.layers.set(visible?0:31));
   }
   function setVisible(v){visible=v;syncVisibility();}
   setVisible(false);
   return{group,update,setVisible,
-    setSkin(next){skin=next;drawTimer=1;},setSpectrumSource(fn){spectrumSource=fn;},
-    diagnostics:()=>({revision:data.revision,authoring:data.authoring,keys:keys.length,targets:skinMode?winampHits.length:hits.length,skin:skin?.name||null,headUnit:skinMode?'winamp':'alpine',fullSkinWindow:skinMode?[WINAMP_VIEW.width,WINAMP_VIEW.height]:null,flipping,angle:+angle.toFixed(2)})};
+    setSpectrumSource(fn){spectrumSource=fn;},
+    diagnostics:()=>({revision:data.revision,authoring:data.authoring,keys:keys.length,targets:hits.length,headUnit:'alpine',visible:group.visible,flipping,angle:+angle.toFixed(2)})};
 }

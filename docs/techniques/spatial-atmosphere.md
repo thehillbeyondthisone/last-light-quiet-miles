@@ -21,6 +21,33 @@ The default pool holds twelve sources, selected at 10 Hz within 150 m. Reduced
 effects holds five within 80 m. Mobile also reduces the maximum allocation.
 `lightMist` and `lightMistIntensity` restore exact off without changing shaders.
 
+### Living DMT air
+
+With G active, the same lamp-rooted mist develops coarse triangular jewel
+contours and copper/teal pockets. `src/tsl/visionAir.js` samples route-space
+coordinates, the existing journey's clock/form channels and `visionBreath`.
+There is no independent DMT clock or music prerequisite. A uniform branch skips
+the patterned fragment field at zero; ordinary mist returns exactly.
+
+One additional instanced tube draw places sparse curved filaments beside lamps
+at two heights. Pulses run along their length on the journey clock. Both tubes
+and mist bend sideways around the car using its position/right vector transformed
+into route space. The existing membrane clearance ellipsoid and trailing wake
+also attenuate the air, retaining a clear cabin silhouette. This is an analytic
+geometry/opacity response, not persistent fluid simulation; retracing the road
+retraces the field. Depth testing, existing reflections and rain-height exclusion
+apply to the whole mist root. Startup preloads its optional material variants.
+
+`performanceProfile.dmtAir` gates the addition; `dmtAirFilamentCount` defaults
+to 18, Reduced effects to 6, mobile to 6 and standalone Quest to 4. Selection
+reuses the mist's 10 Hz update and distance budgets. G intensity, spatial mode
+and the mist master switch gate the effect. No render targets or post passes
+are added. `npm run test:air` checks actual WebGPU/WebGL2 pixels for pattern
+motion, tube parallax, bending, wake travel, frozen time, exact DMT-off
+restoration, occlusion and reduced populations; set `NIGHT_DRIVE_URL` for a
+running local server (default port 5209). Physical-headset timing remains a
+hardware check.
+
 ## Facade forms and phasing space
 
 `src/z31/unfoldingCity.js` samples street-facing upper facades once, including

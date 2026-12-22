@@ -1,0 +1,242 @@
+{
+  "checks": [
+    "master: clear horizon, real key/volume/route clicks, live music preset output, glovebox opens",
+    "original: clear horizon, real key/volume/route clicks, live music preset output, glovebox opens",
+    "NSANE: centered solo screen; overlay-only controls leave no invisible cabin targets"
+  ],
+  "errors": [],
+  "views": {
+    "master": {
+      "seat": [
+        -0.37,
+        1.08,
+        0.36
+      ],
+      "mount": [
+        0.5000000056393499,
+        0.7999999882399491,
+        -0.34000001937753754
+      ],
+      "panel": {
+        "min": [
+          0.5480099889893282,
+          0.6079999923896531,
+          -0.2417276836693264
+        ],
+        "max": [
+          0.7229122951070832,
+          0.7819999883007276,
+          -0.1773864405482255
+        ]
+      },
+      "visual": {
+        "min": [
+          0.28515347383002043,
+          0.6119999893243728,
+          -0.2905411637728455
+        ],
+        "max": [
+          0.5377617960274951,
+          0.7779999924607913,
+          -0.21937903701658584
+        ]
+      },
+      "diagnostics": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "idle",
+        "ready": false,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": false,
+        "enabled": true,
+        "low": false,
+        "frames": 0,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true,
+        "cabinLayout": "passenger-listening-console"
+      },
+      "hitActions": [
+        "beatVisuals",
+        "tempoCruise",
+        "neonCabin",
+        "echoCity",
+        "sendEcho",
+        "milkdrop",
+        "dmtMode",
+        "dmtAudio",
+        "milkdropPrev",
+        "milkdropNext",
+        "echoTune",
+        "echoLess",
+        "echoMore",
+        "dmtQuieter",
+        "dmtLouder"
+      ],
+      "active": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 10,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true,
+        "cabinLayout": "passenger-listening-console",
+        "lit": 248543
+      }
+    },
+    "original": {
+      "seat": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "mount": [
+        0.5100665526895065,
+        0.9099999863524202,
+        -0.5299966760345811
+      ],
+      "panel": {
+        "min": [
+          0.5580100005094509,
+          0.7479999848660173,
+          -0.4317276697193935
+        ],
+        "max": [
+          0.7329123090774506,
+          0.9219999834846788,
+          -0.36738642974863733
+        ]
+      },
+      "visual": {
+        "min": [
+          0.2951534854064706,
+          0.7519999850271607,
+          -0.48054114989814467
+        ],
+        "max": [
+          0.5477618099415352,
+          0.9179999923292228,
+          -0.4093790260045432
+        ]
+      },
+      "diagnostics": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "idle",
+        "ready": false,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": false,
+        "enabled": true,
+        "low": false,
+        "frames": 0,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true,
+        "cabinLayout": "passenger-listening-console"
+      },
+      "hitActions": [
+        "beatVisuals",
+        "tempoCruise",
+        "neonCabin",
+        "echoCity",
+        "sendEcho",
+        "milkdrop",
+        "dmtMode",
+        "dmtAudio",
+        "milkdropPrev",
+        "milkdropNext",
+        "echoTune",
+        "echoLess",
+        "echoMore",
+        "dmtQuieter",
+        "dmtLouder"
+      ],
+      "active": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "ready",
+        "ready": true,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": true,
+        "enabled": true,
+        "low": false,
+        "frames": 10,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true,
+        "cabinLayout": "passenger-listening-console",
+        "lit": 247958
+      }
+    }
+  }
+}

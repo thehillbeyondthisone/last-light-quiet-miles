@@ -84,7 +84,7 @@ export function createCollisionHeight({
   let initialized = false;
   const previousClearColor = new THREE.Color();
 
-  function update({ camera, hideObjects = [] } = {}) {
+  function update({ camera, hideObjects = [], frame } = {}) {
     if (!camera) {
       return;
     }
@@ -94,7 +94,7 @@ export function createCollisionHeight({
       1,
       performanceProfile.collisionRainFrameSkip ?? 1,
     );
-    if (initialized && frameCounter % frameSkip !== 0) {
+    if (initialized && (frame ?? frameCounter) % frameSkip !== 0) {
       return;
     }
 
@@ -144,6 +144,7 @@ export function createCollisionHeight({
       renderer.xr.enabled = prevXREnabled;
       for (const { object, visible } of visibilityStates) object.visible = visible;
     }
+    return true;
   }
 
   function dispose() {

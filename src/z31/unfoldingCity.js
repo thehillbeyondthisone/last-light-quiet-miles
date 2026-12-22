@@ -148,15 +148,17 @@ export function createUnfoldingCity({road,settings={values:{}},profile={},echoCi
     elapsed+=dt;
     if(ownJourney)journey.update(dt,false);
     architecture.update(state,dt,levels);
+    const cleared=spatial>0&&journey.uniforms.amount.value===0;
     spatial=values.dmtSpatial===false?0:clamp(journey.uniforms.amount.value,0,1.5);
     vision.value=spatial;
-    const gate=state.ignition!==false&&!state.muted&&values.reactive!==false?clamp(levels.gate):0;
+    const gate=(state.ignition!==false||state.parked===true)&&!state.muted&&values.reactive!==false?clamp(levels.gate):0;
     music=follow(music,gate*clamp((levels.energy??0)*.55+(levels.bass??0)*.25+(levels.drop??0)*.2),dt,.65);
     const enabled=values.unfoldingCity!==false;
     const intensity=enabled?clamp(values.unfoldingIntensity??.75,0,1.5):0;
     // The architecture switch and intensity own the complete geometry effect.
     // DMT changes its form, but cannot bypass an explicitly disabled master.
     const target=clamp(intensity*(.38+music*.62+spatial*.58),0,1.35);
+    if(cleared)amount=Math.min(amount,target);
     amount=follow(amount,target,dt,target>0?1.3:.75);
     if(target===0&&amount<.0001)amount=0;
     glow.value=.13+music*.17+spatial*.18;

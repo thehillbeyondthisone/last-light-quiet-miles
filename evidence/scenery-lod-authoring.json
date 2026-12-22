@@ -1,0 +1,1080 @@
+{
+  "assets": [
+    {
+      "scene": "journey",
+      "source": "public/journey/journey-scenery.glb",
+      "output": "public/journey/journey-scenery-lod.glb",
+      "sourceBytes": 9485656,
+      "outputBytes": 2497428,
+      "triangles": [
+        175504,
+        103168,
+        50762
+      ],
+      "sourceObjects": 94,
+      "objects": [
+        {
+          "key": "journey:0",
+          "sourceName": "MC_-1_-1 / cold",
+          "triangles": [
+            72,
+            51,
+            30
+          ]
+        },
+        {
+          "key": "journey:1",
+          "sourceName": "MC_-1_-1 / concrete",
+          "triangles": [
+            108,
+            66,
+            30
+          ]
+        },
+        {
+          "key": "journey:2",
+          "sourceName": "MC_-1_-1 / dark",
+          "triangles": [
+            108,
+            48,
+            17
+          ]
+        },
+        {
+          "key": "journey:3",
+          "sourceName": "MC_-1_-1 / letters",
+          "triangles": [
+            400,
+            288,
+            168
+          ]
+        },
+        {
+          "key": "journey:4",
+          "sourceName": "MC_-1_-1 / roof",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:5",
+          "sourceName": "MC_-1_-1 / steel",
+          "triangles": [
+            2484,
+            1117,
+            397
+          ]
+        },
+        {
+          "key": "journey:6",
+          "sourceName": "MC_-1_-1 / warm",
+          "triangles": [
+            108,
+            77,
+            45
+          ]
+        },
+        {
+          "key": "journey:7",
+          "sourceName": "MC_-1_-2 / cold",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:8",
+          "sourceName": "MC_-1_-2 / concrete",
+          "triangles": [
+            740,
+            458,
+            207
+          ]
+        },
+        {
+          "key": "journey:9",
+          "sourceName": "MC_-1_-2 / dark",
+          "triangles": [
+            36,
+            16,
+            5
+          ]
+        },
+        {
+          "key": "journey:10",
+          "sourceName": "MC_-1_-2 / mint",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:11",
+          "sourceName": "MC_-1_-2 / steel",
+          "triangles": [
+            1836,
+            826,
+            293
+          ]
+        },
+        {
+          "key": "journey:12",
+          "sourceName": "MC_-1_-2 / warm",
+          "triangles": [
+            588,
+            423,
+            246
+          ]
+        },
+        {
+          "key": "journey:13",
+          "sourceName": "MC_-1_0 / cold",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:14",
+          "sourceName": "MC_-1_0 / concrete",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:15",
+          "sourceName": "MC_-1_0 / dark",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:16",
+          "sourceName": "MC_-1_0 / steel",
+          "triangles": [
+            96,
+            43,
+            15
+          ]
+        },
+        {
+          "key": "journey:17",
+          "sourceName": "MC_0_-1 / cold",
+          "triangles": [
+            132,
+            95,
+            55
+          ]
+        },
+        {
+          "key": "journey:18",
+          "sourceName": "MC_0_-1 / concrete",
+          "triangles": [
+            620,
+            384,
+            173
+          ]
+        },
+        {
+          "key": "journey:19",
+          "sourceName": "MC_0_-1 / dark",
+          "triangles": [
+            84,
+            37,
+            13
+          ]
+        },
+        {
+          "key": "journey:20",
+          "sourceName": "MC_0_-1 / green",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:21",
+          "sourceName": "MC_0_-1 / letters",
+          "triangles": [
+            2148,
+            1546,
+            902
+          ]
+        },
+        {
+          "key": "journey:22",
+          "sourceName": "MC_0_-1 / steel",
+          "triangles": [
+            2212,
+            995,
+            353
+          ]
+        },
+        {
+          "key": "journey:23",
+          "sourceName": "MC_0_-1 / warm",
+          "triangles": [
+            48,
+            34,
+            20
+          ]
+        },
+        {
+          "key": "journey:24",
+          "sourceName": "MC_0_-2 / cold",
+          "triangles": [
+            648,
+            466,
+            272
+          ]
+        },
+        {
+          "key": "journey:25",
+          "sourceName": "MC_0_-2 / concrete",
+          "triangles": [
+            4880,
+            3025,
+            1366
+          ]
+        },
+        {
+          "key": "journey:26",
+          "sourceName": "MC_0_-2 / dark",
+          "triangles": [
+            504,
+            226,
+            80
+          ]
+        },
+        {
+          "key": "journey:27",
+          "sourceName": "MC_0_-2 / green",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:28",
+          "sourceName": "MC_0_-2 / letters",
+          "triangles": [
+            4092,
+            2946,
+            1718
+          ]
+        },
+        {
+          "key": "journey:29",
+          "sourceName": "MC_0_-2 / mint",
+          "triangles": [
+            48,
+            34,
+            20
+          ]
+        },
+        {
+          "key": "journey:30",
+          "sourceName": "MC_0_-2 / roof",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:31",
+          "sourceName": "MC_0_-2 / steel",
+          "triangles": [
+            16144,
+            7264,
+            2583
+          ]
+        },
+        {
+          "key": "journey:32",
+          "sourceName": "MC_0_-2 / warm",
+          "triangles": [
+            1212,
+            872,
+            509
+          ]
+        },
+        {
+          "key": "journey:33",
+          "sourceName": "MC_0_-3 / cold",
+          "triangles": [
+            360,
+            259,
+            151
+          ]
+        },
+        {
+          "key": "journey:34",
+          "sourceName": "MC_0_-3 / concrete",
+          "triangles": [
+            3112,
+            1929,
+            871
+          ]
+        },
+        {
+          "key": "journey:35",
+          "sourceName": "MC_0_-3 / dark",
+          "triangles": [
+            180,
+            81,
+            28
+          ]
+        },
+        {
+          "key": "journey:36",
+          "sourceName": "MC_0_-3 / steel",
+          "triangles": [
+            8000,
+            3600,
+            1280
+          ]
+        },
+        {
+          "key": "journey:37",
+          "sourceName": "MC_0_-3 / warm",
+          "triangles": [
+            180,
+            129,
+            75
+          ]
+        },
+        {
+          "key": "journey:38",
+          "sourceName": "MC_0_0 / cold",
+          "triangles": [
+            228,
+            164,
+            95
+          ]
+        },
+        {
+          "key": "journey:39",
+          "sourceName": "MC_0_0 / concrete",
+          "triangles": [
+            228,
+            141,
+            63
+          ]
+        },
+        {
+          "key": "journey:40",
+          "sourceName": "MC_0_0 / dark",
+          "triangles": [
+            216,
+            97,
+            34
+          ]
+        },
+        {
+          "key": "journey:41",
+          "sourceName": "MC_0_0 / letters",
+          "triangles": [
+            748,
+            538,
+            314
+          ]
+        },
+        {
+          "key": "journey:42",
+          "sourceName": "MC_0_0 / red",
+          "triangles": [
+            144,
+            64,
+            23
+          ]
+        },
+        {
+          "key": "journey:43",
+          "sourceName": "MC_0_0 / roof",
+          "triangles": [
+            312,
+            140,
+            49
+          ]
+        },
+        {
+          "key": "journey:44",
+          "sourceName": "MC_0_0 / steel",
+          "triangles": [
+            5244,
+            2359,
+            839
+          ]
+        },
+        {
+          "key": "journey:45",
+          "sourceName": "MC_0_0 / warm",
+          "triangles": [
+            108,
+            77,
+            45
+          ]
+        },
+        {
+          "key": "journey:46",
+          "sourceName": "MC_1_-1 / cold",
+          "triangles": [
+            264,
+            190,
+            110
+          ]
+        },
+        {
+          "key": "journey:47",
+          "sourceName": "MC_1_-1 / concrete",
+          "triangles": [
+            204,
+            126,
+            57
+          ]
+        },
+        {
+          "key": "journey:48",
+          "sourceName": "MC_1_-1 / dark",
+          "triangles": [
+            276,
+            124,
+            44
+          ]
+        },
+        {
+          "key": "journey:49",
+          "sourceName": "MC_1_-1 / letters",
+          "triangles": [
+            412,
+            296,
+            173
+          ]
+        },
+        {
+          "key": "journey:50",
+          "sourceName": "MC_1_-1 / red",
+          "triangles": [
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "key": "journey:51",
+          "sourceName": "MC_1_-1 / roof",
+          "triangles": [
+            312,
+            140,
+            49
+          ]
+        },
+        {
+          "key": "journey:52",
+          "sourceName": "MC_1_-1 / steel",
+          "triangles": [
+            8652,
+            3893,
+            1384
+          ]
+        },
+        {
+          "key": "journey:53",
+          "sourceName": "MC_1_-1 / warm",
+          "triangles": [
+            132,
+            95,
+            55
+          ]
+        },
+        {
+          "key": "journey:54",
+          "sourceName": "MC_1_-2 / cold",
+          "triangles": [
+            456,
+            328,
+            191
+          ]
+        },
+        {
+          "key": "journey:55",
+          "sourceName": "MC_1_-2 / concrete",
+          "triangles": [
+            2772,
+            1718,
+            776
+          ]
+        },
+        {
+          "key": "journey:56",
+          "sourceName": "MC_1_-2 / dark",
+          "triangles": [
+            264,
+            118,
+            42
+          ]
+        },
+        {
+          "key": "journey:57",
+          "sourceName": "MC_1_-2 / letters",
+          "triangles": [
+            384,
+            276,
+            161
+          ]
+        },
+        {
+          "key": "journey:58",
+          "sourceName": "MC_1_-2 / roof",
+          "triangles": [
+            68,
+            30,
+            10
+          ]
+        },
+        {
+          "key": "journey:59",
+          "sourceName": "MC_1_-2 / steel",
+          "triangles": [
+            11872,
+            5342,
+            1899
+          ]
+        },
+        {
+          "key": "journey:60",
+          "sourceName": "MC_1_-2 / warm",
+          "triangles": [
+            240,
+            172,
+            100
+          ]
+        },
+        {
+          "key": "journey:61",
+          "sourceName": "MC_1_-3 / cold",
+          "triangles": [
+            336,
+            241,
+            141
+          ]
+        },
+        {
+          "key": "journey:62",
+          "sourceName": "MC_1_-3 / concrete",
+          "triangles": [
+            3004,
+            1862,
+            841
+          ]
+        },
+        {
+          "key": "journey:63",
+          "sourceName": "MC_1_-3 / dark",
+          "triangles": [
+            168,
+            75,
+            26
+          ]
+        },
+        {
+          "key": "journey:64",
+          "sourceName": "MC_1_-3 / green",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:65",
+          "sourceName": "MC_1_-3 / letters",
+          "triangles": [
+            1700,
+            1224,
+            714
+          ]
+        },
+        {
+          "key": "journey:66",
+          "sourceName": "MC_1_-3 / steel",
+          "triangles": [
+            7856,
+            3535,
+            1256
+          ]
+        },
+        {
+          "key": "journey:67",
+          "sourceName": "MC_1_-3 / warm",
+          "triangles": [
+            168,
+            120,
+            70
+          ]
+        },
+        {
+          "key": "journey:68",
+          "sourceName": "MC_1_0 / cold",
+          "triangles": [
+            252,
+            181,
+            105
+          ]
+        },
+        {
+          "key": "journey:69",
+          "sourceName": "MC_1_0 / concrete",
+          "triangles": [
+            240,
+            148,
+            67
+          ]
+        },
+        {
+          "key": "journey:70",
+          "sourceName": "MC_1_0 / dark",
+          "triangles": [
+            228,
+            102,
+            36
+          ]
+        },
+        {
+          "key": "journey:71",
+          "sourceName": "MC_1_0 / letters",
+          "triangles": [
+            1204,
+            866,
+            505
+          ]
+        },
+        {
+          "key": "journey:72",
+          "sourceName": "MC_1_0 / mint",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:73",
+          "sourceName": "MC_1_0 / red",
+          "triangles": [
+            48,
+            21,
+            7
+          ]
+        },
+        {
+          "key": "journey:74",
+          "sourceName": "MC_1_0 / roof",
+          "triangles": [
+            244,
+            109,
+            39
+          ]
+        },
+        {
+          "key": "journey:75",
+          "sourceName": "MC_1_0 / steel",
+          "triangles": [
+            8916,
+            4012,
+            1426
+          ]
+        },
+        {
+          "key": "journey:76",
+          "sourceName": "MC_1_0 / warm",
+          "triangles": [
+            144,
+            103,
+            60
+          ]
+        },
+        {
+          "key": "journey:77",
+          "sourceName": "MC_2_-3 / concrete",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:78",
+          "sourceName": "MC_2_-3 / steel",
+          "triangles": [
+            1140,
+            513,
+            182
+          ]
+        },
+        {
+          "key": "journey:79",
+          "sourceName": "MC_2_-4 / concrete",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "journey:80",
+          "sourceName": "MC_2_-4 / steel",
+          "triangles": [
+            980,
+            441,
+            156
+          ]
+        },
+        {
+          "key": "journey:81",
+          "sourceName": "MC_ocean / water",
+          "triangles": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "key": "journey:82",
+          "sourceName": "MC_ships / concrete",
+          "triangles": [
+            144,
+            89,
+            40
+          ]
+        },
+        {
+          "key": "journey:83",
+          "sourceName": "MC_ships / dark",
+          "triangles": [
+            36,
+            16,
+            5
+          ]
+        },
+        {
+          "key": "journey:84",
+          "sourceName": "MC_ships / roof",
+          "triangles": [
+            36,
+            16,
+            5
+          ]
+        },
+        {
+          "key": "journey:85",
+          "sourceName": "MC_ships / steel",
+          "triangles": [
+            60,
+            27,
+            9
+          ]
+        },
+        {
+          "key": "journey:86",
+          "sourceName": "MC_ships / warm",
+          "triangles": [
+            576,
+            414,
+            241
+          ]
+        },
+        {
+          "key": "journey:87",
+          "sourceName": "MC_skyline / cold",
+          "triangles": [
+            12372,
+            8907,
+            5196
+          ]
+        },
+        {
+          "key": "journey:88",
+          "sourceName": "MC_skyline / dark",
+          "triangles": [
+            504,
+            226,
+            80
+          ]
+        },
+        {
+          "key": "journey:89",
+          "sourceName": "MC_skyline / red",
+          "triangles": [
+            132,
+            59,
+            21
+          ]
+        },
+        {
+          "key": "journey:90",
+          "sourceName": "MC_skyline / roof",
+          "triangles": [
+            504,
+            226,
+            80
+          ]
+        },
+        {
+          "key": "journey:91",
+          "sourceName": "MC_skyline / steel",
+          "triangles": [
+            220,
+            99,
+            35
+          ]
+        },
+        {
+          "key": "journey:92",
+          "sourceName": "MC_skyline / warm",
+          "triangles": [
+            49296,
+            35493,
+            20704
+          ]
+        },
+        {
+          "key": "journey:93",
+          "sourceName": "MC_terrain / land",
+          "triangles": [
+            14,
+            14,
+            14
+          ]
+        }
+      ],
+      "positionQuantizationBits": 18
+    },
+    {
+      "scene": "east-port",
+      "source": "public/east-port/city-kit.glb",
+      "output": "public/east-port/city-kit-lod.glb",
+      "sourceBytes": 5672296,
+      "outputBytes": 3569092,
+      "triangles": [
+        81141,
+        64213,
+        55128
+      ],
+      "sourceObjects": 22,
+      "objects": [
+        {
+          "key": "east-port:0",
+          "sourceName": "East Port / material batches",
+          "triangles": [
+            240,
+            108,
+            38
+          ]
+        },
+        {
+          "key": "east-port:1",
+          "sourceName": "East Port / material batches.001",
+          "triangles": [
+            6588,
+            4084,
+            1844
+          ]
+        },
+        {
+          "key": "east-port:2",
+          "sourceName": "East Port / material batches.002",
+          "triangles": [
+            8960,
+            8768,
+            8768
+          ]
+        },
+        {
+          "key": "east-port:3",
+          "sourceName": "East Port / material batches.003",
+          "triangles": [
+            2144,
+            2080,
+            2080
+          ]
+        },
+        {
+          "key": "east-port:4",
+          "sourceName": "East Port / material batches.004",
+          "triangles": [
+            4104,
+            2544,
+            1149
+          ]
+        },
+        {
+          "key": "east-port:5",
+          "sourceName": "East Port / material batches.005",
+          "triangles": [
+            5256,
+            3258,
+            1471
+          ]
+        },
+        {
+          "key": "east-port:6",
+          "sourceName": "East Port / material batches.006",
+          "triangles": [
+            144,
+            64,
+            23
+          ]
+        },
+        {
+          "key": "east-port:7",
+          "sourceName": "East Port / material batches.007",
+          "triangles": [
+            10827,
+            8661,
+            8661
+          ]
+        },
+        {
+          "key": "east-port:8",
+          "sourceName": "East Port / material batches.008",
+          "triangles": [
+            4128,
+            1857,
+            660
+          ]
+        },
+        {
+          "key": "east-port:9",
+          "sourceName": "East Port / material batches.009",
+          "triangles": [
+            3888,
+            1749,
+            622
+          ]
+        },
+        {
+          "key": "east-port:10",
+          "sourceName": "East Port / material batches.010",
+          "triangles": [
+            1128,
+            812,
+            473
+          ]
+        },
+        {
+          "key": "east-port:11",
+          "sourceName": "East Port / material batches.011",
+          "triangles": [
+            324,
+            200,
+            90
+          ]
+        },
+        {
+          "key": "east-port:12",
+          "sourceName": "East Port / material batches.012",
+          "triangles": [
+            216,
+            97,
+            34
+          ]
+        },
+        {
+          "key": "east-port:13",
+          "sourceName": "East Port / material batches.013",
+          "triangles": [
+            1152,
+            829,
+            483
+          ]
+        },
+        {
+          "key": "east-port:14",
+          "sourceName": "East Port / material batches.014",
+          "triangles": [
+            944,
+            679,
+            396
+          ]
+        },
+        {
+          "key": "east-port:15",
+          "sourceName": "East Port / material batches.015",
+          "triangles": [
+            3849,
+            3007,
+            3007
+          ]
+        },
+        {
+          "key": "east-port:16",
+          "sourceName": "East Port / material batches.016",
+          "triangles": [
+            750,
+            646,
+            646
+          ]
+        },
+        {
+          "key": "east-port:17",
+          "sourceName": "East Port / material batches.017",
+          "triangles": [
+            2591,
+            2197,
+            2197
+          ]
+        },
+        {
+          "key": "east-port:18",
+          "sourceName": "East Port / material batches.018",
+          "triangles": [
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "key": "east-port:19",
+          "sourceName": "East Port / material batches.019",
+          "triangles": [
+            300,
+            135,
+            48
+          ]
+        },
+        {
+          "key": "east-port:20",
+          "sourceName": "East Port / material batches.020",
+          "triangles": [
+            20650,
+            20650,
+            20650
+          ]
+        },
+        {
+          "key": "east-port:21",
+          "sourceName": "East Port / material batches.021",
+          "triangles": [
+            2946,
+            1776,
+            1776
+          ]
+        }
+      ],
+      "positionQuantizationBits": 18
+    }
+  ]
+}

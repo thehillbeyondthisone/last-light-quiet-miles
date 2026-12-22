@@ -18,6 +18,17 @@ function harness(options={}){
   return {visualizer,settings,calls,scene,node,context,engine};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('directed drive prepares a silent preset and reuses its input without opening the display',async()=>{
+  const {visualizer:v,calls,node,context}=harness();
+  context.state='suspended';
+  await v.prepare({node,context});
+  assert.equal(v.diagnostics().active,false);assert.equal(v.diagnostics().frames,0);
+  assert.equal(calls.render.length,1);
+  context.state='running';v.update({},.05,music);
+  assert.equal(v.diagnostics().active,true);assert.equal(calls.create,1);
+  assert.deepEqual(calls.connect,[node]);assert.equal(calls.presets.length,1);
+  v.dispose();
+});
 
 test('the full standard catalog has unique, persisted choices and resolves every runtime preset',async()=>{
   const {default:pack}=await import('butterchurn-presets');
@@ -85,8 +96,10 @@ test('previous and next wrap, persist manual choices, and work before music or r
 
 test('mute, silence, the master switch, and disabled MilkDrop stop feedback work immediately',async()=>{
   const {visualizer:v,calls,settings}=harness();v.update({},.05,music);await settle();v.update({},.05,music);
+  const parkedFrames=calls.render.length;v.update({ignition:false,source:'tape',tape:true},.1,music);
+  assert.equal(v.diagnostics().active,true);assert.ok(calls.render.length>parkedFrames,'audible engine-off listening still drives the screen');
   const before=calls.render.length;
-  for(const state of [{muted:true},{volume:0},{ignition:false},{source:'tape',tape:false}]){
+  for(const state of [{muted:true},{volume:0},{source:'tape',tape:false}]){
     v.update(state,.1,music);assert.equal(v.uniforms.gate.value,0);assert.ok(v.visuals.every(mesh=>!mesh.visible));
   }
   v.update({},.1,{gate:1});assert.equal(v.diagnostics().active,false);
@@ -98,10 +111,12 @@ test('mute, silence, the master switch, and disabled MilkDrop stop feedback work
 });
 
 test('route screens follow car pose while the cabin panel stays fixed and height-excluded',()=>{
-  const {visualizer:v,scene}=harness();v.update({x:5,z:-20,heading:.4},.05,{});scene.updateMatrixWorld(true);
+  const {visualizer:v,scene}=harness();scene.updateMatrixWorld(true);const cabinPosition=v.cabin.getWorldPosition(new THREE.Vector3());
+  v.update({x:5,z:-20,heading:.4},.05,{});scene.updateMatrixWorld(true);
   const expected=new THREE.Matrix4().makeRotationY(-.4).multiply(new THREE.Matrix4().makeTranslation(-5,0,20));
   v.street.matrix.elements.forEach((value,i)=>assert.ok(Math.abs(value-expected.elements[i])<1e-10));
-  assert.deepEqual(v.cabin.position.toArray(),[.51,.975,-.53]);assert.equal(v.group.userData.collisionHeightIgnore,true);
+  assert.deepEqual(v.cabin.getWorldPosition(new THREE.Vector3()).toArray(),cabinPosition.toArray());assert.equal(v.group.userData.collisionHeightIgnore,true);
+  assert.equal(v.diagnostics().cabinLayout,'passenger-listening-console');
   assert.ok(v.visuals.every(mesh=>!mesh.material.transparent&&mesh.material.depthWrite),'screens use stable opaque depth ordering');
   assert.ok(v.street.children.every(mesh=>mesh.position.y-.9>2.2));
   v.dispose();assert.equal(v.group.parent,null);

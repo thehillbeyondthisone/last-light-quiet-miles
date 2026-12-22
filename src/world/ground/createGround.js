@@ -250,6 +250,10 @@ export function createGround(scene, {
 
     syncReflectionSize(renderer, camera, resolutionScale);
 
+    // Only the plane and view are needed to construct the mirror. The render
+    // below updates the rest of the scene. XR supplies absolute eye matrices.
+    mesh.updateWorldMatrix(true, false, true);
+    if (!renderer.xr?.isPresenting) camera.updateWorldMatrix(true, false, true);
     _reflectorWorldPos.setFromMatrixPosition(mesh.matrixWorld);
     _camWorldPos.setFromMatrixPosition(camera.matrixWorld);
 

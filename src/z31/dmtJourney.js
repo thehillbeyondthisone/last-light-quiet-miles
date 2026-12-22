@@ -83,7 +83,7 @@ export function createDmtJourney({settings={values:{}}}={}){
     }
     sampleDmtSenses({clock:uniforms.clock.value,amount:uniforms.amount.value,fold:form.y,finish:form.w},senses);
   }
-  return {uniforms,senses,update,startSession,cancelSession,get duration(){return duration;},diagnostics:()=>({stage,progress,elapsed,cycles,duration,evolution,
+  return {uniforms,senses,update,startSession,cancelSession,clear(){session=null;reset();},get duration(){return duration;},diagnostics:()=>({stage,progress,elapsed,cycles,duration,evolution,
     session:!!session,remaining:session?Math.max(0,session.duration-session.elapsed):0,senses:{...senses},
     active:uniforms.amount.value>0,amount:uniforms.amount.value,clock:uniforms.clock.value,
     morph:uniforms.form.value.x,fold:uniforms.form.value.y,detail:uniforms.form.value.z,finish:uniforms.form.value.w})};

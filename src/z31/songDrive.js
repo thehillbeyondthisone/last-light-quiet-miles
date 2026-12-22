@@ -22,17 +22,27 @@ export function createSongDirector({profile=NSANE_DRIVE}={}){
   function update(dt,frame={},enabled=true){
     // Loading a new file increments trackId, including a file with the same name.
     // Never apply this hand-authored cue sheet to another cassette or the radio.
-    if(!enabled||frame.trackId!==0||frame.title!==profile.title||frame.status==='unavailable'){
+    const authoredCassette=frame.cassetteId?frame.cassetteId==='nsane-redux':frame.trackId===0;
+    if(!enabled||!authoredCassette||frame.title!==profile.title||frame.status==='unavailable'){
       output=null;selectedCue=0;lastTime=0;return null;
     }
-    const time=clamp(frame.time,0,profile.duration);
+    const time=frame.ended?profile.duration:clamp(frame.time,0,profile.duration);
     selectedCue=profile.cues.findLastIndex(cue=>time>=cue.at);
     const cue=profile.cues[Math.max(0,selectedCue)];
     if(!output)output={active:true,profile:profile.id,phase:cue.phase,label:cue.label,
       energy:cue.energy,drive:cue.drive,rain:cue.rain,targetSpeed:clamp(cue.targetSpeed??82,30,95),playing:false};
     // Pausing freezes the treatment; a seek while paused selects the new target
     // on resume. Time is the actual media clock, so repeats cannot drift.
-    if(frame.playing){
+    if(frame.ended){
+      // Leave the last stretch to the engine and rain. The physical roadbook
+      // alone decides when we arrive, even after a seek or a manual detour.
+      const step=clamp(dt,0,.1);
+      output.phase='runout';output.label='End of side A';
+      output.drive=follow(output.drive,.045,step,4);
+      output.energy=follow(output.energy,0,step,3);
+      output.rain=follow(output.rain,.52,step,10);
+      lastTime=time;
+    }else if(frame.playing){
       const seconds=clamp(dt,0,.1),energy=frame.status==='ready'?clamp(frame.energy):cue.energy;
       output.energy=follow(output.energy,energy,seconds,5);
       output.drive=follow(output.drive,clamp(cue.drive+(output.energy-cue.energy)*.15),seconds,7);

@@ -59,6 +59,13 @@ test('phasing geometry follows DMT, respects quality and returns to exact off',(
   for(let i=0;i<200;i++)effect.update(state,.05);
   assert.equal(effect.diagnostics().amount,0);assert.ok(effect.meshes.every(m=>m.count===0));
   assert.equal(journey.uniforms.amount.value,sharedAmount,'architecture switch does not advance or stop the shared journey');
+  settings.values.dmtSpatial=true;
+  const parked={...state,ignition:false,parked:true};
+  for(let i=0;i<120;i++)effect.update(parked,.05,{gate:1,energy:1,bpm:170});
+  assert.ok(effect.diagnostics().draws>0&&effect.diagnostics().pace>1);
+  journey.clear();effect.update(parked,1/60);
+  assert.equal(effect.diagnostics().amount,0);
+  assert.equal(effect.diagnostics().draws,0);
   effect.dispose();assert.equal(effect.root.parent,null);
 });
 

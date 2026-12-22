@@ -1,0 +1,55 @@
+{
+  "sourceBefore": "authoring/backups/before-game-ready/z31-master.glb",
+  "sourceAfter": "public/models/z31-master.glb",
+  "comparison": "Identical garage camera, lighting, renderer, viewport and current preview code; saved pre-pass GLB versus current export.",
+  "views": {
+    "before": {
+      "meshes": 562,
+      "triangles": 253775,
+      "size": [
+        1.7987470626831055,
+        1.2334871292114258,
+        4.414999990615179
+      ],
+      "min": [
+        -0.8993735313415527,
+        0,
+        -0.9549999833106995
+      ],
+      "max": [
+        0.8993735313415527,
+        1.2334871292114258,
+        3.4600000073044797
+      ],
+      "features": {
+        "headlampPods": false,
+        "fittedRoof": false,
+        "fiveLugWheels": false
+      }
+    },
+    "after": {
+      "meshes": 731,
+      "triangles": 418337,
+      "size": [
+        1.7987470626831055,
+        1.2553709968924522,
+        4.4070000340073605
+      ],
+      "min": [
+        -0.8993735313415527,
+        0,
+        -0.9470000267028809
+      ],
+      "max": [
+        0.8993735313415527,
+        1.2553709968924522,
+        3.4600000073044797
+      ],
+      "features": {
+        "headlampPods": true,
+        "fittedRoof": true,
+        "fiveLugWheels": true
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,"><title>Living surfaces · Botanical breathing</title>
+</head>
+<body>
+  <main id="scene" aria-label="Interactive room with breathing botanical surfaces"></main>
+  <header><span class="eyebrow">Motion study / 01</span><h1>Living surfaces.</h1><p>Slow breath. Quiet growth.</p></header>
+  <div class="controls-panel">
+  <button id="show-controls" aria-expanded="true" aria-controls="controls">Adjust the feeling <span>−</span></button>
+  <section id="controls" aria-label="Visual controls">
+    <label for="breath">Breathing <output id="breath-value">75%</output></label><input id="breath" type="range" min="0" max="1.5" step=".01" value=".75">
+    <label for="rolling">Rolling swell <output id="rolling-value">75%</output></label><input id="rolling" type="range" min="0" max="1.5" step=".01" value=".75">
+    <label for="growth">Botanical growth <output id="growth-value">85%</output></label><input id="growth" type="range" min="0" max="1" step=".01" value=".85">
+    <label for="pace">Pace <output id="pace-value">1.00×</output></label><input id="pace" type="range" min=".25" max="1.75" step=".01" value="1">
+    <div class="actions"><button id="pause">Pause</button><button id="compare" aria-pressed="false">Original room</button><button id="fullscreen" aria-label="Toggle fullscreen">↗</button></div>
+    <p class="hint">Drag to look around · Space to pause</p>
+  </section>
+  </div>
+  <footer><span>Botanical breathing</span><span id="status" role="status">Preparing the room…</span></footer>
+  <script type="module" src="/src/breathing-room/main.js"></script>
+</body>
+</html>

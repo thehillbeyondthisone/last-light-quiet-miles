@@ -1,0 +1,175 @@
+{
+  "sourceBlend": "Z31-300ZX-wheels-stance.blend",
+  "sourceBlendSha256": "08076654f40247c6fdbd94e7ced9191188fc1287c3388b8de7807a005d69f2cf",
+  "sourceFullAssetSha256": "49aaa9b23fc2286552890de5468f54f165ea1d162203dfe4eb8563258b6f011a",
+  "sourceTransformsPreserved": true,
+  "fullDetailAssetUntouched": true,
+  "nearDistance": 14,
+  "farDistance": 30,
+  "levels": [
+    {
+      "level": 1,
+      "distance": 14,
+      "url": "/models/z31-master-lod1.glb",
+      "bytes": 488544,
+      "sha256": "405efe847ef72bd06e3ee8dbfc15a62a6e8d694924742d037f45222d7367e9d5",
+      "selectedSourceObjects": 178,
+      "sceneTriangles": 62916,
+      "materialSlots": 26,
+      "ratio": 0.3,
+      "meshValidation": {
+        "checked": 357,
+        "changes": []
+      }
+    },
+    {
+      "level": 2,
+      "distance": 30,
+      "url": "/models/z31-master-lod2.glb",
+      "bytes": 267848,
+      "sha256": "b79fd140bda7344629d59c014af7766bfc8e01bd88dc1711783192386197ba48",
+      "selectedSourceObjects": 174,
+      "sceneTriangles": 17181,
+      "materialSlots": 26,
+      "ratio": 0.075,
+      "meshValidation": {
+        "checked": 349,
+        "changes": [
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_indicator_lens_L",
+            "before": {
+              "vertices": 57,
+              "triangles": 38
+            },
+            "after": {
+              "vertices": 57,
+              "triangles": 19
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_indicator_lens_R",
+            "before": {
+              "vertices": 57,
+              "triangles": 38
+            },
+            "after": {
+              "vertices": 57,
+              "triangles": 19
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_red_L",
+            "before": {
+              "vertices": 87,
+              "triangles": 58
+            },
+            "after": {
+              "vertices": 87,
+              "triangles": 29
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_red_L",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_reverse_L",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_amber_L",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_red_R",
+            "before": {
+              "vertices": 87,
+              "triangles": 58
+            },
+            "after": {
+              "vertices": 87,
+              "triangles": 29
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_red_R",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_reverse_R",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_lower_amber_R",
+            "before": {
+              "vertices": 39,
+              "triangles": 26
+            },
+            "after": {
+              "vertices": 39,
+              "triangles": 13
+            }
+          },
+          {
+            "stage": "reduced proxy",
+            "source": "EXT_tail_center_red",
+            "before": {
+              "vertices": 75,
+              "triangles": 50
+            },
+            "after": {
+              "vertices": 75,
+              "triangles": 25
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "note": "Only used beyond 14m/30m. Cockpit at seated and normal garage distances uses the full source asset. Ratios preserve evaluated source geometry; no proxy primitives are generated."
+}

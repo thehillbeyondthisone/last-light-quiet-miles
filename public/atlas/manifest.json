@@ -1,0 +1,239 @@
+{
+  "maps": [
+    {
+      "id": "midnight-coast",
+      "title": "Midnight Coast",
+      "subtitle": "One world. Two routes. NSANE lives here too.",
+      "metric": "4.51 km",
+      "metricLabel": "Expressway circuit",
+      "secondMetric": "2.58 km",
+      "secondLabel": "Local circuit · shared approach & return",
+      "bounds": {
+        "minX": -120,
+        "maxX": 820,
+        "minZ": -1170,
+        "maxZ": 340
+      },
+      "start": {
+        "x": 0.5,
+        "z": 0
+      },
+      "axis": "−Z",
+      "href": "/?scene=journey&car=master",
+      "tag": "The most developed journey",
+      "description": "Harbor streets split into a local road or an elevated expressway, then reunite for the coastal return and bay overlook. NSANE is a music-led version of this same map.",
+      "limitations": "Both circuits share road. Their lengths must not be added to estimate unique road. Road corridors show the authored widths; shopfront obstacles remain active in the opening East Port block. Crossings in this overhead view can be at different elevations.",
+      "sources": [
+        "src/z31/journeyLayout.js",
+        "src/z31/journey.js",
+        "src/z31/eastPortLayout.js"
+      ],
+      "legend": [
+        [
+          "route",
+          "Expressway + shared road"
+        ],
+        [
+          "local",
+          "Local branch"
+        ],
+        [
+          "free",
+          "Driveable overlook"
+        ]
+      ],
+      "landmarks": [
+        {
+          "x": 0.5,
+          "z": -110,
+          "label": "East Port",
+          "dx": 25,
+          "dy": 4
+        },
+        {
+          "x": 130,
+          "z": -1150,
+          "label": "Bay Expressway",
+          "dx": 0,
+          "dy": -14
+        },
+        {
+          "x": 650,
+          "z": -400,
+          "label": "Coast return",
+          "dx": 22,
+          "dy": 0
+        },
+        {
+          "x": 676,
+          "z": 0,
+          "label": "Bay overlook",
+          "dx": 20,
+          "dy": 7
+        }
+      ],
+      "image": "/atlas/midnight-coast.svg"
+    },
+    {
+      "id": "yokohama",
+      "title": "Yokohama Waterfront",
+      "subtitle": "Minato Mirai / Shinko",
+      "metric": "3.52 km",
+      "metricLabel": "Guided waterfront circuit",
+      "secondMetric": "2.15 × 2.05 km",
+      "secondLabel": "Geographic extract · not a filled driveable area",
+      "bounds": {
+        "minX": -1100,
+        "maxX": 1050,
+        "minZ": -1150,
+        "maxZ": 900
+      },
+      "start": {
+        "x": -415.88819628489045,
+        "z": 36.76836453542193,
+        "heading": 0.9530715867134358,
+        "roadHeight": 0
+      },
+      "axis": "N",
+      "href": "/?scene=yokohama&car=master",
+      "tag": "A real place to develop",
+      "description": "A closed guided circuit follows the waterfront streets, crosses International Bridge and passes Cosmo Clock 21. Other surveyed road corridors are present for manual exploration.",
+      "limitations": "The highlighted circuit is the supported guided route. Other roads are collision corridors, not certified full-car routes; some terminate at the extract boundary. A road crossing in plan does not establish a junction. Road widths include inferred values; bridge elevations are illustrative, not surveyed.",
+      "sources": [
+        "src/z31/yokohama/map.json",
+        "src/z31/yokohama/route.js",
+        "src/z31/yokohama/bridge.js"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "sourceDate": "2026-11-11",
+      "legend": [
+        [
+          "route",
+          "Guided circuit"
+        ],
+        [
+          "road",
+          "Other road corridors"
+        ],
+        [
+          "water",
+          "Water / channel"
+        ]
+      ],
+      "landmarks": [
+        {
+          "x": -21.6,
+          "z": -318.1,
+          "label": "Cosmo Clock 21",
+          "dx": 16,
+          "dy": -12
+        },
+        {
+          "x": -505.6,
+          "z": -233.2,
+          "label": "Landmark Tower",
+          "dx": -14,
+          "dy": 28,
+          "anchor": "end"
+        },
+        {
+          "x": 536.7,
+          "z": 10.6,
+          "label": "Red Brick",
+          "dx": 18,
+          "dy": 3
+        },
+        {
+          "x": -45,
+          "z": -482,
+          "label": "International Bridge",
+          "dx": 16,
+          "dy": -20
+        }
+      ],
+      "image": "/atlas/yokohama.svg"
+    },
+    {
+      "id": "original-alley",
+      "title": "Original Alley",
+      "subtitle": "The upstream cyberpunk set",
+      "metric": "339 m",
+      "metricLabel": "Driveable north–south span",
+      "secondMetric": "Finite corridor",
+      "secondLabel": "A destination / detail showcase",
+      "bounds": {
+        "minX": -29.11482292447198,
+        "maxX": 65.25822395052802,
+        "minZ": -294.7830442972952,
+        "maxZ": 44.69156507770481
+      },
+      "start": {
+        "x": 0,
+        "z": 0
+      },
+      "axis": "−Z",
+      "href": "/?scene=upstream&car=master",
+      "tag": "The most dressed street",
+      "description": "A dense, curved alley with a connected collision region. It is a short environment to explore and park in, rather than a continuous road circuit.",
+      "limitations": "This is the recorded runtime collision raster in evidence/cruise-map.json (0.447 m cells), not a fresh GPU capture. The 339 m measure is the occupied Z span, not a measured route length. Colored cells describe reachable ground for collision sampling, not guaranteed clearance for every car heading.",
+      "sources": [
+        "evidence/cruise-map.json",
+        "src/z31/driveMap.js"
+      ],
+      "legend": [
+        [
+          "free",
+          "Recorded reachable ground"
+        ],
+        [
+          "route",
+          "Starting position"
+        ]
+      ],
+      "landmarks": [],
+      "image": "/atlas/original-alley.svg"
+    },
+    {
+      "id": "east-port",
+      "title": "East Port",
+      "subtitle": "Three two-sided modular blocks",
+      "metric": "170 m",
+      "metricLabel": "Main street · end to end",
+      "secondMetric": "6 side alleys",
+      "secondLabel": "Short service pockets · not a loop",
+      "bounds": {
+        "minX": -30,
+        "maxX": 31,
+        "minZ": -158,
+        "maxZ": 12
+      },
+      "start": {
+        "x": 0.5,
+        "z": 0
+      },
+      "axis": "−Z",
+      "href": "/?scene=east-port&car=master",
+      "tag": "Reusable parts & a starting block",
+      "description": "A short straight street with service alleys. Midnight Coast already reuses this kit as its opening urban section, so retiring the standalone drive need not discard the work.",
+      "limitations": "The colored footprint comes directly from East Port’s collision grid with its authored obstacles removed. The driveable mask ends at both ends of the block. The much larger visible asphalt plane is not all driveable.",
+      "sources": [
+        "src/z31/eastPortLayout.js",
+        "public/east-port/kit-metadata.json"
+      ],
+      "legend": [
+        [
+          "free",
+          "Driveable street & alleys"
+        ],
+        [
+          "route",
+          "Starting position"
+        ]
+      ],
+      "landmarks": [],
+      "image": "/atlas/east-port.svg"
+    }
+  ],
+  "overview": "/atlas/overview.svg",
+  "generatedFrom": "Current local route and collision authorities; regenerate with node tools/build-drive-atlas.mjs."
+}

@@ -12,6 +12,7 @@ export function applyQuestPerformanceDefaults(profile,{userAgent=globalThis.navi
     xrFramebufferScale:.7,xrFoveation:1,xrTargetHz:72,
     xrReflectionResolutionScale:.25,xrReflectionFrameSkip:8,
     rearViewWidth:128,rearViewHeight:32,xrRearViewFrameSkip:12,
+    cabinMemoryPrintScale:.5,cabinTextureScale:.5,cabinBreathingRelief:false,
     groundResolutionScale:.35,groundReflectionFrameSkip:6,
     driveRainCount:1200,rainLightCount:2,roadMistCount:16,
     windshieldBeadCount:192,windshieldBeadUpdateHz:15,
@@ -21,8 +22,11 @@ export function applyQuestPerformanceDefaults(profile,{userAgent=globalThis.navi
     cloudSky:false,carSurfaceRain:false,dmtFineDetail:false,dmtSurfaceRelief:false,skyArtwork:false,
     journeyDistance:220,journeyLifeDistance:220,roadDelineatorDistance:95,
     lightMistCount:5,lightMistDistance:95,unfoldingCityCount:5,unfoldingCityDistance:110,
+    dmtAirFilamentCount:4,
     visionArchitectureCount:3,visionArchitectureDistance:100,
     milkdropWidth:192,milkdropHeight:108,milkdropUpdateHz:10,
+    spectralRibbonAnchors:1,spectralRibbonTrails:3,spectralRibbonSegments:96,
+    spectralRibbonUpdateHz:12,spectralRibbonLowUpdateHz:12,
   });
   return true;
 }

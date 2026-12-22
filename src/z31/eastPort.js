@@ -2,29 +2,21 @@ import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {getGltfLoader} from '../world/loaders/createGltfLoaders.js';
 import {EAST_PORT_BLOCKS,EAST_PORT_STREET,eastPortPosition,createEastPortDriveMap} from './eastPortLayout.js';
+import {performanceProfile} from '../platform/performanceProfile.js';
+import {loadSceneryLodAsset,createSceneryLodBatches} from './sceneryLod.js';
 
-export async function createEastPort({scene,renderer}){
+export async function createEastPort({scene,renderer,lodReach=180}){
   const textures=new THREE.TextureLoader();
-  const [gltf,metadata,albedo,roughness,normal]=await Promise.all([
-    getGltfLoader(renderer).loadAsync('/east-port/city-kit.glb'),
+  const [scenery,metadata,albedo,roughness,normal]=await Promise.all([
+    loadSceneryLodAsset(getGltfLoader(renderer),'/east-port/city-kit.glb','/east-port/city-kit-lod.glb',performanceProfile),
     fetch('/east-port/kit-metadata.json').then(response=>{if(!response.ok)throw new Error('East Port placement data could not load');return response.json();}),
     textures.loadAsync('/east-port/asphalt-albedo.jpg'),textures.loadAsync('/east-port/asphalt-roughness.jpg'),textures.loadAsync('/east-port/asphalt-normal.jpg'),
   ]);
   const frame=new THREE.Group();frame.name='East Port / route frame';scene.add(frame);
   const city=new THREE.Group();city.name='East Port / authored modular street';frame.add(city);
   const placements=EAST_PORT_BLOCKS.map(block=>new THREE.Matrix4().compose(new THREE.Vector3(block.x,0,block.z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),block.yaw),new THREE.Vector3(1,1,1)));
-  gltf.scene.updateMatrixWorld(true);
-  let batches=0,triangles=0;
-  gltf.scene.traverse(source=>{
-    if(!source.isMesh)return;
-    const geometry=source.geometry.clone().applyMatrix4(source.matrixWorld);
-    const material=source.material;
-    const mesh=new THREE.InstancedMesh(geometry,material,placements.length);
-    mesh.name=`East Port / ${material.name}`;
-    placements.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));mesh.instanceMatrix.needsUpdate=true;
-    mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.receiveShadow=true;
-    city.add(mesh);batches++;triangles+=(geometry.index?.count||geometry.attributes.position.count)/3*placements.length;
-  });
+  const sceneryLod=createSceneryLodBatches({root:scenery.root,parent:city,placements,profile:performanceProfile,kind:'east-port',enabled:scenery.enabled});
+  const batches=sceneryLod.meshes.length,triangles=sceneryLod.sourceTriangles;
   // The runtime wet road has one continuous surface and metric UVs, rather than
   // repeating the preview's road slabs or importing its puddle/fog shaders.
   const geometry=new THREE.PlaneGeometry(130,220).rotateX(-Math.PI/2).translate(.5,.025,-72);
@@ -68,11 +60,13 @@ export async function createEastPort({scene,renderer}){
   for(const x of [-.47,.47]){
     const light=new THREE.SpotLight(0xe1e7d9,145,85,.30,.75,1.4);light.name='East Port / headlight';light.position.set(x,.75,-1.72);light.target.position.set(x,.025,-19);scene.add(light,light.target);headlights.push(light);
   }
-  let low=false,lightTimer=1;
+  let low=false,lightTimer=1,lodTimer=1;
   const inverse=new THREE.Matrix4(),turn=new THREE.Matrix4();
   function update(state,dt){
     inverse.makeTranslation(-state.x,0,-state.z).premultiply(turn.makeRotationY(-state.heading));
     inverse.decompose(frame.position,frame.quaternion,frame.scale);frame.updateMatrixWorld(true);
+    lodTimer+=dt;
+    if(lodTimer>=.2){lodTimer=0;sceneryLod.update(state,lodReach);}
     headlights.forEach(light=>{
       const high=state.lights===2;
       light.intensity=high?245:state.lights===1?145:0;
@@ -90,9 +84,10 @@ export async function createEastPort({scene,renderer}){
   }
   return {isEastPort:true,frame,city,mesh,maps:{albedo,roughness,normal},driveMap,trafficMap,neonSources,sky:{mesh:null},originalRain:new THREE.Group(),
     projectiveReflection:true,groundOptions:{uvRepeat:1,roughnessScale:.38,reflectionStrength:.46,normalWarp:.006},loopLength:EAST_PORT_STREET.back-EAST_PORT_STREET.front,
-    update,setQuality(value){low=!!value;lightTimer=1;},
+    update,setQuality(value){low=!!value;lightTimer=1;lodTimer=1;sceneryLod.setQuality(value);},
     diagnostics:()=>({eastPort:true,route:'East Port / three two-sided blocks and service alleys',blocks:EAST_PORT_BLOCKS.length,materialBatches:batches,cityTriangles:triangles,
       sourceTriangles:metadata.summary.triangles,driveMap:{cell:driveMap.cell,drivableCells:driveMap.reachable,corridorEnds:driveMap.corridorEnds},authoredColliders:metadata.colliders.length,
-      assets:'Original geometry and Poly Haven CC0',publicAssetsLocalEvaluation:false,localLightPool:pools.length,low}),
+      assets:'Original geometry and Poly Haven CC0',publicAssetsLocalEvaluation:false,localLightPool:pools.length,
+      sceneryLod:{...sceneryLod.diagnostics(),asset:scenery.asset,loadMs:Math.round(scenery.loadMs),fallback:scenery.fallback},low}),
   };
 }

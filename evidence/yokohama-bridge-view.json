@@ -1,0 +1,200 @@
+{
+  "baseline": false,
+  "errors": [],
+  "rendererWarnings": [],
+  "seat": [
+    -0.36,
+    1.15,
+    0.36
+  ],
+  "worldBundle": "/assets/createYokohama-CbkOQE8C.js",
+  "start": {
+    "offset": 0,
+    "stations": {
+      "approach": 1175,
+      "entry": 1240,
+      "midspan": 1300,
+      "exit": 1360
+    }
+  },
+  "crossed": {
+    "travel": 190.25583774117504,
+    "contacts": 0,
+    "speed": 34.99999792213979,
+    "guided": true,
+    "free": true
+  },
+  "approachPose": {
+    "distance": 1260,
+    "x": -33.38581806791672,
+    "z": -466.5491669537422,
+    "heading": -2.5564095914427774,
+    "height": 4.65
+  },
+  "forward": {
+    "visibleWater": 14762,
+    "fraction": 0.011390432098765432,
+    "bounds": [
+      0,
+      386,
+      1439,
+      504
+    ],
+    "wheelNdc": [
+      0.5306166293189102,
+      0.8129987108208121,
+      0.9996255383164397
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      -33.28456483118822,
+      5.800000000000001,
+      -467.0481136262954
+    ],
+    "yaw": 0,
+    "pitch": -0.1,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": [
+      "International Bridge / rail",
+      "International Bridge / white"
+    ],
+    "visibleRails": 25815,
+    "reflectionPixels": 1850,
+    "maxReflectionDelta": 211
+  },
+  "crossingPose": {
+    "distance": 1330,
+    "x": 8.369072373005446,
+    "z": -410.4221034284828,
+    "heading": -2.4399243030975866,
+    "height": 4.65
+  },
+  "harbor": {
+    "visibleWater": 36958,
+    "fraction": 0.028516975308641977,
+    "bounds": [
+      290,
+      394,
+      1439,
+      568
+    ],
+    "wheelNdc": [
+      0.0020088979649779707,
+      1.0530147612003806,
+      0.9994807970151594
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      8.411650842916137,
+      5.800000000000001,
+      -410.9294367251429
+    ],
+    "yaw": -1.012290985107422,
+    "pitch": -0.1,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": [
+      "International Bridge / rail",
+      "International Bridge / white"
+    ],
+    "visibleRails": 50821,
+    "reflectionPixels": 1579,
+    "maxReflectionDelta": 59
+  },
+  "wheelPose": {
+    "distance": 1315,
+    "x": -1.3058671592214188,
+    "z": -421.88460021379734,
+    "heading": -2.466023235074078,
+    "height": 4.65
+  },
+  "wheel": {
+    "visibleWater": 45273,
+    "fraction": 0.03493287037037037,
+    "bounds": [
+      374,
+      458,
+      1439,
+      636
+    ],
+    "wheelNdc": [
+      -0.003991721795786976,
+      0.7764137965125202,
+      0.9995572121492377
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      -1.250063835668124,
+      5.800000000000001,
+      -422.3906496077111
+    ],
+    "yaw": -0.8726646423339846,
+    "pitch": 3.051757811733946e-8,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": [
+      "International Bridge / rail",
+      "International Bridge / white"
+    ],
+    "visibleRails": 49273,
+    "reflectionPixels": 3795,
+    "maxReflectionDelta": 182
+  },
+  "openBay": {
+    "visibleWater": 56187,
+    "fraction": 0.043354166666666666,
+    "bounds": [
+      0,
+      426,
+      877,
+      551
+    ],
+    "wheelNdc": [
+      -4.6230177499950385,
+      -3.5673123834909046,
+      1.0022330308489042
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      -10.106876815509784,
+      5.800000000000001,
+      -434.47579748524356
+    ],
+    "yaw": 1.0122909851074218,
+    "pitch": -0.05235989379882813,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": [
+      "International Bridge / rail",
+      "International Bridge / white"
+    ],
+    "visibleRails": 31162,
+    "reflectionPixels": 0,
+    "maxReflectionDelta": 1
+  }
+}

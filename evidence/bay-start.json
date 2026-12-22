@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-20T16:50:52.884Z",
+  "errors": [],
+  "milestones": [
+    {
+      "speed": 1.130795632828424,
+      "steering": 0.16500000000000004,
+      "meters": 0.027801691181662175,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "leaving-bay",
+      "chapter": "departure",
+      "route": "city",
+      "segment": "overlook",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 0.021
+    },
+    {
+      "speed": 9.999958797635278,
+      "steering": -0.6301666102502455,
+      "meters": 39.60912001720879,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "leaving-bay",
+      "chapter": "bay",
+      "route": "city",
+      "segment": "return",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 15.349
+    },
+    {
+      "speed": 14.551783665863542,
+      "steering": -0.3634406659839021,
+      "meters": 49.704831275472294,
+      "contacts": 0,
+      "engine": true,
+      "station": 90.1,
+      "radio": "radio",
+      "status": "following",
+      "chapter": "bay",
+      "route": "city",
+      "segment": "return",
+      "laps": 0,
+      "trips": 0,
+      "cruise": true,
+      "seconds": 18.95
+    }
+  ],
+  "start": {
+    "ready": 46020,
+    "frames": 813,
+    "stalls": [
+      [
+        0,
+        122
+      ],
+      [
+        144,
+        732
+      ],
+      [
+        876,
+        141
+      ],
+      [
+        1027,
+        510
+      ]
+    ],
+    "longTasks": [
+      [
+        -1,
+        106
+      ]
+    ],
+    "variants": [],
+    "complete": true
+  },
+  "passed": true
+}

@@ -39,6 +39,12 @@ test('authored treatment releases for another file, radio, or explicit opt-out',
   assert.ok(director.update(.05,frame(0)));
 });
 
+test('a wallet reload restores the authored cassette by identity without trusting a copied title',()=>{
+  const director=createSongDirector();
+  assert.ok(director.update(.05,{...frame(20),trackId:7,cassetteId:'nsane-redux'}));
+  assert.equal(director.update(.05,{...frame(20),trackId:0,cassetteId:'local-'+'a'.repeat(64)}),null);
+});
+
 test('the authored cassette keeps its driving pace through half-time passages without beat pumping',()=>{
   const director=createSongDirector(),open=settle(director,100,.77);
   assert.ok(open.targetSpeed>90,'Open-road passages should request expressway pace, despite the 95 BPM beat grid');

@@ -1,0 +1,536 @@
+{
+  "phase": "shader-probe",
+  "method": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "runs": 1,
+    "route": "Journey",
+    "car": "rebuilt Anniversary",
+    "cache": "New Chromium process per run, HTTP cache disabled and GPU shader disk cache disabled. OS/driver caches are not purged.",
+    "motion": "Two 12-second prescribed moving paths at35/75km/h, fixed driver camera, default rain/post/quality;2-second settling before each sample.",
+    "timing": "Navigation start to Drive enabled and first complete scene. rAF sample FPS, median and p95 frame time include all intervals; no outlier removal.",
+    "hardwareLimit": "Desktop browser results, not native Quest frame rates."
+  },
+  "runs": [
+    {
+      "run": 1,
+      "errors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "views": {},
+      "navigationReadyMs": 27987,
+      "startup": {
+        "ready": true,
+        "readyMs": 27972,
+        "failed": false,
+        "stages": [
+          {
+            "message": "Loading cockpit and scene…",
+            "atMs": 0
+          },
+          {
+            "message": "Starting graphics…",
+            "atMs": 203
+          },
+          {
+            "message": "Preparing the cockpit…",
+            "atMs": 1043
+          },
+          {
+            "message": "Loading the road and scenery…",
+            "atMs": 1632
+          },
+          {
+            "message": "Preparing rain and wet roads…",
+            "atMs": 2044
+          },
+          {
+            "message": "Preparing the scene shaders…",
+            "atMs": 2071
+          },
+          {
+            "message": "Preparing driving materials…",
+            "atMs": 2093
+          },
+          {
+            "message": "Preparing the vision field…",
+            "atMs": 13423
+          },
+          {
+            "message": "Preloading vision surfaces and sky…",
+            "atMs": 13428
+          }
+        ]
+      },
+      "startupLongTasks": [
+        {
+          "start": 11.900000000372529,
+          "ms": 70
+        },
+        {
+          "start": 109.30000000074506,
+          "ms": 83
+        },
+        {
+          "start": 201.80000000074506,
+          "ms": 861
+        },
+        {
+          "start": 1159.9000000003725,
+          "ms": 486
+        },
+        {
+          "start": 1822.5,
+          "ms": 81
+        },
+        {
+          "start": 1907.9000000003725,
+          "ms": 217
+        },
+        {
+          "start": 2909.199999999255,
+          "ms": 110
+        },
+        {
+          "start": 5556.800000000745,
+          "ms": 181
+        },
+        {
+          "start": 5738.4000000003725,
+          "ms": 126
+        },
+        {
+          "start": 6059.5,
+          "ms": 66
+        },
+        {
+          "start": 13091.900000000373,
+          "ms": 57
+        },
+        {
+          "start": 13506.099999999627,
+          "ms": 56
+        },
+        {
+          "start": 14320.5,
+          "ms": 505
+        },
+        {
+          "start": 26469.699999999255,
+          "ms": 59
+        }
+      ],
+      "initialDiagnostics": {
+        "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "compile": {
+          "supported": true,
+          "enabled": true,
+          "pending": 0,
+          "linked": 16,
+          "completed": 16,
+          "lastCompletedAt": 27958.199999999255,
+          "variants": [
+            {
+              "object": "ROOF_quarter_left_glass",
+              "type": "Mesh",
+              "material": "Master window glass",
+              "camera": "perspective",
+              "context": 1,
+              "attachments": [
+                ""
+              ],
+              "atMs": 14688.699999999255
+            },
+            {
+              "object": "ROOF_windscreen_glass",
+              "type": "Mesh",
+              "material": "Master window glass",
+              "camera": "perspective",
+              "context": 4,
+              "attachments": [
+                "output",
+                "emissive"
+              ],
+              "atMs": 14787.300000000745
+            },
+            {
+              "object": "Rain / impact crowns",
+              "type": "Mesh",
+              "material": "",
+              "camera": "perspective",
+              "context": 5,
+              "attachments": [
+                "output"
+              ],
+              "atMs": 14799.900000000373
+            },
+            {
+              "object": "Rain / varied falling drops",
+              "type": "Mesh",
+              "material": "Rain / projected exposure and light-catching water",
+              "camera": "perspective",
+              "context": 5,
+              "attachments": [
+                "output"
+              ],
+              "atMs": 14803.5
+            },
+            {
+              "object": "Windshield / airflow beads",
+              "type": "Mesh",
+              "material": "Windshield / current-scene water refraction",
+              "camera": "perspective",
+              "context": 5,
+              "attachments": [
+                "output"
+              ],
+              "atMs": 14811.900000000373
+            },
+            {
+              "object": "Windshield / airflow beads",
+              "type": "Mesh",
+              "material": "Windshield / current-scene water refraction",
+              "camera": "perspective",
+              "context": 5,
+              "attachments": [
+                "output"
+              ],
+              "atMs": 14814.400000000373
+            },
+            {
+              "object": "Bloom [ High Pass ]",
+              "type": "Mesh",
+              "material": "Bloom_highPass",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.bright"
+              ],
+              "atMs": 14815.5
+            },
+            {
+              "object": "Bloom [ Blur Horizontal - 0 ]",
+              "type": "Mesh",
+              "material": "Bloom_separable",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h0"
+              ],
+              "atMs": 14817
+            },
+            {
+              "object": "Bloom [ Blur Horizontal - 1 ]",
+              "type": "Mesh",
+              "material": "Bloom_separable",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h1"
+              ],
+              "atMs": 14818.199999999255
+            },
+            {
+              "object": "Bloom [ Blur Horizontal - 2 ]",
+              "type": "Mesh",
+              "material": "Bloom_separable",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h2"
+              ],
+              "atMs": 14819.199999999255
+            },
+            {
+              "object": "Bloom [ Blur Horizontal - 3 ]",
+              "type": "Mesh",
+              "material": "Bloom_separable",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h3"
+              ],
+              "atMs": 14820.300000000745
+            },
+            {
+              "object": "Bloom [ Blur Horizontal - 4 ]",
+              "type": "Mesh",
+              "material": "Bloom_separable",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h4"
+              ],
+              "atMs": 14821.400000000373
+            },
+            {
+              "object": "Bloom [ Composite ]",
+              "type": "Mesh",
+              "material": "Bloom_comp",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h0"
+              ],
+              "atMs": 14823
+            },
+            {
+              "object": "RTT",
+              "type": "Mesh",
+              "material": "RTT",
+              "camera": "orthographic",
+              "context": 8,
+              "attachments": [
+                ""
+              ],
+              "atMs": 14824.599999999627
+            },
+            {
+              "object": "Bloom [ High Pass ]",
+              "type": "Mesh",
+              "material": "Bloom_highPass",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.bright"
+              ],
+              "atMs": 14865.400000000373
+            },
+            {
+              "object": "Bloom [ Composite ]",
+              "type": "Mesh",
+              "material": "Bloom_comp",
+              "camera": "orthographic",
+              "context": 7,
+              "attachments": [
+                "UnrealBloomPass.h0"
+              ],
+              "atMs": 14867.800000000745
+            }
+          ]
+        },
+        "cockpit": {
+          "revision": "master-playable-1",
+          "master": true,
+          "controlTargets": 104,
+          "wiredControls": [
+            "CLUSTER_pod_left_cap_0",
+            "CLUSTER_pod_left_cap_1",
+            "CLUSTER_pod_left_cap_2",
+            "CLUSTER_pod_right_cap_0",
+            "CLUSTER_pod_right_cap_1",
+            "CLUSTER_pod_right_cap_2",
+            "CONSOLE_brake_grip",
+            "CONSOLE_knob_A",
+            "CONSOLE_knob_B",
+            "CONSOLE_rocker_0",
+            "CONSOLE_rocker_1",
+            "CONSOLE_rocker_2",
+            "CONSOLE_shift_letter_1",
+            "CONSOLE_shift_letter_2",
+            "CONSOLE_shift_letter_D",
+            "CONSOLE_shift_letter_N",
+            "CONSOLE_shift_letter_P",
+            "CONSOLE_shift_letter_R",
+            "CONSOLE_shifter_handle",
+            "CONSOLE_toggle_0",
+            "CONSOLE_toggle_1",
+            "DASH_cassette_eject",
+            "DASH_cassette_slot",
+            "DASH_climate_key_0",
+            "DASH_climate_key_1",
+            "DASH_climate_key_2",
+            "DASH_climate_key_3",
+            "DASH_climate_key_4",
+            "DASH_climate_mode_key_0",
+            "DASH_climate_mode_key_1",
+            "DASH_clock_button_reset",
+            "DASH_clock_button_select",
+            "DASH_fan_key_0",
+            "DASH_fan_key_1",
+            "DASH_fan_key_2",
+            "DASH_fan_key_3",
+            "DASH_ignition_lock",
+            "DASH_knob_tune",
+            "DASH_knob_volume",
+            "DASH_lever",
+            "DASH_radio_key_0",
+            "DASH_radio_key_1",
+            "DASH_radio_key_2",
+            "DASH_radio_preset_0",
+            "DASH_radio_preset_1",
+            "DASH_radio_preset_2",
+            "DASH_radio_preset_3",
+            "DASH_radio_preset_4",
+            "DASH_tone_key_0",
+            "DASH_tone_key_1",
+            "DASH_tone_key_2",
+            "DASH_tone_key_3",
+            "DASH_tone_key_4",
+            "DASH_tone_key_5",
+            "SHELL_mirror_housing",
+            "SHELL_stalk_turn",
+            "SHELL_stalk_wiper",
+            "WHEEL_pad",
+            "WHEEL_sw_accel_0",
+            "WHEEL_sw_fmam_scan_0",
+            "WHEEL_sw_fmam_scan_1",
+            "WHEEL_sw_resume_0",
+            "WHEEL_sw_set_0",
+            "WHEEL_sw_sw_play_0",
+            "WHEEL_sw_sw_play_1",
+            "WHEEL_sw_volume_0",
+            "DOOR_driver_handle_lever",
+            "DOOR_driver_switch_0",
+            "DOOR_driver_switch_1",
+            "DOOR_passenger_handle_lever",
+            "DOOR_passenger_switch_0",
+            "DOOR_passenger_switch_1"
+          ],
+          "unwiredControls": [],
+          "materials": {
+            "mappedMeshes": 121,
+            "glassPanes": 8
+          },
+          "batching": {
+            "removedMeshes": 587,
+            "staticBatches": 114
+          },
+          "motion": {
+            "doors": {
+              "doorL": 0,
+              "doorR": 0
+            },
+            "windows": {
+              "windowDriver": 0,
+              "window": 0
+            },
+            "tops": {
+              "ttopL": true,
+              "ttopR": true
+            },
+            "headlampAngle": 0.45,
+            "outerDoorSkins": 2
+          },
+          "displays": {
+            "livePanels": [
+              "DASH_climate_window_set",
+              "DASH_climate_window_ambient",
+              "DASH_clock_display",
+              "DASH_radio_dial_window"
+            ],
+            "readouts": {
+              "DASH_climate_window_set": "75°",
+              "DASH_climate_window_ambient": "57°",
+              "DASH_clock_display": "7:00",
+              "DASH_radio_dial_window": "PAUS"
+            },
+            "updateHz": 10
+          },
+          "gloveboxOpeningTriangles": 20,
+          "capabilities": {
+            "windshield": true,
+            "mirror": true,
+            "glovebox": true,
+            "headUnits": true,
+            "windows": true,
+            "tTops": true,
+            "doors": true
+          },
+          "factoryMeasured": false
+        },
+        "startupPreparation": {
+          "phases": [
+            {
+              "name": "graphics initialization",
+              "atMs": 0.30000000074505806,
+              "milliseconds": 158,
+              "status": "ready"
+            },
+            {
+              "name": "cockpit assets and construction",
+              "atMs": 840.3000000007451,
+              "milliseconds": 589.1999999992549,
+              "status": "ready"
+            },
+            {
+              "name": "world assets and construction",
+              "atMs": 1429.5999999996275,
+              "milliseconds": 375.40000000037253,
+              "status": "ready"
+            },
+            {
+              "name": "rain and wet-road construction",
+              "atMs": 1841.0999999996275,
+              "milliseconds": 27.100000001490116,
+              "status": "ready"
+            },
+            {
+              "name": "postprocessing graph",
+              "atMs": 1868.2000000011176,
+              "milliseconds": 3.5,
+              "status": "ready"
+            },
+            {
+              "name": "scene shader preparation",
+              "atMs": 1890.0999999996275,
+              "milliseconds": 12198.800000000745,
+              "status": "ready"
+            },
+            {
+              "name": "driving material submission",
+              "atMs": 1890.4000000003725,
+              "milliseconds": 11313.5,
+              "status": "ready"
+            },
+            {
+              "name": "post composite submission",
+              "atMs": 13203.900000000373,
+              "milliseconds": 16.199999999254942,
+              "status": "ready"
+            },
+            {
+              "name": "vision field submission",
+              "atMs": 13220.200000001118,
+              "milliseconds": 5.299999998882413,
+              "status": "ready"
+            },
+            {
+              "name": "vision surfaces and sky submission",
+              "atMs": 13225.5,
+              "milliseconds": 166.2000000011176,
+              "status": "ready"
+            },
+            {
+              "name": "first frames and visible shaders",
+              "atMs": 14090.5,
+              "milliseconds": 13679,
+              "status": "ready"
+            }
+          ],
+          "shaders": {
+            "supported": true,
+            "status": "ready",
+            "submitted": 122,
+            "completed": 122,
+            "pending": 0,
+            "submissionMs": 11501.400000000373,
+            "completionWaitMs": 697.1999999992549,
+            "totalMs": 12198.599999999627
+          }
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "navigationReadyMs": 27987,
+    "views": {}
+  }
+}

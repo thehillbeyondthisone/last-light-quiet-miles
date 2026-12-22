@@ -21,6 +21,12 @@ export const performanceProfile = {
   rearViewWidth: 256,
   rearViewHeight: 64,
   xrRearViewFrameSkip: 6,
+  // Printed keepsakes use quarter the pixels on small/mobile GPUs.
+  cabinMemoryPrintScale: 1,
+  // Material-only cabin tissue; coarse profiles retain pigment without relief.
+  cabinBreathingRelief: true,
+  // Seat leather fold normal: one extra 512 slope map (scaled by cabinTextureScale) and one sample per pixel.
+  cabinSeatCreases: true,
   // The original cloud dome shares the beauty draw; mobile keeps the flat sky.
   cloudSky: true,
 
@@ -39,6 +45,16 @@ export const performanceProfile = {
   milkdropLowWidth: 256,
   milkdropLowHeight: 144,
   milkdropLowUpdateHz: 12,
+  // One instanced spatial waveform draw; small audio history, no feedback pass.
+  spectralRibbonSamples: 256,
+  spectralRibbonSegments: 192,
+  spectralRibbonAnchors: 2,
+  spectralRibbonTrails: 6,
+  spectralRibbonLowTrails: 3,
+  spectralRibbonDistance: 100,
+  spectralRibbonLowDistance: 65,
+  spectralRibbonUpdateHz: 30,
+  spectralRibbonLowUpdateHz: 15,
   // Procedural skyline: shared batches, local fade and throttled spectrum upload.
   reactiveCityBuildings: 12,
   reactiveCityDistance: 95,
@@ -48,6 +64,13 @@ export const performanceProfile = {
   // Journey scenery is authored in spatial batches; visibility updates at 5 Hz.
   journeyDistance: 360,
   journeyLowDistance: 220,
+  // Authored geometry levels share materials and each material's draw batch.
+  sceneryLod: true,
+  sceneryLodMidDistance: 120,
+  sceneryLodFarDistance: 270,
+  cityLodMidDistance: 45,
+  cityLodFarDistance: 95,
+  sceneryLodHysteresis: .1,
   journeyLifeDistance: 420,
   journeyLifeLowDistance: 180,
   roadDelineatorCount: 240,
@@ -60,6 +83,9 @@ export const performanceProfile = {
   lightMistDistance: 150,
   lightMistLowDistance: 80,
   lightMistUpdateHz: 10,
+  dmtAir: true,
+  dmtAirFilamentCount: 18,
+  dmtAirFilamentLowCount: 6,
   unfoldingCityCount: 12,
   unfoldingCityDistance: 210,
   unfoldingCityLowDistance: 95,
@@ -158,17 +184,20 @@ export function applyDevicePerformanceDefaults() {
   }
 
   performanceProfile.lensflare = false;
+  performanceProfile.cabinMemoryPrintScale = 0.5;
   performanceProfile.cloudSky = false;
   performanceProfile.motionBlurResolutionScale = 0.5;
   performanceProfile.billboardsEnabled = false;
   performanceProfile.ao = false;
   performanceProfile.dmtFineDetail = false;
+  performanceProfile.cabinBreathingRelief = false;
   // A Windows desktop with a touch screen can enter this coarse budget too.
   // Keep the broad painted sky there; omit it for small/touch-primary devices.
   performanceProfile.skyArtwork = !isMobileLayout() && !isAppleMobile() &&
     !window.matchMedia?.('(pointer: coarse)').matches;
   performanceProfile.dmtSurfaceRelief = false;
   performanceProfile.lightMistCount = performanceProfile.lightMistLowCount;
+  performanceProfile.dmtAirFilamentCount = performanceProfile.dmtAirFilamentLowCount;
   performanceProfile.unfoldingCityCount = 5;
   performanceProfile.visionArchitectureCount = 3;
   performanceProfile.visionArchitectureDistance = 100;
@@ -184,6 +213,10 @@ export function applyDevicePerformanceDefaults() {
   performanceProfile.milkdropWidth = performanceProfile.milkdropLowWidth;
   performanceProfile.milkdropHeight = performanceProfile.milkdropLowHeight;
   performanceProfile.milkdropUpdateHz = performanceProfile.milkdropLowUpdateHz;
+  performanceProfile.spectralRibbonAnchors = 1;
+  performanceProfile.spectralRibbonTrails = 3;
+  performanceProfile.spectralRibbonSegments = 96;
+  performanceProfile.spectralRibbonUpdateHz = performanceProfile.spectralRibbonLowUpdateHz;
 
   if (isAppleMobile() || isSafari()) {
     performanceProfile.maxPixelRatio = 1.25;

@@ -11,26 +11,26 @@
       "sum": 0
     },
     "parallax": {
-      "count": 2967,
-      "sum": 125.95272636413574
+      "count": 81567,
+      "sum": 706.567310333252
     },
     "physicalLighting": {
-      "count": 4111,
-      "sum": 345.7033925652504
+      "count": 59,
+      "sum": 0.6572380065917969
     },
     "restored": {
       "count": 0,
       "sum": 0
     },
     "finite": true,
-    "eyeDifference": 39890,
+    "eyeDifference": 62409,
     "eyeEnergy": [
-      2243.625454187393,
-      2241.9312772750854
+      3292.1263625621796,
+      3291.339216172695
     ],
     "eyeLit": [
-      11126,
-      11089
+      34707,
+      34774
     ],
     "normal": {
       "mist": {
@@ -41,6 +41,9 @@
         "distance": 150,
         "strength": 0,
         "draws": 2,
+        "dmtAmount": 0,
+        "filaments": 0,
+        "sharedDmtClock": true,
         "extraPasses": 0,
         "extraRenderTargets": 0,
         "worldAnchored": true,
@@ -94,15 +97,60 @@
           }
         ],
         "low": false,
-        "solidGeometry": true,
+        "solidGeometry": false,
+        "phasing": true,
         "worldAnchored": true,
         "sharedDmtClock": true,
         "originalCityUnmodified": true,
+        "architecture": {
+          "model": "continuous road / sky fractal field",
+          "anchors": 6,
+          "roadSheets": 4,
+          "skySheets": 4,
+          "surroundingSheets": 8,
+          "behindCar": 0,
+          "fractals": 4,
+          "flowers": 4,
+          "membranes": 8,
+          "vaults": 0,
+          "faces": 0,
+          "jewels": 0,
+          "amount": 1.0199999999999996,
+          "pace": 1.2449999962686547,
+          "low": false,
+          "distance": 190,
+          "capacity": 4,
+          "layers": 3,
+          "draws": 3,
+          "recursionDepth": 3,
+          "geometryDetail": "full",
+          "phasing": true,
+          "solidGeometry": false,
+          "singlePass": true,
+          "featheredBorders": true,
+          "fineDetail": true,
+          "opacity": 0.28,
+          "triangles": 27648,
+          "warmup": "idle",
+          "warmupMs": 0,
+          "roadRooted": true,
+          "skyRooted": true,
+          "driveThroughDissolve": true,
+          "surroundsCar": true,
+          "wireframes": false,
+          "sharedMilkdrop": false,
+          "liveFeedback": false,
+          "heightExcluded": true,
+          "worldAnchored": true,
+          "trackedCameraMotion": false,
+          "extraPasses": 0,
+          "extraRenderTargets": 0
+        },
         "trackedCameraMotion": false,
         "heightExcluded": true,
         "extraPasses": 0,
         "extraRenderTargets": 0,
-        "draws": 2
+        "draws": 5
       },
       "sharedDmtClock": true,
       "geometry": [
@@ -124,7 +172,10 @@
         "capacity": 8,
         "distance": 65,
         "strength": 0.9841859999999998,
-        "draws": 2,
+        "draws": 3,
+        "dmtAmount": 0.85,
+        "filaments": 6,
+        "sharedDmtClock": true,
         "extraPasses": 0,
         "extraRenderTargets": 0,
         "worldAnchored": true,
@@ -162,15 +213,60 @@
           }
         ],
         "low": true,
-        "solidGeometry": true,
+        "solidGeometry": false,
+        "phasing": true,
         "worldAnchored": true,
         "sharedDmtClock": true,
         "originalCityUnmodified": true,
+        "architecture": {
+          "model": "continuous road / sky fractal field",
+          "anchors": 6,
+          "roadSheets": 3,
+          "skySheets": 3,
+          "surroundingSheets": 0,
+          "behindCar": 0,
+          "fractals": 3,
+          "flowers": 3,
+          "membranes": 0,
+          "vaults": 0,
+          "faces": 0,
+          "jewels": 0,
+          "amount": 1.0199999999999996,
+          "pace": 1.2449999962686547,
+          "low": true,
+          "distance": 95,
+          "capacity": 4,
+          "layers": 2,
+          "draws": 2,
+          "recursionDepth": 3,
+          "geometryDetail": "coarse",
+          "phasing": true,
+          "solidGeometry": false,
+          "singlePass": true,
+          "featheredBorders": true,
+          "fineDetail": false,
+          "opacity": 0.28,
+          "triangles": 3360,
+          "warmup": "idle",
+          "warmupMs": 0,
+          "roadRooted": true,
+          "skyRooted": true,
+          "driveThroughDissolve": true,
+          "surroundsCar": true,
+          "wireframes": false,
+          "sharedMilkdrop": false,
+          "liveFeedback": false,
+          "heightExcluded": true,
+          "worldAnchored": true,
+          "trackedCameraMotion": false,
+          "extraPasses": 0,
+          "extraRenderTargets": 0
+        },
         "trackedCameraMotion": false,
         "heightExcluded": true,
         "extraPasses": 0,
         "extraRenderTargets": 0,
-        "draws": 2
+        "draws": 4
       },
       "sharedDmtClock": true,
       "geometry": [
@@ -193,6 +289,9 @@
         "distance": 150,
         "strength": 0,
         "draws": 2,
+        "dmtAmount": 0,
+        "filaments": 0,
+        "sharedDmtClock": true,
         "extraPasses": 0,
         "extraRenderTargets": 0,
         "worldAnchored": true,
@@ -246,280 +345,55 @@
           }
         ],
         "low": false,
-        "solidGeometry": true,
+        "solidGeometry": false,
+        "phasing": true,
         "worldAnchored": true,
         "sharedDmtClock": true,
         "originalCityUnmodified": true,
-        "trackedCameraMotion": false,
-        "heightExcluded": true,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "draws": 2
-      },
-      "sharedDmtClock": true,
-      "geometry": [
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 2652
+        "architecture": {
+          "model": "continuous road / sky fractal field",
+          "anchors": 6,
+          "roadSheets": 0,
+          "skySheets": 0,
+          "surroundingSheets": 0,
+          "behindCar": 0,
+          "fractals": 0,
+          "flowers": 0,
+          "membranes": 0,
+          "vaults": 0,
+          "faces": 0,
+          "jewels": 0,
+          "amount": 0,
+          "pace": 1.244999999999977,
+          "low": false,
+          "distance": 190,
+          "capacity": 4,
+          "layers": 3,
+          "draws": 0,
+          "recursionDepth": 3,
+          "geometryDetail": "full",
+          "phasing": true,
+          "solidGeometry": false,
+          "singlePass": true,
+          "featheredBorders": true,
+          "fineDetail": true,
+          "opacity": 0.28,
+          "triangles": 0,
+          "warmup": "idle",
+          "warmupMs": 0,
+          "roadRooted": true,
+          "skyRooted": true,
+          "driveThroughDissolve": true,
+          "surroundsCar": true,
+          "wireframes": false,
+          "sharedMilkdrop": false,
+          "liveFeedback": false,
+          "heightExcluded": true,
+          "worldAnchored": true,
+          "trackedCameraMotion": false,
+          "extraPasses": 0,
+          "extraRenderTargets": 0
         },
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 420
-        }
-      ]
-    }
-  },
-  {
-    "backend": "WebGL2",
-    "errors": [],
-    "mist": {
-      "count": 3491,
-      "sum": 79.11959946155548
-    },
-    "occlusion": {
-      "count": 0,
-      "sum": 0
-    },
-    "parallax": {
-      "count": 2945,
-      "sum": 125.88129234313965
-    },
-    "physicalLighting": {
-      "count": 4108,
-      "sum": 345.92696368694305
-    },
-    "restored": {
-      "count": 0,
-      "sum": 0
-    },
-    "finite": true,
-    "eyeDifference": 3734,
-    "eyeEnergy": [
-      2319.6994658112526,
-      2292.511224746704
-    ],
-    "eyeLit": [
-      11152,
-      11063
-    ],
-    "normal": {
-      "mist": {
-        "active": false,
-        "sources": 8,
-        "visible": 8,
-        "capacity": 8,
-        "distance": 150,
-        "strength": 0,
-        "draws": 2,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "worldAnchored": true,
-        "heightExcluded": true,
-        "volumetricShadows": false,
-        "low": false
-      },
-      "unfolding": {
-        "anchors": 6,
-        "visibleFacades": 4,
-        "ribs": 16,
-        "capacity": 8,
-        "layers": 4,
-        "amount": 1.3499999999986707,
-        "music": 0.6274999999999996,
-        "spatial": 0.85,
-        "nearestDistance": 50.87020520675906,
-        "peakHeight": 28.045408499936833,
-        "selectedFacades": [
-          {
-            "x": -11,
-            "y": 16,
-            "z": -79.66666666666666,
-            "depth": 79.66666666666666,
-            "side": -11,
-            "worldY": 16
-          },
-          {
-            "x": 11,
-            "y": 16,
-            "z": -84.33333333333333,
-            "depth": 84.33333333333333,
-            "side": 11,
-            "worldY": 16
-          },
-          {
-            "x": 11,
-            "y": 16,
-            "z": -54.33333333333333,
-            "depth": 54.33333333333333,
-            "side": 11,
-            "worldY": 16
-          },
-          {
-            "x": -11,
-            "y": 16,
-            "z": -49.666666666666664,
-            "depth": 49.666666666666664,
-            "side": -11,
-            "worldY": 16
-          }
-        ],
-        "low": false,
-        "solidGeometry": true,
-        "worldAnchored": true,
-        "sharedDmtClock": true,
-        "originalCityUnmodified": true,
-        "trackedCameraMotion": false,
-        "heightExcluded": true,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "draws": 2
-      },
-      "sharedDmtClock": true,
-      "geometry": [
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 2652
-        },
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 420
-        }
-      ]
-    },
-    "reduced": {
-      "mist": {
-        "active": true,
-        "sources": 8,
-        "visible": 3,
-        "capacity": 8,
-        "distance": 65,
-        "strength": 0.9841859999999998,
-        "draws": 2,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "worldAnchored": true,
-        "heightExcluded": true,
-        "volumetricShadows": false,
-        "low": true
-      },
-      "unfolding": {
-        "anchors": 6,
-        "visibleFacades": 2,
-        "ribs": 4,
-        "capacity": 8,
-        "layers": 2,
-        "amount": 1.3499999999986707,
-        "music": 0.6274999999999996,
-        "spatial": 0.85,
-        "nearestDistance": 50.87020520675906,
-        "peakHeight": 26.295560354875114,
-        "selectedFacades": [
-          {
-            "x": 11,
-            "y": 16,
-            "z": -54.33333333333333,
-            "depth": 54.33333333333333,
-            "side": 11,
-            "worldY": 16
-          },
-          {
-            "x": -11,
-            "y": 16,
-            "z": -49.666666666666664,
-            "depth": 49.666666666666664,
-            "side": -11,
-            "worldY": 16
-          }
-        ],
-        "low": true,
-        "solidGeometry": true,
-        "worldAnchored": true,
-        "sharedDmtClock": true,
-        "originalCityUnmodified": true,
-        "trackedCameraMotion": false,
-        "heightExcluded": true,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "draws": 2
-      },
-      "sharedDmtClock": true,
-      "geometry": [
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 2652
-        },
-        {
-          "depth": 0.2199999913573265,
-          "normalCount": 420
-        }
-      ]
-    },
-    "off": {
-      "mist": {
-        "active": false,
-        "sources": 8,
-        "visible": 8,
-        "capacity": 8,
-        "distance": 150,
-        "strength": 0,
-        "draws": 2,
-        "extraPasses": 0,
-        "extraRenderTargets": 0,
-        "worldAnchored": true,
-        "heightExcluded": true,
-        "volumetricShadows": false,
-        "low": false
-      },
-      "unfolding": {
-        "anchors": 6,
-        "visibleFacades": 0,
-        "ribs": 0,
-        "capacity": 8,
-        "layers": 4,
-        "amount": 0,
-        "music": 0.6274999999999996,
-        "spatial": 0,
-        "nearestDistance": null,
-        "peakHeight": 0,
-        "selectedFacades": [
-          {
-            "x": -11,
-            "y": 16,
-            "z": -79.66666666666666,
-            "depth": 79.66666666666666,
-            "side": -11,
-            "worldY": 16
-          },
-          {
-            "x": 11,
-            "y": 16,
-            "z": -84.33333333333333,
-            "depth": 84.33333333333333,
-            "side": 11,
-            "worldY": 16
-          },
-          {
-            "x": 11,
-            "y": 16,
-            "z": -54.33333333333333,
-            "depth": 54.33333333333333,
-            "side": 11,
-            "worldY": 16
-          },
-          {
-            "x": -11,
-            "y": 16,
-            "z": -49.666666666666664,
-            "depth": 49.666666666666664,
-            "side": -11,
-            "worldY": 16
-          }
-        ],
-        "low": false,
-        "solidGeometry": true,
-        "worldAnchored": true,
-        "sharedDmtClock": true,
-        "originalCityUnmodified": true,
         "trackedCameraMotion": false,
         "heightExcluded": true,
         "extraPasses": 0,

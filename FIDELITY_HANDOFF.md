@@ -2,7 +2,7 @@
 
 Canonical project: C:\Users\thisi\OneDrive\Documents\repos\threejs-conference-z31 (moved from C:\Users\fillt\source\repos\threejs-conference-z31; see HISTORY.md)
 
-Launch Play Z31 Upstream.cmd, or run node launch.mjs from this folder. The loopback game is http://127.0.0.1:5196/. Explore Z31 Materials.cmd opens the local materials guide. Z31 Materials Guide.html is the self-contained offline copy; it uses the same cockpit geometry/material code.
+Open Launch Midnight Z31.cmd (or run npm start) and select Original Alley. The loopback game is http://127.0.0.1:5196/; the unified launcher is at /launcher.html. Under the surface opens the local Materials Lab. Z31 Materials Guide.html is the self-contained offline copy; it uses the same cockpit geometry/material code. For direct entry use node launch.mjs --upstream.
 
 The recoverable pre-pass source and builds are in checkpoints/working-before-driver-fidelity. Root local-reference-assets, local-audio and node_modules remain shared with that checkpoint and unchanged. The original MP3 SHA256 remains 16D7B90207DC4B0D7FC5C96645744F1A70705B974293F0481D6DBB0D04306BB2.
 

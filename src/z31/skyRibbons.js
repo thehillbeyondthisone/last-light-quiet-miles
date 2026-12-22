@@ -152,7 +152,7 @@ export function createSkyRibbons({road,settings={values:{}},echoCity=null,milkdr
     u.spatial.value=values.dmtSpatial!==false&&values.unfoldingCity!==false&&(values.unfoldingIntensity??.75)>0?1:0;
     const master=clamp(values.intensity??1.5,0,3)/1.5;
     root.visible=enabled&&master>0&&clamp(values.skyRibbonIntensity??.7,0,2)>0;
-    const transport=state.ignition!==false&&!state.muted&&(state.volume??1)>0&&(state.source==='radio'||state.tape!==false);
+    const transport=(state.ignition!==false||state.parked===true)&&!state.muted&&(state.volume??1)>0&&(state.source==='radio'||state.tape!==false);
     const audible=clamp(levels.energy)+clamp(levels.bass)+clamp(levels.mid)+clamp(levels.high)>.002;
     musicActive=enabled&&values.reactive!==false&&transport&&clamp(levels.gate)>.002&&audible;
     const channels=['bass','mid','high'];

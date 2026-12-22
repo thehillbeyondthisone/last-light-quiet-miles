@@ -1,0 +1,172 @@
+{
+  "checks": [],
+  "errors": [],
+  "views": {
+    "master": {
+      "seat": [
+        -0.37,
+        1.08,
+        0.36
+      ],
+      "mount": [
+        0.5000000005968845,
+        0.7999999783673948,
+        -0.3400000500223682
+      ],
+      "panel": {
+        "min": [
+          0.3550000045876146,
+          0.5566093544436711,
+          -0.3630000476423898
+        ],
+        "max": [
+          0.6449999963968719,
+          0.7628906007904478,
+          -0.33100003502790665
+        ]
+      },
+      "visual": {
+        "min": [
+          0.3431999999005128,
+          0.7613999757597447,
+          -0.35848006037682784
+        ],
+        "max": [
+          0.65680000139025,
+          0.9685999798195278,
+          -0.3355200486855206
+        ]
+      },
+      "diagnostics": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "idle",
+        "ready": false,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": false,
+        "enabled": true,
+        "low": false,
+        "frames": 0,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "hitActions": [
+        "beatVisuals",
+        "tempoCruise",
+        "neonCabin",
+        "echoCity",
+        "sendEcho",
+        "milkdrop",
+        "dmtMode",
+        "dmtAudio",
+        "milkdropPrev",
+        "milkdropNext",
+        "echoTune",
+        "echoLess",
+        "echoMore",
+        "dmtQuieter",
+        "dmtLouder"
+      ]
+    },
+    "original": {
+      "seat": [
+        -0.36,
+        1.15,
+        0.36
+      ],
+      "mount": [
+        0.510066541516804,
+        0.9099999950918346,
+        -0.5299966717816357
+      ],
+      "panel": {
+        "min": [
+          0.3681555590067924,
+          0.6666093714204753,
+          -0.5813452551224654
+        ],
+        "max": [
+          0.6567455854825297,
+          0.872890618703567,
+          -0.49395837361053485
+        ]
+      },
+      "visual": {
+        "min": [
+          0.3563921011152925,
+          0.8713999923733049,
+          -0.5792596532822406
+        ],
+        "max": [
+          0.6674123922650438,
+          1.0785999977644516,
+          -0.49667971999432653
+        ]
+      },
+      "diagnostics": {
+        "engine": "Butterchurn 2.6.7 / MilkDrop",
+        "status": "idle",
+        "ready": false,
+        "error": null,
+        "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+        "presetKey": "aurora",
+        "presetLabel": "Aurora",
+        "presetIndex": 0,
+        "presetCount": 102,
+        "active": false,
+        "enabled": true,
+        "low": false,
+        "frames": 0,
+        "resolution": [
+          384,
+          216
+        ],
+        "updateHz": 24,
+        "screens": 3,
+        "draws": 4,
+        "extraPasses": 0,
+        "extraRenderTargets": 0,
+        "separateVisualizer": true,
+        "internalFeedback": true,
+        "audio": "existing head-unit music bus",
+        "heightExcluded": true,
+        "retainedFrames": true,
+        "opaqueScreens": true
+      },
+      "hitActions": [
+        "beatVisuals",
+        "tempoCruise",
+        "neonCabin",
+        "echoCity",
+        "sendEcho",
+        "milkdrop",
+        "dmtMode",
+        "dmtAudio",
+        "milkdropPrev",
+        "milkdropNext",
+        "echoTune",
+        "echoLess",
+        "echoMore",
+        "dmtQuieter",
+        "dmtLouder"
+      ]
+    }
+  }
+}

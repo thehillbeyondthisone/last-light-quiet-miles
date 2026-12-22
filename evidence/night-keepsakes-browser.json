@@ -1,0 +1,377 @@
+{
+  "checks": [
+    "master: authored wallet hinge and raw-ray tabs browse/load actual music without starting the engine",
+    "master: physical wallet UI saves real local audio; its J-card keeps the actual stop and chosen preset",
+    "master: truthful listening slips flip and browse on both faces with unblocked free-hand rays",
+    "master: postcard art and reverse keep a real place/song/date; both paper props fit remembered map-pocket slots",
+    "master: audio bytes, paper records and actual compartment homes survive reload; transport stays paused",
+    "original: authored wallet hinge and raw-ray tabs browse/load actual music without starting the engine",
+    "original: physical wallet UI saves real local audio; its J-card keeps the actual stop and chosen preset",
+    "original: truthful listening slips flip and browse on both faces with unblocked free-hand rays",
+    "original: postcard art and reverse keep a real place/song/date; both paper props fit remembered map-pocket slots",
+    "original: audio bytes, paper records and actual compartment homes survive reload; transport stays paused"
+  ],
+  "errors": [],
+  "cars": {
+    "master": {
+      "tape": {
+        "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+        "title": "Kept Night.wav",
+        "size": 176444,
+        "saved": true,
+        "addedAt": 1794460116924,
+        "source": "local",
+        "available": true
+      },
+      "restored": {
+        "storage": {
+          "version": 1,
+          "homes": {
+            "map": "glovebox",
+            "manual": "glovebox",
+            "eightball": "glovebox",
+            "lighter": "glovebox",
+            "pipe": "glovebox",
+            "freshener": "glovebox",
+            "wallet": "glovebox",
+            "receipt": "door-pocket",
+            "postcard": "door-pocket"
+          },
+          "held": [],
+          "spots": {
+            "glovebox": {
+              "label": "Glovebox",
+              "capacity": 9,
+              "items": [
+                "map",
+                "manual",
+                "eightball",
+                "lighter",
+                "pipe",
+                "freshener",
+                "wallet"
+              ]
+            },
+            "door-pocket": {
+              "label": "Passenger map pocket",
+              "capacity": 2,
+              "items": [
+                "receipt",
+                "postcard"
+              ]
+            },
+            "armrest": {
+              "label": "Console armrest",
+              "capacity": 1,
+              "items": []
+            },
+            "mirror": {
+              "label": "Rear-view mirror",
+              "capacity": 1,
+              "items": []
+            }
+          }
+        },
+        "keepsakes": {
+          "busy": false,
+          "error": null,
+          "catalogStatus": "ready",
+          "loadedId": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+          "wallet": {
+            "index": 2,
+            "count": 3,
+            "entry": {
+              "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+              "title": "Kept Night.wav",
+              "source": "local",
+              "available": true,
+              "favoritePreset": "aurora",
+              "favoriteStop": "Bay Rest",
+              "lastPreset": "aurora",
+              "listeningSeconds": 3.1499,
+              "lastPlace": "Bay Rest",
+              "lastDate": "2026-11-12T05:08:40.185Z",
+              "size": 176444,
+              "saved": true,
+              "addedAt": 1794460116924
+            },
+            "open": false
+          },
+          "receipt": {
+            "index": 0,
+            "count": 2,
+            "entry": {
+              "id": "receipt-visit-mwd37wwi-2-local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+              "kind": "listening",
+              "title": "Listening stop",
+              "date": "2026-11-12T05:08:40.059Z",
+              "place": "Bay Rest",
+              "song": "Kept Night.wav",
+              "music": {
+                "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+                "title": "Kept Night.wav",
+                "source": "local"
+              },
+              "coords": {
+                "x": 687.5,
+                "y": 0,
+                "z": -6.65
+              },
+              "weather": {
+                "label": "Heavy rain",
+                "rain": true,
+                "intensity": 0.8949208382272898
+              },
+              "distanceMeters": 0,
+              "durationSeconds": 3.1,
+              "text": "Parked at Bay Rest. Kept Night.wav played for 3 seconds. Heavy rain.",
+              "preset": "aurora"
+            },
+            "back": false
+          },
+          "postcard": {
+            "index": 0,
+            "count": 1,
+            "entry": {
+              "id": "postcard-2481108977",
+              "kind": "postcard",
+              "title": "Bay Rest",
+              "date": "2026-11-12T05:08:36.568Z",
+              "place": "Bay Rest",
+              "song": "Kept Night.wav",
+              "music": {
+                "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+                "title": "Kept Night.wav",
+                "source": "local"
+              },
+              "coords": {
+                "x": 687.5,
+                "y": 0,
+                "z": -6.65
+              },
+              "weather": {
+                "label": "Heavy rain",
+                "rain": true,
+                "intensity": 0.8949208382272898
+              },
+              "distanceMeters": 0,
+              "durationSeconds": 0,
+              "text": "",
+              "preset": null,
+              "placeKey": "journey:Bay Rest",
+              "visitCount": 1,
+              "lastDate": "2026-11-12T05:08:40.059Z",
+              "caption": "Bay Rest · Heavy rain",
+              "backText": "Bay Rest\n2026-11-12T05:08:40.059Z\nHeavy rain\nListening to Kept Night.wav.",
+              "art": {
+                "type": "schematic",
+                "seed": 2481108977,
+                "coast": true
+              }
+            },
+            "back": false
+          },
+          "printed": {
+            "walletId": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+            "walletTitle": "Kept Night.wav",
+            "receiptId": "receipt-visit-mwd37wwi-2-local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+            "receiptTitle": "Listening stop",
+            "postcardId": "postcard-2481108977",
+            "postcardPlace": "Bay Rest"
+          },
+          "canImport": true,
+          "canRemove": true,
+          "canRemember": true,
+          "canForget": true,
+          "status": "ready",
+          "assetError": null,
+          "walletOpen": 0,
+          "receiptFlip": 0,
+          "postcardFlip": 0
+        }
+      }
+    },
+    "original": {
+      "tape": {
+        "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+        "title": "Kept Night.wav",
+        "size": 176444,
+        "saved": true,
+        "addedAt": 1794460167966,
+        "source": "local",
+        "available": true
+      },
+      "restored": {
+        "storage": {
+          "version": 1,
+          "homes": {
+            "map": "glovebox",
+            "manual": "glovebox",
+            "eightball": "glovebox",
+            "lighter": "glovebox",
+            "pipe": "glovebox",
+            "freshener": "glovebox",
+            "wallet": "glovebox",
+            "receipt": "door-pocket",
+            "postcard": "door-pocket"
+          },
+          "held": [],
+          "spots": {
+            "glovebox": {
+              "label": "Glovebox",
+              "capacity": 9,
+              "items": [
+                "map",
+                "manual",
+                "eightball",
+                "lighter",
+                "pipe",
+                "freshener",
+                "wallet"
+              ]
+            },
+            "door-pocket": {
+              "label": "Passenger map pocket",
+              "capacity": 2,
+              "items": [
+                "receipt",
+                "postcard"
+              ]
+            },
+            "armrest": {
+              "label": "Console armrest",
+              "capacity": 1,
+              "items": []
+            },
+            "mirror": {
+              "label": "Rear-view mirror",
+              "capacity": 1,
+              "items": []
+            }
+          }
+        },
+        "keepsakes": {
+          "busy": false,
+          "error": null,
+          "catalogStatus": "ready",
+          "loadedId": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+          "wallet": {
+            "index": 2,
+            "count": 3,
+            "entry": {
+              "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+              "title": "Kept Night.wav",
+              "source": "local",
+              "available": true,
+              "favoritePreset": "aurora",
+              "favoriteStop": "Bay Rest",
+              "lastPreset": "aurora",
+              "listeningSeconds": 3.0498999999999987,
+              "lastPlace": "Bay Rest",
+              "lastDate": "2026-11-12T05:09:31.016Z",
+              "size": 176444,
+              "saved": true,
+              "addedAt": 1794460167966
+            },
+            "open": false
+          },
+          "receipt": {
+            "index": 0,
+            "count": 2,
+            "entry": {
+              "id": "receipt-visit-mwd390iw-2-local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+              "kind": "listening",
+              "title": "Listening stop",
+              "date": "2026-11-12T05:09:30.982Z",
+              "place": "Bay Rest",
+              "song": "Kept Night.wav",
+              "music": {
+                "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+                "title": "Kept Night.wav",
+                "source": "local"
+              },
+              "coords": {
+                "x": 687.5,
+                "y": 0,
+                "z": -6.65
+              },
+              "weather": {
+                "label": "Heavy rain",
+                "rain": true,
+                "intensity": 0.8955480382375093
+              },
+              "distanceMeters": 0,
+              "durationSeconds": 3,
+              "text": "Parked at Bay Rest. Kept Night.wav played for 3 seconds. Heavy rain.",
+              "preset": "aurora"
+            },
+            "back": false
+          },
+          "postcard": {
+            "index": 0,
+            "count": 1,
+            "entry": {
+              "id": "postcard-2481108977",
+              "kind": "postcard",
+              "title": "Bay Rest",
+              "date": "2026-11-12T05:09:27.733Z",
+              "place": "Bay Rest",
+              "song": "Kept Night.wav",
+              "music": {
+                "id": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+                "title": "Kept Night.wav",
+                "source": "local"
+              },
+              "coords": {
+                "x": 687.5,
+                "y": 0,
+                "z": -6.65
+              },
+              "weather": {
+                "label": "Heavy rain",
+                "rain": true,
+                "intensity": 0.8955480382375093
+              },
+              "distanceMeters": 0,
+              "durationSeconds": 0,
+              "text": "",
+              "preset": null,
+              "placeKey": "journey:Bay Rest",
+              "visitCount": 1,
+              "lastDate": "2026-11-12T05:09:30.982Z",
+              "caption": "Bay Rest · Heavy rain",
+              "backText": "Bay Rest\n2026-11-12T05:09:30.982Z\nHeavy rain\nListening to Kept Night.wav.",
+              "art": {
+                "type": "schematic",
+                "seed": 2481108977,
+                "coast": true
+              }
+            },
+            "back": false
+          },
+          "printed": {
+            "walletId": "local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+            "walletTitle": "Kept Night.wav",
+            "receiptId": "receipt-visit-mwd390iw-2-local-0bc9e97619dbf9af049517b653b454b5116e256ddeba9d6932dffc7dccfd6cfc",
+            "receiptTitle": "Listening stop",
+            "postcardId": "postcard-2481108977",
+            "postcardPlace": "Bay Rest"
+          },
+          "canImport": true,
+          "canRemove": true,
+          "canRemember": true,
+          "canForget": true,
+          "status": "ready",
+          "assetError": null,
+          "walletOpen": 0,
+          "receiptFlip": 0,
+          "postcardFlip": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Bay Rest is an explicit valid scenic review position. Actual audio creates each listening record.",
+    "Raw controller-style rays and the real XR grab/release API verify interaction logic; headset comfort is not measured."
+  ]
+}

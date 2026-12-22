@@ -1,0 +1,88 @@
+{
+  "baseline": true,
+  "errors": [],
+  "seat": [
+    -0.36,
+    1.15,
+    0.36
+  ],
+  "approachPose": {
+    "distance": 1260,
+    "x": -33.38581806791672,
+    "z": -466.5491669537422,
+    "heading": -2.5564095914427774,
+    "height": 0
+  },
+  "forward": {
+    "visibleWater": 0,
+    "fraction": 0,
+    "bounds": [
+      1440,
+      900,
+      -1,
+      -1
+    ],
+    "wheelNdc": [
+      0.5307828811754289,
+      0.8177970403139192,
+      0.9996254122873678
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      -33.28456483118822,
+      1.15,
+      -467.0481136262954
+    ],
+    "yaw": 0,
+    "pitch": -0.1,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": []
+  },
+  "crossingPose": {
+    "distance": 1330,
+    "x": 8.369072373005446,
+    "z": -410.4221034284828,
+    "heading": -2.4399243030975866,
+    "height": 0
+  },
+  "harbor": {
+    "visibleWater": 0,
+    "fraction": 0,
+    "bounds": [
+      1440,
+      900,
+      -1,
+      -1
+    ],
+    "wheelNdc": [
+      0.0020098428707743415,
+      1.059642722594369,
+      0.9994805639408285
+    ],
+    "localEye": [
+      -0.36,
+      1.15,
+      0.36
+    ],
+    "geographicEye": [
+      8.411650842916137,
+      1.15,
+      -410.9294367251429
+    ],
+    "yaw": -1.0122908935546875,
+    "pitch": -0.1,
+    "resolution": [
+      1440,
+      900
+    ],
+    "rails": []
+  },
+  "waterMaskCaveat": "New proxy material pipelines may have been pending in this initial baseline capture. Compare the visual screenshots, and use the synchronous post-change mask for absolute pixel measurements."
+}

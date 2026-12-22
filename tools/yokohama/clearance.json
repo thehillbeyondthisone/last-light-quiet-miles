@@ -1,0 +1,24 @@
+{
+  "sourceEdgesVerified": 123,
+  "sourceRouteMeters": 3522.5,
+  "drivingLineMeters": 3515.7,
+  "carFootprintMeters": {
+    "length": 4.6,
+    "width": 1.9
+  },
+  "sampleSpacingMeters": 1,
+  "samples": 3516,
+  "requiredClearanceMeters": 2.2,
+  "groundBuildingObstructions": 0,
+  "overheadCrossings": [
+    {
+      "id": 165141507,
+      "kind": "roof",
+      "fromMeters": 114,
+      "toMeters": 132,
+      "minimumClearanceMeters": 9.3,
+      "minHeightSource": "inferred:roof-thickness-0.7m",
+      "sourceHeight": "estimated"
+    }
+  ]
+}

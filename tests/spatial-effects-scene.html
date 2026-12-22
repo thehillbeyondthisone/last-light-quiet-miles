@@ -35,7 +35,7 @@ const driveMap={nearest:(x,z)=>({x:0,y:0,z,covered:false,lateralDistance:Math.ab
 const road={frame,city,driveMap,lightSources:sources};
 const settings={values:{lightMist:true,lightMistIntensity:1.4,unfoldingCity:true,unfoldingIntensity:1.2,dmtSpatial:true,dmtMode:true,dmtIntensity:.85,dmtEvolution:'hold'}};
 const journey=createDmtJourney({settings});
-const mist=createLightMist({road,settings,profile:{lightMistCount:8,lightMistLowCount:3,lightMistDistance:150,lightMistLowDistance:65}});
+const mist=createLightMist({road,settings,visionJourney:journey,profile:{lightMistCount:8,lightMistLowCount:3,lightMistDistance:150,lightMistLowDistance:65}});
 const unfolding=createUnfoldingCity({road,settings,visionJourney:journey,profile:{unfoldingCityCount:8,unfoldingCityDistance:180,unfoldingCityLowDistance:70}});
 const emission=uniform(1);
 for(const material of unfolding.materials)material.emissiveNode=material.emissiveNode.mul(emission);
@@ -44,21 +44,24 @@ blocker.position.set(0,8,2);blocker.visible=false;scene.add(blocker);
 const target=new THREE.RenderTarget(400,250,{type:THREE.HalfFloatType});
 const state={rain:true,weatherIntensity:.8,ignition:true,tape:true,volume:.7};
 const levels={gate:1,energy:.7,bass:.65,drop:.4};
+let visionTime=7;
 function update(amount=.85,delta=.1){
-  journey.uniforms.amount.value=amount;journey.uniforms.clock.value=7;journey.uniforms.form.value.set(.8,.9,.8,.9);
+  journey.uniforms.amount.value=amount;journey.uniforms.clock.value=visionTime;journey.uniforms.form.value.set(.8,.9,.8,.9);
   mist.update(state,delta,7,levels);unfolding.update(state,delta,7,levels);
 }
 for(let i=0;i<180;i++)update();
 camera.position.set(0,1.65,6);camera.lookAt(0,9,-35);scene.updateMatrixWorld(true);
 await renderer.compileAsync(scene,camera);
-async function sample({mistOn=true,unfoldOn=true,amount=.85,cameraX=0,lightSide=-1,blocked=false,isolated=false,emissive=true,low=false,settle=0}={}){
+async function sample({mistOn=true,unfoldOn=true,amount=.85,cameraX=0,lightSide=-1,blocked=false,isolated=false,emissive=true,low=false,settle=0,air=false,time=7,routeZ=0,airOnly=false,bendOff=false}={}){
   settings.values.lightMist=mistOn;settings.values.unfoldingCity=unfoldOn;
-  settings.values.dmtSpatial=unfoldOn;mist.setQuality(low);unfolding.setQuality(low);
+  settings.values.dmtSpatial=unfoldOn||air;visionTime=time;frame.position.z=routeZ;
+  frame.updateMatrixWorld(true);mist.setQuality(low);unfolding.setQuality(low);
   for(let i=0;i<settle;i++)update(amount,.1);
   update(amount,0);
+  if(bendOff)mist.uniforms.car.value.set(10000,10000,10000);
   // Isolating the real rib geometry prevents ordinary city parallax from
   // standing in for depth in the architecture assertions.
-  city.visible=ground.visible=!isolated;mist.root.visible=mistOn&&!isolated;
+  city.visible=ground.visible=!isolated&&!airOnly;mist.root.visible=mistOn&&!isolated;
   unfolding.root.visible=unfoldOn;
   frame.children.forEach(child=>{if(child.isLight)child.visible=!isolated;});
   blocker.visible=blocked;key.position.x=lightSide*20;emission.value=emissive?1:0;
@@ -89,4 +92,5 @@ window.spatialScene={sample,stereoSample,mist,unfolding,journey,
     geometry:unfolding.meshes.map(mesh=>{mesh.geometry.computeBoundingBox();const b=mesh.geometry.boundingBox;
       return {depth:b.max.z-b.min.z,normalCount:mesh.geometry.attributes.normal.count};})})};
 await sample();
+window.spatialScene.ready=true;
 </script></html>

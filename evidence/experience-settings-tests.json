@@ -3,20 +3,20 @@
   "preload": {
     "status": "ready",
     "phase": "complete",
-    "milliseconds": 3533.6999999284744,
+    "milliseconds": 4284.200000047684,
     "compiled": 25,
     "changesJourney": false,
     "extraRenderTargets": 0
   },
   "heavy": {
     "amount": 1,
-    "intensity": 0.821212471223231,
-    "count": 1314,
+    "intensity": 0.8193041362224767,
+    "count": 1311,
     "enabled": true
   },
   "drizzle": {
     "amount": 0.25,
-    "intensity": 0.20735252777541166,
+    "intensity": 0.20729199069075607,
     "count": 332,
     "enabled": true,
     "saved": 25
@@ -30,34 +30,34 @@
   },
   "restored": {
     "amount": 1,
-    "intensity": 0.6392652709788617,
-    "count": 1023,
+    "intensity": 0.6344526667157383,
+    "count": 1015,
     "enabled": true,
     "saved": 100
   },
   "opening": {
     "stage": "onset",
-    "progress": 0.0075922222222221695,
-    "elapsed": 0.6832999999999955,
+    "progress": 0.0072200000000000285,
+    "elapsed": 0.6498000000000029,
     "cycles": 0,
     "duration": 90,
     "evolution": "journey",
     "session": false,
     "remaining": 0,
     "senses": {
-      "clock": 0.6832999999999955,
-      "amount": 0.6062253038480924,
-      "breath": 0.7440878115848314,
-      "pressure": 0.35796934392391994,
-      "openness": 0.29108687587315446,
-      "resonance": 0.4457788703092692
+      "clock": 0.6498000000000029,
+      "amount": 0.5982305014645823,
+      "breath": 0.7331024617671233,
+      "pressure": 0.3523354512819037,
+      "openness": 0.2872356822209213,
+      "resonance": 0.43843593354676424
     },
     "active": true,
-    "amount": 0.6062253038480924,
-    "clock": 0.6832999999999955,
-    "morph": 0.5600930630202935,
-    "fold": 0.48016286028551336,
-    "detail": 0.7000930630202934,
-    "finish": 0.7401163287753669
+    "amount": 0.5982305014645823,
+    "clock": 0.6498000000000029,
+    "morph": 0.5600812314868253,
+    "fold": 0.480142155101944,
+    "detail": 0.7000812314868252,
+    "finish": 0.7401015393585315
   }
 }

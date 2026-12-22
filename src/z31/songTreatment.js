@@ -124,10 +124,13 @@ export function createSongTreatment({scene,road,cockpit,atmosphere,pipeline,rend
     drive=clamp(treatment.drive);energy=clamp(treatment.energy);phase=treatment.phase||'intro';
     // Energy opens the view over several seconds in the director. It never
     // changes the eye pose or adds an exposure flash on every kick drum.
+    const {tunnel=0,exit=0,bay=0,runout=0}=state.nightMix||{};
     for(const light of lights){
       const gain=light.kind==='moon'?.32:light.kind==='ambient'?.58:
         light.kind==='sign'?mix(.67,.79,drive):mix(.88,1,drive);
-      light.gain(gain);
+      const arrival=light.kind==='sign'?1+runout*.32:
+        light.kind==='road'?1+tunnel*.27+exit*.15:1+bay*.28-runout*.16;
+      light.gain(gain*arrival);
     }
     environment(.78);
     plasterAmount(1);
@@ -137,10 +140,10 @@ export function createSongTreatment({scene,road,cockpit,atmosphere,pipeline,rend
     // Preserve the user's chosen exposure and bloom level; lower broad veiling
     // brightness while lamps and the car's instruments retain their contrast.
     exposure?.(.96);bloom?.(.68);
-    if(road.isJourney){fogNear?.(mix(75,125,drive));fogFar?.(mix(560,920,drive));}
-    fogAmount?.(.82);fogTint?.(.70,.78,.82);
+    if(road.isJourney){fogNear?.(mix(75,125,drive)+exit*47);fogFar?.(mix(560,920,drive)+bay*120);}
+    fogAmount?.(.82+runout*.22);fogTint?.(.70+tunnel*.32+runout*.19,.78+bay*.13,.82+bay*.35+exit*.18);
     if(atmosphere?.rain){
-      rainBase=atmosphere.rain.params.opacity;rainOpacity=rainBase*.56;
+      rainBase=atmosphere.rain.params.opacity;rainOpacity=rainBase*(.56+runout*.28);
       atmosphere.rain.setOpacity(rainOpacity);
     }
   }

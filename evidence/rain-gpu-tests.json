@@ -13,6 +13,7 @@
       ],
       "shutterSeconds": 0.020833333333333332,
       "lightSlots": 4,
+      "spawnHeight": 28,
       "impactDriven": true,
       "surfaceRings": true,
       "computePasses": 1,
@@ -39,41 +40,41 @@
     "motion": {
       "parked": {
         "finite": true,
-        "litPixels": 514,
-        "radiance": 64.20630383491516,
-        "maxAlpha": 0.356689453125,
-        "count": 3,
-        "horizontal": 0.13621693111473474,
-        "meanLength": 2.329623678447158,
+        "litPixels": 665,
+        "radiance": 203.1966611146927,
+        "maxAlpha": 0.5703125,
+        "count": 9,
+        "horizontal": 0.19903713618992155,
+        "meanLength": 1.4960325939056445,
         "lengthRange": [
-          1.118033988749895,
+          0.5,
           3.537902756139477
         ]
       },
       "forward": {
         "finite": true,
-        "litPixels": 929,
-        "radiance": 108.42156636714935,
-        "maxAlpha": 0.54150390625,
-        "count": 38,
-        "horizontal": 0.761498582849968,
-        "meanLength": 2.1894669049845006,
+        "litPixels": 1257,
+        "radiance": 343.40007704496384,
+        "maxAlpha": 0.67333984375,
+        "count": 78,
+        "horizontal": 0.7817551923541858,
+        "meanLength": 2.0814549975683634,
         "lengthRange": [
-          1.118033988749895,
-          17.452668863443453
+          0.9277661974016799,
+          18.438516461045516
         ]
       },
       "side": {
         "finite": true,
-        "litPixels": 971,
-        "radiance": 107.62893068790436,
-        "maxAlpha": 0.496826171875,
-        "count": 41,
-        "horizontal": 0.9560890686785185,
-        "meanLength": 2.375565056167068,
+        "litPixels": 1347,
+        "radiance": 369.20609617233276,
+        "maxAlpha": 0.7275390625,
+        "count": 94,
+        "horizontal": 0.9477567427442841,
+        "meanLength": 2.1322795502431857,
         "lengthRange": [
-          1.118033988749895,
-          18.27514634875394
+          1.0499824492000407,
+          17.90234971094194
         ]
       }
     },
@@ -93,6 +94,7 @@
       ],
       "shutterSeconds": 0.020833333333333332,
       "lightSlots": 4,
+      "spawnHeight": 28,
       "impactDriven": true,
       "surfaceRings": true,
       "computePasses": 1,
@@ -119,41 +121,41 @@
     "motion": {
       "parked": {
         "finite": true,
-        "litPixels": 490,
-        "radiance": 60.22925239801407,
-        "maxAlpha": 0.546875,
-        "count": 3,
-        "horizontal": 0.1463621814595019,
-        "meanLength": 2.731279833676283,
+        "litPixels": 653,
+        "radiance": 194.52134507894516,
+        "maxAlpha": 0.58544921875,
+        "count": 12,
+        "horizontal": 0.14513356438750116,
+        "meanLength": 1.4741774053398657,
         "lengthRange": [
-          1.118033988749895,
+          0.5,
           3.537902756139477
         ]
       },
       "forward": {
         "finite": true,
-        "litPixels": 860,
-        "radiance": 107.96022599935532,
-        "maxAlpha": 0.51416015625,
-        "count": 27,
-        "horizontal": 0.6983027994637463,
-        "meanLength": 2.374341221488195,
+        "litPixels": 1189,
+        "radiance": 342.96240401268005,
+        "maxAlpha": 0.654296875,
+        "count": 73,
+        "horizontal": 0.7894249563175293,
+        "meanLength": 2.0003456014905874,
         "lengthRange": [
           1.118033988749895,
-          16.405756133082974
+          16.631259820363635
         ]
       },
       "side": {
         "finite": true,
-        "litPixels": 939,
-        "radiance": 101.0591692328453,
-        "maxAlpha": 0.437744140625,
-        "count": 45,
-        "horizontal": 0.956007285740831,
-        "meanLength": 2.2038555706727396,
+        "litPixels": 1284,
+        "radiance": 354.0781465768814,
+        "maxAlpha": 0.65966796875,
+        "count": 109,
+        "horizontal": 0.9550553369815995,
+        "meanLength": 1.8774348035321302,
         "lengthRange": [
           1.118033988749895,
-          17.350631920576053
+          17.161716102275577
         ]
       }
     },

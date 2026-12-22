@@ -1,0 +1,107 @@
+{
+  "errors": [],
+  "measurements": [
+    {
+      "mode": 0,
+      "instances": 0,
+      "triangles": 0,
+      "position": [
+        -1,
+        0,
+        -40
+      ],
+      "speed": 0,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 600,
+        "windowFrames": 600
+      },
+      "calls": 3279
+    },
+    {
+      "mode": 2,
+      "instances": 400,
+      "triangles": 4800,
+      "position": [
+        -1,
+        0,
+        -40
+      ],
+      "speed": 0,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 17,
+        "sampleCount": 593,
+        "windowFrames": 600
+      },
+      "calls": 5058
+    },
+    {
+      "mode": 3,
+      "instances": 8000,
+      "triangles": 96000,
+      "position": [
+        -1,
+        0,
+        -40
+      ],
+      "speed": 0,
+      "backend": "WebGPUBackend",
+      "stats": {
+        "median": 16.69999999552965,
+        "p95": 16.80000000447035,
+        "sampleCount": 596,
+        "windowFrames": 600
+      },
+      "calls": 6846
+    }
+  ],
+  "parallax": {
+    "before": [
+      [
+        -0.2050365018466181,
+        0.7009338293591885,
+        0.9968485302060182
+      ],
+      [
+        -0.05882180966846044,
+        0.29110835612441516,
+        0.9988905285325499
+      ]
+    ],
+    "after": [
+      [
+        -0.25241688865916484,
+        0.7287872752268911,
+        0.9967097474959024
+      ],
+      [
+        -0.07446792503756576,
+        0.29520688388980676,
+        0.9988701071888687
+      ]
+    ]
+  },
+  "driven": {
+    "mode": 3,
+    "instances": 8000,
+    "triangles": 96000,
+    "position": [
+      0,
+      0,
+      19.1873867
+    ],
+    "speed": 7.58249999999999,
+    "backend": "WebGPUBackend",
+    "stats": {
+      "median": 16.69999999552965,
+      "p95": 16.80000000447035,
+      "sampleCount": 91,
+      "windowFrames": 600
+    },
+    "calls": 7323
+  }
+}

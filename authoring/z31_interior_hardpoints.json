@@ -1,0 +1,280 @@
+{
+ "frame": "Factory frame: origin on the ground under the front axle centre, X right, Y forward, Z up, metres. Heights are as photographed (roof about 1.22 to 1.235 m).",
+ "source": "authoring/solve_z31_interior_cameras.py",
+ "accuracy": "Solved with solve_z31_interior_cameras.py from rm-es19-11, wc-14 and wc-08. Depth along the view direction is the weak axis (all three cameras stand near the driver-side B-pillar); expect 1 to 3 cm.",
+ "checks": {
+  "wc08_camera_only_fit_rms_px": 18.6,
+  "three_photo_pixel_rms": 10.57,
+  "rim_fit_mm": {
+   "rm11 rim": [
+    4.0,
+    0.4
+   ],
+   "wc14 rim": [
+    2.1,
+    -0.2
+   ],
+   "wc08 rim": [
+    3.1,
+    0.3
+   ],
+   "rm07 rim arc": [
+    5.1,
+    -0.8
+   ]
+  }
+ },
+ "steering_wheel": {
+  "centre": [
+   -0.3703,
+   -1.1665,
+   0.7624
+  ],
+  "column_pitch_deg": 12.48,
+  "yaw_deg": -0.3,
+  "grip_centre_radius": 0.1745,
+  "axis": [
+   -0.0052,
+   -0.9763,
+   0.2162
+  ]
+ },
+ "cameras": {
+  "rm11": {
+   "params": [
+    -0.89531,
+    -1.80895,
+    1.17212,
+    0.94569,
+    0.0017,
+    -0.98779,
+    1441.35228,
+    0.74503,
+    -3.58819
+   ],
+   "size": [
+    1920,
+    1440
+   ],
+   "image": "rm-sothebys-es19/rm-es19-11.webp"
+  },
+  "wc14": {
+   "params": [
+    -1.02921,
+    -2.0061,
+    1.15824,
+    1.24611,
+    0.00164,
+    -0.86955,
+    5323.56646,
+    1.78283,
+    16.09583
+   ],
+   "size": [
+    3840,
+    2560
+   ],
+   "image": "wikimedia-commons/wc-14.jpg"
+  },
+  "wc08": {
+   "params": [
+    -0.86263,
+    -2.05747,
+    1.10181,
+    1.24287,
+    0.00354,
+    -0.50269,
+    5679.02578,
+    0.41927,
+    0.40769
+   ],
+   "size": [
+    3840,
+    2560
+   ],
+   "image": "wikimedia-commons/wc-08.jpg"
+  },
+  "rm13": {
+   "params": [
+    -0.33227,
+    -1.22462,
+    0.94946,
+    1.03598,
+    -0.00147,
+    0.11124,
+    1685.90133,
+    -0.83948,
+    38.97032
+   ],
+   "size": [
+    1920,
+    1440
+   ],
+   "image": "rm-sothebys-es19/rm-es19-13.webp"
+  }
+ },
+ "points": {
+  "gauge_left_centre": [
+   0.0195,
+   -0.9349,
+   0.7613
+  ],
+  "gauge_right_centre": [
+   0.1339,
+   -0.9259,
+   0.7612
+  ],
+  "centre_vent_TL": [
+   0.1886,
+   -0.913,
+   0.808
+  ],
+  "centre_vent_TR": [
+   0.2644,
+   -0.9008,
+   0.8046
+  ],
+  "centre_vent_BR": [
+   0.2702,
+   -0.9441,
+   0.7189
+  ],
+  "centre_vent_BL": [
+   0.2112,
+   -0.9415,
+   0.7162
+  ],
+  "pod_defog_icon": [
+   -0.1785,
+   -0.9794,
+   0.7948
+  ],
+  "pod_fog_icon": [
+   -0.1761,
+   -0.9899,
+   0.7701
+  ],
+  "lcd_TL": [
+   0.1643,
+   -0.8813,
+   0.6499
+  ],
+  "lcd_TR": [
+   0.1957,
+   -0.9037,
+   0.6595
+  ],
+  "lcd_BR": [
+   0.1914,
+   -0.9127,
+   0.6423
+  ],
+  "lcd_BL": [
+   0.1617,
+   -0.8878,
+   0.6321
+  ],
+  "button_under_lcd": [
+   0.1544,
+   -0.9047,
+   0.6242
+  ],
+  "hvac_lever": [
+   0.1793,
+   -0.8896,
+   0.5696
+  ],
+  "knob_A": [
+   0.0438,
+   -1.2664,
+   0.4654
+  ],
+  "knob_B": [
+   -0.0083,
+   -1.2755,
+   0.4745
+  ],
+  "shifter_shaft_top": [
+   0.059,
+   -1.0548,
+   0.4823
+  ],
+  "shifter_shaft_base": [
+   0.0712,
+   -1.054,
+   0.4401
+  ],
+  "window_toggle_1": [
+   0.0306,
+   -1.3417,
+   0.4677
+  ],
+  "window_toggle_2": [
+   0.001,
+   -1.3368,
+   0.4595
+  ],
+  "armrest_lid_front_left": [
+   -0.0873,
+   -1.4481,
+   0.5451
+  ],
+  "shift_plate_rear_right": [
+   0.04,
+   -1.2183,
+   0.4749
+  ],
+  "door_strap_cap": [
+   0.6898,
+   -1.0704,
+   0.695
+  ],
+  "door_bezel_TL": [
+   0.7094,
+   -1.1614,
+   0.7473
+  ],
+  "door_bezel_TR": [
+   0.7175,
+   -1.2739,
+   0.7433
+  ],
+  "door_bezel_BR": [
+   0.7134,
+   -1.2737,
+   0.6996
+  ],
+  "door_bezel_BL": [
+   0.717,
+   -1.1629,
+   0.6958
+  ],
+  "door_switch_rear": [
+   0.6467,
+   -1.0922,
+   0.6046
+  ],
+  "door_switch_front": [
+   0.6446,
+   -1.0407,
+   0.6221
+  ],
+  "door_strap_bottom": [
+   0.7033,
+   -1.1978,
+   0.5434
+  ]
+ },
+ "instrument_cluster": {
+  "lens_centre": [
+   -0.3575,
+   -0.8637,
+   0.7592
+  ],
+  "lean_deg": 32.74,
+  "yaw_deg": 6.5,
+  "metres_per_rm13_pixel": 0.00024141103795788588,
+  "lens_width_m": 0.401,
+  "basis": "Joint solve: 17 display features in rm-es19-11, 10 in rm-es19-13, rim top held at the top edge of rm-es19-13. Depth and size are weakly constrained (lens 0.34 to 0.40 m all fit). NOT yet applied to author_z31_instrument_cluster.py."
+ }
+}

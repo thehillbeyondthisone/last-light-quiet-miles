@@ -1,0 +1,167 @@
+{
+  "tag": "after1",
+  "neutral": false,
+  "origin": "http://127.0.0.1:5214/",
+  "views": [
+    {
+      "name": "seat",
+      "rot": null,
+      "zoom": 1,
+      "file": "evidence/cabin-bake/after1-seat.png",
+      "drawCalls": 383,
+      "triangles": 1221416
+    },
+    {
+      "name": "wheel",
+      "rot": [
+        -0.42,
+        0
+      ],
+      "zoom": 2.2,
+      "file": "evidence/cabin-bake/after1-wheel.png",
+      "drawCalls": 307,
+      "triangles": 1104568
+    },
+    {
+      "name": "dash-centre",
+      "rot": [
+        -0.38,
+        -0.55
+      ],
+      "zoom": 1.7,
+      "file": "evidence/cabin-bake/after1-dash-centre.png",
+      "drawCalls": 405,
+      "triangles": 1246827
+    },
+    {
+      "name": "console",
+      "rot": [
+        -0.85,
+        -0.55
+      ],
+      "zoom": 1.5,
+      "file": "evidence/cabin-bake/after1-console.png",
+      "drawCalls": 396,
+      "triangles": 1198544
+    },
+    {
+      "name": "door-driver",
+      "rot": [
+        -0.38,
+        1.25
+      ],
+      "zoom": 1.3,
+      "file": "evidence/cabin-bake/after1-door-driver.png",
+      "drawCalls": 203,
+      "triangles": 1227368
+    },
+    {
+      "name": "door-passenger",
+      "rot": [
+        -0.3,
+        -1.15
+      ],
+      "zoom": 1.1,
+      "file": "evidence/cabin-bake/after1-door-passenger.png",
+      "drawCalls": 393,
+      "triangles": 1326496
+    },
+    {
+      "name": "seat-passenger",
+      "rot": [
+        -0.55,
+        -1.75
+      ],
+      "zoom": 1.1,
+      "file": "evidence/cabin-bake/after1-seat-passenger.png",
+      "drawCalls": 283,
+      "triangles": 1294257
+    },
+    {
+      "name": "rear-cabin",
+      "rot": [
+        -0.25,
+        3
+      ],
+      "zoom": 1,
+      "file": "evidence/cabin-bake/after1-rear-cabin.png",
+      "drawCalls": 198,
+      "triangles": 1575243
+    },
+    {
+      "name": "footwell",
+      "rot": [
+        -1.05,
+        0.05
+      ],
+      "zoom": 1.2,
+      "file": "evidence/cabin-bake/after1-footwell.png",
+      "drawCalls": 375,
+      "triangles": 1229510
+    },
+    {
+      "name": "headliner",
+      "rot": [
+        0.75,
+        0.2
+      ],
+      "zoom": 1,
+      "file": "evidence/cabin-bake/after1-headliner.png",
+      "drawCalls": 182,
+      "triangles": 1138175
+    }
+  ],
+  "errors": [],
+  "renderer": "[renderer] WebGL2 (fallback)",
+  "materials": {
+    "z31Materials": 103,
+    "bakedMaterials": 59,
+    "textureImages": 22,
+    "textureMB": 77,
+    "sizes": [
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "1024x1024",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "memory": {
+    "attributes": 1205,
+    "attributesSize": 63914056,
+    "geometries": 475,
+    "indexAttributes": 347,
+    "indexAttributesSize": 5596350,
+    "indirectStorageAttributes": 0,
+    "indirectStorageAttributesSize": 0,
+    "programs": 263,
+    "programsSize": 6309160,
+    "readbackBuffers": 0,
+    "readbackBuffersSize": 0,
+    "renderTargets": 21,
+    "storageAttributes": 4,
+    "storageAttributesSize": 187200,
+    "textures": 426,
+    "texturesSize": 1568585227,
+    "uniformBuffers": 1667,
+    "uniformBuffersSize": 777472,
+    "total": 1645369465
+  }
+}

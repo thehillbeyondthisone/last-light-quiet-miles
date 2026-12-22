@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "badges": [
+    "Pass 2",
+    "Pass 3",
+    "Pass 4"
+  ],
+  "synchronizedTimes": [
+    0.6076,
+    0.6075,
+    0.6074
+  ],
+  "beforeTimes": [
+    0.3864,
+    0.3863,
+    0.3858,
+    0.3857
+  ],
+  "mobileLayout": {
+    "clientWidth": 574,
+    "scrollWidth": 834,
+    "tops": [
+      340.890625,
+      340.890625,
+      340.890625
+    ],
+    "widths": [
+      270,
+      270,
+      270
+    ]
+  }
+}

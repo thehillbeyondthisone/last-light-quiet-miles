@@ -1,0 +1,37 @@
+{
+  "source": "Z31-300ZX-wheels-stance.blend",
+  "display": "CLUSTER_live_display_surface",
+  "displayVertices": 6,
+  "hinges": [
+    "CONTROL_window_toggle_0",
+    "CONTROL_window_toggle_1",
+    "CONTROL_driver_door_handle",
+    "CONTROL_passenger_door_handle",
+    "CONTROL_bodysonic_A",
+    "CONTROL_bodysonic_B",
+    "CONTROL_radio_tuning",
+    "CONTROL_lighting_stalk",
+    "CONTROL_console_rocker_0",
+    "CONTROL_console_rocker_1",
+    "CONTROL_console_rocker_2"
+  ],
+  "duplicateMaterialsRemoved": [
+    "Z31 chrome.001",
+    "Z31 cutter.001",
+    "Z31 exterior black trim.001",
+    "Z31 exterior tinted glass.001",
+    "Z31 lamp amber.001",
+    "Z31 lamp clear.001",
+    "Z31 paint gold stripe.001",
+    "Z31 paint lower charcoal.001",
+    "Z31 paint silver.001",
+    "Z31 tail lamp red.001",
+    "Z31 tyre rubber.001",
+    "Z31 underbody.001",
+    "Z31 wheel alloy.001",
+    "Z31 wheel gold.001"
+  ],
+  "baked": false,
+  "limitations": "Control angles and live artwork layout estimated; existing panels/UVs unchanged",
+  "idempotentRestPose": true
+}

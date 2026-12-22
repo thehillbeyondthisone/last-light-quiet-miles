@@ -1,0 +1,116 @@
+[
+  {
+    "backend": "WebGPU",
+    "display": {
+      "warp": {
+        "changed": 2976,
+        "total": 100000
+      },
+      "motion": {
+        "changed": 4069,
+        "total": 159238
+      },
+      "restored": {
+        "changed": 0,
+        "total": 0
+      }
+    },
+    "quiet": {
+      "changed": 0,
+      "total": 0
+    },
+    "bloom": {
+      "changed": 2019,
+      "total": 45432
+    },
+    "vivid": {
+      "changed": 2031,
+      "total": 45143
+    },
+    "max": {
+      "changed": 2226,
+      "total": 51423
+    },
+    "motion": {
+      "changed": 2834,
+      "total": 59120
+    },
+    "coarse": {
+      "changed": 1953,
+      "total": 43107
+    },
+    "restored": {
+      "changed": 0,
+      "total": 0
+    },
+    "low": {
+      "source": null,
+      "elapsed": 0,
+      "amount": 0,
+      "phase": "quiet",
+      "warp": 0,
+      "color": 0,
+      "meshes": 1,
+      "materials": 1,
+      "relief": 0,
+      "reducedMotion": true
+    }
+  },
+  {
+    "backend": "WebGL2",
+    "display": {
+      "warp": {
+        "changed": 2976,
+        "total": 99985
+      },
+      "motion": {
+        "changed": 4066,
+        "total": 159192
+      },
+      "restored": {
+        "changed": 0,
+        "total": 0
+      }
+    },
+    "quiet": {
+      "changed": 0,
+      "total": 0
+    },
+    "bloom": {
+      "changed": 2019,
+      "total": 45432
+    },
+    "vivid": {
+      "changed": 2031,
+      "total": 45143
+    },
+    "max": {
+      "changed": 2226,
+      "total": 51423
+    },
+    "motion": {
+      "changed": 2834,
+      "total": 59119
+    },
+    "coarse": {
+      "changed": 1953,
+      "total": 43107
+    },
+    "restored": {
+      "changed": 0,
+      "total": 0
+    },
+    "low": {
+      "source": null,
+      "elapsed": 0,
+      "amount": 0,
+      "phase": "quiet",
+      "warp": 0,
+      "color": 0,
+      "meshes": 1,
+      "materials": 1,
+      "relief": 0,
+      "reducedMotion": true
+    }
+  }
+]

@@ -6,7 +6,7 @@ import {
 
 // The source is the completed beauty/weather targets, never this material's
 // render attachment. UVs remain within the current eye's part of the atlas.
-export function createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal,coverage,strength,roughness=null,lensShape=null}){
+export function createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainColor,rainEnabled,normal,coverage,strength,roughness=null,lensShape=null,prism=null}){
   const eyeSize=cameraViewport.zw.div(screenSize);
   const eyeMin=vec2(cameraViewport.x.div(screenSize.x),cameraViewport.y.add(cameraViewport.w).div(screenSize.y).oneMinus());
   const inset=vec2(.5).div(vec2(textureSize(sceneColor)));
@@ -45,12 +45,17 @@ export function createWindshieldRefractionMaterial({sceneColor,sceneDepth,rainCo
       // Beads soften only their interior. Reuse three taps in the existing
       // reduced-resolution water pass, rather than adding a full-screen blur.
       const softness=lensShape?nz.mul(.65).add(.35):roughness;
-      const spread=(lensShape?vec2(.0012,.0012):vec2(.0017,.00065)).mul(eyeSize).mul(softness);
+      const baseSpread=(lensShape?vec2(.0012,.0012):vec2(.0017,.00065)).mul(eyeSize).mul(softness);
+      const spread=prism?baseSpread.add(offset.mul(prism).mul(.42)):baseSpread;
       const lo=clampEye(coord.sub(spread)),hi=clampEye(coord.add(spread));
       const safeLo=mix(coord,lo,distanceAt(lo).greaterThan(waterDistance.add(.002)).toFloat());
       const safeHi=mix(coord,hi,distanceAt(hi).greaterThan(waterDistance.add(.002)).toFloat());
-      const blurred=background.mul(.5).add(sourceAt(safeLo).add(sourceAt(safeHi)).mul(.25));
-      background.assign(mix(background,blurred,softness.mul(.8)));
+      // Disperse those same three rays. Only water can split a passing lamp,
+      // and all samples stay in the correct eye and behind the glass.
+      const near=sourceAt(safeLo).toVar(),far=sourceAt(safeHi).toVar();
+      const blurred=background.mul(.5).add(near.add(far).mul(.25));
+      const film=mix(background,blurred,softness.mul(.8));
+      background.assign(prism?mix(film,vec3(far.r,background.g,near.b),prism):film);
     }
     if(lensShape){
       const edge=radius2.smoothstep(.45,1);
