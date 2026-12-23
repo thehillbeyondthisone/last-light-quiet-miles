@@ -101,6 +101,8 @@
 - Browser tests with fixed waits (`cabin-storage-browser`) can fail when two browsers run at once; rerun alone.
 
 ## Environment
+- `main.js` has top-level await: a lazy chunk that statically imports main's chunk hangs startup with no error (stuck on
+  "scene shaders"). Changing Vite inputs can cause it; `vite.pages.config.js` splits shared modules and fails the build on it.
 - Launch config `dev` (port 5196) can collide with an already running node server that is not Vite; `dev-alt` (5214) works.
 - Sparse checkout: `.claude/`, `public/`, `tools/`, `experiments/` are outside its patterns, so new files there need
   `git add --sparse` (plain add skips them). Do not widen or reapply the patterns: 32 upstream assets are held back.

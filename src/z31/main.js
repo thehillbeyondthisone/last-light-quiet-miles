@@ -65,10 +65,13 @@ import {createFrameStats} from './frameStats.js';
 import {createDmtPreload} from './dmtPreload.js';
 import {createStartupPreparation,prepareStartupScene,prepareStartupPostFilters} from './startupCompile.js';
 import './style.css';
+import {PUBLIC_BUILD} from '../platform/publicBuild.js';
 const params=new URLSearchParams(location.search);
 const startupPreparation=createStartupPreparation();
-const songSession=params.get('drive')==='nsane';
-const sceneChoice=params.get('scene')||(songSession?'journey':'upstream');
+// The public site has neither the NSANE recording nor the original alley, so both fall back to Midnight Coast.
+const songSession=!PUBLIC_BUILD&&params.get('drive')==='nsane';
+const requestedScene=params.get('scene')||(songSession?'journey':'upstream');
+const sceneChoice=PUBLIC_BUILD&&!['journey','east-port','yokohama','procedural'].includes(requestedScene)?'journey':requestedScene;
 let songDirectionEnabled=songSession;
 if(songSession){document.body.classList.add('song-session','song-arrival');document.querySelector('#hide-ui').textContent='Show controls';}
 const minimal=params.get('pipeline')==='1';
@@ -80,6 +83,7 @@ if(params.get('xrtest')==='1'){
 }
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07101e);scene.fog=new THREE.Fog(0x0d1930,22,225);
 applyDevicePerformanceDefaults();
+if(PUBLIC_BUILD){performanceProfile.skyArtwork=false;document.querySelector('#scene option[value="upstream"]')?.remove();}
 const questOptimized=applyQuestPerformanceDefaults(performanceProfile);
 startupStatus.stage('Starting graphics…',2);
 const {renderer}=await startupPreparation.measure('graphics initialization',()=>createRenderer({forceWebGL:true,antialias:!questOptimized}));
@@ -248,7 +252,7 @@ if(!minimal&&(cityEffects||waterfrontPost)&&params.get('post')!=='0'&&(!questOpt
 let toastTimer,lastTime=0,elapsed=0,lastBumpAt=-1,lookDrag=null,bodyFrame=0;const bodyShake=new THREE.Vector3();
 const frameStats=createFrameStats(),perfReadout=document.querySelector('#perf'),fpsCounter=document.querySelector('#fps-counter'),fpsValue=document.querySelector('#fps-value'),fpsDetail=document.querySelector('#fps-detail');
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2600);}
-const audio=createTapeAudio(notify,{initialTape:{url:'/local-tape.mp3',name:'NSANE (REDUX)'},settings,
+const audio=createTapeAudio(notify,{initialTape:PUBLIC_BUILD?null:{url:'/local-tape.mp3',name:'NSANE (REDUX)'},settings,
   getState:()=>state,restoreSelection:!songSession,mushroomRhythm:cabinBreathing?.rhythm,
   getDmtExperience:()=>visionJourney?.senses??null});
 const coastJourney=road.isJourney?createCoastJourney({layout:road.layout}):null;

@@ -1,4 +1,5 @@
 // This module also runs in the tiny entry chunk. Keep it free of renderer imports.
+import {PUBLIC_BUILD} from '../platform/publicBuild.js';
 const routes=[
   {id:'nsane',scene:'journey',region:'Side A  /  Slopgott',name:'NSANE (REDUX)',distance:'3:58 cassette',tag:'Play side A'},
   {id:'journey',scene:'journey',region:'Coastal expressway',name:'Midnight Coast',distance:'4.51 / 2.58 km',tag:'Free drive'},
@@ -8,13 +9,14 @@ const routes=[
   {id:'east-port',scene:'east-port',region:'Harbor district',name:'East Port',distance:'170 m main street'},
   {id:'upstream',scene:'upstream',region:'Neon district',name:'Original Alley',distance:'339 m main street'},
   {id:'procedural',scene:'procedural',region:'Test track',name:'Prototype loop',distance:'Free drive'}
-];
+].filter(route=>!PUBLIC_BUILD||!['nsane','upstream'].includes(route.id));
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const routeId=query.get('drive')==='nsane'?'nsane':
   routes.find(r=>r.scene===query.get('scene')&&r.start===query.get('start'))?.id||query.get('scene');
-const current=routes.find(r=>r.id===routeId)||routes.find(r=>r.id==='upstream');
+const current=routes.find(r=>r.id===routeId)||routes.find(r=>r.id===(PUBLIC_BUILD?'journey':'upstream'));
 const cabin=query.get('car')==='master'?'master':'original';
+if(PUBLIC_BUILD)document.querySelectorAll('a[href*="materials.html"]').forEach(link=>{link.hidden=true;link.style.display='none';});
 const names={routes:'Select route',settings:'Settings',controls:'Controls',confirm:'Leave this drive?'};
 const previews={
   bridge:'yokohama-bridge.jpg',shops:'yokohama-shops.jpg',yokohama:'yokohama-city.jpg',

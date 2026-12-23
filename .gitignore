@@ -91,6 +91,7 @@ out
 .nuxt
 dist
 dist-xr-lite/
+dist-pages/
 
 # Gatsby files
 .cache/

@@ -1,4 +1,5 @@
 import './style.css';
+import {PUBLIC_BUILD} from '../platform/publicBuild.js';
 
 const presets = {
   nsane: {number:'01', title:'NSANE', suffix:'(REDUX)', category:'SLOPGOTT / MIDNIGHT COAST', description:'The tape sets the pace out of East Port. Follow the tunnel lights to the water and listen for the click at the end of side A.', tags:['3:58 cassette','Guided drive'], href:'/?drive=nsane', image:'nsane', alt:"The Z31's illuminated digital cockpit on a neon-lit expressway at night"},
@@ -8,6 +9,13 @@ const presets = {
   upstream: {number:'04', title:'Original Alley', category:'BACK TO THE BEGINNING', description:'The original Threejs-Punk alley through a Z31 windshield. Neon, wet pavement and the familiar glow of the digital dash.', tags:['Original scene','Neon & rain'], href:'/?scene=upstream', image:'upstream', alt:'The Z31 parked in the original neon alley with reflections on wet pavement'},
 };
 const $ = selector => document.querySelector(selector);
+if (PUBLIC_BUILD) {
+  // No local server, NSANE recording or original alley on the public site.
+  for (const key of ['nsane', 'upstream']) { delete presets[key]; $('[data-preset="' + key + '"]').remove(); }
+  document.querySelectorAll('.garage, .activity, footer a, [href*="drive-atlas"], #hero-edition').forEach(element => { element.style.display = 'none'; });
+  $('#route-archive summary').textContent = 'Early experiment · East Port';
+}
+const defaultPreset = PUBLIC_BUILD ? 'coast' : 'nsane';
 const storageKey = 'z31.launcher.preset';
 const carKey = 'z31.launcher.car';
 const carPicker = $('#drive-car');
@@ -46,9 +54,9 @@ function selectPreset(key) {
   $('.hero').classList.toggle('harbor-preview', harbor);
   try { localStorage.setItem(storageKey, key); } catch { /* Storage can be disabled in a private browser. */ }
 }
-let saved = 'nsane';
+let saved = defaultPreset;
 try { saved = localStorage.getItem(storageKey) || saved; } catch { /* Default works without storage. */ }
-selectPreset(Object.hasOwn(presets,saved) ? saved : 'nsane');
+selectPreset(Object.hasOwn(presets,saved) ? saved : defaultPreset);
 document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => selectPreset(button.dataset.preset)));
 carPicker.addEventListener('change', () => {
   try { localStorage.setItem(carKey, carPicker.value); } catch { /* Selection works without storage. */ }
@@ -141,5 +149,5 @@ $('#quest-mode').addEventListener('change', () => {
 document.querySelectorAll('#launch-drive, [data-build-link]').forEach(link => link.addEventListener('click', event => {
   if (link.getAttribute('aria-disabled') === 'true') event.preventDefault();
 }));
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(pollTimer); else refresh(); });
-refresh();
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(pollTimer); else if (!PUBLIC_BUILD) refresh(); });
+if (PUBLIC_BUILD) { available = false; controls(); } else refresh();
