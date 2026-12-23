@@ -1,0 +1,42 @@
+Historic Smoking Pipe
+Author: MSU Campus Archaeology Program (https://sketchfab.com/capmsu)
+Source: https://sketchfab.com/3d-models/historic-smoking-pipe-d22900b7791d4f48be366dc4266f11af
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Supplied by the user as historic_smoking_pipe.glb. Prepared for this demo by
+reducing the scan from 178,265 to 21,391 triangles (12%). Original vertex colors
+are retained. Runtime placement aligns and scales it to the glovebox pipe pivot.
+
+Painted Smoking Pipe (current glovebox pipe)
+Author: OlegCoder (https://sketchfab.com/olegcoder)
+Source: https://sketchfab.com/3d-models/painted-smoking-pipe-6445333d4fd74ee0907544f7a1026d69
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Supplied by the user as painted_smoking_pipe (1).glb. Prepared with
+authoring/prepare_painted_pipe.py: reduced from 53,976 to 12,953 triangles,
+color maps retained at 1024px, utility maps reduced to 512px, metal lid opened,
+and geometry aligned to a 15cm pipe with explicit bowl/mouth anchors.
+
+Pipe audition variants (user-supplied GLBs)
+Glass pipe: scottthefox123 (https://sketchfab.com/scottthefox123)
+Source: https://sketchfab.com/3d-models/meth-or-crack-pipe-d6f0944eb2a34848a365176e6516e919
+Smoking Pipe with cap: OlegCoder (https://sketchfab.com/olegcoder)
+Source: https://sketchfab.com/3d-models/smoking-pipe-with-cap-a1d42aed85a748649f5e1cd84f4c73c3
+Both: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The two painted downloads share the Painted Smoking Pipe attribution above.
+Prepared with authoring/prepare_pipe_auditions.py: 15cm length, embedded PBR
+textures capped at 1024px (utility maps 512px), ceramic variants reduced to
+12,953 triangles with opened lids and authored bowl/mouth anchors. Glass
+retains its original 2,000 triangles. Historic uses the existing reduced scan.
+
+Glowing Mushroom — rabbiturnal (https://sketchfab.com/rabbiturnal)
+Source: https://sketchfab.com/3d-models/glowing-mushroom-cfc2172e2c414b708d8eadcd38d27b0c
+Fly Agaric Mushroom — Timothy Hsu (https://sketchfab.com/timothyhsu)
+Source: https://sketchfab.com/3d-models/fly-agaric-mushroom-d6c3876f091b4de49a38553a177bab0f
+Both: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+User-supplied GLBs, original embedded artwork retained; normalized at runtime
+to handheld glovebox scale. Attribution read from each GLB's asset.extras.

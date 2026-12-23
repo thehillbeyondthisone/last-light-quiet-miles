@@ -1,0 +1,24 @@
+300ZX engine audio excerpts
+
+Source: "300zx VLOG #2 exhaust" by Bruh DoIt
+https://www.youtube.com/watch?v=L7KHDXrBl08
+
+Licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0):
+https://creativecommons.org/licenses/by/3.0/
+
+Archive:
+https://commons.wikimedia.org/wiki/File:Nissan_300ZX_-_engine_and_exhaust_sound_(YouTube_L7KHDXrBl08).opus
+
+Adaptations: excerpting, mono conversion, 24 kHz PCM resampling, DC removal,
+normalization, startup edge fades and loop crossfades. Runtime playback changes
+pitch and applies a cabin filter. The creator does not endorse this app.
+
+These recordings depict a modified Nissan 300ZX Z32. They approximate the Z31's
+engine; they are not verified recordings of a stock 1985 VG30ET.
+
+The original creator's YouTube description was verified on 31 October 2026 and
+explicitly displays "Creative Commons Attribution license (reuse allowed)".
+See sources.json for source timestamps, transformations and SHA-256 hashes.
+
+This audio license applies to the three 300zx-*.wav files in this directory,
+independently of the project's code license.

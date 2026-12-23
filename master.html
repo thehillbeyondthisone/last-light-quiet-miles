@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Z31 Master Model</title><link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#15171b;color:#e8e8ea;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0}
+.bar{position:fixed;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+.bar button{background:#22262d;color:inherit;border:1px solid #3a404a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+.bar button[aria-pressed=true]{background:#3b4656;border-color:#7d8da3}
+#status{position:fixed;left:12px;bottom:12px;right:12px;color:#aab;text-shadow:0 1px 2px #000}
+</style>  <script type="module" crossorigin src="./assets/master-Cl8lKKl2.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-CaW4mR6A.js">
+  <link rel="modulepreload" crossorigin href="./assets/shared-CB9zPFj3.js">
+</head>
+<body>
+<div id="view"></div>
+<div class="bar" role="group" aria-label="Views">
+ <button data-view="outside" aria-pressed="true">Outside</button><button data-view="rear">Rear</button><button data-view="driver">Driver's seat</button><button data-view="cabin">Cabin from above</button>
+ <button id="toggle-body" aria-pressed="true">Body</button>
+</div>
+<div id="status" role="status">Loading the master model…</div>
+</body></html>

@@ -1,0 +1,60 @@
+{
+  "name": "East Port - city kit preview",
+  "status": "Runtime material-batched GLB and CC0 road maps exported from the original Blender preview.",
+  "coordinates": "metres; Blender X/Y ground plane, Z up; fronts face -Y",
+  "original_geometry": "authoring/author_east_port_preview.py",
+  "materials": [
+    {
+      "id": "asphalt_03",
+      "url": "https://polyhaven.com/a/asphalt_03",
+      "authors": [
+        "Charlotte Baglioni",
+        "Dario Barresi"
+      ],
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "use": "Road and service alley; preview wet-roughness adaptation"
+    },
+    {
+      "id": "brick_wall_11",
+      "url": "https://polyhaven.com/a/brick_wall_11",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "use": "Apartment block, parapet, alley end wall"
+    }
+  ],
+  "models": [
+    {
+      "id": "plastic_crate_03",
+      "url": "https://polyhaven.com/a/plastic_crate_03",
+      "authors": [
+        "Pacific Penguin"
+      ],
+      "license": "CC0-1.0",
+      "resolution": "1k"
+    },
+    {
+      "id": "barrel_03",
+      "url": "https://polyhaven.com/a/barrel_03",
+      "authors": [
+        "Serhii Khromov"
+      ],
+      "license": "CC0-1.0",
+      "resolution": "1k"
+    }
+  ],
+  "runtimeExport": {
+    "sourceObjects": 873,
+    "materialBatches": 22,
+    "triangles": 81141,
+    "colliders": 245
+  },
+  "runtimeTextureMaxSize": {
+    "architecture": 1024,
+    "props": 512,
+    "asphalt": 2048
+  }
+}

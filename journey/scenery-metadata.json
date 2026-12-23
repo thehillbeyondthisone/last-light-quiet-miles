@@ -1,0 +1,1903 @@
+{
+  "scene": "Midnight Coast / journey",
+  "originalFile": "East-Port-City-Kit.blend",
+  "materials": 14,
+  "drawBatches": 94,
+  "triangles": 175504,
+  "bytes": 9485656,
+  "spatialChunkMeters": 400,
+  "neonSources": [
+    {
+      "position": [
+        -3.8499999999999996,
+        6.55,
+        -48.0
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        4.85,
+        6.55,
+        -96.0
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -3.8499999999999996,
+        6.55,
+        -144.0
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        4.85,
+        6.55,
+        -192.0
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -16.085413803936714,
+        6.55,
+        -277.32735262434653
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -30.365247245950666,
+        6.55,
+        -317.5066540472943
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -51.865464814307195,
+        6.55,
+        -354.6351412229813
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -30.932242550661876,
+        6.55,
+        -392.42465229494013
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -17.23110595646758,
+        6.55,
+        -433.0540301973005
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        16.03156620853094,
+        6.55,
+        -460.1674777034381
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        40.58868609562138,
+        6.55,
+        -495.3809455770442
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        80.59641441797477,
+        6.55,
+        -510.6763028594838
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        115.95143259906952,
+        6.55,
+        -534.7496487067156
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        158.7377156632243,
+        6.55,
+        -538.4186998651377
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        197.8116033406539,
+        6.55,
+        -556.2443419262326
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        240.58038194477342,
+        6.55,
+        -552.6593683593001
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        322.78438987934067,
+        6.55,
+        -547.8855287300535
+      ],
+      "color": [
+        1,
+        0.5,
+        0.2
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        6.998718880039655,
+        7.85,
+        -239.87095381363193
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        2.099527858946664,
+        8.43362575173313,
+        -277.38028540301815
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        29.169553391657253,
+        9.422513883152183,
+        -304.9047510706408
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        29.068873115580452,
+        9.852770128905497,
+        -343.06545026456536
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        52.05095562907606,
+        11.143804315356372,
+        -373.8807812387081
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        49.29838566523004,
+        13.462970219872537,
+        -411.91820796474366
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        67.14952745868169,
+        15.266316162092581,
+        -445.74444328532104
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        53.329613139220214,
+        15.851436486853805,
+        -481.3572429563037
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        58.271550742933975,
+        16.201315610183322,
+        -519.0559764989003
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        34.24166739377384,
+        16.889222523708398,
+        -548.943112296616
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        33.749262425999284,
+        17.695620047462334,
+        -587.1652210962017
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        9.546395310023406,
+        18.499474565688963,
+        -616.8673716099887
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        9.339059102883532,
+        19.85,
+        -751.1856661376274
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        0.891837749955962,
+        19.85,
+        -788.5240086066027
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        19.762608889492093,
+        19.85,
+        -821.8052222613691
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        15.161196108450849,
+        19.85,
+        -859.8101004717099
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        38.106617678613155,
+        19.85,
+        -890.4041916035443
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        39.70857591203354,
+        19.85,
+        -928.652650165624
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        68.46817609866176,
+        19.85,
+        -953.7988965967304
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        80.30527518659308,
+        19.85,
+        -990.1811841240653
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        115.90712637276364,
+        19.85,
+        -1004.2825204696131
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        138.8582143345455,
+        19.85,
+        -1034.8301790687453
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        176.76104406432563,
+        19.85,
+        -1040.2140921466853
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        204.43549810561885,
+        19.85,
+        -1066.6285937795456
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        242.7066303951763,
+        19.85,
+        -1066.9158609710516
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        273.3392416807832,
+        19.85,
+        -1089.8542472194629
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        311.3807922341134,
+        19.85,
+        -1085.7308690616733
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        344.54075372528456,
+        19.85,
+        -1104.8484380740413
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        381.68683765636655,
+        19.85,
+        -1095.7354275204802
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        417.44277655444984,
+        19.85,
+        -1109.416945375514
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        451.96657235514175,
+        19.84946903024492,
+        -1093.0985229416915
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        489.92998104548406,
+        19.77951786116159,
+        -1097.201375294042
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        519.2735361106337,
+        19.625711046301323,
+        -1072.6073901480636
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        557.3736115770091,
+        19.419894026778756,
+        -1069.2425050974625
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        582.6932391706092,
+        19.181722426427847,
+        -1040.5369979517532
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        620.0896325940653,
+        18.92507982737765,
+        -1032.4275450393102
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        641.9943644915087,
+        18.661453534429295,
+        -1001.0478062722465
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        678.2732907809238,
+        18.402341641305505,
+        -988.849718263298
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        696.3146177857682,
+        18.162060087857462,
+        -955.1208101695742
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        730.5346538692902,
+        17.963200254726335,
+        -937.929739152359
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        741.5824695123238,
+        17.85283473850519,
+        -901.4462018966044
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        767.758394650226,
+        17.77220988108904,
+        -873.7527590119557
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        760.6015665870269,
+        17.527953662711518,
+        -836.1790276361694
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        772.2711106551491,
+        17.18987965810386,
+        -799.8257441127345
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        752.8173371731252,
+        16.811282784593683,
+        -766.887495899517
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        753.7186751685025,
+        16.433114642919865,
+        -728.6548588019213
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        726.124229685094,
+        16.09853886920097,
+        -702.2392717681367
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        715.1731287835782,
+        15.876761987290882,
+        -665.5446462601763
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        679.0011845816903,
+        15.790696884125726,
+        -654.5325940647516
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        648.5052138985087,
+        15.52382793804559,
+        -631.9221701058394
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        611.232890098088,
+        15.170532781401041,
+        -640.850594813153
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        575.4875473198432,
+        14.798289921628488,
+        -627.3127954730048
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        539.9532287540328,
+        14.443376420656113,
+        -641.6050347046956
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        503.27357086390316,
+        14.136182110830019,
+        -630.7589591431222
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        468.03057698941234,
+        13.9161957075448,
+        -645.7773905974653
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        431.6188769170378,
+        13.83971847213321,
+        -633.5868021027507
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        396.3635373330595,
+        13.597099882997053,
+        -648.5555316492802
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        359.21918267573074,
+        13.124827289810588,
+        -639.428067366072
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        325.2363600577669,
+        12.51247648166268,
+        -657.0838975191666
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        287.81582310840673,
+        11.834633334883058,
+        -649.1797219181886
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        253.4494560400453,
+        11.189125020541427,
+        -666.1795900773197
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        217.95182158787236,
+        10.84604366376738,
+        -653.1630874080657
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        179.74524631006685,
+        10.129494099316897,
+        -650.2071288119265
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        190.94688180803257,
+        8.871036714710877,
+        -618.0730025507517
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        214.15481459089676,
+        8.707298930274112,
+        -589.1413094498027
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        252.49289362844343,
+        8.448554110372745,
+        -587.9999099672041
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        320.24546831917417,
+        7.981041578887476,
+        -563.4821820669569
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        348.71725130657165,
+        7.857414573075705,
+        -537.9882087341309
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        400.7018907804388,
+        6.55,
+        -529.5266296922358
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        437.49267173992337,
+        6.55,
+        -507.12329131671186
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        480.30073430957776,
+        6.55,
+        -501.02296938364026
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        510.7703250368391,
+        6.55,
+        -470.66676702849344
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        547.4809798166402,
+        6.55,
+        -448.4612899926889
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        566.166259951224,
+        6.55,
+        -409.5535632378658
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        597.9933598191652,
+        6.55,
+        -380.4006941266922
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        609.704686558572,
+        6.55,
+        -338.8654599564673
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        635.8451765522991,
+        6.55,
+        -304.52115966560467
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        639.5729201330776,
+        6.55,
+        -261.53278799071643
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        658.493640586367,
+        6.55,
+        -222.7914086036393
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        654.9876407874408,
+        6.55,
+        -179.75123085610483
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        669.3761833774604,
+        6.55,
+        -139.05390841481855
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        662.1674093000045,
+        6.55,
+        -96.48904974703429
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        673.2473449787248,
+        6.55,
+        -54.760663128260745
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        662.4562693346022,
+        6.55,
+        -12.970783187564779
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        669.2847329259916,
+        6.55,
+        29.669570397980877
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        652.9880510248197,
+        6.55,
+        69.58522636279963
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        650.7096686424663,
+        6.55,
+        112.66978715838913
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        623.34491821865,
+        6.55,
+        145.96151680737154
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        606.4313969829539,
+        6.55,
+        185.61160964357762
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        568.9406379131168,
+        6.55,
+        206.92986400969357
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        539.4996182615849,
+        6.55,
+        238.41027749161486
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        497.36083424798943,
+        6.55,
+        247.81004802346496
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        461.17789411724596,
+        6.55,
+        271.38772996081514
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        417.9840303357558,
+        6.55,
+        271.42936958422274
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        378.1609045106208,
+        6.55,
+        288.0529549851011
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        335.33571301536375,
+        6.55,
+        282.5816880051932
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        293.97994496481783,
+        6.55,
+        294.966942418521
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        251.9299317919001,
+        6.55,
+        285.2393358114135
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        209.43394784780173,
+        6.55,
+        292.9222664146826
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        169.3862860816365,
+        6.55,
+        277.0304375298868
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        126.43346014734978,
+        6.55,
+        273.45781854998324
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        95.3079888960575,
+        6.55,
+        243.60165107700809
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        57.01519380299149,
+        6.55,
+        223.83678274276494
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        36.834551822921284,
+        6.55,
+        185.67933317792858
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        4.720448451776591,
+        6.55,
+        156.87485714077698
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -3.919258717857283,
+        6.55,
+        115.27766920376656
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        -15.048447426289638,
+        6.55,
+        74.058834340379
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        1.9903750845165318,
+        6.55,
+        34.137826051524925
+      ],
+      "color": [
+        0.55,
+        0.75,
+        1
+      ],
+      "power": 0.4,
+      "name": "Midnight Coast / roadside lamp"
+    },
+    {
+      "position": [
+        12.608577445779051,
+        16.26918015567125,
+        -628.8889603840053
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        8.5477568494211,
+        16.563366035625364,
+        -643.3278661871486
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        5.071692754466023,
+        16.827221815666196,
+        -657.9181050050228
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        2.313285259286865,
+        17.05224911244743,
+        -672.6602430978886
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        0.4177094379744122,
+        17.229149419405644,
+        -687.5371528279381
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        -0.460824532355234,
+        17.34796493246109,
+        -702.5076273695133
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        -0.16672371646353293,
+        17.398490369818944,
+        -717.4998941871763
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        1.019268652036792,
+        17.4,
+        -732.4525793787669
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        2.4159922776632956,
+        17.4,
+        -747.3872807173002
+      ],
+      "color": [
+        1,
+        0.43,
+        0.12
+      ],
+      "power": 0.65,
+      "name": "Midnight Coast / tunnel sodium lamp"
+    },
+    {
+      "position": [
+        690.72,
+        3,
+        19.400000000000002
+      ],
+      "color": [
+        0.2,
+        1,
+        0.7
+      ],
+      "power": 0.8,
+      "name": "Bay rest / overlook"
+    }
+  ],
+  "tunnelSampleCount": 43,
+  "license": "Original project-authored geometry; no external assets."
+}
