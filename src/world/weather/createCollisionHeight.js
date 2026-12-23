@@ -2,6 +2,9 @@ import * as THREE from "three/webgpu";
 import { float, positionWorld, uniform, vec2, vec4 } from "three/tsl";
 import { performanceProfile } from "../../platform/performanceProfile.js";
 
+// Meshes on this layer are drawn only into the height map (merged stand-ins for detailed objects).
+export const HEIGHT_PROXY_LAYER = 6;
+
 class CollisionHeight {
   constructor({ width, height, depth, resolution }) {
     this.width = width;
@@ -20,6 +23,7 @@ class CollisionHeight {
       0.1,
       depth,
     );
+    this.camera.layers.enable(HEIGHT_PROXY_LAYER);
 
     this.renderTarget = new THREE.RenderTarget(resolution, resolution);
     this.renderTarget.texture.type = THREE.HalfFloatType;

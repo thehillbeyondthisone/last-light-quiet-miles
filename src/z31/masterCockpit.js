@@ -12,7 +12,7 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {WHEEL_LOCK} from './state.js';
 import {createZ31Instruments} from './z31Instruments.js';
 import {createGloveboxKit} from './gloveboxKit.js';
-import {MASTER_CONTROL_LABELS,finishMasterMaterials,shareMasterTextures,scaleMasterTextures,SEAT_CREASE_URL,loadMasterSeatCrease,applyMasterSeatCreases,createMasterMotion,createMasterControlMotion,createMasterRain,batchMasterStatics,openMasterGlovebox,createMasterDisplays} from './masterCabin.js';
+import {MASTER_CONTROL_LABELS,finishMasterMaterials,shareMasterTextures,scaleMasterTextures,SEAT_CREASE_URL,loadMasterSeatCrease,applyMasterSeatCreases,createMasterMotion,createMasterControlMotion,createMasterRain,batchMasterStatics,createMasterHeightProxies,openMasterGlovebox,createMasterDisplays} from './masterCabin.js';
 import {performanceProfile} from '../platform/performanceProfile.js';
 
 // The model's driver eye is 1.60 m behind the front axle; the drive keeps its seat at z 0.36.
@@ -99,7 +99,7 @@ export async function createMasterCockpit(scene,targets=[]){
 
   // Steering: the rim turns about the pivot's own +Y. The grab zone is an unseen ring on the rim.
   const wheelRest=wheel.quaternion.clone(),turn=new THREE.Quaternion();
-  const wheelGrip=new THREE.Mesh(new THREE.TorusGeometry(.1745,.03,6,40),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  const wheelGrip=new THREE.Mesh(new THREE.TorusGeometry(.1745,.03,6,40),new THREE.MeshBasicMaterial({visible:false,transparent:true,opacity:0,depthWrite:false}));
   wheelGrip.name='Wheel rim grab zone';wheelGrip.userData.wheelGrip=true;wheelGrip.rotation.x=Math.PI/2;wheel.add(wheelGrip);
 
   // Passenger fascia, where the drive hangs its own panels.
@@ -108,7 +108,8 @@ export async function createMasterCockpit(scene,targets=[]){
 
   // Click zones: an unseen box round each mapped part, a child of that part so it follows the steering wheel.
   // Each part also remembers which way is "in" (away from the driver's eye, through its thinnest side) so it can travel when pressed.
-  const hitMaterial=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),glows=new Map(),parts=[],inverse=new THREE.Matrix4();
+  // visible:false skips the draw; raycasts ignore it. A transparent material alone still costs one draw per zone.
+  const hitMaterial=new THREE.MeshBasicMaterial({visible:false,transparent:true,opacity:0,depthWrite:false}),glows=new Map(),parts=[],inverse=new THREE.Matrix4();
   const bodyMotion=createMasterMotion(model,targets,hitMaterial);
   const controlMotion=createMasterControlMotion(model);
   const factoryDisplays=createMasterDisplays(model,displays);
@@ -220,6 +221,7 @@ export async function createMasterCockpit(scene,targets=[]){
   }
   const mapLight=new THREE.PointLight(0xffd9b4,0,1.7,2);mapLight.position.set(.1,1.19,.02);car.add(mapLight);
   const batch=batchMasterStatics(model,[wheel,...bodyMotion.roots,...controlMotion.roots],[...parts.map(p=>p.mesh),...Object.values(named),...stock]);
+  const heightProxies=createMasterHeightProxies(model,[wheel,...bodyMotion.roots]);
   function update(s,dt,time){
     wheel.quaternion.copy(wheelRest).multiply(turn.setFromAxisAngle(Y_AXIS,-s.steer*WHEEL_LOCK));
     displayTimer+=dt;if(displayTimer>.10){displayTimer=0;instruments.draw(s,time);}
@@ -254,5 +256,5 @@ export async function createMasterCockpit(scene,targets=[]){
     get deck(){return deck;},setSkin(value){skin=value;winamp?.setSkin(value);},setSpectrumSource(fn){spectrumSource=fn;alpine?.setSpectrumSource(fn);winamp?.setSpectrumSource(fn);},
     alpineDiagnostics:()=>alpine?.diagnostics()||null,winampDiagnostics:()=>winamp?.diagnostics()||null,windshieldDiagnostics:()=>windshield.diagnostics(),
     setMirrorTexture(texture){mirrorTexture=texture;mirrorMaterial.map=texture;mirrorMaterial.color.set(0xffffff);mirrorMaterial.needsUpdate=true;},
-    diagnostics:()=>({revision:'master-prebake-1',master:true,controlTargets:targets.length,wiredControls:wired,unwiredControls:unwired,materials:{mappedMeshes:finish.mappedMeshes,glassPanes:finish.glassPanes,authoredMaterials:finish.authoredMaterials,textureSharing,seatCreases:{materials:seatCreases.materials,meshes:seatCreases.meshes,depth:seatCreases.amount.value,size:seatCreaseMap?.image?.width??0},textureScale},batching:batch,motion:bodyMotion.diagnostics(),controlMotion:controlMotion.diagnostics(),displays:factoryDisplays.diagnostics(),gloveboxOpeningTriangles,capabilities:{windshield:true,mirror:true,glovebox:true,headUnits:true,windows:true,tTops:true,doors:bodyMotion.diagnostics().outerDoorSkins===2},factoryMeasured:false})};
+    diagnostics:()=>({revision:'master-prebake-1',master:true,controlTargets:targets.length,wiredControls:wired,unwiredControls:unwired,materials:{mappedMeshes:finish.mappedMeshes,glassPanes:finish.glassPanes,authoredMaterials:finish.authoredMaterials,textureSharing,seatCreases:{materials:seatCreases.materials,meshes:seatCreases.meshes,depth:seatCreases.amount.value,size:seatCreaseMap?.image?.width??0},textureScale},batching:batch,heightProxies,motion:bodyMotion.diagnostics(),controlMotion:controlMotion.diagnostics(),displays:factoryDisplays.diagnostics(),gloveboxOpeningTriangles,capabilities:{windshield:true,mirror:true,glovebox:true,headUnits:true,windows:true,tTops:true,doors:bodyMotion.diagnostics().outerDoorSkins===2},factoryMeasured:false})};
 }

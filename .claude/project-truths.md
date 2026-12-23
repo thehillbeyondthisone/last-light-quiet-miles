@@ -91,7 +91,14 @@
   "driving material submission". `performance-pass-browser.mjs` disables the shader cache, so it reports cold loads only.
 - Cold "first frames" took 1.5 to 22 s across unprofiled runs and blocks inside GL calls. Cause not proven.
 - Cold load was 13.9 s in the 11 Nov report and about 39 s in all three 24-25 Nov runs. Cause of the change unknown.
-- p95 draws per frame at that pose: 584, the same with the car out of the mirrors, and 142 with no car.
+- p95 draws per frame at that pose were 584. After the 22 Dec car pass: mean 461 -> 336, p95 584 -> 350; the car's CPU cost
+  fell from about 7.8 to 6.4 ms (two alternating runs per build; noisy). Total frame time did not measurably drop; p95 is still about 20 ms. Compare (all - noCar) within a run, not totals.
+- The savings were 57 invisible click zones (`transparent` + `opacity:0` still draws; use `visible:false`, raycasts ignore
+  it) and the rain-height pass (225 -> 21 draws per run). Merging flat-value materials would save only about 24 draws:
+  most of the 517 authored materials are already batched. The rest is 87 batches plus about 60 separate live controls.
+- `createMasterHeightProxies` (masterCabin.js): one position-only mesh per moving root on `HEIGHT_PROXY_LAYER` (6), seen only
+  by the height camera; originals get `collisionHeightIgnore`. Never set `material.visible=false` on the T-top rain footprints.
+- Browser tests with fixed waits (`cabin-storage-browser`) can fail when two browsers run at once; rerun alone.
 
 ## Environment
 - Launch config `dev` (port 5196) can collide with an already running node server that is not Vite; `dev-alt` (5214) works.

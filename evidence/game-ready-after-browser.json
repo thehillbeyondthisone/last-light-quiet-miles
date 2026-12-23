@@ -19,11 +19,11 @@
     "atmosphere": {
       "upstreamRain": true,
       "upstreamRippleGraph": true,
-      "dropCount": 3063,
+      "dropCount": 3129,
       "rain": {
         "model": "perspective exposure / light sheets / impact-driven",
         "capacity": 3600,
-        "dropCount": 3063,
+        "dropCount": 3129,
         "fallSpeedMetersPerSecond": [
           5.07,
           9.438
@@ -44,12 +44,12 @@
         "lightDependentVisibility": true,
         "frameVelocity": [
           0,
-          7.934013837854438
+          8.218634276054757
         ]
       },
       "heightResolution": 256,
       "heightFrameSkip": 3,
-      "heightUpdates": 33,
+      "heightUpdates": 29,
       "reflectionResolutionScale": 0.5,
       "reflectionFrameSkip": 3,
       "reflectionActive": true,
@@ -61,7 +61,7 @@
       ],
       "roadWeather": {
         "pool": 32,
-        "visible": 27,
+        "visible": 28,
         "updateHz": 15,
         "passes": 0,
         "heightPassExcluded": true
@@ -118,7 +118,7 @@
         "triangleBudget": "distance-visible before camera frustum culling",
         "perCameraFrustumCulling": true,
         "asset": "/journey/journey-scenery-lod.glb",
-        "loadMs": 337,
+        "loadMs": 294,
         "fallback": false
       },
       "low": false,
@@ -129,8 +129,8 @@
       "surface": {
         "x": 0.5,
         "y": 0,
-        "z": -10.769953677044567,
-        "distance": 10.769953677044567,
+        "z": -12.553832559691687,
+        "distance": 12.553832559691687,
         "heading": 0,
         "pitch": 0,
         "segmentId": "approach",
@@ -139,7 +139,7 @@
         "speedLimit": 35,
         "covered": false,
         "height": 0,
-        "lateralDistance": 0.20356834305719934
+        "lateralDistance": 0.1570371700654884
       },
       "map": {
         "continuous": true,
@@ -198,19 +198,19 @@
         "batches": 22,
         "sourceObjects": 22,
         "placements": 6,
-        "high": 49,
+        "high": 50,
         "mid": 45,
-        "far": 38,
+        "far": 37,
         "visible": 132,
         "culled": 0,
         "highTriangles": 486846,
         "visibleHighTriangles": 486846,
-        "activeTriangles": 405688,
-        "trianglesSaved": 81158,
+        "activeTriangles": 408475,
+        "trianglesSaved": 78371,
         "triangleBudget": "distance-visible before camera frustum culling",
         "perCameraFrustumCulling": true,
         "asset": "/east-port/city-kit-lod.glb",
-        "loadMs": 256,
+        "loadMs": 339,
         "fallback": false
       },
       "zone": "East Port",
@@ -256,30 +256,54 @@
       "supported": true,
       "enabled": true,
       "pending": 0,
-      "linked": 1,
-      "completed": 1,
-      "lastCompletedAt": 29338.69999998808,
+      "linked": 3,
+      "completed": 3,
+      "lastCompletedAt": 63290.5,
       "variants": [
         {
-          "object": "Master batch / Z31 headliner cloth · shell",
+          "object": "MilkDrop / live preset",
           "type": "Mesh",
-          "material": "",
-          "camera": "orthographic",
+          "material": "MilkDrop / shared feedback canvas",
+          "camera": "perspective",
+          "context": 3,
+          "attachments": [
+            "output",
+            "emissive"
+          ],
+          "atMs": 33916.59999999404
+        },
+        {
+          "object": "MilkDrop / live preset",
+          "type": "Mesh",
+          "material": "MilkDrop / shared feedback canvas",
+          "camera": "perspective",
+          "context": 3,
+          "attachments": [
+            "output",
+            "emissive"
+          ],
+          "atMs": 33960.79999998212
+        },
+        {
+          "object": "MilkDrop / live preset",
+          "type": "Mesh",
+          "material": "MilkDrop / shared feedback canvas",
+          "camera": "perspective",
           "context": 1,
           "attachments": [
-            ""
+            "GroundPlanarReflection"
           ],
-          "atMs": 28979.19999998808
+          "atMs": 34772.90000000596
         }
       ]
     },
-    "calls": 584,
-    "triangles": 1662949,
-    "fps": 50,
+    "calls": 351,
+    "triangles": 1666746,
+    "fps": 27,
     "frameMs": {
-      "median": 16.700000000004366,
-      "p95": 50.099999999998545,
-      "sampleCount": 94,
+      "median": 33.299999999995634,
+      "p95": 66.59999999999854,
+      "sampleCount": 69,
       "windowFrames": 240
     },
     "seat": [
@@ -290,7 +314,7 @@
     "audio": {
       "context": "running",
       "recovery": {
-        "attempts": 0,
+        "attempts": 2,
         "pending": false,
         "error": null
       },
@@ -316,36 +340,37 @@
           "starting": true,
           "loops": 2,
           "source": "Nissan 300ZX Z32 / Bruh DoIt / CC BY 3.0",
-          "idle": 0.1281936139292403,
-          "acceleration": 0.1353194640388473,
-          "idleRate": 2.4281224908137986,
-          "accelerationRate": 0.6313118476115877,
-          "cutoff": 980
+          "idle": 0.1048525489898544,
+          "acceleration": 0.1632310843497632,
+          "idleRate": 2.511350866958836,
+          "accelerationRate": 0.6529512254092974,
+          "cutoff": 1075.078733505024
         },
         "musicBusIsolated": true,
         "layers": 12,
-        "speed": 0.28562449816275975,
-        "load": 0.22,
+        "speed": 0.2958708339379713,
+        "load": 0.28338582233668264,
         "open": 0,
         "covered": false,
-        "rain": 0.8508739374062061,
-        "wet": 0.8812273265307471,
-        "rpm": 1893.935542834763,
+        "rain": 0.869033916583346,
+        "wet": 0.8815684333489104,
+        "rpm": 1958.8536762278923,
         "running": true,
         "coast": false,
-        "firingHz": 94.69677714173815,
-        "engine": 0.03245730886526456,
-        "engineCutoff": 295.8877439992167,
-        "intake": 0.0006014907085329308,
+        "pass": null,
+        "firingHz": 97.94268381139462,
+        "engine": 0.03428928831608509,
+        "engineCutoff": 325.41578227274977,
+        "intake": 0.0010078955689516644,
         "transmission": 0,
-        "tire": 0.01653183141902924,
-        "tireCutoff": 2943.027134835572,
-        "wind": 0.0013973795270325396,
-        "windCutoff": 788.5768163062821,
+        "tire": 0.017038708315392743,
+        "tireCutoff": 2971.2039016558883,
+        "wind": 0.001520021183904078,
+        "windCutoff": 820.8733143370669,
         "exteriorCutoff": 1450,
-        "glassRain": 0.028929713871811008,
-        "roofRain": 0.021271848435155154,
-        "exteriorRain": 0.005105243624437237,
+        "glassRain": 0.029547153163833766,
+        "roofRain": 0.02172584791458365,
+        "exteriorRain": 0.005214203499500076,
         "ambience": 0.005,
         "sea": 0,
         "reverb": 0.005,
@@ -354,10 +379,22 @@
         "events": {
           "puddles": 0,
           "wiperSwishes": 0,
-          "switches": 2,
-          "roofTaps": 7,
-          "exteriorEvents": 0
+          "switches": 0,
+          "roofTaps": 8,
+          "exteriorEvents": 0,
+          "jointThumps": 0,
+          "coolingTicks": 0,
+          "latchRattles": 0,
+          "deckStops": 0,
+          "ferryReplies": 0
         }
+      },
+      "mushroomDrift": {
+        "depth": 0,
+        "pan": 0,
+        "width": 1,
+        "frequency": 1200,
+        "resonance": 0
       },
       "dmtSoundscape": {
         "active": false,
@@ -394,6 +431,7 @@
         "beat": 0,
         "energy": 0,
         "cassetteId": "nsane-redux",
+        "ended": false,
         "beatIndex": -1,
         "beatElapsed": null,
         "analysisStatus": "analyzing",
@@ -405,7 +443,7 @@
     },
     "traffic": null,
     "rearView": {
-      "renders": 32,
+      "renders": 29,
       "resolution": [
         256,
         64
@@ -419,12 +457,12 @@
       "lights": 1,
       "wipers": 0,
       "cruise": true,
-      "speed": 28.562449816275976,
+      "speed": 29.58708339379713,
       "targetSpeed": 75,
-      "steer": -0.015245172761060133,
-      "lane": 0.0025429586788078447,
-      "travel": 10.77429917031544,
-      "rpm": 1893.935542834763,
+      "steer": -0.016422098420742895,
+      "lane": 0.0021190507670352083,
+      "travel": 12.558783048138073,
+      "rpm": 1958.8536762278923,
       "hazards": false,
       "rain": true,
       "rainAmount": 1,
@@ -435,37 +473,40 @@
       "window": false,
       "windowDriver": false,
       "muted": false,
-      "trip": 10.77429917031544,
-      "tripB": 10.77429917031544,
+      "trip": 12.558783048138073,
+      "tripB": 12.558783048138073,
       "tripMode": "A",
-      "odometer": 37399555.99029915,
+      "odometer": 37399557.77478306,
       "dimmer": 1,
       "hornAt": -10,
       "parked": false,
       "gear": "D",
-      "x": 0.29643165694280066,
-      "z": -10.769953677044567,
-      "heading": -0.027020247275839,
+      "x": 0.3429628299345116,
+      "z": -12.553832559691687,
+      "heading": -0.02394351845052914,
       "bumped": false,
       "climateAuto": true,
       "recirc": false,
       "defrost": false,
       "setTemp": 75,
       "ambient": 57,
-      "cabinTemp": 60.73755880812831,
-      "fog": 0.0876874786777984,
+      "cabinTemp": 60.81100256977831,
+      "fog": 0.10872207358360299,
       "ventL": true,
       "ventC": true,
       "ventR": true,
-      "coolant": 0.031820057407004325,
-      "fuel": 53.27861044956189,
-      "tripFuel": 0.001389550438164307,
-      "mpg": 20.95997630458994,
+      "coolant": 0.03799739542377597,
+      "fuel": 53.27642591088369,
+      "tripFuel": 0.003574089116315361,
+      "mpg": 13.665091444336024,
       "avgMpg": 22,
-      "oil": 0.41898925713912716,
+      "oil": 0.42980894603798203,
       "volts": 13.76,
-      "lateralG": -0.007492764303273558,
+      "lateralG": -0.009940487718684677,
       "throttle": 0,
+      "autoGear": 2,
+      "shiftPulse": 0,
+      "engineLoad": 0.28338582233668264,
       "source": "tape",
       "band": "FM",
       "FM": 94.7,
@@ -521,11 +562,25 @@
       "mirrorDim": false,
       "clockMode": 0,
       "clock24": false,
-      "driveTime": 2.1165,
+      "driveTime": 2.3331999999999966,
       "beatVisuals": true,
       "tempoCruise": false,
       "neonCabin": true,
       "journeyRoute": "highway",
+      "nightMix": {
+        "clock": 4.733299999999999,
+        "lsd": 0,
+        "cannabis": 0,
+        "mushrooms": 0,
+        "dmt": 0,
+        "phrase": 0,
+        "pulse": 0,
+        "tunnel": 0,
+        "exit": 0,
+        "bay": 0,
+        "runout": 0,
+        "afterglow": 0
+      },
       "echoCity": true,
       "milkdrop": true,
       "tapeNames": [
@@ -534,21 +589,24 @@
       ],
       "songDrive": null,
       "cruiseSpeedLimit": 35,
+      "speakerBass": 0,
       "roadHeight": 0,
       "roadPitch": 0,
       "roadSegment": "approach",
       "roadZone": "East Port",
       "roadCovered": false,
       "journeyChapter": "THE LONG WAY HOME",
+      "ferryInRange": false,
       "ambientEvent": null,
-      "weatherIntensity": 0.8508739374062061,
-      "weatherGust": 0.8464420407657055,
-      "weatherWindX": 2.5157421833393525,
-      "weatherWindZ": 1.8695309853786344,
+      "weatherIntensity": 0.869033916583346,
+      "weatherGust": 0.9271832858426672,
+      "weatherWindX": 2.9468186157866754,
+      "weatherWindZ": 1.9568142868430043,
       "weatherExposure": 1,
-      "roadWetness": 0.8812273265307471,
+      "roadWetness": 0.8815684333489104,
       "journeyMood": "city",
-      "roadHaptic": 0.00506723098994064,
+      "smokeLight": 16777210,
+      "roadHaptic": 0.014501564899250334,
       "wiperPhase": 0,
       "tapeTime": 0,
       "tapeName": "NSANE (REDUX)",
@@ -558,98 +616,104 @@
       "phases": [
         {
           "name": "graphics initialization",
-          "atMs": 0.3999999761581421,
-          "milliseconds": 57.80000001192093,
+          "atMs": 0.7999999821186066,
+          "milliseconds": 393.59999999403954,
           "status": "ready"
         },
         {
           "name": "cockpit assets and construction",
-          "atMs": 1061,
-          "milliseconds": 757.8999999761581,
+          "atMs": 1302.699999988079,
+          "milliseconds": 1078.0999999940395,
           "status": "ready"
         },
         {
           "name": "world assets and construction",
-          "atMs": 1821.7999999821186,
-          "milliseconds": 442.80000001192093,
+          "atMs": 2388.0999999940395,
+          "milliseconds": 625.5,
           "status": "ready"
         },
         {
           "name": "rain and wet-road construction",
-          "atMs": 2306.7999999821186,
-          "milliseconds": 46,
+          "atMs": 3064.399999976158,
+          "milliseconds": 32.10000002384186,
           "status": "ready"
         },
         {
           "name": "postprocessing graph",
-          "atMs": 2352.7999999821186,
-          "milliseconds": 4.9000000059604645,
+          "atMs": 3096.5999999940395,
+          "milliseconds": 4.699999988079071,
           "status": "ready"
         },
         {
-          "name": "cassette wallet and paper keepsakes",
-          "atMs": 2384.0999999940395,
-          "milliseconds": 13.699999988079071,
+          "name": "glovebox props and cassette wallet",
+          "atMs": 3134.899999976158,
+          "milliseconds": 13.100000023841858,
+          "status": "ready"
+        },
+        {
+          "name": "cassette visualizer",
+          "atMs": 3151.399999976158,
+          "milliseconds": 28918.80000001192,
           "status": "ready"
         },
         {
           "name": "scene shader preparation",
-          "atMs": 2401.199999988079,
-          "milliseconds": 26332.90000000596,
+          "atMs": 3237.199999988079,
+          "milliseconds": 29987.90000000596,
           "status": "ready"
         },
         {
           "name": "driving material submission",
-          "atMs": 2401.899999976158,
-          "milliseconds": 25029.80000001192,
+          "atMs": 3238.2999999821186,
+          "milliseconds": 27353.30000001192,
           "status": "ready"
         },
         {
           "name": "cassette and keepsake material submission",
-          "atMs": 27431.79999998212,
-          "milliseconds": 42.5,
+          "atMs": 30591.79999998212,
+          "milliseconds": 66.80000001192093,
           "status": "ready"
         },
         {
           "name": "post composite submission",
-          "atMs": 27474.399999976158,
-          "milliseconds": 57.10000002384186,
+          "atMs": 30658.59999999404,
+          "milliseconds": 132.5,
           "status": "ready"
         },
         {
           "name": "post filter submission",
-          "atMs": 27486,
-          "milliseconds": 45.5,
+          "atMs": 30667.69999998808,
+          "milliseconds": 123.40000000596046,
           "status": "ready"
         },
         {
           "name": "vision field submission",
-          "atMs": 27531.59999999404,
-          "milliseconds": 11.5,
+          "atMs": 30791.19999998808,
+          "milliseconds": 67.5,
           "status": "ready"
         },
         {
           "name": "vision surfaces and sky submission",
-          "atMs": 27543.19999998808,
-          "milliseconds": 89.80000001192093,
+          "atMs": 30858.69999998808,
+          "milliseconds": 460.90000000596046,
           "status": "ready"
         },
         {
           "name": "first frames and visible shaders",
-          "atMs": 28738.29999998212,
-          "milliseconds": 20562.80000001192,
+          "atMs": 33230.09999999404,
+          "milliseconds": 29845.29999998212,
           "status": "ready"
         }
       ],
       "shaders": {
         "supported": true,
         "status": "ready",
-        "submitted": 169,
-        "completed": 169,
+        "submitted": 168,
+        "completed": 168,
         "pending": 0,
-        "submissionMs": 25231.5,
-        "completionWaitMs": 1101.0999999940395,
-        "totalMs": 26332.59999999404
+        "submissionMs": 28082,
+        "completionWaitMs": 1905.4000000059605,
+        "totalMs": 29987.5
       }
     },
     "quest": {
@@ -673,7 +737,7 @@
       "visible": 12,
       "capacity": 12,
       "distance": 150,
-      "strength": 0.7714105650130706,
+      "strength": 0.7809808740394233,
       "draws": 2,
       "dmtAmount": 0,
       "filaments": 0,
@@ -691,18 +755,18 @@
       "ribs": 4,
       "capacity": 12,
       "layers": 4,
-      "amount": 0.24439570717381526,
+      "amount": 0.2619043791393953,
       "music": 0,
       "spatial": 0,
-      "nearestDistance": 49.819374709906945,
-      "peakHeight": 19.432898155071243,
+      "nearestDistance": 49.3403716552491,
+      "peakHeight": 19.439026190259195,
       "selectedFacades": [
         {
           "x": 27.21151351928711,
           "y": 10.08960215995709,
           "z": -52.42477798461914,
-          "depth": 42.641753886000416,
-          "side": 25.761423136385233,
+          "depth": 42.05755352008168,
+          "side": 25.799892770776662,
           "worldY": 10.08960215995709
         }
       ],
@@ -742,7 +806,7 @@
         "opacity": 0.28,
         "triangles": 0,
         "warmup": "ready",
-        "warmupMs": 11.200000017881393,
+        "warmupMs": 67.09999999403954,
         "roadRooted": true,
         "skyRooted": true,
         "driveThroughDissolve": true,
@@ -765,15 +829,15 @@
     "cinematic": {
       "mood": "city",
       "weather": {
-        "intensity": 0.8508739374062061,
-        "gust": 0.8464420407657055,
+        "intensity": 0.869033916583346,
+        "gust": 0.9271832858426672,
         "exposure": 1,
-        "wetness": 0.8812273265307471
+        "wetness": 0.8815684333489104
       },
       "body": {
-        "pitch": 0.002496742163639752,
-        "roll": 0.00008198408269137215,
-        "heave": 0.00036711900495505986,
+        "pitch": 0.0020696902950629713,
+        "roll": 0.000102591326406868,
+        "heave": 0.0002932821613638103,
         "trackedCameraMotion": false
       },
       "windowLights": 2,
@@ -786,33 +850,33 @@
         40
       ],
       "historyUpdateHz": 15,
-      "version": 31,
+      "version": 37,
       "low": false,
       "wiperAngle": 1.48,
       "wipedCells": 0,
-      "meanWetness": 0.64,
+      "meanWetness": 0.662,
       "meanTrail": 0,
-      "meanDemisted": 0.022,
+      "meanDemisted": 0.023,
       "defrostReach": 0.086,
-      "rainExposure": 0.85,
-      "fog": 0.08745208360816654,
+      "rainExposure": 0.869,
+      "fog": 0.1085102652701134,
       "airflow": {
-        "x": 0.015391997509852996,
-        "y": 0.010284215672700572,
-        "speed": 7.934013837854438,
-        "crosswind": 2.5653329183088327
+        "x": 0.01795693502775304,
+        "y": 0.011281710472911446,
+        "speed": 8.218634276054757,
+        "crosswind": 2.9928225046255066
       },
       "renderPasses": 0,
       "beads": {
         "beadCount": 520,
-        "merges": 31,
-        "respawns": 26,
-        "rainExposure": 0.8504503184889207,
+        "merges": 36,
+        "respawns": 35,
+        "rainExposure": 0.86869571699957,
         "wiperBeads": 0,
         "collectedBeadVolume": 0,
         "edgePool": 64,
-        "mobileBeads": 277,
-        "visibleBeads": 442,
+        "mobileBeads": 283,
+        "visibleBeads": 444,
         "coalescence": "volume conserving spatial hash"
       },
       "wiperWater": {
@@ -844,10 +908,10 @@
           384,
           160
         ],
-        "version": 49,
-        "activeCells": 2863,
+        "version": 50,
+        "activeCells": 3782,
         "smearCells": 0,
-        "depositedSegments": 8418,
+        "depositedSegments": 8661,
         "rejectedSegments": 0,
         "wipedCells": 0,
         "textureBytes": 245760,
@@ -884,13 +948,13 @@
       "enabled": true,
       "low": false,
       "sourceMode": "authored city emissive geometry",
-      "sourceCount": 144,
-      "spatialBuckets": 77,
-      "nearbyCandidates": 21,
+      "sourceCount": 279,
+      "spatialBuckets": 212,
+      "nearbyCandidates": 25,
       "emissiveMeshes": 0,
       "triangleSamples": 0,
-      "activeSources": 13,
-      "nearestDistance": 4.8,
+      "activeSources": 14,
+      "nearestDistance": 3.75,
       "updateHz": 15,
       "lightCount": 2,
       "range": 2.8,
@@ -899,19 +963,19 @@
       "lights": [
         {
           "side": "left",
-          "intensity": 2.272,
-          "color": "#ffc297"
+          "intensity": 2.602,
+          "color": "#ffc398"
         },
         {
           "side": "right",
-          "intensity": 0.188,
-          "color": "#ffddb7"
+          "intensity": 0.266,
+          "color": "#ffd7b1"
         }
       ]
     },
     "echoCity": {
       "enabled": true,
-      "time": 2.5331999999999972,
+      "time": 3.2666999999999966,
       "leadSeconds": 1.2,
       "waveSpeed": 72,
       "persistence": 1,
@@ -926,7 +990,7 @@
       "materialCount": 34,
       "extraDrawCalls": 0,
       "extraRenderTargets": 0,
-      "reflectionSamples": 32,
+      "reflectionSamples": 29,
       "reading": "facade",
       "low": false,
       "stereo": "existing per-eye planar targets",
@@ -976,8 +1040,8 @@
     },
     "milkdrop": {
       "engine": "Butterchurn 2.6.7 / MilkDrop",
-      "status": "idle",
-      "ready": false,
+      "status": "ready",
+      "ready": true,
       "error": null,
       "preset": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
       "presetKey": "aurora",
@@ -1134,7 +1198,7 @@
       "cuts": 0,
       "waypoints": 1506,
       "routeMeters": 4510.0174376087125,
-      "remaining": 4499.379140485937
+      "remaining": 4497.599995272945
     },
     "musicReactor": {
       "source": "off",
@@ -1237,6 +1301,10 @@
       "lightMistIntensity": 0.85,
       "unfoldingCity": true,
       "unfoldingIntensity": 0.75,
+      "mushroomWarp": 1,
+      "mushroomColor": 1,
+      "mushroomTiming": 60,
+      "mushroomDrift": 35,
       "dmtMode": false,
       "dmtEvolution": "journey",
       "dmtJourneyDuration": 90,
@@ -1363,6 +1431,11 @@
       "removedMeshes": 586,
       "staticBatches": 123
     },
+    "heightProxies": {
+      "proxies": 10,
+      "sources": 214,
+      "triangles": 401478
+    },
     "motion": {
       "doors": {
         "doorL": 0,
@@ -1402,7 +1475,7 @@
       "readouts": {
         "DASH_climate_window_set": "75°",
         "DASH_climate_window_ambient": "57°",
-        "DASH_clock_display": "11:47",
+        "DASH_clock_display": "3:30",
         "DASH_radio_dial_window": "PAUS"
       },
       "updateHz": 10

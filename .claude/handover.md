@@ -1,4 +1,4 @@
-# Handover (2026-12-22, review, measurement and checkpoint commit)
+# Handover (2026-12-22, review, checkpoint commit, car draw-call pass)
 
 ## Roadmap
 Claude Doc "Midnight Z31 — Roadmap to After Hours 1.0": https://claude.ai/artifact/71hyfB8dk4foxuRHaWhfeV
@@ -9,6 +9,11 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
 - The owner asked where to take the project and how to optimize it. No source, asset or roadmap edits.
 - Measured the 20 Dec `dist` build (Journey, `car=master`, RTX 4060, Ryzen 5600X, headless Chrome). Results are
   in `project-truths.md` under "Performance". Scripts were throwaway, in the session scratchpad.
+- Car draw-call pass (uncommitted): click zones no longer drawn, merged rain-height proxies. Files: `masterCabin.js`,
+  `masterCockpit.js`, `createCollisionHeight.js`, `master-cabin.test.mjs`. Rain height maps match the old build in six states
+  (closed, T-tops off, doors, windows); drawing the click zones or not changes no pixels beyond frame noise. Passed: test:master, test:performance, build, and the
+  master readiness, storage (master only), switch panel, glovebox opening and emulated XR browser tests. No real Quest, no moving lap.
+- The earlier advice to merge the car's flat-colour materials was mostly wrong; see truths.
 - Recommended: (1) local checkpoint commit, (2) cut the master car's draw calls, (3) Coast lap staging,
   (4) traffic. Wet paint moves later (little bonnet is visible from the seat). Owner chose the commit first.
 
@@ -36,5 +41,5 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
   from object position into `evaluateCarSurfaceRain(rainUv, …)` (takes any UV node).
 
 ## Next step
-The draw-call pass on the master car: list its draws by material and
-by moving group, merge what differs only in flat colour/roughness/metalness, re-measure at the same city pose.
+Commit the car pass if the owner agrees. Then either stage the Coast lap, or cut the car further by sharing draws between
+the roughly 60 separate switches (they move and light individually, so it needs care).

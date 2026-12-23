@@ -7,6 +7,7 @@ import {mergeCockpitGeometries} from './cockpitGeometry.js';
 import {createCockpitMaterials,applyMetricUV} from './cockpitMaterials.js';
 import {createWindshield} from './windshield.js';
 import {WINDSHIELD} from './windshieldModel.js';
+import {HEIGHT_PROXY_LAYER} from '../world/weather/createCollisionHeight.js';
 import {beam,canvasTexture} from './visuals.js';
 
 export const MASTER_CONTROL_LABELS={
@@ -440,4 +441,53 @@ export function batchMasterStatics(model,roots,protectedObjects){
     for(const mesh of remove)mesh.removeFromParent();removed+=remove.length;
   }
   return{removedMeshes:removed,staticBatches:batches};
+}
+
+// The rain height map only needs surfaces, at 25 x 37 cm per texel, yet it redrew every batch, key and knob (about
+// 225 draws). Give that pass one position-only copy per moving root and hide the originals from it. Small controls
+// stay at their rest pose. Run after batchMasterStatics and before createAtmosphere collects its hide list.
+export function createMasterHeightProxies(model,roots){
+  const rootSet=new Set(roots),material=new THREE.MeshBasicMaterial({name:'Master rain height proxy'});
+  const relative=new THREE.Matrix4(),point=new THREE.Vector3(),sources=[],proxies=[];
+  model.updateMatrixWorld(true);
+  for(const root of [model,...roots]){
+    const inverse=root.matrixWorld.clone().invert(),parts=[];
+    const visit=object=>{
+      if(object!==root&&rootSet.has(object)||!object.visible||object.userData.collisionHeightIgnore)return;
+      if(object.isMesh&&!object.isInstancedMesh&&!object.isSkinnedMesh){
+        const materials=Array.isArray(object.material)?object.material:[object.material];
+        if(materials.every(m=>m.visible&&!m.transparent))parts.push(object);
+      }
+      object.children.forEach(visit);
+    };
+    visit(root);
+    if(!parts.length)continue;
+    let vertices=0,corners=0;
+    for(const {geometry} of parts){vertices+=geometry.attributes.position.count;corners+=geometry.index?.count??geometry.attributes.position.count;}
+    const positions=new Float32Array(vertices*3),indices=vertices>65535?new Uint32Array(corners):new Uint16Array(corners);
+    let vertex=0,corner=0;
+    for(const mesh of parts){
+      const p=mesh.geometry.attributes.position,index=mesh.geometry.index,count=index?.count??p.count;
+      relative.multiplyMatrices(inverse,mesh.matrixWorld);
+      // The pass culls back faces, so a mirrored part needs its winding reversed once its transform is baked in.
+      const mirrored=relative.determinant()<0;
+      for(let i=0;i<p.count;i++)point.fromBufferAttribute(p,i).applyMatrix4(relative).toArray(positions,(vertex+i)*3);
+      for(let i=0;i<count;i++){
+        const from=mirrored&&i%3?i+(i%3===1?1:-1):i;
+        indices[corner++]=vertex+(index?index.getX(from):from);
+      }
+      vertex+=p.count;
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));geometry.setIndex(new THREE.BufferAttribute(indices,1));geometry.computeBoundingSphere();
+    const proxy=new THREE.Mesh(geometry,material);proxy.name='Master rain height proxy / '+(root===model?'body':root.name);
+    proxy.layers.set(HEIGHT_PROXY_LAYER);proxies.push({root,proxy});sources.push(...parts);
+  }
+  // Flag and attach last, so no root sees another root's proxy or a half-flagged tree.
+  for(const mesh of sources)mesh.userData.collisionHeightIgnore=true;
+  for(const {root,proxy} of proxies){
+    if(root.userData.collisionHeightIgnore)throw new Error('Rain height root is itself a hidden mesh: '+root.name);
+    root.add(proxy);
+  }
+  return{proxies:proxies.length,sources:sources.length,triangles:proxies.reduce((sum,{proxy})=>sum+proxy.geometry.index.count/3,0)};
 }

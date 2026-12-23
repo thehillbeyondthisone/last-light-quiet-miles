@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three/webgpu';
-import {splitMasterDoorSkins,createMasterMotion,createMasterControlMotion,finishMasterMaterials,shareMasterTextures,scaleMasterTextures,batchMasterStatics,MASTER_CONTROL_LABELS,openMasterGlovebox,createMasterDisplayFaceGeometry,applyMasterSeatCreases,isMasterSeatLeather,SEAT_CREASE_DEPTH,SEAT_CREASE_SLOPE_RANGE} from '../src/z31/masterCabin.js';
+import {splitMasterDoorSkins,createMasterMotion,createMasterControlMotion,finishMasterMaterials,shareMasterTextures,scaleMasterTextures,batchMasterStatics,createMasterHeightProxies,MASTER_CONTROL_LABELS,openMasterGlovebox,createMasterDisplayFaceGeometry,applyMasterSeatCreases,isMasterSeatLeather,SEAT_CREASE_DEPTH,SEAT_CREASE_SLOPE_RANGE} from '../src/z31/masterCabin.js';
 
 test('texture clones of one image with the same sampling state collapse to one texture; different transforms stay apart',()=>{
   const base=new THREE.Texture({width:1024,height:1024});base.channel=1;
@@ -225,4 +225,31 @@ test('authored handle hinges remain on the moving door and return to their rest 
   assert.ok(Math.abs(hinge.rotation.y+.22)<1e-6,'Blender Z hinge becomes glTF Y');
   doors.update({doorL:false},1);controls.update({doorL:false},1);model.updateMatrixWorld(true);
   handle.matrixWorld.elements.forEach((value,index)=>assert.ok(Math.abs(value-rest.elements[index])<1e-6));
+});
+
+test('rain height proxies follow moving roots, hide with their T-top and replace the detailed meshes in that pass',()=>{
+  const model=new THREE.Group(),solid=new THREE.MeshStandardMaterial(),make=(parent,name)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),solid);mesh.name=name;parent.add(mesh);return mesh;};
+  model.position.set(0,0,-1.24);
+  const door=new THREE.Group(),top=new THREE.Group();door.position.set(-.8,.7,.6);model.add(door,top);
+  const body=make(model,'body'),panel=make(door,'panel'),roof=make(top,'footprint'),key=make(body,'key');
+  roof.material=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});key.position.set(.3,0,0);panel.position.z=.4;
+  const glass=make(model,'glass');glass.material=new THREE.MeshBasicMaterial({transparent:true});
+  const parked=make(model,'parked');parked.visible=false;
+  const result=createMasterHeightProxies(model,[door,top]);
+  assert.deepEqual([result.proxies,result.sources,result.triangles],[3,4,48]);
+  for(const mesh of [body,panel,roof,key])assert.equal(mesh.userData.collisionHeightIgnore,true,mesh.name);
+  for(const object of [model,door,top,glass,parked])assert.ok(!object.userData.collisionHeightIgnore,object.name);
+  const proxy=root=>root.children.find(child=>/height proxy/.test(child.name)),main=new THREE.PerspectiveCamera();
+  for(const root of [model,door,top])assert.equal(proxy(root).layers.test(main.layers),false,'never drawn by an ordinary camera');
+  const box=object=>new THREE.Box3().setFromObject(object,true);
+  door.rotation.y=-.95;model.updateMatrixWorld(true);
+  assert.ok(box(proxy(door)).min.distanceTo(box(panel).min)<1e-6);assert.ok(box(proxy(door)).max.distanceTo(box(panel).max)<1e-6);
+  top.visible=false;let drawn=0;model.traverseVisible(object=>{if(/height proxy/.test(object.name))drawn++;});assert.equal(drawn,2);
+});
+
+test('a mirrored part keeps its upward faces in the rain height proxy',()=>{
+  const model=new THREE.Group(),mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial());
+  mesh.scale.x=-1;model.add(mesh);createMasterHeightProxies(model,[]);
+  const geometry=model.children.find(child=>/height proxy/.test(child.name)).geometry.toNonIndexed();geometry.computeVertexNormals();
+  for(let i=0;i<geometry.attributes.normal.count;i++)assert.ok(geometry.attributes.normal.getY(i)>.99);
 });
