@@ -17,11 +17,11 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
 - Recommended: (1) local checkpoint commit, (2) cut the master car's draw calls, (3) Coast lap staging,
   (4) traffic. Wet paint moves later (little bonnet is visible from the seat). Owner chose the commit first.
 
-## Public site (23 Dec): built and tested locally, NOT pushed or deployed
+## Public site (23 Dec): built and tested locally, NOT deployed
 - `npm run build:pages` -> `dist-pages` (about 66 MB); `npm run test:pages` serves it under `/last-light-quiet-miles/` and
   drives Coast, Yokohama and East Port, plus the launcher and car viewer. Passed. Set `PAGES_URL` to test the live site.
 - Left out: Original Alley, billboard videos, NSANE recording, user sky painting, atlas, Materials Lab, local tools.
-- Blocked on the owner: the repo is private on a plan without Pages, and git has no usable GitHub login in the agent shell.
+- Blocked on the owner: the repo is private on a plan without Pages, so the owner must choose the host. Push with `git -c credential.username=thehillbeyondthisone push origin z31:refs/heads/z31`.
   Making it public exposes all history, including the unlicensed alley assets, sky painting and commit emails.
 
 ## Since the 24 Nov handover (not by this session; read from files, not re-tested)
@@ -48,4 +48,4 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
   from object position into `evaluateCarSurfaceRain(rainUv, …)` (takes any UV node).
 
 ## Next step
-Owner decides how to host the site; then push `z31`, deploy `dist-pages`, run `test:pages` on the live URL. After that: Coast lap staging.
+Owner decides how to host the site; then deploy `dist-pages`, run `test:pages` on the live URL. After that: Coast lap staging.

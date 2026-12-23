@@ -43,8 +43,10 @@ const jobs=[
     await page.goto(base);await page.waitForURL(/launcher\.html$/);await page.waitForTimeout(800);
     assert.equal(await page.locator('[data-preset="nsane"],[data-preset="upstream"]').count(),0);
     assert.equal(await page.locator('.garage').isVisible(),false);
+    const credits=await page.locator('footer a:visible').evaluateAll(links=>links.map(link=>link.href));assert.equal(credits.length,4);
+    for(const url of credits)assert.equal((await page.request.get(url)).status(),200,url);
     await page.locator('[data-preset="yokohama"]').click();await page.waitForTimeout(500);
-    assert.match(await page.locator('#launch-shops').evaluate(link=>link.href),/last-light-quiet-miles\/\?scene=yokohama&car=master&start=kaigan-dori$/);
+    assert.equal(await page.locator('#launch-shops').evaluate(link=>link.href),new URL('?scene=yokohama&car=master&start=kaigan-dori',base).href);
     await page.locator('[data-preset="coast"]').click();await page.locator('#launch-drive').click();
     await ready(page);assert.equal(await page.evaluate(()=>window.__nightDrive.cockpit.master),true);
     await page.locator('#settle-in').click();

@@ -13,6 +13,9 @@ if (PUBLIC_BUILD) {
   // No local server, NSANE recording or original alley on the public site.
   for (const key of ['nsane', 'upstream']) { delete presets[key]; $('[data-preset="' + key + '"]').remove(); }
   document.querySelectorAll('.garage, .activity, footer a, [href*="drive-atlas"], #hero-edition').forEach(element => { element.style.display = 'none'; });
+  const credits = document.createElement('span');
+  credits.innerHTML = 'CREDITS: <a href="/props/CREDITS.txt">3D models</a> <i>/</i> <a href="/audio-credits.html">Engine audio</a> <i>/</i> <a href="/yokohama/credits.html">Yokohama map</a> <i>/</i> <a href="/notices/upstream-MIT.txt">Original demo code</a>';
+  $('footer').append(credits);
   $('#route-archive summary').textContent = 'Early experiment · East Port';
 }
 const defaultPreset = PUBLIC_BUILD ? 'coast' : 'nsane';
