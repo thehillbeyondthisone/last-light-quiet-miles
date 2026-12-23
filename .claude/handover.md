@@ -17,13 +17,14 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
 - Recommended: (1) local checkpoint commit, (2) cut the master car's draw calls, (3) Coast lap staging,
   (4) traffic. Wet paint moves later (little bonnet is visible from the seat). Owner chose the commit first.
 
-## Public site (23 Dec): built and tested locally, NOT deployed
-- `npm run build:pages` -> `dist-pages` (about 66 MB); `npm run test:pages` serves it under `/last-light-quiet-miles/` and
-  drives Coast, Yokohama and East Port, plus the launcher and car viewer. Passed. Set `PAGES_URL` to test the live site.
+## Public site (23 Dec): LIVE at https://thehillbeyondthisone.github.io/last-light-quiet-miles/
+- The owner made the repo public. Pages serves the `gh-pages` branch (built files only, one commit, noreply author).
+- `npm run build:pages` -> `dist-pages` (about 66 MB); `npm run test:pages` checks it locally in a subfolder, or the live site with
+  `PAGES_URL=<url>`. Both passed: launcher, Coast, Yokohama, East Port, car viewer. Prototype loop not tested.
+- To update: build, test, commit the `dist-pages` contents to `gh-pages` from a separate folder (never switch branches in this
+  sparse checkout), push with `git -c credential.username=thehillbeyondthisone`. Pushing `z31` alone does not update the site.
 - Left out: Original Alley, billboard videos, NSANE recording, user sky painting, atlas, Materials Lab, local tools.
-- Blocked on the owner: the repo is private on a plan without Pages, so the owner must choose the host. Push with `git -c credential.username=thehillbeyondthisone push origin z31:refs/heads/z31`.
-  Making it public exposes all history, including the unlicensed alley assets, sky painting and commit emails.
-
+  The alley assets and sky painting are still in the public repo itself (rights unresolved); owner has been told.
 ## Since the 24 Nov handover (not by this session; read from files, not re-tested)
 - 12 to 20 Dec: After hours menu, Bay Rest and Last Ferry radio, mixtape, night menu, launcher, Yokohama
   shopfronts and streets, title theme. See `evidence/AFTER_HOURS.md` and `Z31_README.md`.
@@ -34,7 +35,7 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
 - `CLUSTER_live_display_surface` UV0 is reserved for canvas artwork.
 
 ## Open issues
-- 22 Dec: local checkpoint commit on `z31` (not pushed) holds all work since 31 Oct (`2c968f6`). Left out and still
+- 22 Dec: checkpoint commit on `z31` (pushed 23 Dec) holds all work since 31 Oct (`2c968f6`). Left out and still
   untracked, on this disk only: `authoring/backups`, `experiments/*/build`, `public/breathing-passes` (so
   `breathing-comparison.html` has no data in a fresh clone). Tests were not run for the commit.
   `z31` has `origin/main` as its upstream, so check the target branch before any push.
@@ -48,4 +49,4 @@ Quest lap measurement (Blocked: needs the physical headset). The doc does not me
   from object position into `evaluateCarSurfaceRain(rainUv, …)` (takes any UV node).
 
 ## Next step
-Owner decides how to host the site; then deploy `dist-pages`, run `test:pages` on the live URL. After that: Coast lap staging.
+Coast lap staging, or first-visit load time (about 45 s before download time).
